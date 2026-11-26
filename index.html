@@ -915,7 +915,7 @@ V.login=()=>`<div class="card" style="max-width:520px;margin:0 auto;width:100%">
  <div id="pinBox" class="hide"><label>Admin PIN</label><input id="lPin" type="password"></div>
  <br><button class="btn p" style="width:100%;justify-content:center" onclick="doLogin()">Continue →</button>
  <p class="small dim" style="text-align:center;margin-top:10px">We store only your name, goal and language. There are no phone numbers or addresses.</p></div>`;
-function doLogin(){const n=lName.value.trim();if(!n)return alert('Please enter your name');const adm=lAdmin.checked;if(adm&&lPin.value!==store.get('pin','1234'))return alert('Wrong admin PIN');
+function doLogin(){const n=lName.value.trim();if(!n)return alert('Please enter your name');const adm=lAdmin.checked;if(adm&&!pinOk(lPin.value))return alert('Wrong admin PIN');
  store.set('user',{name:n,goal:lGoal.value,lang:lLang.value,minor:lMinor.checked,admin:adm});store.set('lang',lLang.value);go(adm?'admin':'home')}
 function logout(){if(confirm('Log out?')){store.set('user',null);go('home')}}
 
@@ -1577,6 +1577,18 @@ const _vq=V.quiz;V.quiz=()=>{let h=_vq();if(!quiz||quiz.done||!quiz.kid)return h
  const fb=`<div class="kidfb ${ok?'ok':'no'}"><div class="kidemo">${ok?'🌟':'💪'}</div><div><b>${ok?['Well done!','Super!','Excellent!','You got it!'][quiz.i%4]:'Nice try! The correct answer is '+'ABCD'[q.a]+'.'}</b><p class="small" style="margin-top:4px">${q.ex}</p></div>${ok?'<div class="confetti">'+Array.from({length:14},(_,i)=>`<i style="left:${(i*7.3)%100}%;animation-delay:${(i%5)*.08}s;background:${['#F6C343','#2F8FE8','#7A5AF8','#14B8A6','#F472B6'][i%5]}"></i>`).join('')+'</div>':''}</div>`;
  return h.replace('<div class="row" style="margin-top:14px">',fb+'<div class="row" style="margin-top:14px">')};
 
+/* admin PIN check: only a SHA-256 hash of the default PIN is in the public code */
+function sha256s(ascii){var i,j;function rr(v,a){return(v>>>a)|(v<<(32-a))}var mw=Math.pow(2,32),res='',words=[],bl=ascii.length*8,hash=[],k=[],pc=0,isC={};
+ for(var c=2;pc<64;c++){if(!isC[c]){for(i=0;i<313;i+=c)isC[i]=c;hash[pc]=(Math.pow(c,.5)*mw)|0;k[pc++]=(Math.pow(c,1/3)*mw)|0}}
+ hash=hash.slice(0,8);ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return '';words[i>>2]|=j<<((3-i)%4)*8}
+ words[words.length]=((bl/mw)|0);words[words.length]=bl;
+ for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+  var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+  var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
+ for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
+const PIN_HASH='af7b703f4db6a0aba5c8bfd78f267e9f94fa4b6f2a1c1ab8ec8ca8215769cc8d';
+function pinOk(p){const own=store.get('pin',null);if(own&&own!=='1234')return p===own;return sha256s(String(p||''))===PIN_HASH}
+
 /* ============ SIGN UP / LOG IN (Google · Phone OTP · Email) ============
    Real Google, phone-OTP and email verification use Firebase Authentication once its config is pasted in Admin → Integrations
    and the site is hosted on your own domain. Until then, email + password works in "local test mode" (accounts stay in this browser). */
@@ -1606,7 +1618,7 @@ async function authEmail(){const email=document.getElementById('aEmail').value.t
 async function authForgot(){const email=(document.getElementById('aEmail').value||'').trim();if(!email)return setAuthMsg('Type your email above first, then tap “Forgot password?”.');
  if(fbCfg()){try{await loadFirebase();await firebase.auth().sendPasswordResetEmail(email);setAuthMsg('Password reset link sent to '+esc(email)+'.','ok')}catch(e){setAuthMsg(esc(e.message||e))}}
  else setAuthMsg('Password reset by email needs Firebase (Admin → Integrations). In local test mode, ask your teacher to reset your account.')}
-function adminLogin(){const pin=document.getElementById('aPin').value;if(pin!==store.get('pin','1234'))return setAuthMsg('Wrong admin PIN.');store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
+function adminLogin(){const pin=document.getElementById('aPin').value;if(!pinOk(pin))return setAuthMsg('Wrong admin PIN.');store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
 function setTab(t){authTab=t;authMsg='';phoneStep=0;render()}
 V.login=()=>{const b=db.brand(),cfg=!!fbCfg(),su=authTab==='signup';
  return `<div class="card authc"><div style="text-align:center"><img src="${b.logoFull||LOGO_FULL}" alt="logo" class="authlogo"><h2>${su?'Create your account':'Welcome back!'}</h2><p class="dim">${su?'Join '+esc(b.name)+' and save your progress':'Log in to continue learning'}</p></div>
