@@ -2711,6 +2711,122 @@ const _gkLive=V.live;V.live=()=>{if(LQ.v&&LQ.v.startsWith('gk'))return gkView();
 .gklvs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.gklvs div{border-radius:16px;padding:10px;background:color-mix(in srgb,var(--c) 12%,var(--sf));border:2px solid color-mix(in srgb,var(--c) 35%,transparent);display:flex;flex-direction:column}.gklvs span{font:800 1.3rem var(--d);color:var(--c)}
 .gkby{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}`;document.head.appendChild(st)})();
 
+/* ===== GK bank, part 2: 100 more original questions (correct option first; shuffled at play time) ===== */
+const GK2={
+his:[
+[0,'Who is known as the "Iron Man of India"?',['Sardar Vallabhbhai Patel','Bhagat Singh','Subhas Chandra Bose','Lala Lajpat Rai'],'Patel united over 560 princely states with India after independence.','Modern Indian history'],
+[0,'Who gave the slogan "Jai Jawan Jai Kisan"?',['Lal Bahadur Shastri','Jawaharlal Nehru','Indira Gandhi','Mahatma Gandhi'],'Shastri raised it in 1965 to honour soldiers and farmers.','Modern Indian history'],
+[0,'The Quit India Movement was launched in…',['1942','1930','1920','1947'],'Gandhiji gave the call "Do or Die" in August 1942.','Indian national movement'],
+[1,'Emperor Ashoka turned to Buddhism after which war?',['Kalinga War','Battle of Panipat','Battle of Plassey','Battle of Haldighati'],'The bloodshed of the Kalinga War (c. 261 BCE) changed Ashoka.','Ancient Indian history – Mauryas'],
+[1,'The First Battle of Panipat (1526) laid the foundation of which empire?',['Mughal Empire','Maratha Empire','Maurya Empire','Gupta Empire'],'Babur defeated Ibrahim Lodi.','Medieval Indian history'],
+[1,'Who founded the Arya Samaj in 1875?',['Swami Dayananda Saraswati','Swami Vivekananda','Raja Ram Mohan Roy','Jyotiba Phule'],'Its motto was "Back to the Vedas".','Social reform movements'],
+[2,'Who was the first Governor-General of independent India?',['Lord Mountbatten','C. Rajagopalachari','Lord Wavell','Lord Linlithgow'],'C. Rajagopalachari was the first (and only) Indian Governor-General.','Modern Indian history'],
+[2,'The Partition of Bengal (1905) was ordered by…',['Lord Curzon','Lord Minto','Lord Ripon','Lord Lytton'],'It sparked the Swadeshi Movement; it was annulled in 1911.','Indian national movement'],
+[2,'The Simon Commission was boycotted mainly because it had no…',['Indian member','British member','Muslim member','Woman member'],'Indians protested with the slogan "Simon, Go Back" in 1928.','Indian national movement']],
+geo:[
+[0,'Which is the smallest continent?',['Australia','Europe','Antarctica','South America'],'Australia is both a country and a continent.','World geography'],
+[0,'The Thar Desert lies mainly in which state?',['Rajasthan','Gujarat','Punjab','Haryana'],'It is also called the Great Indian Desert.','Geography of India'],
+[0,'Mount Everest is in which mountain range?',['Himalayas','Andes','Alps','Western Ghats'],'At about 8,849 m, it is the world\'s highest peak.','World geography'],
+[1,'Which is the largest Indian state by area?',['Rajasthan','Madhya Pradesh','Maharashtra','Uttar Pradesh'],'Rajasthan covers about 10% of India\'s area.','Geography of India'],
+[1,'Which river is called the "Dakshin Ganga"?',['Godavari','Krishna','Kaveri','Mahanadi'],'The Godavari is the longest river of peninsular India.','Geography of India – rivers'],
+[1,'The Western Ghats are also known as…',['Sahyadri','Aravalli','Satpura','Vindhya'],'They run parallel to India\'s west coast.','Physical geography of India'],
+[2,'What is the southernmost point of India?',['Indira Point','Kanyakumari','Rameswaram','Port Blair'],'Indira Point is on Great Nicobar Island; Kanyakumari is the mainland\'s tip.','Geography of India'],
+[2,'Which river flows west through a rift valley between the Vindhya and Satpura ranges?',['Narmada','Godavari','Krishna','Mahanadi'],'The Narmada flows into the Arabian Sea through the Gulf of Khambhat.','Geography of India – rivers'],
+[2,'The Equator passes through which of these countries?',['Kenya','India','Egypt','Mexico'],'It also crosses Brazil, Indonesia and Ecuador, among others.','World geography']],
+pol:[
+[0,'Who heads the government of an Indian state?',['The Chief Minister','The Governor','The President','The Prime Minister'],'The Governor is the constitutional head; the CM leads the government.','Indian polity – State government'],
+[0,'Republic Day is celebrated every year on…',['26 January','15 August','2 October','26 November'],'26 November is Constitution Day.','Constitution of India'],
+[0,'The Preamble calls India a sovereign, socialist, secular, democratic…',['Republic','Kingdom','Federation','Union Territory'],'"Republic" means the head of state is elected, not hereditary.','Preamble to the Constitution'],
+[1,'Fundamental Rights are listed in which Part of the Constitution?',['Part III','Part IV','Part I','Part V'],'Part IV has the Directive Principles.','Constitution of India, Part III'],
+[1,'Who is the ex-officio Chairman of the Rajya Sabha?',['The Vice-President','The President','The Speaker','The Prime Minister'],'The Speaker presides over the Lok Sabha.','Constitution of India, Article 64'],
+[1,'The motto "Satyameva Jayate" is taken from the…',['Mundaka Upanishad','Rigveda','Bhagavad Gita','Arthashastra'],'It means "Truth alone triumphs".','National emblem of India'],
+[2,'Which amendment added "socialist" and "secular" to the Preamble?',['42nd Amendment (1976)','44th Amendment (1978)','73rd Amendment (1992)','1st Amendment (1951)'],'It also added "integrity" to "unity of the Nation".','Constitution of India – Amendments'],
+[2,'Which amendment gave constitutional status to Panchayati Raj?',['73rd Amendment','74th Amendment','61st Amendment','52nd Amendment'],'The 74th did the same for urban local bodies.','Constitution of India – Amendments']],
+sci:[
+[0,'How many bones are there in an adult human body?',['206','300','186','212'],'Babies are born with about 300 bones; some fuse as they grow.','Biology – Skeletal system'],
+[0,'Water is made of hydrogen and…',['Oxygen','Nitrogen','Carbon','Helium'],'Its formula is H₂O.','NCERT Science – Matter'],
+[0,'Which part of a plant mainly makes food?',['Leaf','Root','Stem','Flower'],'Leaves contain chlorophyll for photosynthesis.','NCERT Science – Nutrition in plants'],
+[1,'What is the chemical formula of common salt?',['NaCl','KCl','NaOH','CaCO₃'],'Sodium chloride.','NCERT Science – Acids, bases and salts'],
+[1,'Lack of which vitamin causes scurvy?',['Vitamin C','Vitamin A','Vitamin B1','Vitamin D'],'Citrus fruits like lemon and amla are rich in vitamin C.','NCERT Science – Components of food'],
+[1,'Which part of the cell is called its "powerhouse"?',['Mitochondria','Nucleus','Ribosome','Cell wall'],'Mitochondria release energy from food.','NCERT Science – The cell'],
+[2,'What is the SI unit of force?',['Newton','Joule','Watt','Pascal'],'1 N = 1 kg·m/s².','NCERT Science – Force and laws of motion'],
+[2,'Sound travels fastest through…',['Steel','Water','Air','Vacuum'],'Sound needs a medium; it is fastest in solids and cannot travel in a vacuum.','NCERT Science – Sound'],
+[2,'Ohm\'s law states that (at constant temperature)…',['V = IR','P = VI','F = ma','E = mc²'],'Voltage across a conductor is proportional to the current through it.','NCERT Science – Electricity']],
+spc:[
+[0,'Which planet is closest to the Sun?',['Mercury','Venus','Earth','Mars'],'Mercury takes only 88 days to orbit the Sun.','Solar System'],
+[0,'Who was the first person to walk on the Moon?',['Neil Armstrong','Yuri Gagarin','Buzz Aldrin','Rakesh Sharma'],'Apollo 11, July 1969.','History of space exploration'],
+[0,'How many planets are there in our Solar System?',['8','9','7','10'],'Pluto was reclassified as a dwarf planet in 2006.','Solar System'],
+[1,'Who was the first Indian to travel to space?',['Rakesh Sharma','Kalpana Chawla','Sunita Williams','Vikram Sarabhai'],'He flew aboard a Soviet Soyuz spacecraft in 1984.','History of space exploration'],
+[1,'About how long does Earth take to go around the Sun once?',['365¼ days','24 hours','30 days','100 days'],'The extra ¼ day is why we have a leap year every 4 years.','NCERT Geography – Earth\'s motions'],
+[1,'What is the name of India\'s human spaceflight programme?',['Gaganyaan','Chandrayaan','Mangalyaan','Aditya'],'It aims to send Indian astronauts to space on an Indian rocket.','ISRO – Gaganyaan'],
+[2,'Which is the largest moon in the Solar System?',['Ganymede','Titan','Earth\'s Moon','Europa'],'Ganymede orbits Jupiter and is bigger than Mercury.','Solar System'],
+[2,'Which planet spins on its side, tilted about 98°?',['Uranus','Neptune','Saturn','Mars'],'Its extreme tilt gives very long seasons.','Solar System'],
+[2,'ISRO\'s headquarters is in which city?',['Bengaluru','Sriharikota','Thiruvananthapuram','Ahmedabad'],'Launches happen from Sriharikota in Andhra Pradesh.','ISRO']],
+spt:[
+[0,'How many players from each team are on the court in kabaddi?',['7','6','11','5'],'Each team fields seven players at a time.','Kabaddi rules'],
+[0,'Wimbledon is a famous championship of which sport?',['Tennis','Golf','Cricket','Badminton'],'It is played on grass courts in London.','Sports basics'],
+[0,'The Arjuna Award is given for excellence in…',['Sports','Literature','Science','Films'],'It is presented by the Government of India.','National sports awards'],
+[1,'How long is a cricket pitch?',['22 yards','20 yards','25 yards','18 yards'],'About 20.12 metres between the stumps.','Laws of cricket'],
+[1,'Which city hosted the 2010 Commonwealth Games?',['New Delhi','Mumbai','Glasgow','Melbourne'],'It was the first time India hosted the Commonwealth Games.','Commonwealth Games history'],
+[1,'How many players from each team are on the court in volleyball?',['6','5','7','9'],'Players rotate positions after winning back the serve.','Volleyball rules'],
+[2,'Who was the first Indian woman to win an Olympic medal?',['Karnam Malleswari','P. V. Sindhu','Saina Nehwal','Mary Kom'],'Bronze in weightlifting at Sydney 2000.','Olympic history'],
+[2,'The Thomas Cup is associated with which sport?',['Badminton','Tennis','Hockey','Table tennis'],'It is the world men\'s team badminton championship.','Badminton history']],
+art:[
+[0,'Onam is mainly celebrated in…',['Kerala','Gujarat','Punjab','Bihar'],'It is a harvest festival with snake-boat races and floral pookalam.','Indian festivals'],
+[0,'Bihu is a festival of which state?',['Assam','Odisha','Goa','Haryana'],'Bohag (Rongali) Bihu marks the Assamese New Year.','Indian festivals'],
+[0,'The Rann Utsav is held in which part of Gujarat?',['Kutch','Saurashtra','Surat','Ahmedabad'],'It is celebrated on the white salt desert of the Rann of Kutch.','Gujarat tourism and culture'],
+[1,'Kuchipudi is a classical dance from…',['Andhra Pradesh','Tamil Nadu','Kerala','Odisha'],'It is named after a village in Andhra Pradesh.','Classical dances of India'],
+[1,'Ustad Bismillah Khan made which instrument famous?',['Shehnai','Sitar','Tabla','Sarod'],'He was awarded the Bharat Ratna in 2001.','Indian classical music'],
+[1,'The ruins of Hampi are in which state?',['Karnataka','Telangana','Maharashtra','Tamil Nadu'],'Hampi was the capital of the Vijayanagara Empire.','Indian art and architecture'],
+[2,'Who wrote the poem "Saare Jahan Se Achha"?',['Muhammad Iqbal','Rabindranath Tagore','Bankim Chandra Chattopadhyay','Subramania Bharati'],'Written in Urdu in 1904.','Indian literature'],
+[2,'The Khajuraho group of temples is in which state?',['Madhya Pradesh','Rajasthan','Uttar Pradesh','Odisha'],'Built by the Chandela dynasty; a UNESCO World Heritage Site.','Indian art and architecture']],
+env:[
+[0,'Which of these is biodegradable?',['Banana peel','Plastic bottle','Glass jar','Aluminium can'],'Microbes can break it down naturally.','NCERT Science – Waste management'],
+[0,'Which gas do green plants release during photosynthesis?',['Oxygen','Carbon dioxide','Methane','Smoke'],'That oxygen is what we breathe.','NCERT Science – Nutrition in plants'],
+[1,'Earth Day is observed every year on…',['22 April','5 June','21 March','16 September'],'First observed in 1970.','Environmental awareness days'],
+[1,'Jim Corbett National Park is in which state?',['Uttarakhand','Madhya Pradesh','Assam','Karnataka'],'India\'s oldest national park, set up in 1936.','Wildlife of India'],
+[1,'Which is the largest mangrove forest in the world?',['Sundarbans','Bhitarkanika','Pichavaram','Everglades'],'Shared by India and Bangladesh; home to the Royal Bengal tiger.','Wildlife of India'],
+[2,'Acid rain is mainly caused by which gases?',['Sulphur dioxide and nitrogen oxides','Oxygen and nitrogen','Helium and neon','Water vapour and argon'],'They dissolve in rainwater to form acids.','Environmental science – Air pollution'],
+[2,'Project Tiger was launched in…',['1973','1985','1952','1992'],'It began on 1 April 1973 from Jim Corbett National Park.','Project Tiger / NTCA'],
+[2,'The Montreal Protocol is an agreement to…',['Protect the ozone layer','Save tigers','Clean rivers','Stop deforestation'],'It phases out ozone-depleting chemicals like CFCs.','International environmental agreements']],
+cmp:[
+[0,'Which device shows the computer\'s output on a screen?',['Monitor','Keyboard','Mouse','Scanner'],'A printer gives output on paper.','Computer basics'],
+[0,'Which of these is a search engine?',['Google','Microsoft Word','Paint','Calculator'],'Search engines help find information on the web.','Internet basics'],
+[0,'CPU stands for…',['Central Processing Unit','Computer Power Unit','Central Program Utility','Control Processing User'],'It executes program instructions.','Computer basics'],
+[1,'URL stands for…',['Uniform Resource Locator','Universal Read Link','Unique Remote Line','User Resource Link'],'A URL is a web address.','Internet basics'],
+[1,'Which is the largest unit of storage?',['Terabyte (TB)','Gigabyte (GB)','Megabyte (MB)','Kilobyte (KB)'],'KB < MB < GB < TB.','Computer basics – Memory units'],
+[1,'In email, "cc" means…',['Carbon copy','Closed copy','Computer code','Current contact'],'Everyone can see who was cc\'d; "bcc" hides recipients.','Internet basics – Email'],
+[2,'Which language is used to style (design) web pages?',['CSS','SQL','C++','Java'],'HTML gives structure; CSS gives colours, fonts and layout.','Web technology'],
+[2,'"Phishing" means…',['Fake messages that try to steal passwords or money','A fast internet connection','A type of computer virus scan','Backing up your files'],'Never share OTPs or passwords, even if a message looks official.','Cyber safety']],
+inv:[
+[0,'Which scientist is famous for the equation E = mc²?',['Albert Einstein','Isaac Newton','Galileo Galilei','Nikola Tesla'],'It shows mass and energy are equivalent.','History of physics'],
+[0,'Who is widely credited with inventing radio communication?',['Guglielmo Marconi','Thomas Edison','Graham Bell','James Watt'],'He sent radio signals across the Atlantic in 1901.','History of technology'],
+[0,'Who demonstrated the first working television system in 1926?',['John Logie Baird','Thomas Edison','Marconi','Wright brothers'],'His system was mechanical; electronic TV came later.','History of technology'],
+[1,'Who developed the movable-type printing press in Europe?',['Johannes Gutenberg','Leonardo da Vinci','Isaac Newton','James Watt'],'Around 1440, it made books much cheaper.','History of technology'],
+[1,'Who was the first woman to win a Nobel Prize?',['Marie Curie','Mother Teresa','Rosalind Franklin','Florence Nightingale'],'Physics 1903; she also won Chemistry in 1911.','History of science'],
+[1,'Who is known as the father of the Indian space programme?',['Vikram Sarabhai','A. P. J. Abdul Kalam','Homi J. Bhabha','Satish Dhawan'],'He founded INCOSPAR, which became ISRO.','History of science in India'],
+[2,'Who described the double-helix structure of DNA in 1953?',['Watson and Crick','Darwin and Wallace','Mendel and Morgan','Pasteur and Koch'],'Rosalind Franklin\'s X-ray images were key to the discovery.','History of biology'],
+[2,'Homi J. Bhabha is known as the father of India\'s…',['Nuclear programme','Space programme','Green Revolution','Missile programme'],'He founded TIFR and the atomic energy establishment at Trombay.','History of science in India']],
+ani:[
+[0,'Which animal is called the "king of the jungle"?',['Lion','Tiger','Elephant','Bear'],'A traditional name, even though lions mostly live in grasslands.','Zoology basics'],
+[0,'How many legs does an insect have?',['6','8','4','10'],'Insects have three body parts and six legs.','Zoology – Insects'],
+[0,'Which bird can copy human speech?',['Parrot','Crow','Pigeon','Owl'],'Mynas can mimic sounds too.','Zoology – Birds'],
+[1,'Which is the largest bird in the world?',['Ostrich','Eagle','Emu','Albatross'],'It can be over 2.5 m tall.','Zoology – Birds'],
+[1,'Animals that are active at night are called…',['Nocturnal','Diurnal','Aquatic','Arboreal'],'Owls and bats are nocturnal.','Zoology basics'],
+[1,'What is India\'s national aquatic animal?',['Ganges river dolphin','Blue whale','Sea turtle','Crocodile'],'Declared after a 2009 decision to help protect it.','National symbols of India'],
+[2,'A group of lions is called a…',['Pride','Herd','Pack','School'],'A group of wolves is a pack; of fish, a school.','Zoology basics'],
+[2,'Which of these mammals lays eggs?',['Platypus','Dolphin','Bat','Kangaroo'],'Platypuses and echidnas are egg-laying mammals (monotremes).','Zoology – Mammals']],
+eco:[
+[0,'A place where people buy and sell goods is called a…',['Market','Library','Museum','Hospital'],'Markets can be local shops, weekly haats or online.','Economics basics'],
+[0,'Scanning a QR code with a phone to pay usually uses…',['UPI','A cheque','A postcard','A ration card'],'UPI moves money instantly between bank accounts.','Digital payments in India'],
+[0,'Saving money means…',['Spending less than you earn','Spending all you earn','Borrowing from friends','Losing money'],'Savings help in emergencies and for future goals.','Financial literacy'],
+[1,'Whose signature appears on Indian currency notes (except ₹1)?',['RBI Governor','Prime Minister','Finance Minister','President'],'The ₹1 note is signed by the Finance Secretary.','Indian currency'],
+[1,'Who presents the Union Budget in Parliament?',['The Finance Minister','The President','The RBI Governor','The Speaker'],'It is usually presented on 1 February.','Indian economy – Budget'],
+[1,'GDP stands for…',['Gross Domestic Product','General Development Plan','Gross Daily Price','Government Debt Payment'],'It measures the value of goods and services produced in a country.','Economics basics'],
+[2,'NITI Aayog replaced which body in 2015?',['Planning Commission','Finance Commission','Election Commission','RBI Board'],'NITI stands for National Institution for Transforming India.','Indian economy – Institutions'],
+[2,'Income tax is an example of a…',['Direct tax','Indirect tax','Customs duty','Sales tax'],'You pay it directly to the government; GST is indirect.','Indian economy – Taxation']]};
+GK.forEach(t=>{if(GK2[t.id])t.q.push(...GK2[t.id])});
+
 /* ============ SANDBOX-SAFE DIALOGS ============ */
 window.alert=m=>{let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:99;max-width:90%';document.body.appendChild(d)}d.textContent=m;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',3000)};
 let _pend=null;window.confirm=m=>{if(_pend===m){_pend=null;return true}_pend=m;alert(m+' Tap again to confirm.');setTimeout(()=>{if(_pend===m)_pend=null},4000);return false};
