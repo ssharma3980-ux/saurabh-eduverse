@@ -2313,14 +2313,14 @@ const LQAV=['🦁','🐯','🐼','🦊','🐸','🐵','🦄','🐙','🐧','🦉
 const LQTEAMS=[['Team Neem','🌳'],['Team Mango','🥭'],['Team Lotus','🪷'],['Team Peacock','🦚']];
 let _ac=null;function lqBeep(f,ms,type){if(store.get('lqMute',false))return;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();const o=_ac.createOscillator(),g=_ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.08,_ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,_ac.currentTime+ms/1000);o.connect(g).connect(_ac.destination);o.start();o.stop(_ac.currentTime+ms/1000)}catch(e){}}
 function lqChime(ok){ok?[523,659,784].forEach((f,i)=>setTimeout(()=>lqBeep(f,180),i*110)):lqBeep(196,300,'triangle')}
-function lqSrc(){const all=db.qs().filter(q=>q.type!=='Picture'&&q.o&&q.o.length===4);const cls=uniq(all.map(q=>q.cls));const s=LQ.set;const sub=uniq(all.filter(q=>!s.cls||q.cls===s.cls).map(q=>q.subj));
+function lqSrc(){if(LQ.set.src==='gk'){const sel=LQ.set.gk&&LQ.set.gk.length?LQ.set.gk:GK.map(t=>t.id);return {cls:[],sub:[],pool:[].concat(...GK.filter(t=>sel.includes(t.id)).map(t=>t.q))}}const all=db.qs().filter(q=>q.type!=='Picture'&&q.o&&q.o.length===4);const cls=uniq(all.map(q=>q.cls));const s=LQ.set;const sub=uniq(all.filter(q=>!s.cls||q.cls===s.cls).map(q=>q.subj));
  const pool=all.filter(q=>(!s.cls||q.cls===s.cls)&&(!s.subj||q.subj===s.subj));return {cls,sub,pool}}
 function lqSet(k,v){LQ.set[k]=k==='n'||k==='T'?+v:v;if(k==='cls')LQ.set.subj='';render()}
 function lqStop(){clearInterval(LQ.tick);clearInterval(LQ.beat);LQ.tick=LQ.beat=null;if(LQ.g)LQ.g.leave().catch(()=>{});LQ.g=null}
 function lqExit(){lqStop();if(LQ.pg)LQ.pg.leave().catch(()=>{});LQ={v:'home',set:LQ.set,ready:LQ.ready};render()}
 /* host */
 async function lqHost(){const s=LQ.set;const {pool}=lqSrc();if(!pool.length){alert(t('noQ'));return}
- const items=shuffle(pool).slice(0,s.n).map(q=>({q:lqClean(q.q).slice(0,600),o:q.o.map(o=>lqClean(o).slice(0,160)),a:q.a,ex:lqClean(q.ex||'').slice(0,300)}));
+ const items=s.src==='gk'?gkOrdered(s.gk&&s.gk.length?s.gk:GK.map(t=>t.id),s.n).map(it=>({q:lqClean(it.q),o:it.o.map(lqClean),a:it.a,ex:lqClean(it.ex)+' 📚 '+esc(it.ref)})):shuffle(pool).slice(0,s.n).map(q=>({q:lqClean(q.q).slice(0,600),o:q.o.map(o=>lqClean(o).slice(0,160)),a:q.a,ex:lqClean(q.ex||'').slice(0,300)}));
  Object.assign(LQ,{v:'host',pin:String(Math.floor(100000+Math.random()*900000)),qs:items,qi:-1,phase:'lobby',T:s.T,mode:s.mode,players:{},sc:{},streak:{},teams:LQTEAMS.slice(0,4).map(([n,e])=>({n,e,sc:0,on:true,hit:false})),dist:[0,0,0,0],gain:{}});
  if(s.mode==='room'){if(!LQR){alert('Live join is not available on this page. Use Team mode instead.');LQ.v='setup';return render()}
   try{LQ.g=await LQR.join('lq-'+LQ.pin);LQ.g.presence({role:'host'});LQ.g.onPeers(ch=>{lqPeers(ch.peers);if(ch.joined.length)lqBroadcast()});LQ.beat=setInterval(lqBroadcast,2500)}
@@ -2363,13 +2363,14 @@ function lqTiles(q,opts){opts=opts||{};return `<div class="lqtiles">${q.o.map((o
 function lqPodium(rows){const p=[rows[1],rows[0],rows[2]];return `<div class="lqpod">${p.map((r,i)=>r?`<div class="lqpc p${i}"><span class="lqav">${r.av||'🏅'}</span><b>${esc(r.name)}</b><small>${r.sc} pts</small><div class="lqblock">${['🥈','🥇','🥉'][i]}</div></div>`:'<div></div>').join('')}</div>`}
 V.live=()=>{lqRoom();const L=LQ;const mute=store.get('lqMute',false);const head=`<div class="lqhead"><h2>🎮 Live Quiz</h2><div class="row" style="flex:0 0 auto;gap:8px"><button class="iconbtn" onclick="store.set('lqMute',${!mute});render()" title="Sound">${mute?'🔇':'🔊'}</button>${L.v!=='home'?`<button class="btn ghost sm" onclick="lqExit()">✕ Exit</button>`:''}</div></div>`;
  if(L.v==='home')return `<div class="lqhero"><div class="lqfl" aria-hidden="true">${['⭐','🌙','☀️','💧','🏆','🎉'].map((e,i)=>`<i style="left:${8+i*16}%;animation-delay:${i*.5}s">${e}</i>`).join('')}</div><h1>🎮 Live Quiz</h1><p>Turn any chapter into a fast, fun class game. Points for right answers — and for speed!</p></div>
- <div class="lqchoose"><button class="lqbig h" onclick="LQ.v='setup';render()"><span>🧑‍🏫</span><b>Host a game</b><small>For teachers · show on the projector or smart board</small></button><button class="lqbig j" onclick="LQ.v='join';render()"><span>📱</span><b>Join a game</b><small>For students · enter the PIN from the big screen</small></button></div>
+ <div class="lqchoose"><button class="lqbig h" onclick="LQ.v='setup';render()"><span>🧑‍🏫</span><b>Host a game</b><small>For teachers · show on the projector or smart board</small></button><button class="lqbig j" onclick="LQ.v='join';render()"><span>📱</span><b>Join a game</b><small>For students · enter the PIN from the big screen</small></button><button class="lqbig g" onclick="LQ.v='gk';render()"><span>🧠</span><b>GK Challenge</b><small>Pick your topics · easy → standard → hard</small></button></div>
  <div class="card lqhow"><h3>How it works</h3><ol><li><b>Teacher</b> picks a class, subject and number of questions, then starts the game.</li><li><b>Phone mode:</b> students open this website on their phones, tap <b>Join</b> and type the 6-digit PIN.</li><li><b>Team mode:</b> no phones needed — the class plays in teams on one screen and the teacher taps which teams got it right.</li><li>Fast correct answers earn more points (up to 1,000) with bonus points for answer streaks. A leaderboard appears after each question and a podium at the end.</li></ol>
  <p class="dim small">${!L.ready?'⏳ Checking live connection…':LQR?'🟢 Live phone mode is available on this page.':'🟡 Live phone mode is not available here (it needs the live room of the private preview, or a real-time server on your own hosting — Not configured). Team mode works everywhere.'}</p></div>`;
  if(L.v==='setup'){const {cls,sub,pool}=lqSrc();const s=L.set;
-  return head+`<div class="card lqset"><h3>🧑‍🏫 Set up your game</h3><div class="lqgrid">
-  <label>Class / exam<select class="sel" onchange="lqSet('cls',this.value)"><option value="">All (mixed)</option>${cls.map(c=>`<option ${c===s.cls?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
-  <label>Subject<select class="sel" onchange="lqSet('subj',this.value)"><option value="">All subjects</option>${sub.map(c=>`<option ${c===s.subj?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+  const gsel=s.gk||[];return head+`<div class="card lqset"><h3>🧑‍🏫 Set up your game</h3><div class="lqmodes" style="margin-bottom:10px"><button class="lqmode${s.src!=='gk'?' on':''}" onclick="lqSet('src','school')"><span>📘</span><b>School & exam syllabus</b><small>Pick class, subject</small></button><button class="lqmode${s.src==='gk'?' on':''}" onclick="lqSet('src','gk')"><span>🌍</span><b>General Knowledge</b><small>Pick topics · easy → hard</small></button></div>
+  ${s.src==='gk'?`<div class="gktopics">${GK.map(t=>`<button class="gktopic${gsel.includes(t.id)?' on':''}" style="--g1:${t.c[0]};--g2:${t.c[1]}" onclick="LQ.set.gk=LQ.set.gk||[];const i=LQ.set.gk.indexOf('${t.id}');i<0?LQ.set.gk.push('${t.id}'):LQ.set.gk.splice(i,1);render()"><span>${t.ic}</span><b>${t.n}</b>${gsel.includes(t.id)?'<i>✓</i>':''}</button>`).join('')}</div><p class="dim small">${gsel.length?'':'No topic picked — all topics will be mixed. '}Questions go from easy to standard to hard.</p>`:''}<div class="lqgrid">
+  ${s.src==='gk'?'':`<label>Class / exam<select class="sel" onchange="lqSet('cls',this.value)"><option value="">All (mixed)</option>${cls.map(c=>`<option ${c===s.cls?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+  <label>Subject<select class="sel" onchange="lqSet('subj',this.value)"><option value="">All subjects</option>${sub.map(c=>`<option ${c===s.subj?'selected':''}>${esc(c)}</option>`).join('')}</select></label>`}
   <label>Questions<select class="sel" onchange="lqSet('n',this.value)">${[5,10,15,20].map(n=>`<option ${n===s.n?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>Time per question<select class="sel" onchange="lqSet('T',this.value)">${[10,20,30,60].map(n=>`<option value="${n}" ${n===s.T?'selected':''}>${n} seconds</option>`).join('')}</select></label></div>
   <p class="dim small">${pool.length} questions available for this choice${pool.length<s.n?` — the game will use all ${pool.length}`:''}.</p>
@@ -2448,11 +2449,11 @@ lqRoom();
 .lqhero{position:relative;overflow:hidden;border-radius:28px;padding:30px 22px;color:#fff;text-align:center;background:linear-gradient(125deg,#4F46E5,#7A5AF8 35%,#EC4899 70%,#F59E0B);box-shadow:0 18px 40px rgba(122,90,248,.3);margin-bottom:16px}
 .lqhero h1{color:#fff;font-size:clamp(1.8rem,5vw,2.8rem)}.lqhero p{opacity:.95;font-weight:600;max-width:560px;margin:8px auto 0}
 .lqfl i{position:absolute;top:20%;font-style:normal;font-size:1.8rem;opacity:.35;animation:llfloat 6s ease-in-out infinite}
-.lqchoose{display:grid;gap:14px;margin-bottom:16px}@media(min-width:700px){.lqchoose{grid-template-columns:1fr 1fr}}
+.lqchoose{display:grid;gap:14px;margin-bottom:16px}@media(min-width:700px){.lqchoose{grid-template-columns:1fr 1fr 1fr}}.lqbig.g{background:linear-gradient(135deg,#F59E0B,#EC4899)}
 .lqbig{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:26px;padding:26px 18px;color:#fff;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.18),0 16px 30px rgba(0,0,0,.1);transition:transform .15s}
 .lqbig span{font-size:3rem}.lqbig b{font:800 1.4rem var(--d)}.lqbig small{opacity:.92;font-weight:600}.lqbig.h{background:linear-gradient(135deg,#7A5AF8,#4F46E5)}.lqbig.j{background:linear-gradient(135deg,#14B8A6,#0EA5E9)}.lqbig:hover{transform:translateY(-4px)}.lqbig:active{transform:translateY(5px)}
 .lqhow ol{margin:8px 0 8px 20px;display:grid;gap:6px}
-.lqhead h2{white-space:nowrap}.lqhead .row>*,.lqstage .row>*{flex:0 0 auto}.lqhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.lqhead h2{white-space:nowrap}.lqhead .iconbtn{width:44px;padding:0;justify-content:center}.lqhead .row>*,.lqstage .row>*{flex:0 0 auto}.lqhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .lqgrid{display:grid;gap:12px;margin:10px 0}@media(min-width:700px){.lqgrid{grid-template-columns:1fr 1fr}}.lqgrid label{display:flex;flex-direction:column;gap:6px;font-weight:700}
 .lqmodes{display:grid;gap:10px;margin-top:8px}@media(min-width:640px){.lqmodes{grid-template-columns:1fr 1fr}}
 .lqmode{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px;border-radius:20px;border:3px solid var(--line);background:var(--sf);cursor:pointer;color:var(--ink)}.lqmode span{font-size:2rem}.lqmode small{color:var(--dim)}.lqmode.on{border-color:#A855F7;background:linear-gradient(135deg,#F5F0FF,#FDF2F8)}[data-theme=dark] .lqmode.on{background:#2A1E45}.lqmode:disabled{opacity:.45;cursor:not-allowed}
@@ -2487,6 +2488,228 @@ lqRoom();
 .lqwait{text-align:center;padding:30px 18px}.lqbounce{font-size:3.4rem;animation:llbob2 2s ease-in-out infinite}.lqspin{width:54px;height:54px;border-radius:50%;border:6px solid var(--line);border-top-color:#A855F7;margin:0 auto 14px;animation:llspin 1s linear infinite}
 .lqfb{position:relative;text-align:center;border-radius:28px;padding:34px 18px;color:#fff}.lqfb.ok{background:linear-gradient(135deg,#22C55E,#0EA5A4)}.lqfb.bad{background:linear-gradient(135deg,#F43F5E,#F59E0B)}.lqfb h2{color:#fff}.lqbig2{font-size:4rem}.lqgain{font:800 1.6rem var(--d)}
 @media(prefers-reduced-motion:reduce){.gtoast,.gxb,.lqpl,.lqrow,.lqpc,.lqbounce,.lqfl i,.lqtile.ok{animation:none!important}}`;document.head.appendChild(st)})();
+
+/* ===== GK CHALLENGE: topic picker + adaptive difficulty (easy → standard → hard) =====
+   Original questions on stable, well-established facts. Correct option is listed first;
+   options are shuffled at play time. Each item: [level 0/1/2, question, [options], explanation, reference] */
+const GK=[
+{id:'his',ic:'🏛️',n:'Indian History',c:['#F59E0B','#EA580C'],q:[
+[0,'Who was the first Prime Minister of independent India?',['Jawaharlal Nehru','Sardar Vallabhbhai Patel','Dr Rajendra Prasad','Lal Bahadur Shastri'],'Nehru took office on 15 August 1947 and served until 1964.','Modern Indian history'],
+[0,'Gandhiji\'s Dandi March of 1930 was a protest against the tax on…',['Salt','Tea','Cotton','Indigo'],'The Salt March went from Sabarmati Ashram to Dandi in Gujarat.','Civil Disobedience Movement, 1930'],
+[0,'Which Mughal emperor built the Taj Mahal?',['Shah Jahan','Akbar','Babur','Aurangzeb'],'Shah Jahan built it in Agra in memory of Mumtaz Mahal.','Mughal history'],
+[0,'In which year did India become independent?',['1947','1950','1942','1857'],'India became independent on 15 August 1947.','Indian Independence Act, 1947'],
+[1,'The Battle of Plassey was fought in…',['1757','1764','1857','1526'],'Robert Clive defeated Nawab Siraj-ud-Daulah of Bengal.','British expansion in India'],
+[1,'Who founded the Maurya Empire?',['Chandragupta Maurya','Ashoka','Bindusara','Harshavardhana'],'Chandragupta Maurya founded it around 321 BCE with Chanakya\'s guidance.','Ancient Indian history'],
+[1,'The Jallianwala Bagh massacre (1919) took place in…',['Amritsar','Lahore','Delhi','Lucknow'],'General Dyer ordered firing on a peaceful gathering on 13 April 1919.','Indian national movement'],
+[1,'The Indian National Congress was founded in…',['1885','1905','1919','1857'],'Its first session was held in Bombay in December 1885.','Indian national movement'],
+[2,'Which Harappan site is known for its ancient dockyard?',['Lothal','Mohenjo-daro','Harappa','Kalibangan'],'Lothal, in Gujarat, had a brick dockyard linked to trade.','Indus Valley (Harappan) Civilisation'],
+[2,'The Permanent Settlement of 1793 was introduced by…',['Lord Cornwallis','Lord Dalhousie','Lord Curzon','Warren Hastings'],'It fixed land revenue permanently with zamindars in Bengal.','British land revenue systems'],
+[2,'Who wrote "Gita Rahasya" while imprisoned in Mandalay?',['Bal Gangadhar Tilak','Gopal Krishna Gokhale','Lala Lajpat Rai','Aurobindo Ghosh'],'Tilak wrote it during his imprisonment in Mandalay (Burma).','Indian national movement'],
+[2,'The "Doctrine of Lapse" is associated with…',['Lord Dalhousie','Lord Wellesley','Lord Ripon','Lord Canning'],'Dalhousie annexed states like Satara and Jhansi under this policy.','British expansion in India']]},
+{id:'geo',ic:'🗺️',n:'Geography',c:['#22C55E','#0D9488'],q:[
+[0,'Which is the largest ocean on Earth?',['Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean'],'The Pacific covers about one-third of Earth\'s surface.','World geography'],
+[0,'How many continents are there?',['7','5','6','8'],'Asia, Africa, North America, South America, Antarctica, Europe and Australia.','World geography'],
+[0,'Which is the largest continent?',['Asia','Africa','Europe','North America'],'Asia is the largest by both area and population.','World geography'],
+[0,'Which Indian state has the longest coastline?',['Gujarat','Tamil Nadu','Maharashtra','Kerala'],'Gujarat\'s coastline is the longest of any Indian state.','Geography of India'],
+[1,'The Tropic of Cancer passes through how many Indian states?',['8','6','10','7'],'Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.','Geography of India'],
+[1,'The Sundarbans delta is formed mainly by which rivers?',['Ganga and Brahmaputra','Godavari and Krishna','Indus and Sutlej','Narmada and Tapi'],'It is one of the largest mangrove deltas in the world.','Geography of India'],
+[1,'Which line marks the border between India and Pakistan?',['Radcliffe Line','McMahon Line','Durand Line','Maginot Line'],'Drawn by Sir Cyril Radcliffe in 1947.','Political geography'],
+[1,'The Palk Strait separates India from…',['Sri Lanka','Maldives','Myanmar','Bangladesh'],'It lies between Tamil Nadu and northern Sri Lanka.','Geography of India'],
+[2,'India\'s Standard Meridian (82°30′E) passes near which city?',['Mirzapur','Nagpur','Bhopal','Ujjain'],'Indian Standard Time is based on this meridian near Mirzapur, Uttar Pradesh.','Geography of India – time zones'],
+[2,'Which is usually cited as India\'s largest freshwater lake?',['Wular Lake','Dal Lake','Chilika Lake','Loktak Lake'],'Wular is in Jammu & Kashmir; Chilika is a brackish lagoon.','Geography of India'],
+[2,'The Deccan Traps are made mainly of which rock?',['Basalt','Granite','Limestone','Sandstone'],'They formed from huge lava flows millions of years ago.','Physical geography of India'],
+[2,'Which river is known as the "Sorrow of Bihar"?',['Kosi','Gandak','Son','Damodar'],'The Kosi often changes course and causes floods.','Geography of India – rivers']]},
+{id:'pol',ic:'⚖️',n:'Constitution & Polity',c:['#6366F1','#4338CA'],q:[
+[0,'The Constitution of India came into force on…',['26 January 1950','15 August 1947','26 November 1949','2 October 1950'],'It was adopted on 26 Nov 1949 and came into force on 26 Jan 1950 (Republic Day).','Constitution of India'],
+[0,'Who is called the chief architect of the Indian Constitution?',['Dr B. R. Ambedkar','Mahatma Gandhi','Jawaharlal Nehru','Dr Rajendra Prasad'],'He chaired the Drafting Committee.','Constituent Assembly'],
+[0,'What is the minimum voting age in India?',['18 years','21 years','16 years','25 years'],'Lowered from 21 to 18 by the 61st Amendment (1988).','Constitution of India, Article 326'],
+[0,'Who is the head of the Indian state?',['The President','The Prime Minister','The Chief Justice','The Speaker'],'The President is the constitutional head; the PM heads the government.','Constitution of India, Article 52'],
+[1,'Which Article abolishes untouchability?',['Article 17','Article 14','Article 21','Article 32'],'Article 17 abolishes untouchability and forbids its practice.','Constitution of India, Article 17'],
+[1,'Free and compulsory education for children aged 6–14 is a right under…',['Article 21A','Article 19','Article 45','Article 51A'],'Added by the 86th Amendment (2002).','Constitution of India, Article 21A'],
+[1,'Who appoints the Governor of a state?',['The President','The Chief Minister','The Prime Minister','The Chief Justice of India'],'Governors are appointed by the President.','Constitution of India, Article 155'],
+[1,'What is the maximum strength of the Rajya Sabha?',['250','545','238','552'],'Up to 238 elected members plus 12 nominated by the President.','Constitution of India, Article 80'],
+[2,'Under which Article can citizens move the Supreme Court for enforcement of Fundamental Rights?',['Article 32','Article 226','Article 19','Article 368'],'Dr Ambedkar called Article 32 the "heart and soul" of the Constitution.','Constitution of India, Article 32'],
+[2,'The idea of Directive Principles of State Policy was borrowed from the constitution of…',['Ireland','USA','UK','Canada'],'The DPSPs (Part IV) were inspired by the Irish Constitution.','Sources of the Indian Constitution'],
+[2,'Which Schedule lists the official languages recognised by the Constitution?',['Eighth Schedule','Seventh Schedule','Tenth Schedule','Sixth Schedule'],'It currently lists 22 languages.','Constitution of India, Eighth Schedule'],
+[2,'How many Fundamental Duties are there in the Constitution?',['11','10','12','9'],'Ten were added in 1976; the 11th (education of children) in 2002.','Constitution of India, Article 51A']]},
+{id:'sci',ic:'🔬',n:'Science in Daily Life',c:['#0EA5E9','#2563EB'],q:[
+[0,'Which gas do plants take in for photosynthesis?',['Carbon dioxide','Oxygen','Nitrogen','Hydrogen'],'Plants use CO₂, water and sunlight to make food and release oxygen.','NCERT Science – Nutrition in plants'],
+[0,'At sea level, pure water boils at…',['100 °C','90 °C','50 °C','212 °C'],'100 °C equals 212 °F; the question asks in Celsius.','NCERT Science – Heat'],
+[0,'Our skin makes which vitamin in sunlight?',['Vitamin D','Vitamin C','Vitamin A','Vitamin K'],'Vitamin D helps the body absorb calcium for strong bones.','NCERT Science – Components of food'],
+[0,'Which organ pumps blood around the body?',['Heart','Lungs','Liver','Kidney'],'The heart is a muscular pump with four chambers.','NCERT Science – Transportation in animals'],
+[1,'What is the chemical name of baking soda?',['Sodium hydrogen carbonate','Sodium chloride','Calcium carbonate','Sodium hydroxide'],'NaHCO₃ releases CO₂ when heated, making cakes soft.','NCERT Science – Acids, bases and salts'],
+[1,'Why does ice float on water?',['Ice is less dense than water','Ice is heavier than water','Ice contains air only','Water pushes all solids up'],'Water expands when it freezes, so ice has lower density.','NCERT Science – Matter'],
+[1,'Which lens is used to correct short-sightedness (myopia)?',['Concave lens','Convex lens','Cylindrical lens','Bifocal lens'],'A concave lens diverges light so the image forms on the retina.','NCERT Science – The human eye'],
+[1,'What is the pH of pure water at 25 °C?',['7','0','14','5'],'pH 7 is neutral; below 7 is acidic, above 7 is basic.','NCERT Science – Acids, bases and salts'],
+[2,'What is the SI unit of electric charge?',['Coulomb','Ampere','Volt','Ohm'],'One ampere is one coulomb of charge flowing per second.','NCERT Science – Electricity'],
+[2,'Which blood group is known as the universal donor for red cells?',['O negative','AB positive','A positive','B negative'],'O-negative red cells lack A, B and Rh antigens.','Biology – Blood groups'],
+[2,'A rainbow forms because sunlight is…',['Refracted, dispersed and internally reflected in raindrops','Only reflected by clouds','Absorbed by water vapour','Scattered by dust only'],'Each drop splits white light into colours like a tiny prism.','NCERT Science – Light'],
+[2,'Which metal is the best conductor of electricity?',['Silver','Copper','Aluminium','Iron'],'Silver conducts best; copper is used more because it is cheaper.','NCERT Science – Metals and non-metals']]},
+{id:'spc',ic:'🚀',n:'Space & Astronomy',c:['#8B5CF6','#312E81'],q:[
+[0,'Which planet is called the Red Planet?',['Mars','Jupiter','Venus','Mercury'],'Iron oxide (rust) in its soil gives Mars its red colour.','Solar System'],
+[0,'Which is the largest planet in our Solar System?',['Jupiter','Saturn','Earth','Neptune'],'Jupiter is more massive than all other planets combined.','Solar System'],
+[0,'Which star is nearest to Earth?',['The Sun','Polaris','Sirius','Alpha Centauri'],'The Sun is a star about 150 million km away.','Solar System'],
+[0,'What is the name of India\'s space agency?',['ISRO','NASA','ESA','DRDO'],'The Indian Space Research Organisation was formed in 1969.','ISRO'],
+[1,'Chandrayaan-3 landed near which region of the Moon in 2023?',['South pole region','North pole','Equator','Far side centre'],'Vikram lander touched down on 23 August 2023.','ISRO – Chandrayaan-3'],
+[1,'About how long does sunlight take to reach Earth?',['About 8 minutes','About 8 seconds','About 1 hour','About 1 day'],'Light travels about 150 million km at 3 × 10⁸ m/s.','Physics – Light'],
+[1,'Which planet is famous for its bright rings?',['Saturn','Mars','Mercury','Venus'],'Saturn\'s rings are made of ice and rock pieces.','Solar System'],
+[1,'What was the name of India\'s first satellite (1975)?',['Aryabhata','Bhaskara','Rohini','INSAT-1A'],'Named after the ancient Indian mathematician-astronomer.','ISRO history'],
+[2,'In which year was India\'s Mars Orbiter Mission (Mangalyaan) launched?',['2013','2008','2016','2019'],'Launched in November 2013, it reached Mars orbit in September 2014.','ISRO – Mars Orbiter Mission'],
+[2,'A light-year is a unit of…',['Distance','Time','Speed','Brightness'],'It is the distance light travels in one year.','Astronomy basics'],
+[2,'Which is the hottest planet in the Solar System?',['Venus','Mercury','Mars','Jupiter'],'Venus\'s thick CO₂ atmosphere traps heat (greenhouse effect).','Solar System'],
+[2,'India\'s Aditya-L1 mission studies…',['The Sun','The Moon','Mars','Comets'],'It observes the Sun from near Lagrange point L1.','ISRO – Aditya-L1']]},
+{id:'spt',ic:'🏏',n:'Sports',c:['#EF4444','#B91C1C'],q:[
+[0,'How many players does a cricket team have on the field?',['11','9','10','12'],'Each side fields 11 players.','Laws of cricket'],
+[0,'How many rings are there in the Olympic symbol?',['5','4','6','7'],'The five rings represent the union of five continents.','Olympic Charter'],
+[0,'A shuttlecock is used in which sport?',['Badminton','Tennis','Squash','Table tennis'],'Badminton is played with racquets and a shuttlecock.','Sports basics'],
+[0,'How many squares are there on a chessboard?',['64','32','81','100'],'An 8 × 8 board has 64 squares.','Chess basics'],
+[1,'India won its first Cricket World Cup in…',['1983','2011','1975','2007'],'Kapil Dev\'s team beat the West Indies at Lord\'s.','Cricket history'],
+[1,'Major Dhyan Chand is famous in which sport?',['Hockey','Football','Wrestling','Athletics'],'He won three Olympic golds; India\'s National Sports Day (29 Aug) marks his birthday.','Hockey history'],
+[1,'A standard football match lasts…',['90 minutes','60 minutes','80 minutes','100 minutes'],'Two halves of 45 minutes, plus stoppage time.','Laws of the game (football)'],
+[1,'The Ranji Trophy is associated with…',['Cricket','Football','Hockey','Kabaddi'],'It is India\'s premier first-class domestic cricket competition.','Indian domestic cricket'],
+[2,'Who was the first Indian to win an individual Olympic gold medal?',['Abhinav Bindra','Neeraj Chopra','Milkha Singh','Leander Paes'],'He won the 10 m air rifle event at Beijing 2008.','Olympic history'],
+[2,'Neeraj Chopra won Olympic gold at Tokyo 2020 in…',['Javelin throw','Discus throw','Shot put','High jump'],'It was India\'s first Olympic gold in athletics.','Olympic history'],
+[2,'The Durand Cup is associated with which sport?',['Football','Cricket','Hockey','Polo'],'It is one of Asia\'s oldest football tournaments, started in 1888.','Indian football history'],
+[2,'The term "checkmate" is used in…',['Chess','Carrom','Billiards','Bridge'],'Checkmate means the king is attacked and cannot escape.','Chess basics']]},
+{id:'art',ic:'🎨',n:'Art, Culture & Festivals',c:['#EC4899','#9D174D'],q:[
+[0,'Diwali is known as the festival of…',['Lights','Colours','Kites','Harvest'],'Homes are lit with diyas and lamps.','Indian festivals'],
+[0,'Garba is a famous folk dance of…',['Gujarat','Punjab','Kerala','Assam'],'Garba is performed during Navratri.','Folk dances of India'],
+[0,'Which festival is called the festival of colours?',['Holi','Diwali','Onam','Pongal'],'People celebrate spring by playing with colours.','Indian festivals'],
+[0,'Bharatanatyam is a classical dance from…',['Tamil Nadu','Odisha','Kerala','Manipur'],'It is one of India\'s oldest classical dance forms.','Classical dances of India'],
+[1,'Kathakali is a classical dance-drama from…',['Kerala','Karnataka','Andhra Pradesh','Goa'],'Dancers wear elaborate make-up and costumes.','Classical dances of India'],
+[1,'Madhubani painting comes from which state?',['Bihar','Rajasthan','West Bengal','Gujarat'],'A folk art of the Mithila region.','Folk art of India'],
+[1,'Who wrote India\'s National Anthem "Jana Gana Mana"?',['Rabindranath Tagore','Bankim Chandra Chattopadhyay','Sarojini Naidu','Muhammad Iqbal'],'Adopted as the National Anthem on 24 January 1950.','National symbols of India'],
+[1,'Pongal is a harvest festival mainly celebrated in…',['Tamil Nadu','Punjab','Assam','Gujarat'],'It is celebrated in mid-January.','Indian festivals'],
+[2,'The Ajanta Caves are located in which state?',['Maharashtra','Madhya Pradesh','Karnataka','Odisha'],'Famous for Buddhist paintings; a UNESCO World Heritage Site.','Indian art and architecture'],
+[2,'Who wrote the national song "Vande Mataram"?',['Bankim Chandra Chattopadhyay','Rabindranath Tagore','Subramania Bharati','Bal Gangadhar Tilak'],'It appeared in his novel "Anandamath".','National symbols of India'],
+[2,'Sattriya is a classical dance from…',['Assam','Manipur','Odisha','Kerala'],'It was introduced by the saint Srimanta Sankardev.','Classical dances of India'],
+[2,'The Sun Temple at Konark is in which state?',['Odisha','West Bengal','Andhra Pradesh','Gujarat'],'Built in the 13th century, shaped like a giant chariot.','Indian art and architecture']]},
+{id:'env',ic:'🌿',n:'Environment & Nature',c:['#84CC16','#15803D'],q:[
+[0,'Which gas do we need to breathe in to stay alive?',['Oxygen','Carbon dioxide','Nitrogen','Helium'],'Our cells use oxygen to release energy from food.','NCERT Science – Respiration'],
+[0,'The ozone layer protects us from…',['Ultraviolet rays','Rain','Earthquakes','Sound'],'Ozone absorbs most harmful UV radiation from the Sun.','Environmental science'],
+[0,'Which of these is a renewable source of energy?',['Solar energy','Coal','Petrol','Natural gas'],'Sunlight will not run out; fossil fuels will.','NCERT Science – Sources of energy'],
+[0,'What do the 3 Rs stand for?',['Reduce, Reuse, Recycle','Read, Write, Repeat','Rain, River, Rock','Run, Rest, Relax'],'They help reduce waste.','Environmental education'],
+[1,'World Environment Day is observed on…',['5 June','22 April','16 September','5 December'],'Observed every year since 1974.','United Nations Environment Programme'],
+[1,'Gir National Park in Gujarat is famous for…',['Asiatic lions','Bengal tigers','One-horned rhinos','Snow leopards'],'Gir is the only natural home of the Asiatic lion.','Wildlife of India'],
+[1,'The Chipko Movement was about…',['Protecting trees','Saving rivers','Clean air in cities','Saving tigers'],'Villagers hugged trees to stop them being cut, in the 1970s.','Environmental movements in India'],
+[1,'Which gas is the main greenhouse gas from burning fuels?',['Carbon dioxide','Oxygen','Argon','Neon'],'Extra CO₂ traps heat and causes global warming.','Environmental science'],
+[2,'Kaziranga National Park is famous for the…',['One-horned rhinoceros','Asiatic lion','Snow leopard','Blackbuck'],'It is in Assam and is a UNESCO World Heritage Site.','Wildlife of India'],
+[2,'In which layer of the atmosphere is the ozone layer found?',['Stratosphere','Troposphere','Mesosphere','Thermosphere'],'It lies roughly 15–35 km above Earth\'s surface.','Environmental science'],
+[2,'Which region of India is a global biodiversity hotspot?',['Western Ghats','Thar Desert','Deccan Plateau','Indo-Gangetic Plain'],'The Western Ghats are rich in species found nowhere else.','Biodiversity of India'],
+[2,'Which colourless, poisonous gas comes from vehicle exhaust?',['Carbon monoxide','Oxygen','Nitrogen','Water vapour'],'CO reduces the blood\'s ability to carry oxygen.','Environmental science – Air pollution']]},
+{id:'cmp',ic:'💻',n:'Computers & Technology',c:['#14B8A6','#0F766E'],q:[
+[0,'Which part is called the brain of the computer?',['CPU','Monitor','Mouse','Keyboard'],'The Central Processing Unit carries out instructions.','Computer basics'],
+[0,'Which of these is an input device?',['Keyboard','Monitor','Printer','Speaker'],'Input devices send data into the computer.','Computer basics'],
+[0,'"www" stands for…',['World Wide Web','World Wide Wire','Web World Wide','Wide World Web'],'The web is a system of linked pages on the Internet.','Internet basics'],
+[0,'Which shortcut copies selected text?',['Ctrl + C','Ctrl + V','Ctrl + X','Ctrl + Z'],'Ctrl+V pastes, Ctrl+X cuts and Ctrl+Z undoes.','Computer basics'],
+[1,'1 byte is equal to…',['8 bits','4 bits','16 bits','10 bits'],'A bit is a single 0 or 1.','Computer basics – Memory units'],
+[1,'RAM stands for…',['Random Access Memory','Read Access Memory','Rapid Action Memory','Run All Memory'],'RAM is temporary working memory.','Computer basics – Memory'],
+[1,'Which of these is an operating system?',['Linux','Google Chrome','MS Word','Excel'],'Linux, Windows and Android are operating systems.','Computer basics – Software'],
+[1,'HTML is used to…',['Build web pages','Edit photos','Send emails only','Store electricity'],'HTML = HyperText Markup Language.','Web technology'],
+[2,'Who is called the "father of the computer"?',['Charles Babbage','Alan Turing','Bill Gates','Tim Berners-Lee'],'He designed the Analytical Engine in the 1830s.','History of computing'],
+[2,'What is decimal 5 in binary?',['101','110','111','100'],'5 = 4 + 1 = 1×2² + 0×2¹ + 1×2⁰.','Number systems'],
+[2,'Who invented the World Wide Web?',['Tim Berners-Lee','Charles Babbage','Steve Jobs','Vint Cerf'],'He proposed it at CERN in 1989.','History of computing'],
+[2,'1 kilobyte (KB) is traditionally equal to…',['1024 bytes','100 bytes','512 bytes','2048 bytes'],'Computers use powers of 2: 2¹⁰ = 1024.','Computer basics – Memory units']]},
+{id:'inv',ic:'💡',n:'Inventions & Discoveries',c:['#FACC15','#CA8A04'],q:[
+[0,'Who invented the telephone?',['Alexander Graham Bell','Thomas Edison','Isaac Newton','James Watt'],'Bell received the patent in 1876.','History of science'],
+[0,'Who gave the laws of motion and universal gravitation?',['Isaac Newton','Galileo Galilei','Albert Einstein','Archimedes'],'Published in "Principia" (1687).','NCERT Science – Force and gravitation'],
+[0,'Who made the first powered aeroplane flight in 1903?',['The Wright brothers','Thomas Edison','Graham Bell','Nikola Tesla'],'Orville and Wilbur Wright flew at Kitty Hawk, USA.','History of technology'],
+[0,'Who developed a long-lasting practical electric light bulb?',['Thomas Edison','Isaac Newton','Galileo','Michael Faraday'],'Edison\'s carbon-filament bulb came in 1879.','History of technology'],
+[1,'Who discovered penicillin?',['Alexander Fleming','Louis Pasteur','Edward Jenner','Robert Koch'],'Discovered in 1928; the first widely used antibiotic.','History of medicine'],
+[1,'The Raman Effect was discovered by…',['C. V. Raman','Homi Bhabha','J. C. Bose','S. N. Bose'],'He won the Nobel Prize in Physics in 1930; 28 Feb is National Science Day.','History of science in India'],
+[1,'Who gave the theory of relativity?',['Albert Einstein','Isaac Newton','Niels Bohr','Marie Curie'],'Special relativity (1905) and general relativity (1915).','History of physics'],
+[1,'Who developed the first successful smallpox vaccine?',['Edward Jenner','Louis Pasteur','Alexander Fleming','Jonas Salk'],'Jenner used cowpox in 1796.','History of medicine'],
+[2,'Who discovered the electron?',['J. J. Thomson','Ernest Rutherford','James Chadwick','Niels Bohr'],'He found it in 1897 using cathode-ray tubes.','NCERT Science – Structure of the atom'],
+[2,'Who arranged elements in a periodic table by atomic mass in 1869?',['Dmitri Mendeleev','John Dalton','Henry Moseley','Antoine Lavoisier'],'He left gaps for elements not yet discovered.','NCERT Science – Periodic classification'],
+[2,'Which Indian scientist invented the crescograph to measure plant growth?',['J. C. Bose','C. V. Raman','Meghnad Saha','Srinivasa Ramanujan'],'Bose also pioneered research on radio waves.','History of science in India'],
+[2,'Who discovered the neutron?',['James Chadwick','J. J. Thomson','Ernest Rutherford','Enrico Fermi'],'Discovered in 1932.','NCERT Science – Structure of the atom']]},
+{id:'ani',ic:'🐯',n:'Animals & Birds',c:['#FB923C','#C2410C'],q:[
+[0,'Which is the fastest land animal?',['Cheetah','Lion','Horse','Deer'],'It can reach about 100 km/h in short bursts.','Zoology basics'],
+[0,'Which is the largest animal on Earth?',['Blue whale','African elephant','Giraffe','Whale shark'],'Blue whales can be about 30 m long.','Zoology basics'],
+[0,'What is the national bird of India?',['Indian peafowl (peacock)','Parrot','Eagle','Sparrow'],'Declared the national bird in 1963.','National symbols of India'],
+[0,'Which animal is called the "ship of the desert"?',['Camel','Horse','Donkey','Yak'],'Camels store fat in their humps and can go long without water.','Zoology basics'],
+[1,'How many legs does a spider have?',['8','6','10','4'],'Spiders are arachnids, not insects (insects have 6 legs).','Zoology – Arthropods'],
+[1,'Which of these birds cannot fly?',['Ostrich','Sparrow','Eagle','Parrot'],'Ostriches are the largest birds and run very fast.','Zoology – Birds'],
+[1,'What is a young frog called?',['Tadpole','Cub','Calf','Kid'],'Tadpoles live in water and breathe with gills.','NCERT Science – Reproduction in animals'],
+[1,'Which mammal can truly fly?',['Bat','Flying squirrel','Ostrich','Penguin'],'Flying squirrels only glide; bats flap their wings.','Zoology – Mammals'],
+[2,'Animals that eat both plants and animals are called…',['Omnivores','Herbivores','Carnivores','Decomposers'],'Bears and crows are examples.','NCERT Science – Food chains'],
+[2,'Which land mammal has the longest pregnancy?',['Elephant','Giraffe','Rhinoceros','Horse'],'About 22 months.','Zoology – Mammals'],
+[2,'How many hearts does an octopus have?',['3','1','2','4'],'Two pump blood through the gills, one through the body.','Zoology – Molluscs'],
+[2,'Fish breathe using…',['Gills','Lungs','Skin only','Spiracles'],'Gills absorb oxygen dissolved in water.','NCERT Science – Respiration in animals']]},
+{id:'eco',ic:'💰',n:'Economy & Money',c:['#10B981','#047857'],q:[
+[0,'What is the currency of India?',['Indian Rupee','Dollar','Taka','Yen'],'Its symbol is ₹.','Economy basics'],
+[0,'Which is India\'s central bank?',['Reserve Bank of India','State Bank of India','Punjab National Bank','Bank of Baroda'],'The RBI was established in 1935.','Reserve Bank of India'],
+[0,'Money kept in a savings account earns…',['Interest','Tax','Fine','Rent'],'Banks pay interest to depositors.','Economy basics'],
+[0,'GST stands for…',['Goods and Services Tax','General Sales Tax','Government Service Tax','Goods Supply Tax'],'A single indirect tax on goods and services.','Indian economy – Taxation'],
+[1,'Where is the headquarters of the Reserve Bank of India?',['Mumbai','New Delhi','Kolkata','Chennai'],'The RBI moved to Mumbai in 1937.','Reserve Bank of India'],
+[1,'In which year was the ₹ symbol adopted?',['2010','2000','2016','1991'],'Designed by D. Udaya Kumar.','Indian currency'],
+[1,'Inflation means…',['A general rise in prices','A fall in prices','A rise in exports','More holidays'],'With inflation, money buys less over time.','Economics basics'],
+[1,'India\'s financial year runs from…',['April to March','January to December','July to June','October to September'],'The Union Budget covers 1 April to 31 March.','Indian economy – Budget'],
+[2,'GST was introduced in India on…',['1 July 2017','1 April 2016','8 November 2016','1 January 2018'],'It replaced many earlier indirect taxes.','Indian economy – Taxation'],
+[2,'UPI (Unified Payments Interface) was developed by…',['NPCI','RBI','SEBI','NABARD'],'The National Payments Corporation of India launched UPI in 2016.','Digital payments in India'],
+[2,'The SENSEX is the stock index of…',['Bombay Stock Exchange','National Stock Exchange','Reserve Bank of India','SEBI'],'It tracks 30 large companies on the BSE.','Indian financial markets'],
+[2,'Which body regulates the securities market in India?',['SEBI','RBI','NITI Aayog','IRDAI'],'The Securities and Exchange Board of India was set up in 1988.','Indian financial markets']]}];
+const GKL=[['Easy','#22C55E','🟢'],['Standard','#3B82F6','🔵'],['Hard','#A855F7','🟣']];
+function gkItem(t,i){const r=t.q[i];const idx=shuffle([0,1,2,3]);return {key:t.id+i,lv:r[0],q:esc(r[1]),o:idx.map(k=>esc(r[2][k])),a:idx.indexOf(0),ex:esc(r[3]),ref:r[4],topic:t.n,ic:t.ic}}
+/* ordered pool for hosted games: easy → standard → hard */
+function gkOrdered(ids,n){const ts=GK.filter(t=>ids.includes(t.id));const by=[[],[],[]];ts.forEach(t=>t.q.forEach((r,i)=>by[r[0]].push([t,i])));by.forEach(a=>a.splice(0,a.length,...shuffle(a)));
+ const per=[Math.ceil(n/3),Math.ceil(n/3),n-2*Math.ceil(n/3)];const out=[];by.forEach((a,l)=>out.push(...a.slice(0,Math.max(0,per[l]))));
+ if(out.length<n){const rest=[].concat(...by).filter(x=>!out.includes(x));out.push(...rest.slice(0,n-out.length))}
+ return out.map(([t,i])=>gkItem(t,i)).sort((x,y)=>x.lv-y.lv)}
+/* solo adaptive engine */
+let GKS=null;
+function gkToggle(id){const s=LQ.gkSel||(LQ.gkSel=[]);const i=s.indexOf(id);i<0?s.push(id):s.splice(i,1);render()}
+function gkSurprise(){const t=GK[Math.floor(Math.random()*GK.length)];LQ.gkSel=[t.id];render()}
+function gkStart(){const sel=(LQ.gkSel&&LQ.gkSel.length)?LQ.gkSel:GK.map(t=>t.id);const n=LQ.gkN||10;
+ GKS={sel,n,i:0,lv:0,streak:0,miss:0,score:0,right:0,used:new Set(),hist:[],peak:0,cur:null,res:null,T:20};LQ.v='gkplay';gkNext()}
+function gkPick(){const ts=GK.filter(t=>GKS.sel.includes(t.id));const tryLv=l=>{const c=[];ts.forEach(t=>t.q.forEach((r,i)=>{if(r[0]===l&&!GKS.used.has(t.id+i))c.push([t,i])}));return c};
+ for(const l of [GKS.lv,GKS.lv+1,GKS.lv-1,GKS.lv+2,GKS.lv-2]){if(l<0||l>2)continue;const c=tryLv(l);if(c.length){const[t,i]=c[Math.floor(Math.random()*c.length)];GKS.used.add(t.id+i);return gkItem(t,i)}}return null}
+function gkNext(){if(GKS.i>=GKS.n){LQ.v='gkend';const pct=Math.round(100*GKS.right/Math.max(1,GKS.hist.length));gAward(10,{quiz:1,pct,subj:['General Knowledge']});clearInterval(GKS.tick);render();scrollTo(0,0);return}
+ const it=gkPick();if(!it){GKS.n=GKS.i;return gkNext()}GKS.cur=it;GKS.res=null;GKS.end=Date.now()+GKS.T*1000;GKS.lvUp=null;
+ clearInterval(GKS.tick);GKS.tick=setInterval(()=>{const left=GKS.end-Date.now();const el=document.getElementById('gkT');if(el){el.textContent=Math.max(0,Math.ceil(left/1000));el.parentNode.style.setProperty('--p',Math.max(0,left/(GKS.T*1000)))}
+  if(left<=3000&&left>0&&Math.ceil(left/1000)!==GKS._lb){GKS._lb=Math.ceil(left/1000);lqBeep(880,80)}if(left<=0&&!GKS.res)gkAnswer(-1)},200);render();scrollTo(0,0)}
+function gkAnswer(k){if(!GKS||GKS.res)return;clearInterval(GKS.tick);const it=GKS.cur;const ok=k===it.a;const left=Math.max(0,GKS.end-Date.now());const before=GKS.lv;
+ let pts=0;if(ok){pts=(it.lv+1)*100+Math.round(100*left/(GKS.T*1000));GKS.score+=pts;GKS.right++;GKS.streak++;GKS.miss=0;if(GKS.streak>=2&&GKS.lv<2){GKS.lv++;GKS.streak=0}}
+ else{GKS.streak=0;GKS.miss++;if(GKS.miss>=2&&GKS.lv>0){GKS.lv--;GKS.miss=0}}
+ GKS.peak=Math.max(GKS.peak,GKS.lv);GKS.lvUp=GKS.lv>before?'up':GKS.lv<before?'down':null;GKS.hist.push({topic:it.topic,ic:it.ic,lv:it.lv,ok});GKS.res={k,ok,pts};GKS.i++;
+ lqChime(ok);gAward(ok?10:0,{q:1,c:ok?1:0});render()}
+function gkLvBar(){return `<div class="gklv">${GKL.map(([n,c,e],i)=>`<span class="${i===GKS.lv?'on':i<GKS.lv?'past':''}" style="--c:${c}">${e} ${n}</span>`).join('<i>➜</i>')}</div>`}
+function gkView(){const L=LQ;const head=`<div class="lqhead"><h2>🧠 GK Challenge</h2><div class="row" style="flex:0 0 auto;gap:8px"><button class="iconbtn" onclick="store.set('lqMute',${!store.get('lqMute',false)});render()" title="Sound">${store.get('lqMute',false)?'🔇':'🔊'}</button><button class="btn ghost sm" onclick="if(GKS)clearInterval(GKS.tick);LQ.v='home';render()">✕ Exit</button></div></div>`;
+ if(L.v==='gk'){const sel=L.gkSel||[];return head+`<div class="gkhero"><h1>🧠 What are you curious about?</h1><p>Pick one or more topics. Questions start <b>easy</b> and climb to <b>standard</b> and <b>hard</b> as you get them right.</p></div>
+  <div class="gktopics">${GK.map(t=>`<button class="gktopic${sel.includes(t.id)?' on':''}" style="--g1:${t.c[0]};--g2:${t.c[1]}" onclick="gkToggle('${t.id}')"><span>${t.ic}</span><b>${t.n}</b><small>${t.q.length} questions</small>${sel.includes(t.id)?'<i>✓</i>':''}</button>`).join('')}</div>
+  <div class="card gkopts"><div class="row" style="flex-wrap:wrap;gap:8px;align-items:center"><b style="flex:0 0 auto">Questions:</b>${[10,15,20].map(n=>`<button class="chip${(L.gkN||10)===n?' on':''}" style="flex:0 0 auto" onclick="LQ.gkN=${n};render()">${n}</button>`).join('')}<span style="flex:1"></span>
+  <button class="btn ghost sm" style="flex:0 0 auto" onclick="gkSurprise()">🎲 Surprise me</button></div>
+  <p class="dim small" style="margin-top:8px">${sel.length?`Selected: ${sel.map(id=>GK.find(t=>t.id===id).n).join(', ')}`:'No topic selected — you\'ll get a mix of all topics.'}</p>
+  <button class="btn p lqgo" onclick="gkStart()">🚀 Start quiz</button></div>
+  <p class="dim small">These are original practice questions on well-established facts; each answer shows a reference topic for further reading. Tell your teacher if you spot a mistake.</p>`}
+ if(L.v==='gkplay'&&GKS&&GKS.cur){const it=GKS.cur,r=GKS.res;const[ln,lc,le]=GKL[it.lv];
+  return head+gkLvBar()+`<div class="lqstage"><div class="lqtop"><span class="lqbadge">${r?GKS.i:GKS.i+1} / ${GKS.n}</span>${r?`<span class="lqbadge" style="background:${lc};color:#fff">${le} ${ln}</span>`:`<div class="lqtimer sm"><b id="gkT">${GKS.T}</b></div>`}<span class="lqbadge">⭐ ${GKS.score}</span></div>
+  <p class="gktag">${it.ic} ${esc(it.topic)} · <b style="color:${lc}">${le} ${ln}</b></p><div class="lqq">${it.q}</div>
+  ${r?`${lqTiles(it,{c:it.a})}<div class="lqfb ${r.ok?'ok':'bad'} gkfb">${r.ok&&typeof llBurst==='function'?llBurst():''}<h2>${r.ok?'🎉 Correct! +'+r.pts:r.k<0?'⏰ Time\'s up':'😮 Not quite'}</h2>
+   ${GKS.lvUp==='up'?`<p class="gkup">⬆️ Level up! Next questions are <b>${GKL[GKS.lv][0]}</b></p>`:GKS.lvUp==='down'?`<p class="gkup">⬇️ Let's practise at <b>${GKL[GKS.lv][0]}</b> for a bit</p>`:''}
+   <p>💡 ${it.ex}</p><p class="gkref">📚 Reference: ${esc(it.ref)}</p></div><button class="btn p lqgo" onclick="gkNext()">${GKS.i>=GKS.n?'🏁 See results':'Next question ➜'}</button>`
+   :lqTiles(it,{click:true}).replace(/lqAnswer\(/g,'gkAnswer(')}</div>`}
+ if(L.v==='gkend'&&GKS){const n=GKS.hist.length,pct=Math.round(100*GKS.right/Math.max(1,n));const by={};GKS.hist.forEach(h=>{by[h.topic]=by[h.topic]||[h.ic,0,0];by[h.topic][2]++;if(h.ok)by[h.topic][1]++});
+  const lvl=[0,1,2].map(l=>{const a=GKS.hist.filter(h=>h.lv===l);return [a.filter(h=>h.ok).length,a.length]});
+  return head+`<div class="card llres gkend">${pct>=60&&typeof llBurst==='function'?llBurst(20):''}<div class="llring" style="--p:${pct}"><b>${pct}%</b></div><h2>${pct>=80?'🏆 GK Champion!':pct>=50?'🌟 Great going!':'💪 Keep exploring!'}</h2>
+  <p>⭐ <b>${GKS.score}</b> points · ${GKS.right}/${n} correct · Highest level: <b style="color:${GKL[GKS.peak][1]}">${GKL[GKS.peak][2]} ${GKL[GKS.peak][0]}</b></p>
+  <div class="gklvs">${lvl.map(([a,b],l)=>`<div style="--c:${GKL[l][1]}"><b>${GKL[l][2]} ${GKL[l][0]}</b><span>${a}/${b}</span></div>`).join('')}</div>
+  <div class="gkby">${Object.entries(by).map(([t,[ic,a,b]])=>`<span class="gchip ${a/b>=.6?'ok':'bad'}">${ic} ${esc(t)} ${a}/${b}</span>`).join('')}</div>
+  <div class="row" style="justify-content:center;margin-top:14px"><button class="btn p" style="flex:0 0 auto" onclick="gkStart()">🔁 Play again</button><button class="btn ghost" style="flex:0 0 auto" onclick="LQ.v='gk';render()">Change topics</button></div></div>`}
+ LQ.v='gk';return gkView()}
+const _gkLive=V.live;V.live=()=>{if(LQ.v&&LQ.v.startsWith('gk'))return gkView();return _gkLive()};
+(function(){const st=document.createElement('style');st.textContent=`
+.gkhero{text-align:center;border-radius:26px;padding:24px 18px;color:#fff;background:linear-gradient(125deg,#0EA5E9,#6366F1 45%,#A855F7 75%,#EC4899);box-shadow:0 16px 34px rgba(99,102,241,.3);margin-bottom:14px}.gkhero h1{color:#fff;font-size:clamp(1.4rem,4vw,2.2rem)}.gkhero p{opacity:.95;font-weight:600;margin-top:6px}
+.gktopics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}@media(min-width:700px){.gktopics{grid-template-columns:repeat(3,1fr)}}@media(min-width:1000px){.gktopics{grid-template-columns:repeat(4,1fr)}}
+.gktopic{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:118px;justify-content:center;border:0;border-radius:22px;padding:12px;cursor:pointer;background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line),0 6px 0 var(--line);transition:transform .15s}
+.gktopic span{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.7rem;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 6px 14px color-mix(in srgb,var(--g2) 35%,transparent)}.gktopic b{font-size:.98rem;text-align:center}.gktopic small{color:var(--dim)}
+.gktopic:hover{transform:translateY(-3px)}.gktopic.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 6px 0 color-mix(in srgb,var(--g2) 70%,#000)}.gktopic.on small{color:rgba(255,255,255,.9)}.gktopic.on span{background:rgba(255,255,255,.25);box-shadow:none}
+.gktopic i{position:absolute;top:8px;inset-inline-end:10px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--g2);font-style:normal;font-weight:900;display:grid;place-items:center}
+.gklv{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}.gklv i{font-style:normal;color:var(--dim)}.gklv span{padding:6px 12px;border-radius:999px;font-weight:800;font-size:.85rem;background:var(--line);color:var(--dim);transition:.3s}
+.gklv span.past{background:color-mix(in srgb,var(--c) 25%,var(--sf));color:var(--ink)}.gklv span.on{background:var(--c);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent);transform:scale(1.08)}
+.gktag{text-align:center;color:var(--dim);font-weight:700}.gkfb{text-align:start;padding:20px}.gkfb h2{text-align:center}.gkup{text-align:center;font-weight:800;background:rgba(255,255,255,.2);border-radius:14px;padding:6px;margin:8px 0}.gkref{opacity:.9;font-size:.9rem;margin-top:6px}
+.gklvs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.gklvs div{border-radius:16px;padding:10px;background:color-mix(in srgb,var(--c) 12%,var(--sf));border:2px solid color-mix(in srgb,var(--c) 35%,transparent);display:flex;flex-direction:column}.gklvs span{font:800 1.3rem var(--d);color:var(--c)}
+.gkby{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}`;document.head.appendChild(st)})();
 
 /* ============ SANDBOX-SAFE DIALOGS ============ */
 window.alert=m=>{let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;z-index:99;max-width:90%';document.body.appendChild(d)}d.textContent=m;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',3000)};
