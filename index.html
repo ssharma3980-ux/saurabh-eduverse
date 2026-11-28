@@ -1896,14 +1896,15 @@ function llTop(s){const D=LLL(s.def),T2=LLL(s.tgt);llFont(s.def);llFont(s.tgt);c
  return `<div class="llhero card"><div class="llpair"><button class="llpl" onclick="llGo('setup1')" title="${esc(lt('change'))}"><b style="${ffam(D[0])}">${D[1]}</b><small>${D[2]}</small></button><span class="llarrow">➜</span>
  <button class="llpl t" onclick="llGo('setup2')" title="${esc(lt('change'))}"><b style="${ffam(T2[0])}">${T2[1]}</b><small>${T2[2]}</small></button></div>
  <div class="llstats"><span>🔥 <b>${s.st.n}</b> ${esc(lt('streak'))}</span><span>⭐ <b>${s.xp}</b> ${esc(lt('xp'))}</span><span>📌 <b>${ws}</b></span><span>❗ <b>${mis}</b></span></div></div>`}
-LLV.home=s=>{const P=llP(s);let unlocked=true;
- const lv=LL_LEVELS.map((L,li)=>{const open=unlocked;const n=L.lessons.length;const d=L.lessons.filter((_,i)=>P.done[li+'-'+i]!==undefined).length;const passed=P.pass[L.id];unlocked=open&&!!passed;let prevDone=true;
-  const ls=L.lessons.map((t,i)=>{const sc=P.done[li+'-'+i];const can=open&&prevDone;prevDone=sc!==undefined;
+const llTeacher=()=>{try{const u=store.get('user',null);return !!(u&&u.admin)||(typeof LLB_PREVIEW!=='undefined'&&LLB_PREVIEW)}catch(e){return false}};
+LLV.home=s=>{const P=llP(s);let unlocked=true;const T=llTeacher();
+ const lv=LL_LEVELS.map((L,li)=>{const open=unlocked||T;const n=L.lessons.length;const d=L.lessons.filter((_,i)=>P.done[li+'-'+i]!==undefined).length;const passed=P.pass[L.id];unlocked=open&&!!passed;let prevDone=true;
+  const ls=L.lessons.map((t,i)=>{const sc=P.done[li+'-'+i];const can=open&&(prevDone||T);prevDone=sc!==undefined;
    return `<button class="lles${sc!==undefined?' d':''}" ${can?`onclick="llOpen(${li},${i})"`:'disabled'}><span class="n">${sc!==undefined?'✓':can?i+1:'🔒'}</span><span class="lt">${esc(lt('lesson'))} ${i+1}<small>${esc(llTitle(li,i))}</small></span>${sc!==undefined?`<em>${sc}%</em>`:''}</button>`}).join('');
   return `<div class="card lllv${open?'':' lk'}" style="--c:${L.c}"><div class="llvh"><span class="llvi">${L.icon}</span><div><h3>${esc(lt(L.id))} ${passed?`<span class="llbadge" title="${esc(lt('badge'))}">🏅 ${passed}%</span>`:''}</h3><small>${d}/${n} ${esc(lt('lessons'))}${open?'':' · 🔒 '+esc(lt('locked'))}</small></div></div>
   <div class="llbar"><i style="width:${Math.round(100*d/n)}%"></i></div><div class="llls">${ls}</div>
   <button class="btn ${d===n&&open?'p':'ghost'} llwide" ${d===n&&open?`onclick="llTest(${li})"`:'disabled'}>🏆 ${esc(lt('levelTest'))}</button><p class="llnote">${esc(d===n?lt('pass70'):lt('levelDone'))}</p></div>`}).join('');
- const ai=llHomeNote(s);
+ const ai=(T?`<p class="llnote llok">👩‍🏫 Teacher mode: all levels and lessons are open for checking.</p>`:'')+llHomeNote(s);
  return llTop(s)+`<div class="llacts"><button class="llact" onclick="llAnytime()">♾️<b>${esc(lt('anytime'))}</b></button><button class="llact" onclick="llGo('tutor')">💬<b>${esc(lt('tutor'))}</b></button><button class="llact" onclick="llGo('words')">📌<b>${esc(lt('saved'))}</b></button><button class="llact" onclick="llMistakes()">🔁<b>${esc(lt('review'))}</b></button></div>`+ai+`<div class="lllvls">${lv}</div>`};
 LLV.lesson=s=>{const L=llLesson();const C=LL.cur;const title=C.sample?lt('sample'):`${lt(LL_LEVELS[C.lv].id)} · ${lt('lesson')} ${C.i+1}`;const sub=C.sample?'':llTitle(C.lv,C.i);
  const back=`<button class="btn ghost sm" onclick="llGo('home')">← ${esc(lt('back'))}</button>`;
@@ -2043,16 +2044,16 @@ llTop=function(s){const D=LLL(s.def),T2=LLL(s.tgt);llFont(s.def);llFont(s.tgt);c
  <div class="llstats"><span class="s1">🔥 <b>${s.st.n}</b> ${esc(lt('streak'))}</span><span class="s2">⭐ <b>${s.xp}</b> ${esc(lt('xp'))}</span><span class="s3">📌 <b>${ws}</b> ${esc(lt('saved'))}</span><span class="s4">🎯 <b>${mis}</b> ${esc(lt('mistakes'))}</span></div></div>`};
 
 /* home: action tiles + winding lesson path */
-LLV.home=s=>{const P=llP(s);let unlocked=true;const OFF=[0,18,30,18,0,-18,-30,-18];
- const lv=LL_LEVELS.map((L,li)=>{const open=unlocked;const n=L.lessons.length;const d=L.lessons.filter((_,i)=>P.done[li+'-'+i]!==undefined).length;const passed=P.pass[L.id];unlocked=open&&!!passed;let prevDone=true,curSet=false;const[g1,g2]=LLLV[li];
-  const ls=L.lessons.map((t,i)=>{const sc=P.done[li+'-'+i];const can=open&&prevDone;prevDone=sc!==undefined;const isCur=can&&sc===undefined&&!curSet;if(isCur)curSet=true;
+LLV.home=s=>{const P=llP(s);let unlocked=true;const T=llTeacher();const OFF=[0,18,30,18,0,-18,-30,-18];
+ const lv=LL_LEVELS.map((L,li)=>{const open=unlocked||T;const n=L.lessons.length;const d=L.lessons.filter((_,i)=>P.done[li+'-'+i]!==undefined).length;const passed=P.pass[L.id];unlocked=open&&!!passed;let prevDone=true,curSet=false;const[g1,g2]=LLLV[li];
+  const ls=L.lessons.map((t,i)=>{const sc=P.done[li+'-'+i];const can=open&&(prevDone||T);prevDone=sc!==undefined;const isCur=can&&sc===undefined&&!curSet;if(isCur)curSet=true;
    const stars=sc===undefined?'':sc>=90?'⭐⭐⭐':sc>=70?'⭐⭐':'⭐';const cls=sc!==undefined?'d':isCur?'cur':'lk';
    return `<div class="llstep" style="--o:${OFF[i%8]}%"><button class="llnode ${cls}" ${can?`onclick="llOpen(${li},${i})"`:'disabled'} aria-label="${esc(lt('lesson'))} ${i+1}">${isCur?`<span class="llgo">▶ ${esc(lt('start'))}</span>`:''}<span class="llni">${sc!==undefined?'✓':can?i+1:'🔒'}</span></button>
    <div class="llnl"><b>${esc(lt('lesson'))} ${i+1}${stars?` <span class="llst">${stars}</span>`:''}</b><small>${esc(llTitle(li,i))}</small></div></div>`}).join('');
   return `<div class="card lllv${open?'':' lk'}" style="--g1:${g1};--g2:${g2}"><div class="llvhd"><span class="llvi">${L.icon}</span><div class="llvt"><h3>${esc(lt(L.id))}</h3><small>${d}/${n} ${esc(lt('lessons'))}${open?'':' · 🔒 '+esc(lt('locked'))}</small></div>${passed?`<span class="llbadge" title="${esc(lt('badge'))}">🏅 ${passed}%</span>`:''}
   <div class="llbar w"><i style="width:${Math.round(100*d/n)}%"></i></div></div><div class="llpath">${ls}</div>
   <button class="lltest" ${d===n&&open?`onclick="llTest(${li})"`:'disabled'}>🏆 ${esc(lt('levelTest'))}</button><p class="llnote" style="text-align:center">${esc(d===n?lt('pass70'):lt('levelDone'))}</p></div>`}).join('');
- const ai=llHomeNote(s);
+ const ai=(T?`<p class="llnote llok">👩‍🏫 Teacher mode: all levels and lessons are open for checking.</p>`:'')+llHomeNote(s);
  const act=(c,e,k,f)=>`<button class="llact ${c}" onclick="${f}"><span>${e}</span><b>${esc(lt(k))}</b></button>`;
  return llTop(s)+`<div class="llacts">${act('a1','♾️','anytime','llAnytime()')}${act('a2','💬','tutor',"llGo('tutor')")}${act('a3','📌','saved',"llGo('words')")}${act('a4','🔁','review','llMistakes()')}</div>`+ai+`<div class="lllvls">${lv}</div>`};
 
