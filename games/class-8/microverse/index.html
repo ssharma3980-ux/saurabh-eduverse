@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>MICROVERSE · Agents of the Invisible World · Saurabh Eduverse</title>
+<meta name="description" content="Class 8 Science game: The Invisible Living World. Microscopes, cells, microorganisms, friendly and harmful microbes, diseases and food preservation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040a15;--bg2:#071426;--panel:rgba(10,28,50,.86);--line:rgba(34,230,255,.28);
+  --cyan:#22e6ff;--amber:#ffb020;--green:#3dffa0;--red:#ff4d6d;--violet:#b47cff;
+  --text:#e6f6ff;--muted:#8fb3c9;
+  --fh:'Orbitron','Exo 2',system-ui,'Segoe UI',Roboto,Arial,sans-serif;
+  --fb:'Exo 2',system-ui,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--fb);overflow:hidden}
+body{background:radial-gradient(ellipse at 20% 0%,#0b2a4a 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,#2a1640 0%,transparent 50%),var(--bg)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;height:100%;height:100dvh;display:flex;flex-direction:column}
+.screen{display:none;flex:1;overflow-y:auto;overflow-x:hidden;padding:16px;-webkit-overflow-scrolling:touch}
+.screen.on{display:flex;flex-direction:column;align-items:center}
+.wrap{width:100%;max-width:1000px;margin:0 auto}
+h1,h2,h3,.fh{font-family:var(--fh);letter-spacing:.04em}
+.amber{color:var(--amber)}.cyan{color:var(--cyan)}.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 0 24px rgba(34,230,255,.08),inset 0 0 30px rgba(34,230,255,.04)}
+.btn{font-family:var(--fh);font-weight:800;font-size:15px;letter-spacing:.05em;color:var(--text);background:rgba(34,230,255,.08);border:1.5px solid var(--cyan);border-radius:12px;padding:12px 18px;cursor:pointer;transition:transform .12s,background .2s,box-shadow .2s;touch-action:manipulation;user-select:none}
+.btn:hover{background:rgba(34,230,255,.18);box-shadow:0 0 16px rgba(34,230,255,.35)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn.primary{background:linear-gradient(135deg,#ffb020,#ff7a18);color:#1a0d00;border-color:#ffd27a;box-shadow:0 0 18px rgba(255,176,32,.35)}
+.btn.primary:hover{box-shadow:0 0 26px rgba(255,176,32,.6)}
+.btn.sm{padding:8px 12px;font-size:13px}
+.btn.sel{background:var(--cyan);color:#001a22;box-shadow:0 0 18px rgba(34,230,255,.6)}
+.btn.ok{border-color:var(--green);background:rgba(61,255,160,.2)}
+.btn.bad{border-color:var(--red);background:rgba(255,77,109,.2)}
+/* ---------- title ---------- */
+.title-box{margin:auto;text-align:center;max-width:640px;width:100%;padding:10px 0}
+.brand{font-family:var(--fh);font-size:13px;letter-spacing:.35em;color:var(--amber);text-transform:uppercase;margin-bottom:14px}
+.logo{font-size:clamp(38px,10vw,76px);font-weight:900;background:linear-gradient(90deg,#22e6ff,#3dffa0 45%,#ffb020);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(34,230,255,.45));line-height:1}
+.tag{font-family:var(--fh);font-size:clamp(13px,3.4vw,18px);margin-top:10px;color:var(--cyan)}
+.chap{margin:16px auto 0;display:inline-block;padding:6px 14px;border:1px solid var(--amber);border-radius:30px;color:var(--amber);font-size:14px}
+.orb{width:150px;height:150px;margin:24px auto;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,rgba(61,255,160,.35),rgba(4,20,40,.9) 70%);border:3px solid var(--cyan);box-shadow:0 0 40px rgba(34,230,255,.45),inset 0 0 30px rgba(34,230,255,.3);overflow:hidden}
+.orb svg{width:100%;height:100%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.name-row{display:flex;gap:10px;justify-content:center;margin:6px 0 16px;flex-wrap:wrap}
+input.name{font-family:var(--fb);font-size:16px;background:rgba(0,0,0,.35);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:min(300px,100%);text-align:center}
+input.name:focus{outline:none;border-color:var(--cyan)}
+.btn-col{display:flex;flex-direction:column;gap:10px;align-items:center}
+.btn-col .btn{min-width:240px}
+.foot{margin-top:22px;font-size:12px;color:var(--muted)}
+/* ---------- how ---------- */
+.how h2{color:var(--cyan);margin-bottom:12px;font-size:22px}
+.how li{margin:10px 0 10px 20px;line-height:1.5}
+.how .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.how .card{padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)}
+.how .card b{font-family:var(--fh);color:var(--amber);font-size:13px}
+/* ---------- hud / map ---------- */
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.hud .who{font-family:var(--fh);font-size:15px}
+.rank{font-family:var(--fh);font-size:12px;color:var(--amber);border:1px solid var(--amber);border-radius:20px;padding:3px 10px}
+.xpbar{flex:1;min-width:140px;height:12px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line)}
+.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .6s}
+.xptext{font-family:var(--fh);font-size:12px;color:var(--muted)}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.mcard{position:relative;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.mcard:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(34,230,255,.25)}
+.mcard .num{font-family:var(--fh);font-size:11px;color:var(--muted);letter-spacing:.2em}
+.mcard .ic{font-size:34px;float:right}
+.mcard h3{font-size:17px;margin:6px 0 4px;color:var(--cyan)}
+.mcard p{font-size:14px;color:var(--muted);line-height:1.4;min-height:40px}
+.stars{font-size:20px;letter-spacing:3px;margin-top:8px;color:#33475a}
+.stars .on{color:var(--amber);text-shadow:0 0 10px rgba(255,176,32,.7)}
+.mcard.locked{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.mcard.locked::after{content:'🔒 Finish the previous mission';position:absolute;bottom:12px;right:14px;font-size:12px;color:var(--muted)}
+.mcard.final{border-color:var(--amber)}
+.mcard.final h3{color:var(--amber)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.badge{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px dashed #2b4157;color:#4f6a82;font-size:13px}
+.badge .bi{font-size:22px;filter:grayscale(1) opacity(.4)}
+.badge.got{border:1px solid var(--amber);color:var(--text);background:rgba(255,176,32,.08)}
+.badge.got .bi{filter:none}
+.section-title{font-family:var(--fh);font-size:14px;color:var(--amber);letter-spacing:.15em;margin:20px 0 6px}
+.toprow{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:16px}
+/* ---------- play ---------- */
+#play{padding:0}
+.pbar-top{width:100%;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(4,12,24,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.pbar-top .mt{font-family:var(--fh);font-size:14px;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;min-width:60px}
+.prog i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pscore{font-family:var(--fh);font-size:14px;color:var(--amber);white-space:nowrap}
+#stage{width:100%;max-width:1000px;padding:14px;margin:0 auto}
+.task{font-size:15px;line-height:1.5;margin-bottom:12px}
+.lbl{font-family:var(--fh);font-size:12px;color:var(--muted);letter-spacing:.1em;margin:12px 0 6px;text-transform:uppercase}
+/* microscope */
+.m1{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:720px){.m1{grid-template-columns:1fr}}
+.scope-wrap{display:flex;justify-content:center}
+.scope{position:relative;width:min(92vw,380px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid #1d3550;box-shadow:0 0 0 3px var(--cyan),0 0 40px rgba(34,230,255,.4),inset 0 0 60px rgba(0,0,0,.9);background:#000}
+.scope .spec{position:absolute;inset:0;transition:transform .5s,filter .15s}
+.scope .spec svg{width:100%;height:100%;display:block}
+.scope::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 50px 20px rgba(0,0,0,.85);pointer-events:none}
+.scope .scanline{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--green),transparent);opacity:.7;animation:scan 2.4s linear infinite;z-index:2}
+@keyframes scan{0%{top:0}100%{top:100%}}
+.sharp{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);font-family:var(--fh);font-size:13px;padding:4px 12px;border-radius:20px;background:rgba(61,255,160,.2);border:1px solid var(--green);color:var(--green);opacity:0;transition:opacity .2s;z-index:3}
+.sharp.on{opacity:1}
+.objs{display:flex;gap:8px}
+.objs .btn{flex:1}
+.mag{font-family:var(--fh);font-size:20px;margin:10px 0;color:var(--amber)}
+.focus-row{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:10px;border-radius:10px;background:linear-gradient(90deg,#123,#1e4466);outline:none;touch-action:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--amber);border:3px solid #fff3d6;box-shadow:0 0 12px var(--amber);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--amber);border:3px solid #fff3d6;cursor:pointer}
+.ctl .primary{width:100%;margin-top:16px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opts .btn{text-align:left;font-family:var(--fb);font-size:16px;font-weight:600;letter-spacing:0}
+/* scanner */
+.m2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+@media(max-width:720px){.m2{grid-template-columns:1fr}}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.groups .btn{padding:14px 8px;font-size:14px}
+.groups .btn span{display:block;font-size:24px;margin-bottom:4px}
+.groups .btn:last-child{grid-column:span 2}
+.clue{margin-top:12px;font-size:14px;color:var(--green);min-height:22px;line-height:1.4}
+/* jobs */
+.m3{display:flex;flex-direction:column;align-items:center;gap:16px}
+.mcardrop{width:min(100%,360px);text-align:center;padding:18px;border-radius:18px;border:2px solid var(--cyan);background:linear-gradient(160deg,rgba(34,230,255,.16),rgba(10,28,50,.95));cursor:grab;touch-action:none;user-select:none;box-shadow:0 0 30px rgba(34,230,255,.3);position:relative;z-index:10}
+.mcardrop.drag{cursor:grabbing;transition:none;box-shadow:0 0 40px rgba(255,176,32,.6);border-color:var(--amber)}
+.mcardrop .em{font-size:46px}
+.mcardrop h3{margin:6px 0;color:var(--amber);font-size:18px}
+.mcardrop p{font-size:14px;color:var(--muted)}
+.mcardrop small{display:block;margin-top:8px;font-size:11px;color:#5f7f99;letter-spacing:.1em;font-family:var(--fh)}
+.zones{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;width:100%}
+@media(max-width:720px){.zones{grid-template-columns:repeat(2,1fr)}.zones .zone:last-child{grid-column:span 2}}
+.zone{border:2px dashed var(--line);border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;transition:all .15s;background:rgba(0,0,0,.25);user-select:none}
+.zone .zi{font-size:30px}
+.zone b{display:block;font-family:var(--fh);font-size:12px;margin-top:4px}
+.zone span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+.zone.hot{border-style:solid;border-color:var(--amber);background:rgba(255,176,32,.15);transform:scale(1.04)}
+.zone.ok{border-style:solid;border-color:var(--green);background:rgba(61,255,160,.18)}
+.zone.bad{border-style:solid;border-color:var(--red);background:rgba(255,77,109,.18);animation:shake .35s}
+.zone.danger b{color:var(--red)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* outbreak & food */
+.meters{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.meter{flex:1;min-width:180px}
+.meter .mb{height:14px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line)}
+.meter .mb i{display:block;height:100%;width:0;transition:width .3s}
+.meter small{font-family:var(--fh);font-size:11px;color:var(--muted);letter-spacing:.08em}
+.city{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:560px){.city{grid-template-columns:repeat(2,1fr)}}
+.ward{position:relative;min-height:118px;border-radius:14px;border:1.5px solid #1f3a55;background:rgba(6,20,36,.85);padding:10px;cursor:pointer;overflow:hidden;transition:border-color .2s,box-shadow .2s;user-select:none}
+.ward .wn{font-family:var(--fh);font-size:11px;color:#56738d;letter-spacing:.12em}
+.ward .calm{position:absolute;inset:30px 0 0;display:flex;align-items:center;justify-content:center;font-size:30px;opacity:.35}
+.ward.alert{border-color:var(--red);box-shadow:0 0 18px rgba(255,77,109,.4);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 28px rgba(255,77,109,.75)}}
+.ward.sel{border-color:var(--amber)!important;box-shadow:0 0 24px rgba(255,176,32,.7)!important}
+.ward .dn{font-family:var(--fh);font-size:15px;color:var(--red);margin:6px 0 2px}
+.ward .ds{font-size:12px;color:var(--muted);line-height:1.35}
+.ward .tbar{position:absolute;left:0;bottom:0;height:5px;background:var(--red)}
+.ward.hl{border-color:var(--amber)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.tool{flex:1;min-width:96px;max-width:170px;text-align:center;padding:10px 6px;border-radius:14px;border:1.5px solid var(--cyan);background:rgba(34,230,255,.08);cursor:pointer;user-select:none;touch-action:none;transition:all .15s}
+.tool .ti{font-size:26px}
+.tool b{display:block;font-family:var(--fh);font-size:11px;margin-top:3px;letter-spacing:.03em}
+.tool.sel{background:var(--cyan);color:#001a22;box-shadow:0 0 18px rgba(34,230,255,.6)}
+.tool.drag{position:relative;z-index:30;transition:none;box-shadow:0 0 30px rgba(255,176,32,.7)}
+.hint-line{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.shelf{grid-template-columns:1fr}}
+.food{position:relative;min-height:150px;border-radius:16px;border:1.5px solid #2a4560;background:linear-gradient(180deg,rgba(255,176,32,.06),rgba(6,20,36,.9));padding:12px;text-align:center;cursor:pointer;user-select:none;overflow:hidden}
+.food.empty{border-style:dashed;opacity:.4;cursor:default}
+.food .fe{font-size:42px;position:relative}
+.food h4{font-family:var(--fh);font-size:13px;margin:4px 0;color:var(--amber)}
+.food p{font-size:12px;color:var(--muted);line-height:1.3}
+.food .sp{position:absolute;left:10px;right:10px;bottom:10px;height:8px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.food .sp i{display:block;height:100%;background:linear-gradient(90deg,#3dffa0,#ffb020,#ff4d6d)}
+.food .mould{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 30% 40%,rgba(120,200,90,.55) 0 10%,transparent 11%),radial-gradient(circle at 70% 30%,rgba(140,220,110,.5) 0 8%,transparent 9%),radial-gradient(circle at 55% 70%,rgba(110,180,80,.5) 0 12%,transparent 13%);opacity:0}
+.food.sel{border-color:var(--amber);box-shadow:0 0 22px rgba(255,176,32,.6)}
+.food.hl{border-color:var(--cyan)}
+/* feedback sheet */
+#fb{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:center;padding:12px;transform:translateY(110%);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+#fb.on{transform:none}
+#fb .sheet{width:100%;max-width:760px;border-radius:18px;padding:16px 18px;background:rgba(6,18,34,.97);border:2px solid var(--green);box-shadow:0 -8px 40px rgba(0,0,0,.6)}
+#fb.bad .sheet{border-color:var(--red)}
+#fb h3{font-size:18px;margin-bottom:6px}
+#fb.good h3{color:var(--green)}#fb.bad h3{color:var(--red)}
+#fb p{font-size:15px;line-height:1.5}
+#fb .btn{margin-top:12px;width:100%}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.on{display:flex}
+.modal .panel{width:100%;max-width:620px;max-height:92vh;overflow-y:auto;text-align:center}
+.modal h2{color:var(--cyan);font-size:22px;margin-bottom:6px}
+.bigstars{font-size:46px;letter-spacing:8px;margin:10px 0;color:#2c4054}
+.bigstars .on{color:var(--amber);text-shadow:0 0 18px rgba(255,176,32,.8);display:inline-block;animation:pop .5s backwards}
+.bigstars .on:nth-child(2){animation-delay:.2s}.bigstars .on:nth-child(3){animation-delay:.4s}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+.modal .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.recap{text-align:left;margin-top:12px;font-size:13px;line-height:1.45;border-collapse:collapse;width:100%}
+.recap td,.recap th{border-bottom:1px solid #1d3550;padding:6px 4px;vertical-align:top}
+.recap th{font-family:var(--fh);font-size:11px;color:var(--amber);text-align:left}
+.newbadge{margin-top:12px;padding:10px;border:1px solid var(--amber);border-radius:12px;background:rgba(255,176,32,.1);font-family:var(--fh);font-size:14px;color:var(--amber);animation:pop .6s}
+/* toasts & floaters */
+#toasts{position:fixed;top:60px;left:50%;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;gap:8px;width:min(92vw,520px);pointer-events:none}
+.toast{padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.4;background:rgba(6,18,34,.96);border:1.5px solid var(--cyan);animation:tin .25s;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.toast.good{border-color:var(--green)}.toast.bad{border-color:var(--red)}
+@keyframes tin{from{opacity:0;transform:translateY(-10px)}}
+.floater{position:fixed;z-index:80;font-family:var(--fh);font-weight:900;font-size:22px;color:var(--amber);pointer-events:none;text-shadow:0 0 12px rgba(255,176,32,.8);animation:fl 1s forwards}
+@keyframes fl{to{transform:translateY(-60px);opacity:0}}
+/* exam */
+.timer{height:10px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 16px}
+.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--amber),var(--green))}
+.qtext{font-size:clamp(18px,4.2vw,22px);line-height:1.45;margin-bottom:6px;font-weight:600}
+.streak{font-family:var(--fh);font-size:13px;color:var(--green)}
+/* certificate */
+.cert{text-align:center;border:2px solid var(--amber);border-radius:20px;padding:24px 18px;background:linear-gradient(160deg,rgba(255,176,32,.1),rgba(10,28,50,.95));box-shadow:0 0 40px rgba(255,176,32,.25)}
+.cert .cname{font-family:var(--fh);font-size:clamp(24px,6vw,36px);color:var(--cyan);margin:10px 0}
+.cert table{margin:16px auto 0;border-collapse:collapse;font-size:14px}
+.cert td{padding:5px 12px;border-bottom:1px solid #1d3550;text-align:left}
+.intro-box{max-width:640px;margin:10px auto;text-align:center}
+.intro-box h2{color:var(--amber);font-size:20px;margin-bottom:8px}
+.intro-box p{line-height:1.55;margin:8px 0}
+.intro-box .btn{margin-top:14px;min-width:220px}
+#mute{position:fixed;right:12px;bottom:12px;z-index:40;width:44px;height:44px;border-radius:50%;padding:0;font-size:18px}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div id="app">
+
+<!-- TITLE -->
+<section class="screen on" id="title">
+  <div class="title-box">
+    <div class="brand">Saurabh Eduverse presents</div>
+    <h1 class="logo">MICROVERSE</h1>
+    <div class="tag">AGENTS OF THE INVISIBLE WORLD</div>
+    <div class="chap">Class 8 Science · The Invisible Living World</div>
+    <div class="orb" id="orb"></div>
+    <div class="name-row"><input class="name" id="nameIn" maxlength="24" placeholder="Type your agent name" autocomplete="off"></div>
+    <div class="btn-col">
+      <button class="btn primary" id="startBtn">▶ START MISSION</button>
+      <button class="btn" id="howBtn">❓ HOW TO PLAY</button>
+    </div>
+    <div class="foot" id="titleFoot">Shrink down, enter the microverse and learn to tell friendly microbes from harmful ones.</div>
+  </div>
+</section>
+
+<!-- HOW TO PLAY -->
+<section class="screen" id="how">
+  <div class="wrap panel how">
+    <h2>HOW TO PLAY</h2>
+    <p>A mystery has hit the city: food is spoiling, people are falling sick, and the farms need help. As a <b class="amber">Microverse Agent</b> you will use a microscope, identify microorganisms and put them to work, then defend the city. Finish each mission to unlock the next one.</p>
+    <div class="grid">
+      <div class="card"><b>🔬 1 · LENS LOCK</b><br>Pick the objective lens, turn the focus knob until the slide is sharp, then decide what you are looking at.</div>
+      <div class="card"><b>🧫 2 · MICROBE SCANNER</b><br>Identify each microorganism as bacteria, fungi, protozoa, algae or virus. Clues cost a few points.</div>
+      <div class="card"><b>🏭 3 · MICROBE JOBS</b><br>Drag each microbe card to the place where it works: kitchen, farm, medicine, clean-up or disease.</div>
+      <div class="card"><b>🛡 4 · OUTBREAK DEFENDER</b><br>Alerts pop up across the city. Pick the right protection and tap the ward before the timer runs out.</div>
+      <div class="card"><b>🥫 5 · FOOD RESCUE</b><br>Food is spoiling on the shelf. Drag or tap the right preservation method onto each item.</div>
+      <div class="card"><b>🎓 FINAL · LAB CERTIFICATION</b><br>A timed quiz on everything. Fast correct answers earn bonus XP.</div>
+    </div>
+    <ul>
+      <li><b class="cyan">Touch or mouse:</b> on phones and tablets you can either drag, or tap a tool and then tap the target.</li>
+      <li><b class="cyan">Stars:</b> 85% or more earns 3 stars, 60% earns 2, 35% earns 1. Replay a mission any time to improve your best.</li>
+      <li><b class="cyan">XP and ranks:</b> your best score in every mission adds up to your XP. Climb from Trainee to Microverse Commander.</li>
+      <li><b class="cyan">Badges:</b> seven badges are hidden in the missions. Collect them all.</li>
+    </ul>
+    <div class="toprow"><button class="btn primary" id="howGo">GOT IT, LET'S GO</button><button class="btn" data-go="title">BACK</button></div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="screen" id="map">
+  <div class="wrap">
+    <div class="hud panel">
+      <div class="who" id="who">Agent</div>
+      <div class="rank" id="rank">Trainee</div>
+      <div class="xpbar"><i id="xpfill"></i></div>
+      <div class="xptext" id="xptext">0 XP</div>
+    </div>
+    <div class="missions" id="missions"></div>
+    <div class="section-title">BADGES</div>
+    <div class="badges" id="badges"></div>
+    <div class="toprow">
+      <button class="btn sm" id="certBtn" style="display:none">🎓 MY CERTIFICATE</button>
+      <button class="btn sm" data-go="how">HOW TO PLAY</button>
+      <button class="btn sm" data-go="title">HOME</button>
+      <button class="btn sm" id="resetBtn">RESET PROGRESS</button>
+    </div>
+  </div>
+</section>
+
+<!-- PLAY -->
+<section class="screen" id="play">
+  <div class="pbar-top">
+    <button class="btn sm" id="quit">✕</button>
+    <div class="mt" id="mtitle">Mission</div>
+    <div class="prog"><i id="pfill"></i></div>
+    <div class="pscore" id="pscore">0</div>
+  </div>
+  <div id="stage"></div>
+</section>
+
+<!-- RESULTS -->
+<section class="screen" id="results">
+  <div class="wrap">
+    <div class="cert" id="cert"></div>
+    <div class="toprow" style="justify-content:center">
+      <button class="btn primary" data-go="map">MISSION MAP</button>
+      <button class="btn" data-go="title">HOME</button>
+    </div>
+  </div>
+</section>
+</div>
+
+<div id="fb"><div class="sheet"><h3 id="fbT"></h3><p id="fbX"></p><button class="btn primary" id="fbB">CONTINUE</button></div></div>
+<div class="modal" id="done"><div class="panel" id="doneIn"></div></div>
+<div class="modal" id="confirm"><div class="panel"><h2 id="cfT">Are you sure?</h2><p id="cfX"></p><div class="row"><button class="btn primary" id="cfY">YES</button><button class="btn" id="cfN">NO</button></div></div></div>
+<div id="toasts"></div>
+<button class="btn" id="mute" title="Sound on/off">🔊</button>
+
+<script>
+(function(){
+'use strict';
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ================= save state ================= */
+const KEY='microverse8_v1';
+const MIDS=['m1','m2','m3','m4','m5','m6'];
+let S={name:'',best:{},stars:{},badges:[],mute:false};
+try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&typeof d==='object')S=Object.assign(S,d)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ================= sound ================= */
+let AC=null;
+function beep(f,d,type,vol,delay){
+  if(S.mute)return;
+  try{
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();
+    o.type=type||'sine';o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);
+  }catch(e){}
+}
+const sfx={
+  ok(){beep(660,.12,'triangle');beep(990,.18,'triangle',.08,.1)},
+  bad(){beep(200,.25,'sawtooth',.05)},
+  tap(){beep(520,.05,'square',.03)},
+  win(){[523,659,784,1046].forEach((f,i)=>beep(f,.25,'triangle',.08,i*.12))},
+  alarm(){beep(880,.08,'square',.03);beep(660,.08,'square',.03,.1)}
+};
+function setMuteIcon(){$('#mute').textContent=S.mute?'🔇':'🔊'}
+$('#mute').onclick=()=>{S.mute=!S.mute;save();setMuteIcon();sfx.tap()};
+setMuteIcon();
+
+/* ================= background ================= */
+(function bgAnim(){
+  const c=$('#bg'),x=c.getContext('2d');let W,H,blobs=[];
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+  rs();addEventListener('resize',rs);
+  for(let i=0;i<26;i++)blobs.push({x:Math.random()*W,y:Math.random()*H,r:6+Math.random()*26,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,h:Math.random()<.5?190:150,a:Math.random()*6});
+  function f(){
+    if(!document.hidden){
+      x.clearRect(0,0,W,H);
+      for(const b of blobs){
+        b.x+=b.vx;b.y+=b.vy;b.a+=.01;
+        if(b.x<-40)b.x=W+40;if(b.x>W+40)b.x=-40;if(b.y<-40)b.y=H+40;if(b.y>H+40)b.y=-40;
+        x.beginPath();x.ellipse(b.x,b.y,b.r,b.r*.7,b.a,0,Math.PI*2);
+        x.strokeStyle=`hsla(${b.h},100%,60%,.14)`;x.lineWidth=1.5;x.stroke();
+        x.beginPath();x.arc(b.x+b.r*.2,b.y,b.r*.18,0,Math.PI*2);x.fillStyle=`hsla(${b.h},100%,60%,.12)`;x.fill();
+      }
+    }
+    requestAnimationFrame(f);
+  }
+  f();
+})();
+
+/* ================= UI plumbing ================= */
+function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='map')renderMap();if(id==='title')renderTitle()}
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{sfx.tap();show(b.dataset.go)}));
+let fbCb=null;
+function feedback(good,title,text,btn,cb){
+  const f=$('#fb');f.className=good?'on good':'on bad';
+  $('#fbT').textContent=title;$('#fbX').innerHTML=text;$('#fbB').textContent=btn||'CONTINUE';
+  fbCb=cb||null;good?sfx.ok():sfx.bad();
+  setTimeout(()=>$('#fbB').focus(),50);
+}
+$('#fbB').onclick=()=>{$('#fb').className='';const c=fbCb;fbCb=null;sfx.tap();if(c)c()};
+function hideFB(){$('#fb').className='';fbCb=null}
+function toast(msg,kind,ms){
+  const t=document.createElement('div');t.className='toast '+(kind||'');t.innerHTML=msg;$('#toasts').appendChild(t);
+  while($('#toasts').children.length>3)$('#toasts').firstChild.remove();
+  setTimeout(()=>t.remove(),ms||2600);
+}
+function floater(txt,el){
+  const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};
+  const f=document.createElement('div');f.className='floater';f.textContent=txt;
+  f.style.left=(r.left+r.width/2-30)+'px';f.style.top=(r.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000);
+}
+function confirmBox(title,text,yes){
+  $('#cfT').textContent=title;$('#cfX').textContent=text;$('#confirm').classList.add('on');
+  $('#cfY').onclick=()=>{$('#confirm').classList.remove('on');yes()};
+  $('#cfN').onclick=()=>$('#confirm').classList.remove('on');
+}
+/* drag with pointer events; returns nothing. onDrop(zoneEl|null), onTap() */
+function draggable(el,zoneSel,onDrop,onTap){
+  el.addEventListener('pointerdown',e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    e.preventDefault();
+    const sx=e.clientX,sy=e.clientY;let moved=false,hot=null;
+    const zoneAt=(x,y)=>{el.style.visibility='hidden';const t=document.elementFromPoint(x,y);el.style.visibility='';return t?t.closest(zoneSel):null};
+    const mv=ev=>{
+      const dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(!moved&&Math.hypot(dx,dy)>10){moved=true;el.classList.add('drag')}
+      if(moved){
+        el.style.transform=`translate(${dx}px,${dy}px) scale(1.04)`;
+        const z=zoneAt(ev.clientX,ev.clientY);
+        if(z!==hot){if(hot)hot.classList.remove('hot','hl');hot=z;if(hot)hot.classList.add(hot.classList.contains('zone')?'hot':'hl')}
+      }
+    };
+    const up=ev=>{
+      removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+      if(hot)hot.classList.remove('hot','hl');
+      el.classList.remove('drag');el.style.transform='';
+      if(moved){onDrop(ev.type==='pointercancel'?null:zoneAt(ev.clientX,ev.clientY))}else onTap&&onTap();
+    };
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  });
+}
+/* real-time loop control */
+let loopId=0;
+function runLoop(fn){const my=++loopId;let last=performance.now();function step(now){if(my!==loopId)return;const dt=Math.min(.1,(now-last)/1000);last=now;if(fn(dt)!==false)requestAnimationFrame(step)}requestAnimationFrame(step)}
+function stopLoop(){loopId++}
+
+/* ================= specimen art (SVG) ================= */
+const W200=(inner,bg)=>`<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice"><rect x="-50" y="-50" width="300" height="300" fill="${bg||'#081424'}"/>${inner}</svg>`;
+function blobPath(cx,cy,radii){
+  const n=radii.length,p=radii.map((r,i)=>{const a=i/n*Math.PI*2;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]});
+  const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  let m=mid(p[n-1],p[0]),d=`M${m[0].toFixed(1)},${m[1].toFixed(1)}`;
+  for(let i=0;i<n;i++){const q=p[i],nx=mid(p[i],p[(i+1)%n]);d+=` Q${q[0].toFixed(1)},${q[1].toFixed(1)} ${nx[0].toFixed(1)},${nx[1].toFixed(1)}`}
+  return d+'Z';
+}
+function chlamyG(cx,cy,sc,rot){return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><path d="M-3,-12 C-9,-24 -15,-26 -20,-34" stroke="#c8ffe0" stroke-width="1.3" fill="none"/><path d="M3,-12 C9,-24 15,-26 20,-34" stroke="#c8ffe0" stroke-width="1.3" fill="none"/><ellipse rx="10" ry="14" fill="#25c96f" stroke="#9dffc6" stroke-width="1.2"/><path d="M-7,1 Q0,15 7,1" fill="none" stroke="#11683b" stroke-width="3"/><circle cx="4" cy="-6" r="2" fill="#ff4d4d"/><circle cx="0" cy="-1" r="2.8" fill="#0c5230"/></g>`}
+const ART={
+  onion(){let s='';for(let r=0;r<11;r++){const y=-8+r*21,off=(r%2)*22;for(let c=-1;c<6;c++){const x=c*44+off;s+=`<rect x="${x}" y="${y}" width="44" height="21" fill="rgba(255,110,160,.16)" stroke="#ff6fa3" stroke-width="3"/><circle cx="${(x+10+Math.random()*24).toFixed(1)}" cy="${(y+6+Math.random()*9).toFixed(1)}" r="3.4" fill="#d6246e"/>`}}return W200(s,'#1a0c17')},
+  cheek(){let s='';[[40,45],[112,35],[168,62],[62,112],[132,108],[178,150],[35,168],[100,168],[152,195]].forEach(([cx,cy])=>{const rr=[];for(let i=0;i<9;i++)rr.push(19+Math.random()*10);s+=`<path d="${blobPath(cx,cy,rr)}" fill="rgba(90,150,255,.2)" stroke="#86b6ff" stroke-width="1.2"/><circle cx="${cx+rand(-4,4)}" cy="${cy+rand(-4,4)}" r="5" fill="#2a55e0"/>`});for(let i=0;i<14;i++)s+=`<circle cx="${rand(0,200)}" cy="${rand(0,200)}" r="${rand(1,2)}" fill="#5b7fb8" opacity=".5"/>`;return W200(s,'#0a1020')},
+  pond(){let s='';for(let i=0;i<18;i++)s+=`<circle cx="${rand(0,200)}" cy="${rand(0,200)}" r="${rand(1,3)}" fill="#6b8f6b" opacity=".5"/>`;[[60,70,1.3,20],[140,60,1.1,-30],[100,140,1.4,60],[40,160,1,-10],[165,150,1.2,110]].forEach(a=>s+=chlamyG(...a));return W200(s,'#07160f')},
+  rod(){let s='';for(let i=0;i<10;i++){const x=rand(15,160),y=rand(15,175),r=rand(0,179);s+=`<rect x="${x}" y="${y}" width="34" height="11" rx="5.5" fill="rgba(34,230,255,.22)" stroke="#22e6ff" stroke-width="1.6" transform="rotate(${r} ${x+17} ${y+5.5})"/>`}return W200(s)},
+  spiral(){let s='';for(let i=0;i<6;i++){const x=rand(10,110),y=rand(20,180),r=rand(-40,40);s+=`<path d="M0,0 q6,-10 12,0 t12,0 t12,0 t12,0 t12,0 t12,0" fill="none" stroke="#ffb020" stroke-width="4" stroke-linecap="round" transform="translate(${x} ${y}) rotate(${r})"/>`}return W200(s)},
+  cocci(){let s='';for(let k=0;k<5;k++){const cx=rand(30,170),cy=rand(30,170),n=rand(4,7);for(let i=0;i<n;i++){s+=`<circle cx="${cx+rand(-12,12)}" cy="${cy+rand(-12,12)}" r="7" fill="rgba(180,124,255,.25)" stroke="#c9a2ff" stroke-width="1.5"/>`}}return W200(s)},
+  yeast(){let s='';[[50,55],[130,45],[90,110],[160,120],[45,150],[120,170]].forEach(([x,y])=>{const r=rand(-30,30);s+=`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse rx="15" ry="11" fill="rgba(255,214,110,.22)" stroke="#ffd36b" stroke-width="1.6"/><ellipse cx="18" cy="-6" rx="6" ry="5" fill="rgba(255,214,110,.22)" stroke="#ffd36b" stroke-width="1.4"/><circle cx="-3" cy="1" r="4" fill="rgba(255,240,200,.35)"/></g>`});return W200(s)},
+  mould(){let s='<path d="M0,170 C40,160 60,180 100,168 S160,175 200,165" stroke="#cfd8dc" stroke-width="2" fill="none"/><path d="M0,185 C50,178 90,192 140,182 S180,190 200,184" stroke="#cfd8dc" stroke-width="2" fill="none"/>';[25,60,95,130,165].forEach((x,i)=>{const h=rand(70,120);s+=`<path d="M${x},172 C${x-6},${172-h/2} ${x+6},${172-h/2} ${x},${172-h}" stroke="#dfe7ea" stroke-width="2" fill="none"/><circle cx="${x}" cy="${172-h-9}" r="10" fill="#3c4654" stroke="#aeb9c4" stroke-width="1.5"/>`;for(let d=0;d<6;d++)s+=`<circle cx="${x+rand(-6,6)}" cy="${172-h-9+rand(-6,6)}" r="1.5" fill="#cfd8dc"/>`});return W200(s,'#0d1218')},
+  amoeba(){const rr=[];for(let i=0;i<14;i++)rr.push(i%5===0?78:i%5===2?58:44+Math.random()*10);return W200(`<path d="${blobPath(100,100,rr)}" fill="rgba(120,255,190,.13)" stroke="#8affc1" stroke-width="2"/><ellipse cx="96" cy="98" rx="13" ry="10" fill="rgba(61,255,160,.4)" stroke="#3dffa0"/><circle cx="128" cy="112" r="8" fill="none" stroke="#bfffe0" stroke-width="1.5"/><circle cx="74" cy="122" r="5" fill="rgba(255,200,120,.4)"/><circle cx="118" cy="76" r="4" fill="rgba(255,200,120,.4)"/>`)},
+  paramecium(){let s='<g transform="rotate(-20 100 100)"><path d="M100,30 C140,32 150,80 140,120 C132,160 110,172 96,170 C70,168 58,130 62,90 C66,50 80,30 100,30Z" fill="rgba(34,230,255,.12)" stroke="#5ff0ff" stroke-width="2"/>';for(let i=0;i<46;i++){const a=i/46*Math.PI*2,x=100+Math.cos(a)*41,y=100+Math.sin(a)*70;s+=`<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(100+Math.cos(a)*49).toFixed(1)}" y2="${(100+Math.sin(a)*79).toFixed(1)}" stroke="#9ff6ff" stroke-width="1"/>`}s+='<path d="M120,70 Q100,100 110,125" fill="none" stroke="#22e6ff" stroke-width="3"/><ellipse cx="92" cy="105" rx="11" ry="17" fill="rgba(180,124,255,.4)" stroke="#c9a2ff"/><circle cx="100" cy="55" r="7" fill="none" stroke="#bff" /><circle cx="96" cy="150" r="7" fill="none" stroke="#bff"/></g>';return W200(s)},
+  chlamy(){return W200(chlamyG(100,110,3.2,10),'#07160f')},
+  spirogyra(){let s='';[60,140].forEach((y,k)=>{s+=`<rect x="-10" y="${y-14}" width="220" height="28" rx="14" fill="rgba(61,255,160,.08)" stroke="#5fe39a" stroke-width="1.6"/>`;for(let x=30;x<200;x+=45)s+=`<line x1="${x}" y1="${y-14}" x2="${x}" y2="${y+14}" stroke="#5fe39a" stroke-width="1.6"/>`;let d=`M-10,${y}`;for(let x=-10;x<210;x+=10)d+=` Q${x+5},${y+((x/10+k)%2?-12:12)} ${x+10},${y}`;s+=`<path d="${d}" fill="none" stroke="#2fd27a" stroke-width="4"/>`;for(let x=8;x<200;x+=45)s+=`<circle cx="${x}" cy="${y}" r="3" fill="#0c5230"/>`});return W200(s,'#07160f')},
+  virus(){let s='';for(let i=0;i<16;i++){const a=i/16*Math.PI*2;s+=`<line x1="${(100+Math.cos(a)*40).toFixed(1)}" y1="${(100+Math.sin(a)*40).toFixed(1)}" x2="${(100+Math.cos(a)*56).toFixed(1)}" y2="${(100+Math.sin(a)*56).toFixed(1)}" stroke="#ff7d95" stroke-width="3"/><circle cx="${(100+Math.cos(a)*58).toFixed(1)}" cy="${(100+Math.sin(a)*58).toFixed(1)}" r="5" fill="#ff4d6d"/>`}s+='<circle cx="100" cy="100" r="42" fill="rgba(255,77,109,.2)" stroke="#ff4d6d" stroke-width="3"/><path d="M78,95 q8,-14 16,0 t16,0 t16,0" fill="none" stroke="#ffb3c1" stroke-width="2.5"/><path d="M80,112 q8,-12 16,0 t16,0 t14,0" fill="none" stroke="#ffb3c1" stroke-width="2.5"/>';return W200(s,'#14070c')}
+};
+$('#orb').innerHTML=W200(chlamyG(70,80,1.6,20)+ART.rod().replace(/^<svg[^>]*>|<\/svg>$/g,'').replace(/<rect x="-50"[^>]*>/,'')+chlamyG(140,140,1.3,-40),'#06182a').replace('<svg ','<svg ');
+
+/* ================= ranks / badges ================= */
+const RANKS=[[0,'Trainee'],[1000,'Lab Cadet'],[2500,'Microbe Scout'],[4000,'Bio-Analyst'],[5200,'Microverse Commander']];
+const BADGES=[
+  {k:'lens',i:'🔬',n:'Lens Master',d:'3 stars in Lens Lock'},
+  {k:'hunter',i:'🧫',n:'Microbe Hunter',d:'No wrong IDs in the Scanner'},
+  {k:'match',i:'🏭',n:'Matchmaker',d:'3 stars in Microbe Jobs'},
+  {k:'shield',i:'🛡️',n:'City Shield',d:'Infection kept under 30%'},
+  {k:'food',i:'🥫',n:'Food Guardian',d:'No food spoiled'},
+  {k:'cert',i:'🎓',n:'Certified Agent',d:'8 or more right in the final'},
+  {k:'legend',i:'👑',n:'Microverse Legend',d:'3 stars in every mission'}
+];
+function totalXP(){return MIDS.reduce((a,k)=>a+(S.best[k]||0),0)}
+function rankOf(xp){let r=RANKS[0];for(const x of RANKS)if(xp>=x[0])r=x;return r}
+function nextRank(xp){for(const x of RANKS)if(xp<x[0])return x;return null}
+function award(k){if(!S.badges.includes(k)){S.badges.push(k);save();return BADGES.find(b=>b.k===k)}return null}
+
+/* ================= missions registry ================= */
+const MISSIONS=[
+  {id:'m1',ic:'🔬',t:'Lens Lock',s:'Microscope, magnification, plant and animal cells',max:400,run:()=>M1()},
+  {id:'m2',ic:'🧫',t:'Microbe Scanner',s:'Bacteria, fungi, protozoa, algae and viruses',max:1000,run:()=>M2()},
+  {id:'m3',ic:'🏭',t:'Microbe Jobs',s:'Friendly and harmful microorganisms at work',max:1000,run:()=>M3()},
+  {id:'m4',ic:'🛡️',t:'Outbreak Defender',s:'Diseases, how they spread and how to prevent them',max:1220,run:()=>M4()},
+  {id:'m5',ic:'🥫',t:'Food Rescue',s:'Food spoilage and preservation methods',max:1000,run:()=>M5()},
+  {id:'m6',ic:'🎓',t:'Lab Certification',s:'Final timed exam on the whole chapter',max:1500,run:()=>M6(),final:true}
+];
+let cur=null;
+function unlocked(i){return i===0||(S.stars[MISSIONS[i-1].id]||0)>0}
+function renderTitle(){
+  $('#nameIn').value=S.name||'';
+  const xp=totalXP();
+  $('#titleFoot').innerHTML=xp?`Welcome back${S.name?', '+esc(S.name):''}: <b class="amber">${xp} XP</b> · ${rankOf(xp)[1]}`:'Shrink down, enter the microverse and learn to tell friendly microbes from harmful ones.';
+  $('#startBtn').textContent=xp?'▶ CONTINUE':'▶ START MISSION';
+}
+function renderMap(){
+  const xp=totalXP(),r=rankOf(xp),n=nextRank(xp);
+  $('#who').textContent='🧑‍🔬 '+(S.name||'Agent');
+  $('#rank').textContent=r[1];
+  $('#xptext').textContent=n?`${xp} / ${n[0]} XP`:`${xp} XP · MAX RANK`;
+  $('#xpfill').style.width=(n?clamp((xp-r[0])/(n[0]-r[0]),0,1)*100:100)+'%';
+  $('#missions').innerHTML=MISSIONS.map((m,i)=>{
+    const st=S.stars[m.id]||0,lock=!unlocked(i);
+    return `<div class="panel mcard ${lock?'locked':''} ${m.final?'final':''}" data-i="${i}"><div class="ic">${m.ic}</div><div class="num">${m.final?'FINAL':'MISSION '+(i+1)}</div><h3>${m.t}</h3><p>${m.s}</p><div class="stars">${[1,2,3].map(k=>`<span class="${k<=st?'on':''}">★</span>`).join('')}</div><div class="xptext">Best: ${S.best[m.id]||0} / ${m.max}</div></div>`;
+  }).join('');
+  $$('#missions .mcard').forEach(c=>c.onclick=()=>{const i=+c.dataset.i;if(!unlocked(i)){sfx.bad();toast('Finish the previous mission with at least 1 star to unlock this one.','bad');return}sfx.tap();startMission(i)});
+  $('#badges').innerHTML=BADGES.map(b=>`<div class="badge ${S.badges.includes(b.k)?'got':''}" title="${b.d}"><span class="bi">${b.i}</span><div><b>${b.n}</b><br><small>${b.d}</small></div></div>`).join('');
+  $('#certBtn').style.display=(S.stars.m6||0)>0?'':'none';
+}
+$('#startBtn').onclick=()=>{S.name=$('#nameIn').value.trim().slice(0,24);save();sfx.tap();show(totalXP()?'map':'how')};
+$('#nameIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#startBtn').click()});
+$('#howBtn').onclick=()=>{S.name=$('#nameIn').value.trim().slice(0,24);save();sfx.tap();show('how')};
+$('#howGo').onclick=()=>{sfx.tap();show('map')};
+$('#resetBtn').onclick=()=>confirmBox('Reset progress?','All stars, XP and badges on this device will be cleared.',()=>{const nm=S.name;S={name:nm,best:{},stars:{},badges:[],mute:S.mute};save();renderMap();toast('Progress reset.','')});
+$('#certBtn').onclick=()=>{renderCert();show('results')};
+$('#quit').onclick=()=>confirmBox('Leave this mission?','Your progress in this mission will be lost.',()=>{stopLoop();hideFB();show('map')});
+
+let SC=0;
+function setProg(i,n){$('#pfill').style.width=clamp(i/n,0,1)*100+'%';$('#pscore').textContent=SC+' pts'}
+function addScore(n,el){SC=Math.max(0,SC+n);$('#pscore').textContent=SC+' pts';if(n>0)floater('+'+n,el)}
+function startMission(i){
+  cur=MISSIONS[i];SC=0;hideFB();stopLoop();
+  $('#mtitle').textContent=(cur.final?'FINAL':'M'+(i+1))+' · '+cur.t;
+  $('#stage').innerHTML='';setProg(0,1);show('play');$('#play').scrollTop=0;cur.run();
+}
+function finishMission(opts){
+  stopLoop();hideFB();
+  const m=cur,score=Math.round(SC),pct=score/m.max;
+  let stars=opts&&opts.forceFail?0:pct>=.85?3:pct>=.6?2:pct>=.35?1:0;
+  const prevBest=S.best[m.id]||0,prevStars=S.stars[m.id]||0;
+  if(score>prevBest)S.best[m.id]=score;
+  if(stars>prevStars)S.stars[m.id]=stars;
+  const newB=[];
+  (opts&&opts.badges||[]).forEach(k=>{const b=award(k);if(b)newB.push(b)});
+  if(m.id==='m1'&&stars===3){const b=award('lens');if(b)newB.push(b)}
+  if(m.id==='m3'&&stars===3){const b=award('match');if(b)newB.push(b)}
+  if(MIDS.every(k=>(S.stars[k]||0)===3)){const b=award('legend');if(b)newB.push(b)}
+  save();
+  stars>0?sfx.win():sfx.bad();
+  const idx=MISSIONS.indexOf(m),next=MISSIONS[idx+1];
+  const gained=Math.max(0,score-prevBest);
+  $('#doneIn').innerHTML=`<h2>${stars>0?'MISSION COMPLETE':'MISSION FAILED'}</h2><div class="muted">${esc(m.t)}</div>
+   <div class="bigstars">${[1,2,3].map(k=>`<span class="${k<=stars?'on':''}">★</span>`).join('')}</div>
+   <div class="fh" style="font-size:20px">Score <span class="amber">${score}</span> / ${m.max}</div>
+   <div class="muted" style="margin-top:4px">${gained>0?`+${gained} XP added (new best!)`:`Best stays ${Math.max(prevBest,score)} XP`}</div>
+   ${opts&&opts.msg?`<p style="margin-top:10px">${opts.msg}</p>`:''}
+   ${newB.map(b=>`<div class="newbadge">${b.i} NEW BADGE: ${b.n}</div>`).join('')}
+   ${opts&&opts.recap?opts.recap:''}
+   <div class="row">
+    ${stars>0&&next?`<button class="btn primary" id="dNext">NEXT: ${esc(next.t.toUpperCase())}</button>`:''}
+    ${m.final&&stars>0?`<button class="btn primary" id="dCert">🎓 SEE CERTIFICATE</button>`:''}
+    <button class="btn" id="dRetry">RETRY</button><button class="btn" id="dMap">MAP</button>
+   </div>`;
+  $('#done').classList.add('on');$('#doneIn').scrollTop=0;
+  const close=()=>$('#done').classList.remove('on');
+  $('#dRetry').onclick=()=>{close();startMission(idx)};
+  $('#dMap').onclick=()=>{close();show('map')};
+  if($('#dNext'))$('#dNext').onclick=()=>{close();startMission(idx+1)};
+  if($('#dCert'))$('#dCert').onclick=()=>{close();renderCert();show('results')};
+}
+function introCard(title,html,btn,cb){
+  $('#stage').innerHTML=`<div class="panel intro-box"><h2>${title}</h2>${html}<button class="btn primary" id="introGo">${btn||'START'}</button></div>`;
+  $('#introGo').onclick=()=>{sfx.tap();cb()};
+}
+
+/* ================= M1: LENS LOCK ================= */
+function M1(){
+  const rounds=shuffle([
+    {spec:'onion',name:'Onion peel, stained with safranin',target:400,q:'Look at the edges of each cell. Is this a plant cell or an animal cell?',opts:['Plant cell','Animal cell'],ans:0,exp:'Onion peel cells are box-shaped and have a thick <b>cell wall</b> outside the cell membrane. Only plant cells have a cell wall. You can also see a nucleus in each cell.'},
+    {spec:'cheek',name:'Cheek cells, stained with methylene blue',target:400,q:'These cells have uneven shapes and no thick wall. Plant cell or animal cell?',opts:['Plant cell','Animal cell'],ans:1,exp:'Cheek cells are <b>animal cells</b>. They have a thin cell membrane, cytoplasm and a nucleus, but no cell wall, so their shape is irregular.'},
+    {spec:'pond',name:'A drop of pond water',target:100,q:'Tiny green cells swim with two whip-like flagella. What are they?',opts:['Chlamydomonas, an alga','Amoeba, a protozoan','Yeast, a fungus'],ans:0,exp:'<b>Chlamydomonas</b> is a single-celled green alga. Its green chloroplast lets it make its own food, and two flagella help it swim.'}
+  ]);
+  const calc={q:'Your microscope has a 15× eyepiece and a 40× objective lens. What is the total magnification?',opts:['55×','600×','25×','400×'],ans:1,exp:'Total magnification = eyepiece × objective = 15 × 40 = <b>600×</b>. Magnifications multiply, they never add.'};
+  const SCALE={4:.45,10:1,40:2.6},EYE=10;
+  let ri=0;const st=$('#stage');
+  introCard('🔬 MISSION 1 · LENS LOCK','<p>Most microorganisms and cells are too small to see with the naked eye. A microscope makes them visible.</p><p>Your microscope has a <b class="amber">10× eyepiece</b> and three objective lenses. <b>Total magnification = eyepiece × objective</b>. Choose the lens, focus until the image is sharp, lock it, then identify the specimen.</p>','ENTER THE LAB',round);
+  function round(){
+    if(ri>=rounds.length)return calcRound();
+    const r=rounds[ri];let obj=10,focusT=rand(15,85),wrong=0;
+    setProg(ri,4);
+    st.innerHTML=`<div class="m1">
+      <div class="scope-wrap"><div class="scope"><div class="spec" id="spec">${ART[r.spec]()}</div><div class="sharp" id="sharp">● SHARP</div></div></div>
+      <div class="panel ctl" id="ctl">
+        <div class="task">Slide ${ri+1} of 3: <b>${r.name}</b><br>Goal: total magnification <b class="amber">${r.target}×</b>, then focus until the image is sharp.</div>
+        <div class="lbl">Eyepiece 10× · choose objective lens</div>
+        <div class="objs">${[4,10,40].map(o=>`<button class="btn obj" data-o="${o}">${o}×</button>`).join('')}</div>
+        <div class="mag" id="mag"></div>
+        <div class="lbl">Focus knob</div>
+        <div class="focus-row"><button class="btn sm" id="fm">−</button><input type="range" id="fr" min="0" max="100" value="${rand(0,1)?rand(0,8):rand(92,100)}" aria-label="Focus"><button class="btn sm" id="fp">+</button></div>
+        <button class="btn primary" id="lock" disabled>🔒 LOCK IMAGE</button>
+      </div></div>`;
+    const fr=$('#fr'),spec=$('#spec');
+    function upd(){
+      const d=Math.abs(+fr.value-focusT),sharp=d<=3;
+      spec.style.filter=`blur(${Math.min(10,d*.32).toFixed(2)}px)`;
+      spec.style.transform=`scale(${SCALE[obj]})`;
+      $('#sharp').classList.toggle('on',sharp);$('#lock').disabled=!sharp;
+      $('#mag').innerHTML=`Total: ${EYE}× × ${obj}× = <span class="${EYE*obj===r.target?'green':''}">${EYE*obj}×</span>`;
+      $$('.obj').forEach(b=>b.classList.toggle('sel',+b.dataset.o===obj));
+    }
+    $$('.obj').forEach(b=>b.onclick=()=>{if(obj!==+b.dataset.o){obj=+b.dataset.o;focusT=clamp(focusT+rand(-30,30),10,90);sfx.tap();toast('New lens in place. Refocus the image.','',1400)}upd()});
+    fr.oninput=upd;
+    $('#fm').onclick=()=>{fr.value=+fr.value-1;upd()};
+    $('#fp').onclick=()=>{fr.value=+fr.value+1;upd()};
+    $('#lock').onclick=()=>{
+      if(EYE*obj!==r.target){wrong++;feedback(false,'Wrong magnification',`You locked at <b>${EYE*obj}×</b> but the goal is <b>${r.target}×</b>. Total magnification = eyepiece × objective, so you need the ${r.target/EYE}× objective.`,'TRY AGAIN');return}
+      const pts=Math.max(10,40-wrong*15);addScore(pts,$('#lock'));sfx.ok();
+      askQ(r,()=>{ri++;round()});
+    };
+    upd();
+  }
+  function askQ(r,next){
+    $('#ctl').innerHTML=`<div class="task"><b class="green">Image locked!</b><br>${r.q}</div><div class="opts">${r.opts.map((o,i)=>`<button class="btn" data-i="${i}">${o}</button>`).join('')}</div>`;
+    $$('#ctl .opts .btn').forEach(b=>b.onclick=()=>{
+      const ok=+b.dataset.i===r.ans;$$('#ctl .opts .btn').forEach(x=>{x.disabled=true;if(+x.dataset.i===r.ans)x.classList.add('ok')});
+      if(!ok)b.classList.add('bad');else addScore(60,b);
+      feedback(ok,ok?'Correct!':'Not quite',r.exp,'NEXT SLIDE',next);
+    });
+  }
+  function calcRound(){
+    setProg(3,4);
+    st.innerHTML=`<div class="panel" style="max-width:640px;margin:0 auto"><div class="lbl">Bonus calculation</div><div class="qtext">${calc.q}</div><div class="opts" id="co">${calc.opts.map((o,i)=>`<button class="btn" data-i="${i}">${o}</button>`).join('')}</div></div>`;
+    $$('#co .btn').forEach(b=>b.onclick=()=>{
+      const ok=+b.dataset.i===calc.ans;$$('#co .btn').forEach(x=>{x.disabled=true;if(+x.dataset.i===calc.ans)x.classList.add('ok')});
+      if(!ok)b.classList.add('bad');else addScore(100,b);
+      setProg(4,4);
+      feedback(ok,ok?'Correct!':'Not quite',calc.exp,'FINISH MISSION',()=>finishMission({msg:'Tip: plant cells have a cell wall; animal cells do not. Both have a cell membrane, cytoplasm and a nucleus.'}));
+    });
+  }
+}
+
+/* ================= M2: MICROBE SCANNER ================= */
+const GROUPS=[['Bacteria','🦠'],['Fungi','🍄'],['Protozoa','💧'],['Algae','🌿'],['Virus','☣️']];
+const MICROBES=[
+  {k:'rod',n:'Rod-shaped bacteria (bacilli)',g:'Bacteria',hint:'Very tiny single cells with no visible nucleus, shaped like little capsules.',f:'Bacteria are single-celled and come in rod, spherical and spiral shapes. Lactobacillus, which sets milk into curd, is rod-shaped.'},
+  {k:'spiral',n:'Spiral bacteria',g:'Bacteria',hint:'Tiny single cells twisted like a corkscrew.',f:'Spiral is one of the three common bacterial shapes, along with rods and spheres.'},
+  {k:'cocci',n:'Spherical bacteria (cocci)',g:'Bacteria',hint:'Tiny round cells in clusters, with no visible nucleus.',f:'Round bacteria are called cocci. Many live harmlessly on our skin, while some cause infections.'},
+  {k:'yeast',n:'Yeast',g:'Fungi',hint:'Oval single cells, some with small buds growing off them.',f:'Yeast is a single-celled fungus that reproduces by budding. It is used to make bread rise and in fermentation.'},
+  {k:'mould',n:'Bread mould (Rhizopus)',g:'Fungi',hint:'Thread-like strands with round black spore cases on tiny stalks, growing on stale bread.',f:'Bread mould is a fungus. Its thread-like hyphae spread over food and its round sporangia release spores.'},
+  {k:'amoeba',n:'Amoeba',g:'Protozoa',hint:'A shapeless single cell with a clear nucleus that moves with false feet.',f:'Amoeba is a protozoan. It keeps changing shape and moves with finger-like pseudopodia ("false feet").'},
+  {k:'paramecium',n:'Paramecium',g:'Protozoa',hint:'A slipper-shaped single cell covered in tiny hair-like cilia.',f:'Paramecium is a slipper-shaped protozoan that swims by beating its cilia.'},
+  {k:'chlamy',n:'Chlamydomonas',g:'Algae',hint:'A green single cell with two flagella. Green means it has chlorophyll.',f:'Chlamydomonas is a green alga. Like plants, algae have chlorophyll and make their own food by photosynthesis.'},
+  {k:'spirogyra',n:'Spirogyra',g:'Algae',hint:'Green threads made of cells joined end to end, each with a spiral green ribbon.',f:'Spirogyra is a thread-like green alga found in ponds. Its chloroplasts are spiral ribbons.'},
+  {k:'virus',n:'Virus',g:'Virus',hint:'Not a cell at all. It can only be seen with an electron microscope and multiplies only inside a host cell.',f:'Viruses are much smaller than bacteria. They reproduce only inside the cells of a host (plant, animal or bacterium). Common cold and polio are caused by viruses.'}
+];
+function M2(){
+  const list=shuffle(MICROBES);let i=0,wrong=0;const st=$('#stage');
+  introCard('🧫 MISSION 2 · MICROBE SCANNER','<p>Microorganisms are grouped into <b class="cyan">bacteria, fungi, protozoa and algae</b>. <b class="red">Viruses</b> are different: they are not cells and can multiply only inside a living host.</p><p>Scan each slide and choose its group. A clue costs 10 points.</p>','START SCANNING',next);
+  function next(){
+    if(i>=list.length)return finishMission({badges:wrong===0?['hunter']:[],msg:wrong===0?'Perfect scanning, no wrong IDs.':`You made ${wrong} wrong ID${wrong>1?'s':''}. Replay to earn the Microbe Hunter badge.`});
+    const m=list[i];let clue=false;setProg(i,list.length);
+    st.innerHTML=`<div class="m2"><div class="scope-wrap"><div class="scope"><div class="spec">${ART[m.k]()}</div><div class="scanline"></div></div></div>
+      <div class="panel"><div class="task">Specimen <b>${i+1}</b> of ${list.length}. Which group does it belong to?</div>
+      <div class="groups">${GROUPS.map(g=>`<button class="btn" data-g="${g[0]}"><span>${g[1]}</span>${g[0].toUpperCase()}</button>`).join('')}</div>
+      <button class="btn sm" id="clueB" style="margin-top:12px">🔍 CLUE (−10)</button><div class="clue" id="clue"></div></div></div>`;
+    $('#clueB').onclick=()=>{if(clue)return;clue=true;$('#clue').textContent='Clue: '+m.hint;$('#clueB').disabled=true;sfx.tap()};
+    $$('.groups .btn').forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.g===m.g;$$('.groups .btn').forEach(x=>{x.disabled=true;if(x.dataset.g===m.g)x.classList.add('ok')});
+      if(ok)addScore(clue?90:100,b);else{b.classList.add('bad');wrong++}
+      i++;setProg(i,list.length);
+      feedback(ok,ok?`Correct: ${m.n}`:`It's ${m.g.toLowerCase()==='virus'?'a virus':m.g.toLowerCase()}: ${m.n}`,m.f,i>=list.length?'FINISH':'NEXT SPECIMEN',next);
+    });
+  }
+}
+
+/* ================= M3: MICROBE JOBS ================= */
+const ZONES=[
+  {k:'kitchen',i:'🍞',n:'Kitchen',s:'Making food'},
+  {k:'farm',i:'🌱',n:'Farm',s:'Feeding the soil'},
+  {k:'medicine',i:'💊',n:'Medicine',s:'Cures and vaccines'},
+  {k:'clean',i:'♻️',n:'Clean-up',s:'Recycling dead matter'},
+  {k:'disease',i:'⚠️',n:'Disease',s:'Harmful microbes'}
+];
+const JOBS=[
+  {e:'🥛',n:'Lactobacillus',d:'A rod-shaped bacterium added to warm milk',z:'kitchen',f:'Lactobacillus multiplies in milk and turns it into <b>curd</b>.'},
+  {e:'🍞',n:'Yeast',d:'A single-celled fungus mixed into dough',z:'kitchen',f:'Yeast respires and releases <b>carbon dioxide</b>. The gas bubbles make dough rise and bread soft. Yeast also changes sugar into alcohol (fermentation).'},
+  {e:'🫘',n:'Rhizobium',d:'A bacterium living in root nodules of peas and beans',z:'farm',f:'Rhizobium <b>fixes nitrogen</b> from the air into a form plants can use, so legumes enrich the soil.'},
+  {e:'🌀',n:'Blue-green algae',d:'Tiny organisms in paddy fields',z:'farm',f:'Blue-green algae (cyanobacteria) fix atmospheric nitrogen and increase soil fertility.'},
+  {e:'🟢',n:'Penicillium',d:'A greenish mould',z:'medicine',f:'The antibiotic <b>penicillin</b> comes from the mould Penicillium. Alexander Fleming discovered it.'},
+  {e:'💉',n:'Weakened microbes',d:'Dead or weakened germs prepared in a lab',z:'medicine',f:'<b>Vaccines</b> contain dead or weakened microbes. They train the body to make antibodies, so it is ready if the real germ attacks.'},
+  {e:'🍂',n:'Decomposer bacteria and fungi',d:'Found in compost pits and soil',z:'clean',f:'Decomposers break down dead plants, animals and waste into simple substances, turning it into <b>manure</b> and keeping the environment clean.'},
+  {e:'🦟',n:'Plasmodium',d:'A protozoan carried by mosquitoes',z:'disease',f:'Plasmodium causes <b>malaria</b>. It is spread by the female Anopheles mosquito.'},
+  {e:'🌾',n:'Rust fungus',d:'Orange spots on wheat leaves',z:'disease',f:'A fungus causes <b>rust of wheat</b>, a plant disease that reduces crop yield.'},
+  {e:'🐄',n:'Bacillus anthracis',d:'A bacterium found in infected cattle',z:'disease',f:'This bacterium causes <b>anthrax</b>, a dangerous disease of cattle and humans. It was discovered by Robert Koch.'}
+];
+function M3(){
+  const list=shuffle(JOBS);let i=0;const st=$('#stage');
+  introCard('🏭 MISSION 3 · MICROBE JOBS','<p>Not every microbe is a germ. Many are our <b class="green">friends</b>: they make food, enrich soil, give us medicines and recycle waste. Others are <b class="red">foes</b> that cause disease.</p><p><b>Drag</b> each card to the place where that microbe works, or <b>tap</b> a place. First try earns 100 points, second try 50.</p>','START SORTING',next);
+  function next(){
+    if(i>=list.length)return finishMission({msg:'Friends: curd, bread, nitrogen fixation, antibiotics, vaccines, decomposers. Foes: diseases in humans, animals and plants.'});
+    const j=list[i];let tries=0,busy=false;setProg(i,list.length);
+    st.innerHTML=`<div class="m3"><div class="task" style="text-align:center">Card ${i+1} of ${list.length}: where does this microbe work?</div>
+      <div class="mcardrop" id="card"><div class="em">${j.e}</div><h3>${j.n}</h3><p>${j.d}</p><small>DRAG ME OR TAP A PLACE</small></div>
+      <div class="zones">${ZONES.map(z=>`<div class="zone ${z.k==='disease'?'danger':''}" data-z="${z.k}"><div class="zi">${z.i}</div><b>${z.n}</b><span>${z.s}</span></div>`).join('')}</div></div>`;
+    const choose=zel=>{
+      if(!zel||busy)return;busy=true;
+      const ok=zel.dataset.z===j.z;tries++;
+      if(ok){
+        zel.classList.add('ok');addScore(tries===1?100:50,zel);i++;setProg(i,list.length);
+        $('#card').style.opacity='.3';
+        feedback(true,`${j.n} → ${ZONES.find(z=>z.k===j.z).n}`,j.f,i>=list.length?'FINISH':'NEXT CARD',next);
+      }else{
+        zel.classList.add('bad');
+        if(tries>=2){
+          const right=$(`.zone[data-z="${j.z}"]`);right.classList.add('ok');i++;setProg(i,list.length);
+          feedback(false,`It works in: ${ZONES.find(z=>z.k===j.z).n}`,j.f,i>=list.length?'FINISH':'NEXT CARD',next);
+        }else{sfx.bad();toast('Not there. Think again: one more try.','bad',1800);setTimeout(()=>{zel.classList.remove('bad');busy=false},450)}
+      }
+    };
+    draggable($('#card'),'.zone',choose,()=>toast('Drag the card onto a place, or tap a place below.','',1600));
+    $$('.zone').forEach(z=>z.onclick=()=>choose(z));
+  }
+}
+
+/* ================= M4: OUTBREAK DEFENDER ================= */
+const TOOLS4=[
+  {k:'mos',i:'🦟',n:'Mosquito control',l:'nets, repellents, no stagnant water'},
+  {k:'wat',i:'💧',n:'Safe water',l:'boil or chlorinate drinking water'},
+  {k:'food',i:'🍲',n:'Food hygiene',l:'cover food, wash hands'},
+  {k:'mask',i:'😷',n:'Cover & mask',l:'cover coughs and sneezes, masks'},
+  {k:'vac',i:'💉',n:'Vaccination',l:'vaccines build immunity'}
+];
+const DIS=[
+  {n:'Malaria',c:'Protozoa (Plasmodium)',s:'Female Anopheles mosquito',t:['mos'],w:'Malaria spreads through mosquito bites.'},
+  {n:'Dengue',c:'Virus',s:'Aedes mosquito',t:['mos'],w:'Dengue spreads through mosquito bites. Remove stagnant water where Aedes breeds.'},
+  {n:'Cholera',c:'Bacteria',s:'Contaminated water and food',t:['wat','food'],w:'Cholera spreads through dirty water and food.'},
+  {n:'Typhoid',c:'Bacteria',s:'Contaminated water and food',t:['wat','food'],w:'Typhoid spreads through dirty water and food.'},
+  {n:'Tuberculosis',c:'Bacteria',s:'Air (coughs and sneezes)',t:['mask','vac'],w:'TB spreads through the air. Covering coughs and the BCG vaccine protect people.'},
+  {n:'Common cold',c:'Virus',s:'Air (coughs and sneezes)',t:['mask'],w:'The common cold spreads through droplets in the air.'},
+  {n:'Polio',c:'Virus',s:'Contaminated food and water',t:['vac'],w:'Polio is prevented by the polio vaccine (drops).'},
+  {n:'Measles',c:'Virus',s:'Air',t:['vac','mask'],w:'Measles is prevented mainly by vaccination.'},
+  {n:'Chickenpox',c:'Virus',s:'Air and direct contact',t:['vac','mask'],w:'Chickenpox spreads through air and contact; a vaccine is available.'},
+  {n:'Hepatitis A',c:'Virus',s:'Contaminated water',t:['wat','vac'],w:'Hepatitis A spreads through dirty water. Safe drinking water and the vaccine protect people.'}
+];
+const WARDS=['Ward A · Market','Ward B · School','Ward C · Riverside','Ward D · Farms','Ward E · Station','Ward F · Hospital'];
+function M4(){
+  const st=$('#stage');
+  introCard('🛡️ MISSION 4 · OUTBREAK DEFENDER','<p>Disease-causing microorganisms are called <b class="red">pathogens</b>. They reach us through air, water, food, contact or carriers like mosquitoes.</p><p>Alerts will appear across the city. <b>Pick a protection tool</b>, then <b>tap the ward</b> (or drag the tool onto it) before its timer runs out. Wrong tools and missed alerts raise the city infection level. If it reaches 100%, the mission fails.</p>','DEFEND THE CITY',play);
+  function play(){
+    const queue=shuffle(DIS).concat(shuffle(DIS).slice(0,4));const TOTAL=queue.length;
+    const wards=WARDS.map(()=>null);let infection=0,handled=0,spawnT=1.2,selTool=null,selWard=null,saved=0,ended=false;
+    st.innerHTML=`<div class="meters"><div class="meter"><small>CITY INFECTION</small><div class="mb"><i id="inf" style="background:linear-gradient(90deg,#ffb020,#ff4d6d)"></i></div></div><div class="meter"><small>ALERTS HANDLED <span id="hc">0/${TOTAL}</span></small><div class="mb"><i id="hd" style="background:var(--green)"></i></div></div></div>
+      <div class="city" id="city">${WARDS.map((w,k)=>`<div class="ward" data-w="${k}"><div class="wn">${w}</div><div class="calm">🏘️</div></div>`).join('')}</div>
+      <div class="tools" id="tools">${TOOLS4.map(t=>`<div class="tool" data-t="${t.k}"><div class="ti">${t.i}</div><b>${t.n}</b></div>`).join('')}</div>
+      <div class="hint-line" id="hl">Tap a tool, then tap a red ward. Or drag a tool onto a ward.</div>`;
+    const wardEl=k=>$(`.ward[data-w="${k}"]`);
+    function drawWard(k){
+      const a=wards[k],el=wardEl(k);el.classList.toggle('alert',!!a);el.classList.toggle('sel',selWard===k&&!!a);
+      el.innerHTML=`<div class="wn">${WARDS[k]}</div>`+(a?`<div class="dn">⚠ ${a.d.n}</div><div class="ds">Spreads by: ${a.d.s}</div><div class="tbar" style="width:${a.t/a.life*100}%"></div>`:`<div class="calm">🏘️</div>`);
+    }
+    function meters(){$('#inf').style.width=clamp(infection,0,100)+'%';$('#hd').style.width=handled/TOTAL*100+'%';$('#hc').textContent=handled+'/'+TOTAL;setProg(handled,TOTAL)}
+    function apply(k,tk){
+      const a=wards[k];if(!a||ended)return;const tool=TOOLS4.find(t=>t.k===tk);
+      if(a.d.t.includes(tk)){
+        const bonus=Math.round(30*a.t/a.life);addScore(50+bonus,wardEl(k));saved++;handled++;wards[k]=null;sfx.ok();
+        toast(`✅ <b>${a.d.n}</b> stopped with ${tool.n}. Cause: ${a.d.c}.`,'good',2200);
+      }else{
+        infection+=8;sfx.bad();toast(`❌ ${tool.n} won't stop <b>${a.d.n}</b>. ${a.d.w}`,'bad',3000);
+      }
+      selWard=null;selTool=null;$$('.tool').forEach(t=>t.classList.remove('sel'));drawWard(k);meters();
+    }
+    $$('.ward').forEach(el=>el.onclick=()=>{
+      const k=+el.dataset.w;if(!wards[k])return;
+      if(selTool){apply(k,selTool)}else{selWard=k;WARDS.forEach((_,q)=>drawWard(q));sfx.tap();$('#hl').textContent=`Ward selected: now choose a tool to stop ${wards[k].d.n}.`}
+    });
+    $$('.tool').forEach(el=>{
+      draggable(el,'.ward',z=>{if(z)apply(+z.dataset.w,el.dataset.t)},()=>{
+        const tk=el.dataset.t;
+        if(selWard!==null&&wards[selWard]){apply(selWard,tk);return}
+        selTool=selTool===tk?null:tk;$$('.tool').forEach(t=>t.classList.toggle('sel',t.dataset.t===selTool));sfx.tap();
+        if(selTool)$('#hl').textContent=`${TOOLS4.find(t=>t.k===tk).n} ready: tap a red ward.`;
+      });
+    });
+    meters();
+    runLoop(dt=>{
+      if(ended)return false;
+      if($('#fb').classList.contains('on')||$('#confirm').classList.contains('on'))return true;
+      spawnT-=dt;
+      const activeN=wards.filter(Boolean).length;
+      if(spawnT<=0&&queue.length&&activeN<3){
+        const free=wards.map((w,k)=>w?null:k).filter(k=>k!==null);const k=free[rand(0,free.length-1)];
+        const life=Math.max(7,12-(TOTAL-queue.length)*.35);
+        wards[k]={d:queue.shift(),t:life,life};sfx.alarm();
+        spawnT=Math.max(1.6,3.4-(TOTAL-queue.length)*.12);
+      }
+      for(let k=0;k<wards.length;k++){
+        const a=wards[k];if(!a)continue;a.t-=dt;
+        if(a.t<=0){infection+=16;handled++;wards[k]=null;if(selWard===k)selWard=null;sfx.bad();toast(`⏱ Missed <b>${a.d.n}</b> in ${WARDS[k].split(' · ')[1]}! Protection: ${a.d.t.map(x=>TOOLS4.find(t=>t.k===x).n).join(' or ')}.`,'bad',2600);meters()}
+        drawWard(k);
+      }
+      if(infection>=100){ended=true;setTimeout(()=>{SC=Math.round(SC*.5);finishMission({forceFail:true,msg:'The infection reached 100%. Study the table below and try again.',recap:recapTable()})},400);return false}
+      if(!queue.length&&wards.every(w=>!w)){
+        ended=true;const left=Math.max(0,100-Math.round(infection));addScore(left);
+        setTimeout(()=>finishMission({badges:infection<30?['shield']:[],msg:`You stopped ${saved} of ${TOTAL} outbreaks. City infection: ${Math.round(infection)}% (+${left} health bonus).`,recap:recapTable()}),500);
+        return false;
+      }
+      return true;
+    });
+  }
+  function recapTable(){return `<table class="recap"><tr><th>Disease</th><th>Caused by</th><th>Spreads by</th><th>Prevention</th></tr>${DIS.map(d=>`<tr><td><b>${d.n}</b></td><td>${d.c}</td><td>${d.s}</td><td>${d.t.map(x=>TOOLS4.find(t=>t.k===x).n).join(', ')}</td></tr>`).join('')}</table>`}
+}
+
+/* ================= M5: FOOD RESCUE ================= */
+const METHODS=[
+  {k:'salt',i:'🧂',n:'Salt'},
+  {k:'sugar',i:'🍯',n:'Sugar'},
+  {k:'oil',i:'🫙',n:'Oil & vinegar'},
+  {k:'heat',i:'🔥',n:'Heat / pasteurise'},
+  {k:'cold',i:'❄️',n:'Cold storage'},
+  {k:'air',i:'📦',n:'Airtight pack'},
+  {k:'chem',i:'🧪',n:'Preservative'}
+];
+const FOODS=[
+  {e:'🥭',n:'Raw mango pickle',d:'Needs to last a whole year',m:['salt','oil'],f:'Salt and oil keep pickles safe. Salt draws water out, so bacteria cannot grow.'},
+  {e:'🍓',n:'Fruit jam',d:'Made from ripe fruit',m:['sugar'],f:'A lot of sugar reduces the moisture available to bacteria, so jams and murabbas keep for months.'},
+  {e:'🥛',n:'Fresh milk',d:'Straight from the dairy',m:['heat','cold'],f:'<b>Pasteurisation</b>: milk is heated to about 70°C for 15 to 30 seconds and then quickly chilled. This kills most microbes. Louis Pasteur discovered the method.'},
+  {e:'🐟',n:'Fresh fish',d:'Caught this morning',m:['salt','cold'],f:'Fish and meat are kept by salting and drying, or by cold storage.'},
+  {e:'🍲',n:'Leftover dal',d:'From tonight\'s dinner',m:['cold'],f:'A refrigerator keeps food cold. Low temperature <b>slows down</b> the growth of microbes; it does not kill them.'},
+  {e:'🧃',n:'Fruit squash',d:'Sold in bottles',m:['chem','sugar'],f:'Squashes use sugar and preservatives such as <b>sodium benzoate</b> or sodium metabisulphite to stop microbes.'},
+  {e:'🥔',n:'Potato chips',d:'Crisp snack',m:['air'],f:'Chips are sealed in <b>airtight packets</b>, often filled with nitrogen, to keep out moisture, air and microbes.'},
+  {e:'🧅',n:'Onions in vinegar',d:'Sirka pyaz',m:['oil'],f:'Vinegar is acidic. Most microbes cannot grow in it, so it is used to pickle vegetables.'},
+  {e:'🌾',n:'Rice and dals',d:'Stored grain',m:['air'],f:'Dry grain is stored in airtight containers so moisture and pests cannot spoil it.'},
+  {e:'🧀',n:'Paneer',d:'Fresh cottage cheese',m:['cold'],f:'Paneer and curd spoil fast in heat; cold storage slows the microbes.'}
+];
+function M5(){
+  const st=$('#stage');
+  introCard('🥫 MISSION 5 · FOOD RESCUE','<p>Microorganisms grow on food and produce substances that make it <b class="red">spoil</b>: it smells bad, tastes bad and can cause food poisoning.</p><p>Food will appear on the shelf and slowly grow mould. Choose a <b>preservation method</b> and tap the food (or drag the method onto it). Faster rescues score more. A wrong method makes it spoil faster.</p>','OPEN THE PANTRY',play);
+  function play(){
+    const queue=shuffle(FOODS),TOTAL=queue.length;const slots=[null,null,null];let selM=null,selF=null,done=0,spoiled=0,ended=false,gap=.4;
+    st.innerHTML=`<div class="meters"><div class="meter"><small>FOOD SAVED <span id="fs">0</span> · SPOILED <span id="fx">0</span></small><div class="mb"><i id="fd" style="background:var(--green)"></i></div></div></div>
+      <div class="shelf">${slots.map((_,k)=>`<div class="food empty" data-s="${k}"></div>`).join('')}</div>
+      <div class="tools">${METHODS.map(m=>`<div class="tool" data-t="${m.k}"><div class="ti">${m.i}</div><b>${m.n}</b></div>`).join('')}</div>
+      <div class="hint-line" id="hl">Tap a method, then tap a food. Or drag a method onto a food.</div>`;
+    const slotEl=k=>$(`.food[data-s="${k}"]`);
+    function drawSlot(k){
+      const it=slots[k],el=slotEl(k);el.classList.toggle('empty',!it);el.classList.toggle('sel',selF===k&&!!it);
+      el.innerHTML=it?`<div class="fe">${it.f.e}</div><h4>${it.f.n}</h4><p>${it.f.d}</p><div class="mould" style="opacity:${(it.sp*1.1).toFixed(2)}"></div><div class="sp"><i style="width:${it.sp*100}%"></i></div>`:'';
+    }
+    function meters(){$('#fs').textContent=done-spoiled;$('#fx').textContent=spoiled;$('#fd').style.width=done/TOTAL*100+'%';setProg(done,TOTAL)}
+    function apply(k,mk){
+      const it=slots[k];if(!it||ended)return;const m=METHODS.find(x=>x.k===mk);
+      if(it.f.m.includes(mk)){
+        addScore(60+Math.round(40*(1-it.sp)),slotEl(k));done++;slots[k]=null;sfx.ok();
+        toast(`✅ <b>${it.f.n}</b> saved with ${m.n}. ${it.f.f}`,'good',3200);
+      }else{it.sp=Math.min(.98,it.sp+.15);sfx.bad();toast(`❌ ${m.n} is not the right way to keep <b>${it.f.n}</b>. Try another method.`,'bad',2000)}
+      selF=null;selM=null;$$('.tool').forEach(t=>t.classList.remove('sel'));drawSlot(k);meters();
+    }
+    $$('.food').forEach(el=>el.onclick=()=>{const k=+el.dataset.s;if(!slots[k])return;if(selM)apply(k,selM);else{selF=k;slots.forEach((_,q)=>drawSlot(q));sfx.tap();$('#hl').textContent=`Now choose a method for ${slots[k].f.n}.`}});
+    $$('.tool').forEach(el=>draggable(el,'.food',z=>{if(z)apply(+z.dataset.s,el.dataset.t)},()=>{
+      const mk=el.dataset.t;if(selF!==null&&slots[selF]){apply(selF,mk);return}
+      selM=selM===mk?null:mk;$$('.tool').forEach(t=>t.classList.toggle('sel',t.dataset.t===selM));sfx.tap();
+      if(selM)$('#hl').textContent=`${METHODS.find(x=>x.k===mk).n} ready: tap a food.`;
+    }));
+    meters();
+    runLoop(dt=>{
+      if(ended)return false;
+      if($('#fb').classList.contains('on')||$('#confirm').classList.contains('on'))return true;
+      gap-=dt;
+      const free=slots.map((s,k)=>s?null:k).filter(k=>k!==null);
+      if(gap<=0&&queue.length&&free.length){const k=free[0];slots[k]={f:queue.shift(),sp:0,rate:1/rand(15,19)};gap=1.4}
+      for(let k=0;k<3;k++){const it=slots[k];if(!it)continue;it.sp+=it.rate*dt;
+        if(it.sp>=1){spoiled++;done++;slots[k]=null;if(selF===k)selF=null;sfx.bad();toast(`🤢 <b>${it.f.n}</b> spoiled! Best methods: ${it.f.m.map(x=>METHODS.find(m=>m.k===x).n).join(' or ')}.`,'bad',2800);meters()}
+        drawSlot(k);}
+      if(!queue.length&&slots.every(s=>!s)){
+        ended=true;
+        setTimeout(()=>finishMission({badges:spoiled===0?['food']:[],msg:`Saved ${done-spoiled} of ${TOTAL}. Remember: salt, sugar, oil and vinegar, heating, cooling, airtight packing and chemical preservatives all stop or slow microbes.`,recap:`<table class="recap"><tr><th>Food</th><th>Method</th><th>Why it works</th></tr>${FOODS.map(f=>`<tr><td>${f.e} ${f.n}</td><td>${f.m.map(x=>METHODS.find(m=>m.k===x).n).join(', ')}</td><td>${f.f}</td></tr>`).join('')}</table>`}),500);
+        return false;
+      }
+      return true;
+    });
+  }
+}
+
+/* ================= M6: FINAL EXAM ================= */
+const QB=[
+  {q:'Which of these can multiply only inside a living host cell?',o:['Virus','Bacteria','Yeast','Amoeba'],a:0,x:'Viruses are not cells. They multiply only inside the cells of a host.'},
+  {q:'True or false: keeping food in a refrigerator kills all the microbes in it.',o:['False','True'],a:0,x:'Low temperature only slows down the growth of microbes. It does not kill them.'},
+  {q:'Who discovered penicillin?',o:['Alexander Fleming','Louis Pasteur','Edward Jenner','Robert Koch'],a:0,x:'Alexander Fleming discovered penicillin, which comes from the mould Penicillium.'},
+  {q:'Eyepiece 10× and objective 100×. What is the total magnification?',o:['1000×','110×','100×','10×'],a:0,x:'Total magnification = 10 × 100 = 1000×.'},
+  {q:'Malaria is caused by a:',o:['Protozoan','Bacterium','Virus','Fungus'],a:0,x:'Malaria is caused by the protozoan Plasmodium, spread by the female Anopheles mosquito.'},
+  {q:'Bread dough rises because yeast releases:',o:['Carbon dioxide','Oxygen','Nitrogen','Water vapour only'],a:0,x:'Yeast respires and gives out carbon dioxide gas, which fills the dough with bubbles.'},
+  {q:'Rhizobium bacteria live in the root nodules of:',o:['Legumes like peas and beans','Wheat','Mango trees','Grass'],a:0,x:'Rhizobium lives in root nodules of leguminous plants and fixes nitrogen.'},
+  {q:'Which structure is present in onion peel cells but absent in cheek cells?',o:['Cell wall','Nucleus','Cell membrane','Cytoplasm'],a:0,x:'Plant cells such as onion peel cells have a cell wall. Animal cells do not.'},
+  {q:'Spirogyra and Chlamydomonas belong to which group?',o:['Algae','Protozoa','Fungi','Viruses'],a:0,x:'Both are green algae that make their own food.'},
+  {q:'Dengue is spread by which carrier?',o:['Aedes mosquito','Anopheles mosquito','Housefly','Contaminated milk'],a:0,x:'The Aedes mosquito carries the dengue virus.'},
+  {q:'Microorganisms that break down dead plants and animals are called:',o:['Decomposers','Producers','Pathogens','Carriers'],a:0,x:'Decomposers recycle dead matter into simple substances and manure.'},
+  {q:'Pasteurised milk is heated to about 70°C and then:',o:['Suddenly chilled','Kept warm all day','Boiled for an hour','Mixed with salt'],a:0,x:'In pasteurisation, milk is heated to about 70°C for 15 to 30 seconds and then quickly chilled.'},
+  {q:'Vaccines work because they:',o:['Train the body to make antibodies','Kill all bacteria in the blood','Are a kind of antibiotic','Cure viral infections instantly'],a:0,x:'A vaccine has dead or weakened microbes that make the body produce antibodies, so it is ready for the real germ.'},
+  {q:'Antibiotics like penicillin work against:',o:['Bacteria','Viruses like the common cold','All microbes equally','Mosquitoes'],a:0,x:'Antibiotics kill or stop bacteria. They do not work against viruses such as the common cold.'}
+];
+function M6(){
+  const qs=shuffle(QB).slice(0,10).map(q=>{const order=shuffle(q.o.map((_,i)=>i));return{q:q.q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a),x:q.x}});
+  let i=0,right=0,streak=0;const st=$('#stage'),T=20;
+  introCard('🎓 FINAL · LAB CERTIFICATION','<p>10 questions from the whole chapter. You have <b class="amber">20 seconds</b> for each one.</p><p>Each correct answer earns 100 points plus a speed bonus of up to 50. Get 8 or more right to earn the <b>Certified Agent</b> badge.</p>','BEGIN EXAM',ask);
+  function ask(){
+    if(i>=qs.length){return finishMission({badges:right>=8?['cert']:[],msg:`You answered ${right} of 10 correctly.`})}
+    const q=qs[i];let t=T,answered=false;setProg(i,qs.length);
+    st.innerHTML=`<div class="panel" style="max-width:700px;margin:0 auto"><div class="lbl">Question ${i+1} of 10 <span class="streak" id="stk">${streak>=2?'🔥 streak ×'+streak:''}</span></div><div class="timer"><i id="tm" style="width:100%"></i></div><div class="qtext">${q.q}</div><div class="opts" id="qo">${q.o.map((o,k)=>`<button class="btn" data-i="${k}">${o}</button>`).join('')}</div></div>`;
+    const pick=k=>{
+      if(answered)return;answered=true;stopLoop();
+      const ok=k===q.a;$$('#qo .btn').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('ok')});
+      if(ok){right++;streak++;addScore(100+Math.round(t/T*50),$(`#qo .btn[data-i="${k}"]`))}else{streak=0;if(k>=0)$(`#qo .btn[data-i="${k}"]`).classList.add('bad')}
+      i++;setProg(i,qs.length);
+      feedback(ok,ok?'Correct!':(k<0?"Time's up!":'Not quite'),q.x,i>=qs.length?'SEE RESULTS':'NEXT QUESTION',ask);
+    };
+    $$('#qo .btn').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+    runLoop(dt=>{if($('#confirm').classList.contains('on'))return true;t-=dt;$('#tm').style.width=clamp(t/T,0,1)*100+'%';if(t<=0){pick(-1);return false}return !answered});
+  }
+}
+
+/* ================= certificate ================= */
+function renderCert(){
+  const xp=totalXP(),r=rankOf(xp);
+  const nb=S.badges.length,allStars=MIDS.reduce((a,k)=>a+(S.stars[k]||0),0);
+  $('#cert').innerHTML=`<div class="brand">Saurabh Eduverse</div><h2 class="cyan" style="font-size:20px">CERTIFICATE OF ACHIEVEMENT</h2>
+   <div class="muted" style="margin-top:8px">This certifies that</div><div class="cname">${esc(S.name||'Agent')}</div>
+   <div>has completed <b>MICROVERSE: Agents of the Invisible World</b><br>Class 8 Science · The Invisible Living World</div>
+   <div style="margin-top:14px;font-family:var(--fh)">RANK <span class="amber">${r[1]}</span> · <span class="amber">${xp}</span> XP · ${allStars}/18 ★ · ${nb}/7 badges</div>
+   <table>${MISSIONS.map(m=>`<tr><td>${m.ic} ${m.t}</td><td class="amber">${'★'.repeat(S.stars[m.id]||0)}<span style="color:#2c4054">${'★'.repeat(3-(S.stars[m.id]||0))}</span></td><td>${S.best[m.id]||0}/${m.max}</td></tr>`).join('')}</table>
+   <div class="badges" style="justify-content:center;margin-top:14px">${BADGES.filter(b=>S.badges.includes(b.k)).map(b=>`<div class="badge got"><span class="bi">${b.i}</span>${b.n}</div>`).join('')||'<span class="muted">No badges yet: replay missions to collect them.</span>'}</div>
+   <div class="muted" style="margin-top:14px;font-size:12px">${new Date().toLocaleDateString()}</div>`;
+}
+
+/* ================= boot ================= */
+renderTitle();
+document.addEventListener('visibilitychange',()=>{});
+window.__MV={S,MISSIONS,startMission,show,DIS,FOODS,QB};
+})();
+</script>
+</body>
+</html>

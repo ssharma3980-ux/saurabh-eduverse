@@ -8,3 +8,12 @@ Built by Saurabh Sharma, PGT Physics.
 Live site: https://ssharma3980-ux.github.io/saurabh-eduverse/
 
 This is a static site (`index.html` + `media/`). Progress is saved in each visitor's browser. AI lessons, phone OTP and live phone join need extra server setup and show as "Not configured" here.
+
+## Adding a new game
+1. Put the game in `games/class-<N>/<game-name>/index.html` with an 800×500 `thumbnail.webp` next to it.
+2. Add one line for it in `games/catalog.js`.
+
+The Game Zone reads `games/catalog.js` directly, so the game shows up on the site as soon as this is pushed.
+
+## Search and sharing
+`sitemap.xml` lists the home page and every game. To get the site on Google, add it in Google Search Console and submit `sitemap.xml`. Links shared on WhatsApp and other apps show `media/share.jpg`.
