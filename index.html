@@ -1397,6 +1397,146 @@ let cqid=0;const SEED9=[];
 SHARED_EXAMS.forEach(E=>{const s=sylFor(E);if(!s)return;Object.keys(s).forEach(sec=>{const types=poolFor(sec);types.forEach(tp=>POOL[tp].forEach(p=>{if(tp==='GA'&&/science/i.test(sec)&&!/Science/.test(p.chap))return;SEED9.push({id:'cq_'+(cqid++),cls:E,subj:sec,chap:p.chap,diff:p.diff,lang:'en',q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'})}))})});
 SPEC.forEach(x=>SEED9.push({id:'cq_'+(cqid++),...x,lang:'en',status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'}));
 
+/* ============ Exam patterns for all categories (Step 2 onwards) + extra question pools ============
+   Section: [label, type, questions, marks each, negative per wrong]
+   type can list several pools joined by "|". "S:<class>:<subject>" uses the school question bank. */
+const T3=1/3;
+const EXPAT2={
+/* ---- Railways ---- */
+'RRB NTPC (Graduate)':{stage:'CBT 1',mins:90,src:'https://indianrailways.gov.in',yr:'RRB NTPC CEN notice (CBT 1)',secs:[['General Awareness','GA',40,1,T3],['Mathematics','QA',30,1,T3],['General Intelligence & Reasoning','REAS',30,1,T3]]},
+'RRB NTPC (Undergraduate)':{stage:'CBT 1',mins:90,src:'https://indianrailways.gov.in',yr:'RRB NTPC CEN notice (CBT 1)',secs:[['General Awareness','GA',40,1,T3],['Mathematics','QA',30,1,T3],['General Intelligence & Reasoning','REAS',30,1,T3]]},
+'RRB Group D (Level 1)':{stage:'CBT',mins:90,src:'https://indianrailways.gov.in',yr:'RRB Group D CEN 09/2025',secs:[['General Science','SCI',25,1,T3],['Mathematics','QA',25,1,T3],['General Intelligence & Reasoning','REAS',30,1,T3],['General Awareness & Current Affairs','GA',20,1,T3]]},
+'RRB ALP':{stage:'CBT 1',mins:60,src:'https://indianrailways.gov.in',yr:'RRB ALP 2025 notice',note:'Some 2026 reports say General Awareness was removed and the paper is Maths 25, Reasoning 25, Science 25. Check the latest CEN.',secs:[['Mathematics','QA',20,1,T3],['General Intelligence & Reasoning','REAS',25,1,T3],['General Science','SCI',20,1,T3],['General Awareness & Current Affairs','GA',10,1,T3]]},
+'RPF Constable':{stage:'CBT',mins:90,src:'https://rpf.indianrailways.gov.in',yr:'RPF CEN 02/2024',secs:[['General Awareness','GA',50,1,T3],['Arithmetic','QA',35,1,T3],['General Intelligence & Reasoning','REAS',35,1,T3]]},
+'RPF SI':{stage:'CBT',mins:90,src:'https://rpf.indianrailways.gov.in',yr:'RPF CEN 01/2024',secs:[['General Awareness','GA',50,1,T3],['Arithmetic','QA',35,1,T3],['General Intelligence & Reasoning','REAS',35,1,T3]]},
+/* ---- Banking ---- */
+'IBPS PO':{stage:'Prelims',mins:60,src:'https://www.ibps.in',yr:'IBPS CRP PO/MT-XV (2025)',note:'Each section has its own 20-minute limit. From 2025, Quant 35 Q carry 30 marks and Reasoning 35 Q carry 40 marks.',secs:[['English Language','ENG',30,1,.25],['Quantitative Aptitude','QA',35,30/35,.25*30/35],['Reasoning Ability','REAS',35,40/35,.25*40/35]]},
+'IBPS Clerk':{stage:'Prelims',mins:60,src:'https://www.ibps.in',yr:'IBPS CRP Clerks notice',note:'Each section has its own 20-minute limit.',secs:[['English Language','ENG',30,1,.25],['Numerical Ability','QA',35,1,.25],['Reasoning Ability','REAS',35,1,.25]]},
+'SBI PO':{stage:'Prelims',mins:60,src:'https://sbi.co.in/web/careers',yr:'SBI PO notice',note:'Each section has its own 20-minute limit.',secs:[['English Language','ENG',40,1,.25],['Quantitative Aptitude','QA',30,1,.25],['Reasoning Ability','REAS',30,1,.25]]},
+'SBI Clerk':{stage:'Prelims',mins:60,src:'https://sbi.co.in/web/careers',yr:'SBI Junior Associates 2025 notice',note:'Each section has its own 20-minute limit.',secs:[['English Language','ENG',30,1,.25],['Numerical Ability','QA',35,1,.25],['Reasoning Ability','REAS',35,1,.25]]},
+'IBPS RRB PO & Office Assistant':{stage:'Prelims',mins:45,src:'https://www.ibps.in',yr:'IBPS CRP RRBs notice',secs:[['Reasoning','REAS',40,1,.25],['Numerical Ability / Quantitative Aptitude','QA',40,1,.25]]},
+'RBI Assistant':{stage:'Prelims',mins:60,src:'https://opportunities.rbi.org.in',yr:'RBI Assistant notice',note:'Each section has its own 20-minute limit.',secs:[['English Language','ENG',30,1,.25],['Numerical Ability','QA',35,1,.25],['Reasoning Ability','REAS',35,1,.25]]},
+'LIC AAO':{stage:'Prelims',mins:60,src:'https://licindia.in',yr:'LIC AAO notice',note:'English is qualifying only; its marks are not added to the merit score.',secs:[['Reasoning Ability','REAS',35,1,.25],['Quantitative Aptitude','QA',35,1,.25],['English Language (qualifying)','ENG',30,1,.25]]},
+/* ---- Defence ---- */
+'UPSC NDA & NA':{stage:'Written exam (2 papers)',mins:300,src:'https://upsc.gov.in',yr:'UPSC NDA & NA notice',note:'Paper I Mathematics (2½ h) and Paper II General Ability Test (2½ h) are separate papers. Here they run as one test.',secs:[['Paper I · Mathematics','MATH|S:Class 11:Mathematics|S:Class 12:Mathematics',120,2.5,2.5/3],['Paper II · English','ENG',50,4,4/3],['Paper II · General Knowledge','GA|SCI',100,4,4/3]]},
+'UPSC CDS':{stage:'Written exam (IMA/INA/AFA)',mins:360,src:'https://upsc.gov.in',yr:'UPSC CDS notice',note:'Three separate 2-hour papers. OTA candidates take only English and GK.',secs:[['English','ENG',120,100/120,100/360],['General Knowledge','GA|SCI',120,100/120,100/360],['Elementary Mathematics','QA',100,1,T3]]},
+'AFCAT':{stage:'Online test',mins:120,src:'https://afcat.cdac.in',yr:'AFCAT notice',note:'The notice fixes 100 questions and 300 marks; the split between sections changes a little from paper to paper.',secs:[['General Awareness','GA',25,3,1],['Verbal Ability in English','ENG',30,3,1],['Numerical Ability','QA',18,3,1],['Reasoning & Military Aptitude','REAS',27,3,1]]},
+'Agniveer (Army)':{stage:'CEE · General Duty',mins:60,src:'https://joinindianarmy.nic.in',yr:'Agniveer CEE notice (GD)',note:'Most sources give −0.5 per wrong answer for GD; a few say there is no negative marking. Check the current notification.',secs:[['General Knowledge','GA',15,2,.5],['General Science','SCI',15,2,.5],['Mathematics','QA',15,2,.5],['Logical Reasoning','REAS',5,2,.5]]},
+'Agniveer Vayu':{stage:'Phase 1 · Science subjects',mins:60,src:'https://agnipathvayu.cdac.in',yr:'Agniveervayu intake notice',note:'"Other than Science" candidates take English 20 + RAGA 30 in 45 minutes instead.',secs:[['English','ENG',20,1,.25],['Physics','PHY|S:Class 11:Physics|S:Class 12:Physics',25,1,.25],['Mathematics','MATH|S:Class 11:Mathematics|S:Class 12:Mathematics',25,1,.25]]},
+'UPSC CAPF (AC)':{stage:'Paper I',mins:120,src:'https://upsc.gov.in',yr:'UPSC CAPF (AC) notice',note:'Paper II (essay and comprehension) is descriptive and not part of this mock. Paper I has no fixed section split.',secs:[['General Ability & Intelligence','GA|REAS|QA',125,2,2/3]]},
+/* ---- UPSC ---- */
+'UPSC Civil Services (IAS/IPS/IFS)':{stage:'Prelims',mins:240,src:'https://upsc.gov.in',yr:'UPSC CSE notice',note:'GS Paper II (CSAT) is qualifying: you need 33%. Merit for Mains comes from GS Paper I only.',secs:[['GS Paper I · General Studies','GA|SCI',100,2,2/3],['GS Paper II · CSAT (qualifying)','QA|REAS|ENG',80,2.5,2.5/3]]},
+/* ---- Teaching ---- */
+'CTET Paper 1 (Class 1–5)':{stage:'Paper I',mins:150,src:'https://ctet.nic.in',yr:'CTET notice',note:'No negative marking. Language I and II are chosen by the candidate; here Hindi and English are used.',secs:[['Child Development & Pedagogy','CDP',30,1,0],['Language I (Hindi)','HINDI',30,1,0],['Language II (English)','ENG',30,1,0],['Mathematics','QA|S:Class 5:Mathematics|S:Class 4:Mathematics',30,1,0],['Environmental Studies','EVS|S:Class 5:EVS (The World Around Us)|S:Class 4:EVS (The World Around Us)',30,1,0]]},
+'CTET Paper 2 (Class 6–8)':{stage:'Paper II (Maths & Science)',mins:150,src:'https://ctet.nic.in',yr:'CTET notice',note:'No negative marking. Social Studies teachers take Social Studies (60) instead of Maths & Science.',secs:[['Child Development & Pedagogy','CDP',30,1,0],['Language I (Hindi)','HINDI',30,1,0],['Language II (English)','ENG',30,1,0],['Mathematics & Science','S:Class 8:Mathematics|S:Class 8:Science|S:Class 7:Mathematics|S:Class 7:Science|SCI',60,1,0]]},
+/* ---- MBA, Law ---- */
+'CAT':{stage:'Computer-based test',mins:120,src:'https://iimcat.ac.in',yr:'CAT notice',note:'Each section has 40 minutes. Non-MCQ (TITA) questions have no negative marking; here all are MCQ.',secs:[['Verbal Ability & Reading Comprehension','ENG',24,3,1],['Data Interpretation & Logical Reasoning','REAS',22,3,1],['Quantitative Ability','QA',22,3,1]]},
+'CMAT':{stage:'Computer-based test',mins:180,src:'https://cmat.nta.nic.in',yr:'CMAT (NTA) notice',secs:[['Quantitative Techniques & Data Interpretation','QA',20,4,1],['Logical Reasoning','REAS',20,4,1],['Language Comprehension','ENG',20,4,1],['General Awareness','GA',20,4,1],['Innovation & Entrepreneurship','IE',20,4,1]]},
+'CLAT UG':{stage:'UG paper',mins:120,src:'https://consortiumofnlus.ac.in',yr:'CLAT UG 2026 question format',note:'The Consortium gives approximate counts per section (e.g. English 22–26, Legal 28–32). Middle values are used here.',secs:[['English Language','ENG',24,1,.25],['Current Affairs incl. GK','GA',30,1,.25],['Legal Reasoning','LEGAL',30,1,.25],['Logical Reasoning','REAS',24,1,.25],['Quantitative Techniques','QA',12,1,.25]]},
+/* ---- Engineering, Medical, CUET ---- */
+'JEE Main':{stage:'Paper 1 (B.E./B.Tech)',mins:180,src:'https://jeemain.nta.nic.in',yr:'JEE Main 2026 information bulletin',note:'Each subject has 20 MCQs + 5 numerical-value questions, all compulsory, with −1 for wrong answers in both. Here all are MCQ.',secs:[['Physics','PHY|S:Class 11:Physics|S:Class 12:Physics',25,4,1],['Chemistry','CHEM|S:Class 11:Chemistry|S:Class 12:Chemistry',25,4,1],['Mathematics','MATH|S:Class 11:Mathematics|S:Class 12:Mathematics',25,4,1]]},
+'NEET UG':{stage:'Pen-and-paper test',mins:180,src:'https://neet.nta.nic.in',yr:'NEET UG 2026 notice',note:'180 compulsory questions. The duration has been 180–200 minutes in recent years; check your admit card.',secs:[['Physics','PHY|S:Class 11:Physics|S:Class 12:Physics',45,4,1],['Chemistry','CHEM|S:Class 11:Chemistry|S:Class 12:Chemistry',45,4,1],['Biology (Botany + Zoology)','BIO|S:Class 11:Biology|S:Class 12:Biology',90,4,1]]},
+'CUET UG':{stage:'Section III · General Aptitude Test',mins:60,src:'https://cuet.nta.nic.in',yr:'CUET UG 2026 notice',note:'Every CUET paper has 50 compulsory questions in 60 minutes. Domain subjects use the school question bank in Practice.',secs:[['General Aptitude Test','GA|QA|REAS',50,5,1]]},
+/* ---- School-level ---- */
+'JNVST (Navodaya Class 6)':{stage:'Selection test',mins:120,src:'https://navodaya.gov.in',yr:'JNVST Class VI prospectus',note:'No negative marking. The language test is in the medium the child chooses.',secs:[['Mental Ability','REAS',40,1.25,0],['Arithmetic','S:Class 5:Mathematics|S:Class 4:Mathematics',20,1.25,0],['Language','S:Class 5:English|S:Class 5:Hindi',20,1.25,0]]},
+'AISSEE (Sainik School)':{stage:'Class 6 entrance',mins:150,src:'https://aissee.nta.nic.in',yr:'AISSEE (NTA) notice · Class VI',note:'No negative marking.',secs:[['Mathematics','S:Class 5:Mathematics|S:Class 6:Mathematics',50,3,0],['Intelligence','REAS',25,2,0],['Language','S:Class 5:English|S:Class 6:English',25,2,0],['General Knowledge','S:Class 5:EVS (The World Around Us)|S:Class 6:Social Science|S:Class 6:Science',25,2,0]]},
+'NMMS Scholarship':{stage:'MAT + SAT',mins:180,src:'https://scholarships.gov.in',yr:'NMMS scheme guidelines',note:'Two papers of 90 minutes each; no negative marking. States may differ slightly in the SAT split.',secs:[['MAT · Mental Ability','REAS',90,1,0],['SAT · Science','S:Class 8:Science|S:Class 7:Science',35,1,0],['SAT · Social Science','S:Class 8:Social Science|S:Class 7:Social Science',35,1,0],['SAT · Mathematics','S:Class 8:Mathematics|S:Class 7:Mathematics',20,1,0]]},
+/* ---- International ---- */
+'SAT':{stage:'Digital SAT',mins:134,src:'https://satsuite.collegeboard.org',yr:'College Board digital SAT',note:'The real test is adaptive and reported as a 400–1600 scaled score; no negative marking. This mock shows raw marks only.',secs:[['Reading & Writing','ENG',54,1,0],['Math','QA|MATH',44,1,0]]},
+'GRE':{stage:'GRE General Test',mins:88,src:'https://www.ets.org/gre',yr:'ETS GRE General Test',note:'Scores are scaled (130–170 per section); no negative marking. The Analytical Writing task is not included.',secs:[['Verbal Reasoning','ENG',27,1,0],['Quantitative Reasoning','QA',27,1,0]]}
+};
+/* ---- Extra pools (original, Draft – needs teacher review) ---- */
+const POOLX2={
+SCI:[
+CQ('SCI','Physics','easy','The SI unit of electric current is the:',['volt','ampere','ohm','watt'],1,'Current is measured in amperes (A).'),
+CQ('SCI','Physics','std','The speed of light in vacuum is about:',['3 × 10⁶ m/s','3 × 10⁸ m/s','3 × 10¹⁰ m/s','340 m/s'],1,'c ≈ 3 × 10⁸ m/s; 340 m/s is roughly the speed of sound in air.'),
+CQ('SCI','Chemistry','easy','The pH of pure water at 25 °C is:',['0','5','7','14'],2,'Pure water is neutral, pH 7.'),
+CQ('SCI','Chemistry','std','Rusting of iron needs:',['only oxygen','only water','both oxygen and water','carbon dioxide only'],2,'Iron rusts when exposed to oxygen and moisture together.'),
+CQ('SCI','Biology','easy','The "powerhouse of the cell" is the:',['nucleus','mitochondrion','ribosome','vacuole'],1,'Mitochondria release energy (ATP) by respiration.'),
+CQ('SCI','Biology','std','Photosynthesis takes place in the:',['mitochondria','chloroplasts','nucleus','cell wall'],1,'Chloroplasts contain chlorophyll, which traps light energy.'),
+CQ('SCI','Physics','std','Short-sightedness (myopia) is corrected with a:',['convex lens','concave lens','plane mirror','prism'],1,'A concave (diverging) lens moves the image back onto the retina.'),
+CQ('SCI','Chemistry','std','Baking soda is chemically:',['sodium carbonate','sodium hydrogen carbonate','calcium carbonate','sodium chloride'],1,'Baking soda is NaHCO₃, sodium hydrogen carbonate.'),
+CQ('SCI','Biology','std','Insulin is secreted by the:',['liver','pancreas','thyroid','kidney'],1,'β-cells of the islets of Langerhans in the pancreas secrete insulin.'),
+CQ('SCI','Physics','std','A current of 2 A flows through a 10 Ω resistor. The voltage across it is:',['5 V','12 V','20 V','0.2 V'],2,'Ohm’s law: V = IR = 2 × 10 = 20 V.')],
+PHY:[
+CQ('PHY','Units & Dimensions','easy','The dimensional formula of force is:',['[MLT⁻¹]','[MLT⁻²]','[ML²T⁻²]','[M⁰LT⁻²]'],1,'F = ma, so [M][LT⁻²] = [MLT⁻²].'),
+CQ('PHY','Kinematics','std','A ball is thrown straight up at 20 m/s (g = 10 m/s²). Its maximum height is:',['10 m','20 m','40 m','200 m'],1,'h = u²/2g = 400/20 = 20 m.'),
+CQ('PHY','Work, Energy & Power','std','In uniform circular motion, the work done by the centripetal force is:',['positive','negative','zero','infinite'],2,'The force is always perpendicular to the displacement, so W = 0.'),
+CQ('PHY','Current Electricity','easy','Resistors of 3 Ω and 6 Ω are joined in parallel. The equivalent resistance is:',['9 Ω','2 Ω','4.5 Ω','18 Ω'],1,'1/R = 1/3 + 1/6 = 1/2, so R = 2 Ω.'),
+CQ('PHY','Gravitation','easy','The escape velocity from the Earth’s surface is about:',['7.9 km/s','11.2 km/s','3 km/s','42 km/s'],1,'vₑ = √(2gR) ≈ 11.2 km/s; 7.9 km/s is the orbital speed near the surface.'),
+CQ('PHY','Dual Nature of Matter','std','The photoelectric effect was explained by:',['Newton’s corpuscular theory','Huygens’ wave theory','Einstein’s photon (quantum) theory','Maxwell’s equations alone'],2,'Einstein (1905) explained it with light quanta (photons).'),
+CQ('PHY','Magnetism','easy','The SI unit of magnetic field (B) is the:',['weber','tesla','henry','gauss'],1,'B is measured in tesla (T); the gauss is a CGS unit.'),
+CQ('PHY','Oscillations','std','In simple harmonic motion, the speed of the particle is maximum at the:',['extreme positions','mean position','midway point','speed is constant'],1,'At the mean position all energy is kinetic.'),
+CQ('PHY','Work, Energy & Power','easy','If the speed of a body is doubled, its kinetic energy becomes:',['2 times','4 times','½ times','unchanged'],1,'KE = ½mv², so doubling v gives 4 × KE.'),
+CQ('PHY','Ray Optics','std','A lens has power +2 D. Its focal length is:',['+2 m','+50 cm','−50 cm','+20 cm'],1,'f = 1/P = 1/2 m = +50 cm (converging).')],
+CHEM:[
+CQ('CHEM','Some Basic Concepts','easy','Avogadro’s number is approximately:',['6.022 × 10²³','6.022 × 10²²','3.011 × 10²³','1.6 × 10⁻¹⁹'],0,'One mole contains 6.022 × 10²³ particles.'),
+CQ('CHEM','Chemical Bonding','std','The hybridisation of carbon in methane (CH₄) is:',['sp','sp²','sp³','dsp²'],2,'Four σ bonds in a tetrahedral arrangement: sp³.'),
+CQ('CHEM','Periodic Table','easy','The most electronegative element is:',['Oxygen','Chlorine','Fluorine','Nitrogen'],2,'Fluorine has the highest electronegativity (4.0 on the Pauling scale).'),
+CQ('CHEM','Redox Reactions','std','The oxidation state of Mn in KMnO₄ is:',['+2','+4','+6','+7'],3,'+1 + x + 4(−2) = 0, so x = +7.'),
+CQ('CHEM','Some Basic Concepts','std','The number of moles in 22 g of CO₂ is:',['0.25','0.5','1','2'],1,'Molar mass of CO₂ = 44 g/mol; 22/44 = 0.5 mol.'),
+CQ('CHEM','Organic Chemistry','easy','The IUPAC name of CH₃CH₂OH is:',['methanol','ethanal','ethanol','ethanoic acid'],2,'A two-carbon alcohol is ethanol.'),
+CQ('CHEM','Periodic Table','easy','Which of these is a noble gas?',['Nitrogen','Argon','Chlorine','Oxygen'],1,'Argon is in Group 18.'),
+CQ('CHEM','Chemical Bonding','std','The shape of the NH₃ molecule is:',['trigonal planar','tetrahedral','trigonal pyramidal','linear'],2,'Three bond pairs and one lone pair give a trigonal pyramid.'),
+CQ('CHEM','Organic Chemistry','easy','The molecular formula of benzene is:',['C₆H₁₂','C₆H₆','C₆H₁₄','C₅H₅'],1,'Benzene is C₆H₆.'),
+CQ('CHEM','Structure of Atom','std','The shape of an orbital is decided by the:',['principal quantum number (n)','azimuthal quantum number (l)','magnetic quantum number (m)','spin quantum number (s)'],1,'l decides the subshell and the shape (s, p, d, f).')],
+MATH:[
+CQ('MATH','Differentiation','easy','d/dx (x³) = ?',['x²','3x²','3x³','x³/3'],1,'Power rule: d/dx (xⁿ) = nxⁿ⁻¹.'),
+CQ('MATH','Integration','easy','∫ 2x dx = ?',['x² + C','2x² + C','x + C','2 + C'],0,'∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, so ∫ 2x dx = x² + C.'),
+CQ('MATH','Sets','easy','A set with 3 elements has how many subsets?',['3','6','8','9'],2,'A set of n elements has 2ⁿ subsets: 2³ = 8.'),
+CQ('MATH','Sequences & Series','easy','The sum of the first 10 natural numbers is:',['45','50','55','100'],2,'n(n + 1)/2 = 10 × 11/2 = 55.'),
+CQ('MATH','Straight Lines','std','The slope of the line 2x + 3y = 6 is:',['2/3','−2/3','3/2','−3/2'],1,'y = −(2/3)x + 2, so the slope is −2/3.'),
+CQ('MATH','Determinants','easy','The value of the determinant |2 3; 1 4| is:',['5','11','8','−5'],0,'2 × 4 − 3 × 1 = 5.'),
+CQ('MATH','Limits','std','lim (x→0) (sin x)/x = ?',['0','1','∞','does not exist'],1,'This standard limit equals 1 (x in radians).'),
+CQ('MATH','Probability','std','Two fair dice are thrown. The probability that the sum is 7 is:',['1/12','1/6','7/36','1/9'],1,'Six favourable outcomes out of 36: 6/36 = 1/6.'),
+CQ('MATH','Permutations & Combinations','easy','⁶C₂ = ?',['12','15','30','36'],1,'6 × 5/2 = 15.'),
+CQ('MATH','Trigonometry','easy','tan 45° = ?',['0','1','√3','1/√3'],1,'tan 45° = sin 45°/cos 45° = 1.')],
+BIO:[
+CQ('BIO','Excretion','easy','The structural and functional unit of the kidney is the:',['neuron','nephron','alveolus','villus'],1,'Each kidney has about a million nephrons.'),
+CQ('BIO','Molecular Basis of Inheritance','easy','The double-helix model of DNA was proposed by:',['Mendel','Darwin','Watson and Crick','Morgan'],2,'Watson and Crick proposed it in 1953.'),
+CQ('BIO','Body Fluids & Circulation','easy','The universal donor blood group is:',['A','B','AB','O'],3,'Group O red cells carry no A or B antigens (O-negative is the safest).'),
+CQ('BIO','Cell: The Unit of Life','easy','Proteins are made on the:',['lysosomes','ribosomes','centrosomes','Golgi bodies'],1,'Ribosomes are the site of protein synthesis.'),
+CQ('BIO','Principles of Inheritance','easy','The number of chromosomes in a human body (somatic) cell is:',['23','44','46','48'],2,'Humans have 23 pairs, i.e. 46 chromosomes.'),
+CQ('BIO','Photosynthesis','easy','The gas released during photosynthesis is:',['carbon dioxide','oxygen','nitrogen','hydrogen'],1,'Oxygen comes from the splitting of water.'),
+CQ('BIO','Photosynthesis','std','Which of these is a C₄ plant?',['Wheat','Rice','Maize','Pea'],2,'Maize, sugarcane and sorghum are C₄ plants.'),
+CQ('BIO','Digestion','easy','Starch digestion begins in the mouth by:',['pepsin','salivary amylase','trypsin','lipase'],1,'Salivary amylase (ptyalin) breaks starch into maltose.'),
+CQ('BIO','Principles of Inheritance','easy','The "father of genetics" is:',['Gregor Mendel','Charles Darwin','Hugo de Vries','T. H. Morgan'],0,'Mendel’s pea experiments founded genetics.'),
+CQ('BIO','Human Physiology','easy','The largest gland in the human body is the:',['pancreas','liver','thyroid','adrenal'],1,'The liver is the largest gland.'),
+CQ('BIO','Human Health & Disease','easy','Malaria is caused by:',['a virus','Plasmodium','a bacterium','a fungus'],1,'Plasmodium, spread by female Anopheles mosquitoes.'),
+CQ('BIO','Cell Cycle & Division','std','Meiosis in a diploid cell produces:',['two diploid cells','two haploid cells','four haploid cells','four diploid cells'],2,'Meiosis halves the chromosome number and gives four haploid cells.')],
+CDP:[
+CQ('CDP','Child Development','std','In Piaget’s theory, the concrete operational stage is roughly the age of:',['0–2 years','2–7 years','7–11 years','11 years onwards'],2,'Concrete operations: about 7 to 11 years.'),
+CQ('CDP','Learning Theories','easy','The "Zone of Proximal Development" was given by:',['Piaget','Vygotsky','Skinner','Kohlberg'],1,'Vygotsky described the gap between what a child can do alone and with help.'),
+CQ('CDP','Intelligence','easy','The theory of multiple intelligences was proposed by:',['Howard Gardner','Alfred Binet','Charles Spearman','Lewis Terman'],0,'Gardner proposed it in 1983.'),
+CQ('CDP','Inclusive Education','easy','The RTE Act, 2009 gives free and compulsory education to children aged:',['3–6 years','6–14 years','5–15 years','6–18 years'],1,'It covers children from 6 to 14 years.'),
+CQ('CDP','Assessment','std','Formative assessment is mainly used to:',['rank students at the end of the year','improve learning during teaching','select students for admission','give certificates'],1,'It is assessment for learning, done during teaching.'),
+CQ('CDP','Child Development','easy','Kohlberg’s theory deals with:',['cognitive development','moral development','language development','physical development'],1,'Kohlberg described stages of moral reasoning.'),
+CQ('CDP','Learning & Pedagogy','easy','"Learning by doing" is most associated with:',['John Dewey','Pavlov','Thorndike','Freud'],0,'Dewey stressed experience-based learning.'),
+CQ('CDP','Inclusive Education','std','Inclusive education means:',['separate schools for children with disabilities','teaching children with diverse needs together in regular classrooms','only gifted children in one class','home schooling for slow learners'],1,'All children learn together, with support for their needs.'),
+CQ('CDP','Learning & Pedagogy','std','In a child-centred classroom the teacher mainly acts as a:',['lecturer only','facilitator','judge','supervisor of discipline only'],1,'The teacher guides and supports children’s own learning.'),
+CQ('CDP','Learning Theories','easy','Operant conditioning is associated with:',['B. F. Skinner','Pavlov','Bandura','Piaget'],0,'Skinner studied learning through reinforcement.'),
+CQ('CDP','Learning & Pedagogy','std','According to NCF 2005, learning should be:',['limited to textbooks','connected to life outside school','based on rote memory','only exam-oriented'],1,'NCF 2005 asks schools to link knowledge to children’s lives.'),
+CQ('CDP','Inclusive Education','easy','Dyscalculia is a learning difficulty related to:',['reading','writing','mathematics','speaking'],2,'It affects understanding of numbers and calculation.')],
+EVS:[
+CQ('EVS','Animals','easy','Which bird is active at night and sleeps in the day?',['Sparrow','Owl','Crow','Pigeon'],1,'Owls are nocturnal.'),
+CQ('EVS','Energy','easy','Which of these is a renewable source of energy?',['Coal','Petrol','Solar energy','Natural gas'],2,'Sunlight is not used up.'),
+CQ('EVS','Plants','easy','Which part of a plant makes food?',['Root','Stem','Leaf','Flower'],2,'Leaves make food by photosynthesis.'),
+CQ('EVS','Our Country','easy','The Kalbelia dance belongs to:',['Kerala','Rajasthan','Punjab','Assam'],1,'Kalbelia is a folk dance of Rajasthan.'),
+CQ('EVS','Food & Health','easy','Which vitamin does our body make with the help of sunlight?',['Vitamin A','Vitamin C','Vitamin D','Vitamin K'],2,'Skin makes vitamin D in sunlight.'),
+CQ('EVS','Our Country','easy','Mount Everest is in the:',['Aravalli range','Himalayas','Western Ghats','Vindhya range'],1,'Everest is the highest peak of the Himalayas.'),
+CQ('EVS','Animals','easy','Which bird weaves a hanging nest?',['Weaver bird','Peacock','Parrot','Kingfisher'],0,'The weaver bird knits its nest from grass.'),
+CQ('EVS','Water','easy','When water turns into vapour, it is called:',['condensation','evaporation','freezing','melting'],1,'Evaporation changes liquid water into vapour.')],
+LEGAL:[
+CQ('LEGAL','Law of Torts','std','Principle: A person is liable for negligence if he owes a duty of care, breaches it, and harm results. Facts: A surgeon leaves a swab inside a patient, causing infection. Is the surgeon liable?',['No, surgery is always risky','Yes, for negligence','No, the patient consented to surgery','Only the hospital is liable'],1,'The surgeon owed a duty of care, breached it, and harm followed.'),
+CQ('LEGAL','Law of Contract','std','Principle: An agreement without consideration is void, unless it is in writing, registered, and made out of natural love and affection between near relatives. Facts: A orally promises his friend ₹10,000 for nothing. The promise is:',['enforceable','void','voidable at A’s option','enforceable if A is rich'],1,'There is no consideration and none of the exceptions applies.'),
+CQ('LEGAL','Law of Contract','std','Principle: Consent obtained by coercion makes a contract voidable at the option of the party coerced. Facts: B signs a sale deed at gunpoint. The contract is:',['valid','void','voidable at B’s option','illegal for both'],2,'B’s consent was obtained by coercion.'),
+CQ('LEGAL','Criminal Law','std','Principle: Whoever intentionally uses force on a person without consent commits criminal force. Facts: C angrily pushes D aside without D’s consent. C has:',['committed no offence','used criminal force','only been rude','committed theft'],1,'C intentionally used force on D without consent.'),
+CQ('LEGAL','Constitutional Law','easy','The right to move the Supreme Court for enforcement of Fundamental Rights is in:',['Article 14','Article 21','Article 32','Article 226'],2,'Article 32; Article 226 gives similar power to High Courts.'),
+CQ('LEGAL','Constitutional Law','std','The "basic structure" doctrine was laid down in:',['Golaknath case','Kesavananda Bharati case','Maneka Gandhi case','Minerva Mills case'],1,'Kesavananda Bharati v. State of Kerala (1973).'),
+CQ('LEGAL','Law of Contract','std','Principle: An agreement with a minor is void from the beginning. Facts: A 16-year-old borrows money and promises to repay. The lender can:',['enforce the promise','not enforce the agreement','sue the minor’s school','enforce it after the minor turns 18'],1,'A minor’s agreement is void ab initio.'),
+CQ('LEGAL','Law of Torts','std','The principle of "absolute liability" in India was laid down in:',['Rylands v. Fletcher','M. C. Mehta v. Union of India (Oleum gas leak)','Donoghue v. Stevenson','Ashby v. White'],1,'The Supreme Court laid it down in 1986; Rylands v. Fletcher is the older strict-liability rule.')]
+};
+
 /* ============ SSC: official patterns + pattern-based mock tests (Step 1 of competitive exams) ============ */
 /* Patterns are taken from the SSC notices (2025 cycle) and cross-checked with exam-prep sites.
    They stay "awaiting teacher check" until the admin marks them verified. */
@@ -1515,15 +1655,24 @@ CQ('HINDI','वाक्यांश के लिए एक शब्द','easy
 CQ('HINDI','लिंग','std','"दही" शब्द का लिंग है:',['स्त्रीलिंग','पुल्लिंग','दोनों','कोई नहीं'],1,'मानक हिंदी में "दही" पुल्लिंग है: "दही खट्टा है"।'),
 CQ('HINDI','वचन','easy','"नदी" का बहुवचन है:',['नदीयाँ','नदियाँ','नदिएँ','नदीएँ'],1,'ई-कारांत स्त्रीलिंग शब्द: नदी → नदियाँ।')]
 };
+if(typeof EXPAT2!=='undefined')Object.assign(EXPAT,EXPAT2);
+if(typeof POOLX2!=='undefined')Object.entries(POOLX2).forEach(([k,v])=>POOLX[k]=(POOLX[k]||[]).concat(v));
+const exTypes=t=>t.split('|').filter(x=>!x.startsWith('S:'));
+const exSci=()=>[...POOL.GA,...POOLX.GA].filter(p=>/Science/.test(p.chap));
 /* Seed: every pattern exam gets the new questions; exams that had no shared questions also get the original pool. */
 const SEED12=[];
-(function(){const slug=s=>s.replace(/[^A-Za-z0-9]+/g,'').slice(0,14);const shared=new Set(SHARED_EXAMS);
- Object.entries(EXPAT).forEach(([E,P])=>P.secs.forEach(([lab,t])=>{const add=(arr,tag)=>(arr||[]).forEach((p,i)=>SEED12.push({id:'cx_'+slug(E)+'_'+t+tag+i,cls:E,subj:lab,chap:p.chap,diff:p.diff,lang:t==='HINDI'?'hi':'en',pt:t,q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'}));
-  add(POOLX[t],'x');if(!shared.has(E))add(POOL[t],'o')}))})();
+(function(){const slug=s=>s.replace(/[^A-Za-z0-9]+/g,'').slice(0,14);const shared=new Set(SHARED_EXAMS),seen=new Set();
+ Object.entries(EXPAT).forEach(([E,P])=>P.secs.forEach(([lab,tt])=>exTypes(tt).forEach(t=>{const add=(arr,tag)=>(arr||[]).forEach((p,i)=>{const id='cx_'+slug(E)+'_'+t+tag+i;if(seen.has(id))return;seen.add(id);SEED12.push({id,cls:E,subj:lab,chap:p.chap,diff:p.diff,lang:t==='HINDI'?'hi':'en',pt:t,q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'})});
+  add(POOLX[t],'x');if(!shared.has(E))add(POOL[t],'o');if(t==='SCI')add(exSci(),'g')})))})();
 /* ---- Pattern-based mock ---- */
 let EXM=null,EXMODE='mini';
 const exOK=E=>(store.get('expatOK',[])||[]).includes(E);
-function exMatch(q,E,t){if(q.cls!==E)return false;if(q.pt)return q.pt===t;if(t==='COMP')return q.chap==='Computer Awareness';return poolFor(q.subj||'').includes(t)&&!(t==='GA'&&q.chap==='Computer Awareness'&&EXPAT[E].secs.some(s=>s[1]==='COMP'))}
+const EXSUBJ={PHY:/physics/i,CHEM:/chemistry/i,MATH:/math/i,BIO:/biology|botany|zoology/i,CDP:/pedagogy|child dev/i,LEGAL:/legal|law/i,HINDI:/hindi/i};
+function exMatch1(q,E,t){if(t.startsWith('S:')){const [,c,sb]=t.split(':');return q.cls===c&&q.subj===sb}
+ if(q.cls!==E)return false;if(q.pt)return q.pt===t;if(t==='COMP')return q.chap==='Computer Awareness';if(EXSUBJ[t])return EXSUBJ[t].test(q.subj||'');
+ return poolFor(q.subj||'').includes(t)&&!(t==='GA'&&q.chap==='Computer Awareness'&&EXPAT[E].secs.some(s=>s[1]==='COMP'))}
+function exMatch(q,E,t){return t.split('|').some(x=>exMatch1(q,E,x))}
+const exFr=x=>{if(!x)return'0';const r=Math.round(x*100)/100;if(Math.abs(x*100-Math.round(x*100))<1e-9)return String(r);for(const d of [3,6,7,9,12,14,18,28,36]){const n=Math.round(x*d);if(n&&Math.abs(n/d-x)<1e-9&&n%d)return n+'/'+d}return String(r)};
 function exAvail(E){const qs=db.qs();return EXPAT[E].secs.map(s=>qs.filter(q=>exMatch(q,E,s[1])).length)}
 function exPlan(E,full){const P=EXPAT[E],tot=P.secs.reduce((a,s)=>a+s[2],0),k=full?1:25/tot;return P.secs.map(s=>Math.max(1,Math.round(s[2]*k)))}
 function openExMock(E){EXM=E;go('exmock')}
@@ -1531,15 +1680,15 @@ V.exmock=()=>{const E=EXM,P=EXPAT[E];if(!P)return V.exams();const av=exAvail(E),
  const totQ=P.secs.reduce((a,s)=>a+s[2],0),totM=P.secs.reduce((a,s)=>a+s[2]*s[3],0);
  const mini=exPlan(E,false),full=exPlan(E,true);const miniQ=mini.reduce((a,b)=>a+b,0);
  const negs=[...new Set(P.secs.map(s=>s[4]))];
- const fullShort=P.secs.map((s,i)=>s[1]!=='TECH'&&av[i]<s[2]?`${s[0]}: ${av[i]}/${s[2]}`:'').filter(Boolean);
+ const fullShort=P.secs.map((s,i)=>av[i]&&av[i]<s[2]?`${s[0]}: ${av[i]}/${s[2]}`:'').filter(Boolean);
  return `<button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('exams')">← All exams</button>
  <div class="card"><p class="eye">${esc(P.stage)}</p><h2 style="margin:4px 0 8px">${esc(E)}</h2>
- <div>${exOK(E)?'<span class="tag ok">✓ Pattern verified by teacher</span>':'<span class="tag nc">Pattern researched from the SSC notice · awaiting teacher check</span>'} <span class="tag">Questions: Draft – needs teacher review</span></div>
+ <div>${exOK(E)?'<span class="tag ok">✓ Pattern verified by teacher</span>':'<span class="tag nc">Pattern from the official notice · awaiting teacher check</span>'} <span class="tag">Questions: Draft – needs teacher review</span></div>
  <div style="overflow-x:auto;margin-top:14px"><table class="xpt"><thead><tr><th>Section</th><th>Qs</th><th>Marks</th><th>−ve</th><th>Bank</th></tr></thead><tbody>
- ${P.secs.map((s,i)=>`<tr><td>${esc(s[0])}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]?'−'+s[4]:'0'}</td><td>${s[1]==='TECH'?'<span class="dim">Coming soon</span>':av[i]}</td></tr>`).join('')}
- <tr class="tot"><td>Total · ${P.mins} min</td><td>${totQ}</td><td>${totM}</td><td colspan="2"></td></tr></tbody></table></div>
+ ${P.secs.map((s,i)=>`<tr><td>${esc(s[0])}</td><td>${s[2]}</td><td>${exFr(s[3])}</td><td>${s[4]?'−'+exFr(s[4]):'0'}</td><td>${av[i]?av[i]:'<span class="dim">Coming soon</span>'}</td></tr>`).join('')}
+ <tr class="tot"><td>Total · ${P.mins} min</td><td>${totQ}</td><td>${Math.round(totM)}</td><td colspan="2"></td></tr></tbody></table></div>
  ${P.note?`<p class="small dim" style="margin-top:10px">ℹ️ ${esc(P.note)}</p>`:''}
- <p class="small dim" style="margin-top:6px">Source: ${esc(P.yr)} · <a href="${P.src}" target="_blank" rel="noopener">ssc.gov.in ↗</a>. Always check the latest notice before the exam.</p>
+ <p class="small dim" style="margin-top:6px">Source: ${esc(P.yr)} · <a href="${P.src}" target="_blank" rel="noopener">${esc(P.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} ↗</a>. Always check the latest notice before the exam.</p>
  <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px">
   <button class="btn p" style="flex:0" onclick="startExMock(EXM,false)">📝 Mini mock · ${miniQ} Q · ${Math.max(5,Math.round(P.mins*miniQ/totQ))} min</button>
   <button class="btn ${fullShort.length?'ghost':'p'}" style="flex:0" onclick="startExMock(EXM,true)">🏁 Full-length mock · ${totQ} Q · ${P.mins} min</button></div>
@@ -1547,19 +1696,19 @@ V.exmock=()=>{const E=EXM,P=EXPAT[E];if(!P)return V.exams();const av=exAvail(E),
  ${u&&u.admin?`<div class="row" style="margin-top:12px"><button class="btn ghost sm" style="flex:0" onclick="exToggleOK(EXM)">${exOK(E)?'Undo pattern verified':'Mark pattern verified (teacher checked)'}</button></div>`:''}</div>`};
 function exToggleOK(E){const l=store.get('expatOK',[])||[];store.set('expatOK',l.includes(E)?l.filter(x=>x!==E):[...l,E]);render()}
 function startExMock(E,full){const P=EXPAT[E],plan=exPlan(E,full),qs=db.qs(),used=new Set(),items=[],mk={},miss=[];
- P.secs.forEach((s,i)=>{if(s[1]==='TECH'){miss.push(s[0]+' (coming soon)');return}const p=shuffle(qs.filter(q=>exMatch(q,E,s[1])&&!used.has(q.id))).slice(0,plan[i]);if(p.length<plan[i])miss.push(s[0]+' '+p.length+'/'+plan[i]);p.forEach(q=>{used.add(q.id);items.push(q);mk[q.id]=[s[3],s[4],s[0]]})});
+ P.secs.forEach((s,i)=>{const pool=qs.filter(q=>exMatch(q,E,s[1])&&!used.has(q.id));if(!pool.length){miss.push(s[0]+' (coming soon)');return}const p=shuffle(pool).slice(0,plan[i]);if(p.length<plan[i])miss.push(s[0]+' '+p.length+'/'+plan[i]);p.forEach(q=>{used.add(q.id);items.push(q);mk[q.id]=[s[3],s[4],s[0]]})});
  if(!items.length){alert('No questions yet for this exam.');return}
  if(miss.length)alert('Not enough questions yet, so this mock is shorter: '+miss.join(', ')+'.');
  const totQ=P.secs.reduce((a,s)=>a+s[2],0),mins=full?P.mins:Math.max(5,Math.round(P.mins*items.length/totQ));
- startQuiz(items,E+' · '+(full?'Full-length':'Mini')+' mock',{mins,keep:true,note:'Pattern: '+P.yr+'. Marks: '+P.secs.map(s=>s[0].replace(/^Session \d · /,'')+' +'+s[3]+(s[4]?'/−'+s[4]:'')).join(', ')});quiz.mk=mk}
+ startQuiz(items,E+' · '+(full?'Full-length':'Mini')+' mock',{mins,keep:true,note:'Pattern: '+P.yr+'. Marks: '+P.secs.map(s=>s[0].replace(/^Session \d · /,'')+' +'+exFr(s[3])+(s[4]?'/−'+exFr(s[4]):'')).join(', ')});quiz.mk=mk}
 /* Marks-based result with negative marking (added on top of the normal result) */
 const _exRes=V.result;
 V.result=()=>{const base=_exRes();if(!quiz||!quiz.mk)return base;const mk=quiz.mk,by={};let sc=0,mx=0;
  quiz.items.forEach(q=>{const [p,n,s]=mk[q.id]||[1,0,'Other'];by[s]=by[s]||{sc:0,mx:0,ok:0,wr:0,sk:0};mx+=p;by[s].mx+=p;
   if(!(q.id in quiz.ans))by[s].sk++;else if(quiz.ans[q.id]===q.a){sc+=p;by[s].sc+=p;by[s].ok++}else{sc-=n;by[s].sc-=n;by[s].wr++}});
  const f=x=>Math.round(x*100)/100;
- return `<div class="card" style="margin-bottom:14px"><p class="eye">Exam-style score (with negative marking)</p><h2 style="margin:4px 0">${f(sc)} / ${mx} marks</h2>
- <div style="overflow-x:auto;margin-top:10px"><table class="xpt"><thead><tr><th>Section</th><th>✓</th><th>✗</th><th>Skipped</th><th>Marks</th></tr></thead><tbody>${Object.entries(by).map(([s,v])=>`<tr><td>${esc(s)}</td><td>${v.ok}</td><td>${v.wr}</td><td>${v.sk}</td><td><b>${f(v.sc)}</b> / ${v.mx}</td></tr>`).join('')}</tbody></table></div></div>`+base};
+ return `<div class="card" style="margin-bottom:14px"><p class="eye">Exam-style score (with negative marking)</p><h2 style="margin:4px 0">${f(sc)} / ${f(mx)} marks</h2>
+ <div style="overflow-x:auto;margin-top:10px"><table class="xpt"><thead><tr><th>Section</th><th>✓</th><th>✗</th><th>Skipped</th><th>Marks</th></tr></thead><tbody>${Object.entries(by).map(([s,v])=>`<tr><td>${esc(s)}</td><td>${v.ok}</td><td>${v.wr}</td><td>${v.sk}</td><td><b>${f(v.sc)}</b> / ${f(v.mx)}</td></tr>`).join('')}</tbody></table></div></div>`+base};
 const _xcss=document.createElement('style');_xcss.textContent='.xpt{width:100%;border-collapse:collapse;font-size:.92rem}.xpt th,.xpt td{padding:8px 6px;border-bottom:1px solid var(--line,#e3ecf7);text-align:left}.xpt th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}.xpt tr.tot td{font-weight:700;border-bottom:0}';document.head.appendChild(_xcss);
 
 /* ============ BOARDS + SKILL EDUCATION (Kaushal Bodh / Kaushal Vikas) ============ */
