@@ -790,7 +790,7 @@ DRIVE.forEach(d=>{const m=d.id.match(/^iesc1(\d\d)$/);if(m)d.title='Ch '+(+m[1])
 
 /* ============ STATE ============ */
 const db={
- qs:()=>store.get('qs',[...SEED,...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11]),saveQs:v=>store.set('qs',v),
+ qs:()=>store.get('qs',[...SEED,...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...(typeof SEED12!=='undefined'?SEED12:[])]),saveQs:v=>store.set('qs',v),
  lib:()=>store.get('lib',DRIVE),saveLib:v=>store.set('lib',v),
  exams:()=>store.get('exams',EXAMS),saveExams:v=>store.set('exams',v),
  brand:()=>store.get('brand',{name:'Saurabh Eduverse',tag:'Practice Smarter. Learn Better. Achieve More.',pri:'#2f8fe8',logo:''}),
@@ -1095,7 +1095,7 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
 /* ---- exams page with category + state dropdowns ---- */
 let xf={cat:'',state:'',q:''};
 V.exams=()=>{const cats=Object.entries(XCAT);const sel=xf.cat?[[xf.cat,XCAT[xf.cat]]]:cats;const qq=(xf.q||'').toLowerCase();const hit=e=>!qq||e.toLowerCase().includes(qq);
- const card=(e,col,url)=>{const n=qCount(q=>q.cls===e);return `<div class="card ecard" style="--c:${col}"><h3>${esc(e)}</h3><div><span class="tag ${n?'ok':''}">${n?n+' questions':'Questions coming soon'}</span> <span class="tag nc">Pattern not yet verified</span></div><div class="row" style="margin-top:6px">${n?`<button class="btn p sm" style="flex:0" onclick="pf={...pf,mode:'exam',exam:'${esc(e)}'};startQuiz()">Practise</button>`:''}${url?`<a class="btn ghost sm" style="flex:0" href="${url}" target="_blank" rel="noopener">Official site ↗</a>`:''}</div></div>`};
+ const card=(e,col,url)=>{const n=qCount(q=>q.cls===e);return `<div class="card ecard" style="--c:${col}"><h3>${esc(e)}</h3><div><span class="tag ${n?'ok':''}">${n?n+' questions':'Questions coming soon'}</span> ${typeof EXPAT!=='undefined'&&EXPAT[e]?(exOK(e)?'<span class="tag ok">✓ Pattern verified</span>':'<span class="tag">📋 Official pattern added</span>'):'<span class="tag nc">Pattern not yet verified</span>'}</div><div class="row" style="margin-top:6px;flex-wrap:wrap;gap:6px">${typeof EXPAT!=='undefined'&&EXPAT[e]?`<button class="btn p sm" style="flex:0" onclick="openExMock('${esc(e)}')">📝 Mock test</button>`:''}${n?`<button class="btn p sm" style="flex:0" onclick="pf={...pf,mode:'exam',exam:'${esc(e)}'};startQuiz()">Practise</button>`:''}${url?`<a class="btn ghost sm" style="flex:0" href="${url}" target="_blank" rel="noopener">Official site ↗</a>`:''}</div></div>`};
  return `<div class="sechead"><div><p class="eye">Exams</p><h2>Board, entrance, government & international</h2></div></div>
  <div class="card"><div class="row"><div><label>Search exams</label><input id="xsearch" placeholder="e.g. NDA, CAT, CLAT, CTET" value="${esc(xf.q||'')}" oninput="xf.q=this.value;clearTimeout(window._xs);window._xs=setTimeout(()=>{render();const s=document.getElementById('xsearch');s.focus();s.setSelectionRange(s.value.length,s.value.length)},250)"></div><div><label>Category</label><select onchange="xf={cat:this.value,state:'',q:xf.q};render()"><option value="">All categories</option>${cats.map(([k,v])=>`<option value="${esc(k)}" ${xf.cat===k?'selected':''}>${v.ico} ${esc(k)}</option>`).join('')}</select></div>
   ${xf.cat==='State PSC'?`<div><label>Your state</label><select onchange="xf.state=this.value;render()"><option value="">All states</option>${STATES.map(s=>`<option ${xf.state===s.state?'selected':''}>${esc(s.state)}</option>`).join('')}</select></div>`:''}</div></div>
@@ -1396,6 +1396,171 @@ const SHARED_EXAMS=['SSC CGL','SSC CHSL','SSC MTS & Havaldar','SSC GD Constable'
 let cqid=0;const SEED9=[];
 SHARED_EXAMS.forEach(E=>{const s=sylFor(E);if(!s)return;Object.keys(s).forEach(sec=>{const types=poolFor(sec);types.forEach(tp=>POOL[tp].forEach(p=>{if(tp==='GA'&&/science/i.test(sec)&&!/Science/.test(p.chap))return;SEED9.push({id:'cq_'+(cqid++),cls:E,subj:sec,chap:p.chap,diff:p.diff,lang:'en',q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'})}))})});
 SPEC.forEach(x=>SEED9.push({id:'cq_'+(cqid++),...x,lang:'en',status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'}));
+
+/* ============ SSC: official patterns + pattern-based mock tests (Step 1 of competitive exams) ============ */
+/* Patterns are taken from the SSC notices (2025 cycle) and cross-checked with exam-prep sites.
+   They stay "awaiting teacher check" until the admin marks them verified. */
+const EXPAT={
+'SSC CGL':{stage:'Tier 1',mins:60,src:'https://ssc.gov.in',yr:'CGL 2025 notice',secs:[['General Intelligence & Reasoning','REAS',25,2,.5],['General Awareness','GA',25,2,.5],['Quantitative Aptitude','QA',25,2,.5],['English Comprehension','ENG',25,2,.5]]},
+'SSC CHSL':{stage:'Tier 1',mins:60,src:'https://ssc.gov.in',yr:'CHSL 2025 notice',secs:[['General Intelligence','REAS',25,2,.5],['General Awareness','GA',25,2,.5],['Quantitative Aptitude (Basic Arithmetic)','QA',25,2,.5],['English Language (Basic)','ENG',25,2,.5]]},
+'SSC MTS & Havaldar':{stage:'Computer-based exam (2 sessions)',mins:90,src:'https://ssc.gov.in',yr:'MTS 2025 notice',note:'Session 1 (45 min) has no negative marking. Session 2 (45 min) has 1 mark negative per wrong answer. Here both sessions run as one timed test.',secs:[['Session 1 · Numerical & Mathematical Ability','QA',20,3,0],['Session 1 · Reasoning & Problem Solving','REAS',20,3,0],['Session 2 · General Awareness','GA',25,3,1],['Session 2 · English Language & Comprehension','ENG',25,3,1]]},
+'SSC GD Constable':{stage:'Computer-based exam',mins:60,src:'https://ssc.gov.in',yr:'GD 2025 notice',secs:[['General Intelligence & Reasoning','REAS',20,2,.25],['General Knowledge & General Awareness','GA',20,2,.25],['Elementary Mathematics','QA',20,2,.25],['English / Hindi','ENG',20,2,.25]]},
+'SSC CPO (SI in Delhi Police & CAPFs)':{stage:'Paper 1',mins:120,src:'https://ssc.gov.in',yr:'CPO notice',note:'The latest notice gives 30 minutes per section. Paper 2 (English, 200 questions) is separate.',secs:[['General Intelligence & Reasoning','REAS',50,1,.25],['General Knowledge & General Awareness','GA',50,1,.25],['Quantitative Aptitude','QA',50,1,.25],['English Comprehension','ENG',50,1,.25]]},
+'SSC Selection Post':{stage:'Computer-based exam',mins:60,src:'https://ssc.gov.in',yr:'Selection Post Phase XIII notice',secs:[['General Intelligence','REAS',25,2,.5],['General Awareness','GA',25,2,.5],['Quantitative Aptitude (Basic Arithmetic)','QA',25,2,.5],['English Language (Basic)','ENG',25,2,.5]]},
+'SSC Stenographer Grade C & D':{stage:'Computer-based exam',mins:120,src:'https://ssc.gov.in',yr:'Stenographer 2025 notice',note:'The skill test (shorthand) is separate and not part of this mock.',secs:[['General Intelligence & Reasoning','REAS',50,1,.25],['General Awareness','GA',50,1,.25],['English Language & Comprehension','ENG',100,1,.25]]},
+'SSC JE':{stage:'Paper 1',mins:120,src:'https://ssc.gov.in',yr:'JE 2025 notice',note:'You attempt one technical part: Civil & Structural, Electrical or Mechanical. Technical questions are not added yet, so mocks cover the first two sections only.',secs:[['General Intelligence & Reasoning','REAS',50,1,.25],['General Awareness','GA',50,1,.25],['General Engineering (Civil / Electrical / Mechanical)','TECH',100,1,.25]]},
+'SSC JHT':{stage:'Paper 1',mins:120,src:'https://ssc.gov.in',yr:'JHT 2025 notice',note:'Paper 2 (translation and essay, 200 marks) is descriptive and not part of this mock.',secs:[['General Hindi','HINDI',100,1,.25],['General English','ENG',100,1,.25]]},
+'Delhi Police Constable':{stage:'Computer-based exam',mins:90,src:'https://ssc.gov.in',yr:'Delhi Police Constable 2025 notice',secs:[['General Knowledge / Current Affairs','GA',50,1,.25],['Reasoning','REAS',25,1,.25],['Numerical Ability','QA',15,1,.25],['Computer Fundamentals','COMP',10,1,.25]]},
+'Delhi Police Head Constable':{stage:'Computer-based exam (Ministerial)',mins:90,src:'https://ssc.gov.in',yr:'Delhi Police HC (Ministerial) notice',secs:[['General Awareness','GA',20,1,.25],['Quantitative Aptitude','QA',20,1,.25],['General Intelligence','REAS',25,1,.25],['English Language','ENG',25,1,.25],['Computer Fundamentals','COMP',10,1,.25]]}
+};
+/* ---- New original questions (Draft – needs teacher review) ---- */
+const POOLX={
+QA:[
+CQ('QA','Number System','easy','The LCM of 12, 18 and 30 is:',['90','120','180','360'],2,'12 = 2²×3, 18 = 2×3², 30 = 2×3×5, so LCM = 2²×3²×5 = 180.'),
+CQ('QA','Number System','easy','The HCF of 36 and 84 is:',['6','12','18','24'],1,'36 = 2²×3², 84 = 2²×3×7, so HCF = 2²×3 = 12.'),
+CQ('QA','Simplification','easy','15 + 3 × 4 − 6 ÷ 2 = ?',['24','33','51','9'],0,'BODMAS: 15 + 12 − 3 = 24.'),
+CQ('QA','Percentage','std','A price is raised by 20% and then reduced by 20%. The net change is:',['No change','4% decrease','4% increase','2% decrease'],1,'1.2 × 0.8 = 0.96, so a 4% decrease.'),
+CQ('QA','Ratio & Proportion','std','If A : B = 2 : 3 and B : C = 4 : 5, then A : C is:',['2 : 5','8 : 15','6 : 15','4 : 5'],1,'A/C = (2/3) × (4/5) = 8/15.'),
+CQ('QA','Average','std','The average of 5 numbers is 40. If one number is removed, the average of the rest is 38. The number removed is:',['42','46','48','50'],2,'Total 200; rest 4 × 38 = 152; removed = 48.'),
+CQ('QA','Simple & Compound Interest','std','At simple interest, a sum doubles in 8 years. The rate per annum is:',['10%','12.5%','8%','15%'],1,'Interest = principal in 8 years, so rate = 100/8 = 12.5%.'),
+CQ('QA','Simple & Compound Interest','std','Compound interest on ₹10,000 at 10% per annum for 2 years (compounded yearly) is:',['₹2000','₹2100','₹2200','₹1210'],1,'Amount = 10000 × 1.1² = 12100, so CI = ₹2100.'),
+CQ('QA','Time & Work','std','A can do a work in 10 days and B in 15 days. Together they finish it in:',['5 days','6 days','8 days','12.5 days'],1,'1/10 + 1/15 = 5/30 = 1/6 per day, so 6 days.'),
+CQ('QA','Time, Speed & Distance','std','A 150 m long train runs at 54 km/h. Time taken to cross a pole is:',['8 s','10 s','12 s','15 s'],1,'54 km/h = 15 m/s; 150/15 = 10 s.'),
+CQ('QA','Mensuration','easy','Area of a circle of radius 7 cm (π = 22/7) is:',['44 cm²','154 cm²','144 cm²','308 cm²'],1,'πr² = 22/7 × 49 = 154 cm².'),
+CQ('QA','Mensuration','easy','Volume of a cube of side 6 cm is:',['36 cm³','216 cm³','108 cm³','256 cm³'],1,'6³ = 216 cm³.'),
+CQ('QA','Profit, Loss & Discount','std','The cost price of 12 articles equals the selling price of 10 articles. The profit percentage is:',['16.67%','20%','25%','10%'],1,'Let CP of 1 = ₹1: CP of 10 = 10, SP of 10 = 12, profit = 2/10 = 20%.'),
+CQ('QA','Algebra','std','If x + 1/x = 4, then x² + 1/x² = ?',['12','14','16','18'],1,'(x + 1/x)² − 2 = 16 − 2 = 14.'),
+CQ('QA','Geometry','std','The angles of a triangle are in the ratio 2 : 3 : 4. The largest angle is:',['60°','70°','80°','90°'],2,'180 × 4/9 = 80°.'),
+CQ('QA','Number System','std','The smallest number to be added to 1000 to make it divisible by 7 is:',['1','3','6','4'],0,'1000 = 7 × 142 + 6, so add 1 to reach 1001.'),
+CQ('QA','Trigonometry','easy','sin 30° + cos 60° = ?',['1/2','1','√3/2','0'],1,'1/2 + 1/2 = 1.')],
+REAS:[
+CQ('REAS','Analogy','easy','Eye : See :: Ear : ?',['Sound','Hear','Noise','Music'],1,'The eye is used to see; the ear is used to hear.'),
+CQ('REAS','Number Series','easy','3, 6, 12, 24, ?',['36','42','48','30'],2,'Each term is doubled.'),
+CQ('REAS','Number Series','std','2, 6, 12, 20, 30, ?',['40','42','36','44'],1,'n(n + 1): 1×2, 2×3 … 6×7 = 42.'),
+CQ('REAS','Classification','easy','Find the odd one out: Mercury, Venus, Moon, Mars',['Mercury','Venus','Moon','Mars'],2,'The Moon is a satellite; the others are planets.'),
+CQ('REAS','Coding-Decoding','std','If CAT = 24 (C=3, A=1, T=20), then DOG = ?',['24','26','25','27'],1,'D(4) + O(15) + G(7) = 26.'),
+CQ('REAS','Coding-Decoding','std','If PEN is written as QFO, then BOOK is written as:',['CPPL','APPJ','CQQL','BPPL'],0,'Each letter moves one place forward: B→C, O→P, O→P, K→L.'),
+CQ('REAS','Blood Relations','std','A is B’s brother. C is A’s mother. D is C’s father. How is D related to B?',['Father','Grandfather','Uncle','Brother'],1,'C is the mother of A and B, and D is C’s father, so D is B’s (maternal) grandfather.'),
+CQ('REAS','Direction Sense','std','Ravi walks 5 km north, turns right and walks 3 km, then turns right and walks 5 km. Where is he from the start?',['3 km East','3 km West','5 km North','8 km East'],0,'The two 5 km walks cancel out, leaving 3 km to the east.'),
+CQ('REAS','Alphabet Series','std','A, C, F, J, ?',['N','O','P','M'],1,'The gaps are +2, +3, +4, +5: J + 5 = O.'),
+CQ('REAS','Ranking & Order','std','Ravi is 8th from the top and 15th from the bottom of a class. How many students are there?',['21','22','23','24'],1,'8 + 15 − 1 = 22.'),
+CQ('REAS','Calendar','std','If 1 January of a non-leap year is a Monday, then 1 January of the next year is a:',['Monday','Tuesday','Wednesday','Sunday'],1,'A non-leap year has 365 days = 52 weeks + 1 day, so the day moves one ahead.'),
+CQ('REAS','Clock','std','The angle between the hour and minute hands at 3:30 is:',['75°','90°','60°','105°'],0,'|30 × 3 − 5.5 × 30| = |90 − 165| = 75°.'),
+CQ('REAS','Syllogism','std','Statements: All dogs are animals. Some animals are cats. Conclusions: I. Some dogs are cats. II. Some animals are dogs.',['Only I follows','Only II follows','Both follow','Neither follows'],1,'II follows from "All dogs are animals". Nothing links dogs and cats, so I does not follow.'),
+CQ('REAS','Classification','easy','Find the odd one out: 121, 144, 169, 190',['121','144','169','190'],3,'121, 144 and 169 are perfect squares; 190 is not.'),
+CQ('REAS','Analogy','easy','4 : 16 :: 7 : ?',['14','28','49','56'],2,'The second number is the square of the first: 7² = 49.')],
+ENG:[
+CQ('ENG','Synonyms','easy','Choose the synonym of "Abundant":',['Scarce','Plentiful','Tiny','Rare'],1,'Abundant means existing in large quantity: plentiful.'),
+CQ('ENG','Antonyms','easy','Choose the antonym of "Ancient":',['Old','Modern','Antique','Historic'],1,'Ancient means very old; the opposite is modern.'),
+CQ('ENG','Spelling','easy','Choose the correctly spelt word:',['Acommodate','Accomodate','Accommodate','Acomodate'],2,'Accommodate has double c and double m.'),
+CQ('ENG','Idioms & Phrases','std','The idiom "once in a blue moon" means:',['very often','very rarely','at night','on time'],1,'It means something that happens very rarely.'),
+CQ('ENG','Idioms & Phrases','std','The idiom "to bite the bullet" means:',['to eat quickly','to face a difficult situation bravely','to hurt someone','to give up'],1,'It means to accept and face something unpleasant with courage.'),
+CQ('ENG','One-word Substitution','std','A person who cannot read or write:',['Illegible','Illiterate','Ignorant','Innocent'],1,'Illiterate means unable to read or write.'),
+CQ('ENG','One-word Substitution','std','A person who loves books:',['Bibliophile','Philatelist','Philanthropist','Botanist'],0,'A bibliophile is a lover of books.'),
+CQ('ENG','Error Spotting','std','Find the part with an error: He (A) / do not like (B) / coffee (C) / No error (D)',['A','B','C','D'],1,'With "he", the verb is "does not like".'),
+CQ('ENG','Fill in the Blanks','std','She has been living here ___ 2015.',['for','since','from','by'],1,'"Since" is used with a point of time.'),
+CQ('ENG','Fill in the Blanks','std','Neither the teacher nor the students ___ present.',['was','were','is','has'],1,'With "neither … nor", the verb agrees with the nearer subject, "students" (plural).'),
+CQ('ENG','Active & Passive Voice','std','Choose the passive form of: "The cat chased the mouse."',['The mouse chased the cat.','The mouse was chased by the cat.','The mouse is chased by the cat.','The mouse had chased the cat.'],1,'Simple past active → was/were + past participle.'),
+CQ('ENG','Direct & Indirect Speech','std','Choose the indirect form of: He said, "I am tired."',['He said that he is tired.','He said that he was tired.','He said that I was tired.','He says that he was tired.'],1,'With a past reporting verb, "am" changes to "was" and "I" to "he".'),
+CQ('ENG','Prepositions','easy','The book is ___ the table.',['on','in','at','into'],0,'"On" is used for a surface.'),
+CQ('ENG','Articles','std','He is ___ honest man.',['a','an','the','no article'],1,'"Honest" begins with a vowel sound (the h is silent), so "an".'),
+CQ('ENG','Synonyms','std','Choose the synonym of "Candid":',['Frank','Shy','Cruel','Clever'],0,'Candid means open and honest: frank.'),
+CQ('ENG','Antonyms','std','Choose the antonym of "Expand":',['Enlarge','Contract','Extend','Spread'],1,'The opposite of expand is contract.'),
+CQ('ENG','Sentence Improvement','std','Improve the sentence: "If I was rich, I would travel the world."',['If I am rich','If I were rich','If I had rich','No improvement'],1,'For an imaginary situation, use "were" with all subjects.')],
+GA:[
+CQ('GA','Indian Polity','easy','The Constitution of India came into force on:',['15 August 1947','26 November 1949','26 January 1950','2 October 1950'],2,'It was adopted on 26 November 1949 and came into force on 26 January 1950.'),
+CQ('GA','Indian Polity','std','Fundamental Duties were added to the Constitution by the:',['42nd Amendment','44th Amendment','52nd Amendment','73rd Amendment'],0,'The 42nd Amendment (1976) added Part IV-A.'),
+CQ('GA','Indian Polity','std','The President of India is elected by:',['the people directly','elected members of Parliament and of state Legislative Assemblies','the Rajya Sabha only','the Prime Minister and Cabinet'],1,'An electoral college of elected MPs and elected MLAs (including Delhi and Puducherry) elects the President.'),
+CQ('GA','History','easy','The Battle of Plassey was fought in:',['1757','1764','1857','1707'],0,'Robert Clive defeated Siraj-ud-Daulah at Plassey in 1757.'),
+CQ('GA','History','std','Gandhiji began the Dandi March in:',['1920','1930','1942','1919'],1,'The Salt March began on 12 March 1930 from Sabarmati Ashram.'),
+CQ('GA','Geography','easy','The longest river flowing within India is the:',['Godavari','Ganga','Yamuna','Narmada'],1,'The Ganga is the longest river in India.'),
+CQ('GA','Geography','std','The Tropic of Cancer does NOT pass through:',['Gujarat','Rajasthan','Madhya Pradesh','Maharashtra'],3,'It passes through Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.'),
+CQ('GA','Economy','std','The Reserve Bank of India was established in:',['1935','1947','1949','1969'],0,'RBI was set up on 1 April 1935 and nationalised in 1949.'),
+CQ('GA','General Science (Physics, Chemistry, Biology)','easy','The SI unit of force is the:',['joule','newton','watt','pascal'],1,'Force is measured in newtons (N).'),
+CQ('GA','General Science (Physics, Chemistry, Biology)','easy','The chemical formula of common salt is:',['KCl','NaCl','NaOH','CaCl₂'],1,'Common salt is sodium chloride, NaCl.'),
+CQ('GA','General Science (Physics, Chemistry, Biology)','std','Deficiency of vitamin C causes:',['Rickets','Night blindness','Scurvy','Beriberi'],2,'Vitamin C deficiency causes scurvy (bleeding gums).'),
+CQ('GA','Static GK','easy','The national aquatic animal of India is the:',['Blue whale','Ganges river dolphin','Olive ridley turtle','Crocodile'],1,'The Ganges river dolphin was declared the national aquatic animal in 2009.'),
+CQ('GA','General Science (Physics, Chemistry, Biology)','std','The most abundant gas in Earth’s atmosphere is:',['Oxygen','Carbon dioxide','Nitrogen','Argon'],2,'Nitrogen makes up about 78% of the air.')],
+COMP:[
+CQ('COMP','Computer Awareness','easy','CPU stands for:',['Central Processing Unit','Computer Personal Unit','Central Program Utility','Control Processing Unit'],0,'The CPU is the Central Processing Unit.'),
+CQ('COMP','Computer Awareness','easy','1 kilobyte (KB) is equal to:',['1000 bits','1024 bytes','1024 bits','100 bytes'],1,'In computing, 1 KB = 1024 bytes.'),
+CQ('COMP','Computer Awareness','easy','The keyboard shortcut to copy is:',['Ctrl + V','Ctrl + X','Ctrl + C','Ctrl + P'],2,'Ctrl + C copies; Ctrl + V pastes.'),
+CQ('COMP','Computer Awareness','std','Which memory loses its data when the power is switched off?',['ROM','RAM','Hard disk','Pen drive'],1,'RAM is volatile memory.'),
+CQ('COMP','Computer Awareness','easy','Which of these is an input device?',['Monitor','Printer','Scanner','Speaker'],2,'A scanner sends data into the computer.'),
+CQ('COMP','Computer Awareness','std','URL stands for:',['Uniform Resource Locator','Universal Read Link','Unique Resource Link','Uniform Record Locator'],0,'A URL is a Uniform Resource Locator, the address of a web page.'),
+CQ('COMP','Computer Awareness','std','In MS Excel, a formula always begins with:',['+','#','=','@'],2,'Formulas start with the equals sign, e.g. =SUM(A1:A5).'),
+CQ('COMP','Computer Awareness','easy','Which of these is NOT an operating system?',['Windows','Linux','Android','MS Word'],3,'MS Word is a word-processing application.'),
+CQ('COMP','Computer Awareness','easy','The shortcut Ctrl + Z is used to:',['Undo','Save','Zoom','Print'],0,'Ctrl + Z undoes the last action.'),
+CQ('COMP','Computer Awareness','std','The binary form of decimal 10 is:',['1001','1010','1100','0110'],1,'10 = 8 + 2 = 1010 in binary.')],
+HINDI:[
+CQ('HINDI','विलोम शब्द','easy','"आदान" का विलोम शब्द है:',['ग्रहण','प्रदान','लेन','स्वीकार'],1,'आदान (लेना) का विलोम प्रदान (देना) है।'),
+CQ('HINDI','विलोम शब्द','easy','"उत्थान" का विलोम शब्द है:',['उन्नति','पतन','प्रगति','विकास'],1,'उत्थान का विलोम पतन है।'),
+CQ('HINDI','विलोम शब्द','easy','"सजीव" का विलोम शब्द है:',['निर्जीव','सुजीव','अजीव','जीवित'],0,'सजीव का विलोम निर्जीव है।'),
+CQ('HINDI','पर्यायवाची शब्द','easy','"सूर्य" का पर्यायवाची है:',['शशि','दिनकर','नीरज','अनिल'],1,'दिनकर सूर्य का पर्याय है; शशि = चंद्रमा, नीरज = कमल, अनिल = वायु।'),
+CQ('HINDI','पर्यायवाची शब्द','easy','"जल" का पर्यायवाची है:',['अनल','नीर','पवन','धरा'],1,'नीर जल का पर्याय है; अनल = आग।'),
+CQ('HINDI','पर्यायवाची शब्द','easy','"पृथ्वी" का पर्यायवाची है:',['वसुधा','अम्बर','सरिता','पावक'],0,'वसुधा पृथ्वी का पर्याय है; अम्बर = आकाश, पावक = आग।'),
+CQ('HINDI','संधि','easy','"विद्यालय" का संधि-विच्छेद है:',['विद्य + आलय','विद्या + आलय','विद्या + लय','विद + आलय'],1,'विद्या + आलय (दीर्घ संधि)।'),
+CQ('HINDI','संधि','std','"सूर्योदय" का संधि-विच्छेद है:',['सूर्य + ओदय','सूर्यो + दय','सूर्य + उदय','सूर + उदय'],2,'अ + उ = ओ, सूर्य + उदय (गुण संधि)।'),
+CQ('HINDI','संधि','std','"जगदीश" का संधि-विच्छेद है:',['जगत् + ईश','जग + दीश','जगदी + श','जगत + दीश'],0,'जगत् + ईश: त् का द् हो जाता है (व्यंजन संधि)।'),
+CQ('HINDI','समास','std','"राजपुत्र" में कौन-सा समास है?',['द्वंद्व','तत्पुरुष','बहुव्रीहि','अव्ययीभाव'],1,'राजा का पुत्र: षष्ठी तत्पुरुष।'),
+CQ('HINDI','समास','easy','"माता-पिता" में कौन-सा समास है?',['द्वंद्व','तत्पुरुष','द्विगु','कर्मधारय'],0,'माता और पिता: दोनों पद प्रधान, द्वंद्व समास।'),
+CQ('HINDI','समास','std','"यथाशक्ति" में कौन-सा समास है?',['तत्पुरुष','अव्ययीभाव','द्विगु','बहुव्रीहि'],1,'पहला पद "यथा" अव्यय है: अव्ययीभाव समास।'),
+CQ('HINDI','समास','std','"नीलकंठ" (शिव के अर्थ में) में कौन-सा समास है?',['द्वंद्व','द्विगु','बहुव्रीहि','अव्ययीभाव'],2,'नीला है कंठ जिसका, अर्थात शिव: अन्य पद प्रधान, बहुव्रीहि।'),
+CQ('HINDI','मुहावरे','easy','"आँखों का तारा" मुहावरे का अर्थ है:',['बहुत प्यारा','बहुत दूर','अंधा होना','चमकना'],0,'आँखों का तारा = बहुत प्रिय व्यक्ति।'),
+CQ('HINDI','मुहावरे','easy','"नौ दो ग्यारह होना" का अर्थ है:',['गिनती करना','भाग जाना','लाभ होना','झगड़ा करना'],1,'नौ दो ग्यारह होना = भाग जाना।'),
+CQ('HINDI','वर्तनी','std','शुद्ध वर्तनी चुनिए:',['आशिर्वाद','आशीर्वाद','आर्शीवाद','आशीवार्द'],1,'शुद्ध रूप "आशीर्वाद" है।'),
+CQ('HINDI','वर्तनी','std','शुद्ध वर्तनी चुनिए:',['उज्वल','उज्ज्वल','उजवल','ऊज्ज्वल'],1,'शुद्ध रूप "उज्ज्वल" है।'),
+CQ('HINDI','वाक्यांश के लिए एक शब्द','easy','जिसका कोई शत्रु न हो:',['अजातशत्रु','शत्रुघ्न','मित्र','निडर'],0,'जिसका कोई शत्रु पैदा ही न हुआ हो: अजातशत्रु।'),
+CQ('HINDI','वाक्यांश के लिए एक शब्द','easy','जो ईश्वर में विश्वास रखता हो:',['नास्तिक','आस्तिक','भक्त','धार्मिक'],1,'ईश्वर में विश्वास रखने वाला: आस्तिक।'),
+CQ('HINDI','लिंग','std','"दही" शब्द का लिंग है:',['स्त्रीलिंग','पुल्लिंग','दोनों','कोई नहीं'],1,'मानक हिंदी में "दही" पुल्लिंग है: "दही खट्टा है"।'),
+CQ('HINDI','वचन','easy','"नदी" का बहुवचन है:',['नदीयाँ','नदियाँ','नदिएँ','नदीएँ'],1,'ई-कारांत स्त्रीलिंग शब्द: नदी → नदियाँ।')]
+};
+/* Seed: every pattern exam gets the new questions; exams that had no shared questions also get the original pool. */
+const SEED12=[];
+(function(){const slug=s=>s.replace(/[^A-Za-z0-9]+/g,'').slice(0,14);const shared=new Set(SHARED_EXAMS);
+ Object.entries(EXPAT).forEach(([E,P])=>P.secs.forEach(([lab,t])=>{const add=(arr,tag)=>(arr||[]).forEach((p,i)=>SEED12.push({id:'cx_'+slug(E)+'_'+t+tag+i,cls:E,subj:lab,chap:p.chap,diff:p.diff,lang:t==='HINDI'?'hi':'en',pt:t,q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'}));
+  add(POOLX[t],'x');if(!shared.has(E))add(POOL[t],'o')}))})();
+/* ---- Pattern-based mock ---- */
+let EXM=null,EXMODE='mini';
+const exOK=E=>(store.get('expatOK',[])||[]).includes(E);
+function exMatch(q,E,t){if(q.cls!==E)return false;if(q.pt)return q.pt===t;if(t==='COMP')return q.chap==='Computer Awareness';return poolFor(q.subj||'').includes(t)&&!(t==='GA'&&q.chap==='Computer Awareness'&&EXPAT[E].secs.some(s=>s[1]==='COMP'))}
+function exAvail(E){const qs=db.qs();return EXPAT[E].secs.map(s=>qs.filter(q=>exMatch(q,E,s[1])).length)}
+function exPlan(E,full){const P=EXPAT[E],tot=P.secs.reduce((a,s)=>a+s[2],0),k=full?1:25/tot;return P.secs.map(s=>Math.max(1,Math.round(s[2]*k)))}
+function openExMock(E){EXM=E;go('exmock')}
+V.exmock=()=>{const E=EXM,P=EXPAT[E];if(!P)return V.exams();const av=exAvail(E),u=db.user();
+ const totQ=P.secs.reduce((a,s)=>a+s[2],0),totM=P.secs.reduce((a,s)=>a+s[2]*s[3],0);
+ const mini=exPlan(E,false),full=exPlan(E,true);const miniQ=mini.reduce((a,b)=>a+b,0);
+ const negs=[...new Set(P.secs.map(s=>s[4]))];
+ const fullShort=P.secs.map((s,i)=>s[1]!=='TECH'&&av[i]<s[2]?`${s[0]}: ${av[i]}/${s[2]}`:'').filter(Boolean);
+ return `<button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('exams')">← All exams</button>
+ <div class="card"><p class="eye">${esc(P.stage)}</p><h2 style="margin:4px 0 8px">${esc(E)}</h2>
+ <div>${exOK(E)?'<span class="tag ok">✓ Pattern verified by teacher</span>':'<span class="tag nc">Pattern researched from the SSC notice · awaiting teacher check</span>'} <span class="tag">Questions: Draft – needs teacher review</span></div>
+ <div style="overflow-x:auto;margin-top:14px"><table class="xpt"><thead><tr><th>Section</th><th>Qs</th><th>Marks</th><th>−ve</th><th>Bank</th></tr></thead><tbody>
+ ${P.secs.map((s,i)=>`<tr><td>${esc(s[0])}</td><td>${s[2]}</td><td>${s[3]}</td><td>${s[4]?'−'+s[4]:'0'}</td><td>${s[1]==='TECH'?'<span class="dim">Coming soon</span>':av[i]}</td></tr>`).join('')}
+ <tr class="tot"><td>Total · ${P.mins} min</td><td>${totQ}</td><td>${totM}</td><td colspan="2"></td></tr></tbody></table></div>
+ ${P.note?`<p class="small dim" style="margin-top:10px">ℹ️ ${esc(P.note)}</p>`:''}
+ <p class="small dim" style="margin-top:6px">Source: ${esc(P.yr)} · <a href="${P.src}" target="_blank" rel="noopener">ssc.gov.in ↗</a>. Always check the latest notice before the exam.</p>
+ <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px">
+  <button class="btn p" style="flex:0" onclick="startExMock(EXM,false)">📝 Mini mock · ${miniQ} Q · ${Math.max(5,Math.round(P.mins*miniQ/totQ))} min</button>
+  <button class="btn ${fullShort.length?'ghost':'p'}" style="flex:0" onclick="startExMock(EXM,true)">🏁 Full-length mock · ${totQ} Q · ${P.mins} min</button></div>
+ <p class="small dim" style="margin-top:8px">The mini mock keeps the same section mix, marks and negative marking at a smaller size.${fullShort.length?' Full-length mock is not complete yet: '+esc(fullShort.join(' · '))+'. It will use the questions available.':''}</p>
+ ${u&&u.admin?`<div class="row" style="margin-top:12px"><button class="btn ghost sm" style="flex:0" onclick="exToggleOK(EXM)">${exOK(E)?'Undo pattern verified':'Mark pattern verified (teacher checked)'}</button></div>`:''}</div>`};
+function exToggleOK(E){const l=store.get('expatOK',[])||[];store.set('expatOK',l.includes(E)?l.filter(x=>x!==E):[...l,E]);render()}
+function startExMock(E,full){const P=EXPAT[E],plan=exPlan(E,full),qs=db.qs(),used=new Set(),items=[],mk={},miss=[];
+ P.secs.forEach((s,i)=>{if(s[1]==='TECH'){miss.push(s[0]+' (coming soon)');return}const p=shuffle(qs.filter(q=>exMatch(q,E,s[1])&&!used.has(q.id))).slice(0,plan[i]);if(p.length<plan[i])miss.push(s[0]+' '+p.length+'/'+plan[i]);p.forEach(q=>{used.add(q.id);items.push(q);mk[q.id]=[s[3],s[4],s[0]]})});
+ if(!items.length){alert('No questions yet for this exam.');return}
+ if(miss.length)alert('Not enough questions yet, so this mock is shorter: '+miss.join(', ')+'.');
+ const totQ=P.secs.reduce((a,s)=>a+s[2],0),mins=full?P.mins:Math.max(5,Math.round(P.mins*items.length/totQ));
+ startQuiz(items,E+' · '+(full?'Full-length':'Mini')+' mock',{mins,keep:true,note:'Pattern: '+P.yr+'. Marks: '+P.secs.map(s=>s[0].replace(/^Session \d · /,'')+' +'+s[3]+(s[4]?'/−'+s[4]:'')).join(', ')});quiz.mk=mk}
+/* Marks-based result with negative marking (added on top of the normal result) */
+const _exRes=V.result;
+V.result=()=>{const base=_exRes();if(!quiz||!quiz.mk)return base;const mk=quiz.mk,by={};let sc=0,mx=0;
+ quiz.items.forEach(q=>{const [p,n,s]=mk[q.id]||[1,0,'Other'];by[s]=by[s]||{sc:0,mx:0,ok:0,wr:0,sk:0};mx+=p;by[s].mx+=p;
+  if(!(q.id in quiz.ans))by[s].sk++;else if(quiz.ans[q.id]===q.a){sc+=p;by[s].sc+=p;by[s].ok++}else{sc-=n;by[s].sc-=n;by[s].wr++}});
+ const f=x=>Math.round(x*100)/100;
+ return `<div class="card" style="margin-bottom:14px"><p class="eye">Exam-style score (with negative marking)</p><h2 style="margin:4px 0">${f(sc)} / ${mx} marks</h2>
+ <div style="overflow-x:auto;margin-top:10px"><table class="xpt"><thead><tr><th>Section</th><th>✓</th><th>✗</th><th>Skipped</th><th>Marks</th></tr></thead><tbody>${Object.entries(by).map(([s,v])=>`<tr><td>${esc(s)}</td><td>${v.ok}</td><td>${v.wr}</td><td>${v.sk}</td><td><b>${f(v.sc)}</b> / ${v.mx}</td></tr>`).join('')}</tbody></table></div></div>`+base};
+const _xcss=document.createElement('style');_xcss.textContent='.xpt{width:100%;border-collapse:collapse;font-size:.92rem}.xpt th,.xpt td{padding:8px 6px;border-bottom:1px solid var(--line,#e3ecf7);text-align:left}.xpt th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}.xpt tr.tot td{font-weight:700;border-bottom:0}';document.head.appendChild(_xcss);
 
 /* ============ BOARDS + SKILL EDUCATION (Kaushal Bodh / Kaushal Vikas) ============ */
 const BOARDS=[['CBSE','CBSE (NCERT books)'],['CISCE','ICSE / ISC (CISCE)'],['IB','IB (International Baccalaureate)'],['CAIE','Cambridge (CAIE)'],['STATE','State Board'],['NIOS','NIOS (Open Schooling)']];
@@ -3140,7 +3305,7 @@ let _pend=null;window.confirm=m=>{if(_pend===m){_pend=null;return true}_pend=m;a
 function dl(name,data){app.insertAdjacentHTML('afterbegin',`<div class="card" id="expBox"><b>Export (${name})</b><p>Copy this text and save it as a .json file.</p><textarea rows="6">${esc(data)}</textarea><br><button class="btn sm" onclick="navigator.clipboard.writeText(this.previousElementSibling.previousElementSibling.value).then(()=>alert('Copied')).catch(()=>alert('Select the text and copy it manually'))">Copy</button> <button class="btn ghost sm" onclick="expBox.remove()">Close</button></div>`);scrollTo(0,0)}
 
 /* ============ INIT ============ */
-(function(){const q=S.get('qs',null);if(q){const ids=new Set(q.map(x=>x.id));const add=[...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11].filter(x=>!ids.has(x.id)&&!store.get('seeded_'+x.id.split('_')[0],false));if(add.length)store.set('qs',[...q,...add])}store.set('seeded_s10',true);store.set('seeded_x3',true);store.set('seeded_p5',true);store.set('seeded_m8',true);store.set('seeded_h6',true);store.set('seeded_k12',true);store.set('seeded_e9',true);store.set('seeded_cq',true);store.set('seeded_sk',true);store.set('seeded_iq',true)})();
+(function(){const q=S.get('qs',null);if(q){const ids=new Set(q.map(x=>x.id));const add=[...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...SEED12].filter(x=>!ids.has(x.id)&&!store.get('seeded_'+x.id.split('_')[0],false));if(add.length)store.set('qs',[...q,...add])}store.set('seeded_s10',true);store.set('seeded_x3',true);store.set('seeded_p5',true);store.set('seeded_m8',true);store.set('seeded_h6',true);store.set('seeded_k12',true);store.set('seeded_e9',true);store.set('seeded_cq',true);store.set('seeded_sk',true);store.set('seeded_iq',true);store.set('seeded_cx',true)})();
 if(!store.get('lib9',false)){store.set('lib',DRIVE);store.set('lib9',true)}
 applyTheme();render();setFav(db.brand().logo||LOGO_FAV);
 
