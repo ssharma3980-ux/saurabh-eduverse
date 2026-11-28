@@ -1,0 +1,29 @@
+{
+  "name": "Saurabh Eduverse",
+  "short_name": "Eduverse",
+  "description": "Practice Smarter. Learn Better. Achieve More. Class 1–12 practice, exams, live quiz, languages and science games.",
+  "id": "./",
+  "start_url": "./index.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#F3F8FF",
+  "theme_color": "#2F8FE8",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education", "kids", "games"],
+  "icons": [
+    {"src": "app/icons/icon-96.png", "sizes": "96x96", "type": "image/png"},
+    {"src": "app/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "app/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "app/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "app/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Practice", "url": "./index.html?go=practice", "icons": [{"src": "app/icons/icon-96.png", "sizes": "96x96"}]},
+    {"name": "Live Quiz", "url": "./index.html?go=live", "icons": [{"src": "app/icons/icon-96.png", "sizes": "96x96"}]},
+    {"name": "Game Zone", "url": "./index.html?go=games", "icons": [{"src": "app/icons/icon-96.png", "sizes": "96x96"}]},
+    {"name": "Languages", "url": "./index.html?go=langhub", "icons": [{"src": "app/icons/icon-96.png", "sizes": "96x96"}]}
+  ]
+}
