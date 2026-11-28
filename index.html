@@ -1593,7 +1593,10 @@ function pinOk(p){const own=store.get('pin',null);if(own&&own!=='1234')return p=
    Real Google, phone-OTP and email verification use Firebase Authentication once its config is pasted in Admin → Integrations
    and the site is hosted on your own domain. Until then, email + password works in "local test mode" (accounts stay in this browser). */
 let authTab='login',authMsg='',phoneStep=0,fbReady=false,fbConfirm=null;
-const fbCfg=()=>store.get('firebaseCfg',null);
+/* Site-wide Firebase web config (public values, safe to ship). Filled in once the owner creates the Firebase project. */
+const FB_SITE=null;
+const fbCfg=()=>store.get('firebaseCfg',null)||FB_SITE;
+function fbParse(t){t=String(t||'');const m=t.match(/\{[\s\S]*\}/);if(!m)throw 0;let j=m[0].replace(/(^|\s)\/\/.*$/gm,'').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g,'$1"$2":').replace(/'/g,'"').replace(/,\s*}/g,'}');const c=JSON.parse(j);if(!c.apiKey||!c.authDomain)throw 0;return c}
 async function sha(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return'x'+h}}
 function loadFirebase(){return new Promise((res,rej)=>{if(window.firebase&&firebase.auth)return res();const c=fbCfg();if(!c)return rej('not configured');
  const add=src=>new Promise((ok,bad)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)});
@@ -1651,9 +1654,9 @@ const _aint=A.integrations;A.integrations=()=>_aint()+`<div class="card" style="
  <li>Phone OTP in India needs the <b>Blaze (pay-as-you-go)</b> plan for SMS. Test with Firebase’s <i>test phone numbers</i> first.</li>
  <li><b>Project settings → Your apps → Web app (&lt;/&gt;)</b>. Copy the <code>firebaseConfig</code> object and paste it below.</li>
  <li>In <b>Authentication → Settings → Authorized domains</b>, add the domain where you host the site.</li></ol>
- <div class="notice small">Real sign-in only works when the site runs on <b>your own domain</b> (e.g. Firebase Hosting or Netlify). This private preview blocks connections to Google’s servers, so keep testing with local mode here.</div>
+ <div class="notice small">Add <b>${esc(location.hostname||'your site domain')}</b> to Authorized domains. A config saved here works only in this browser; send it to your developer to switch it on for every student.</div>
  <label>firebaseConfig (JSON)</label><textarea id="fbcfg" rows="6" placeholder='{"apiKey":"…","authDomain":"…","projectId":"…","appId":"…"}'>${fbCfg()?esc(JSON.stringify(fbCfg(),null,1)):''}</textarea>
- <br><br><button class="btn p sm" onclick="try{const c=JSON.parse(fbcfg.value);if(!c.apiKey||!c.authDomain)throw 0;store.set('firebaseCfg',c);alert('Saved');render()}catch(e){alert('Please paste valid JSON with apiKey and authDomain')}">Save config</button> ${fbCfg()?'<button class="btn red sm" onclick="store.set(\'firebaseCfg\',null);render()">Remove</button>':''}
+ <br><br><button class="btn p sm" onclick="try{const c=fbParse(fbcfg.value);store.set('firebaseCfg',c);alert('Saved');render()}catch(e){alert('Please paste the firebaseConfig with apiKey and authDomain')}">Save config</button> ${fbCfg()?'<button class="btn red sm" onclick="store.set(\'firebaseCfg\',null);render()">Remove</button>':''}
  <p class="small dim" style="margin-top:10px">Local test accounts in this browser: <b>${Object.keys(store.get('accounts',{})).length}</b></p></div>`;
 
 /* ============ MESSAGE FROM THE FOUNDER + FEEDBACK ============ */
