@@ -2081,7 +2081,7 @@ V.home=()=>{const qs=db.qs(),b=db.brand(),u=db.user();const sets=uniq(qs.map(q=>
   <div style="position:relative"><p class="eye">${u?t('hello')+', '+esc(u.name.split(' ')[0])+' 👋':esc(b.name)}</p>
   <h1>${t('heroA')}<br>${t('heroB')}<br><em>${t('heroC')}</em></h1><p class="lead">${t('heroP')}</p>
   <div class="row"><button class="btn" onclick="go('practice')">✍️ ${t('start')}</button><button class="btn ghost" onclick="go('exams')">🎯 ${t('mock')}</button></div>
-  <div class="hstats"><div><b>${qs.length}</b><small>questions</small></div><div><b>${sets.length}</b><small>subject sets</small></div><div><b>${db.lib().length}</b><small>chapter PDFs</small></div><div><b>1</b><small>mock test</small></div></div></div>
+  <div class="hstats"><div><b>${qs.length}</b><small>questions</small></div><div><b>${sets.length}</b><small>subject sets</small></div><div><b>${db.lib().length}</b><small>chapter PDFs</small></div><div><b>${MOCKS.length}</b><small>board mocks</small></div></div></div>
   <img class="illus hlogo" src="${db.brand().logoFull||LOGO_FULL}" alt="${esc(b.name)} logo"></section>
 
  <section class="reveal"><div class="sechead"><div><p class="eye">How it works</p><h2>Four steps to better scores</h2></div></div><br>
