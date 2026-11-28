@@ -2214,7 +2214,7 @@ function llbBuild(s,lv,i){const X=LLB[s.tgt]&&LLB[s.tgt][lv]&&LLB[s.tgt][lv][i];
  const it=o=>({t:o.t,p:llbPick(o,d,'p'),m:llbPick(o,d,'m'),note:llbPick(o,d,'tip')});
  const W=X.words.map(it),S=X.sentences.map(it),all=W.concat(S);const sh=llShuf;const pr=[];
  const mq=sh(W.length>=4?W:all).slice(0,3);mq.forEach(w=>{const others=sh(all.filter(x=>x.m!==w.m)).slice(0,3).map(x=>x.m);if(others.length<3)return;const o=sh([w.m,...others]);pr.push({type:'mcq',q:llbT('bkMean',w.t),o,a:o.indexOf(w.m),ex:w.t+' = '+w.m})});
- sh(S).slice(0,2).forEach(x=>{const toks=x.t.split(' ');const c=toks.map((w,k)=>[w.replace(/[.,!?;:]/g,''),k]).filter(([w])=>w.length>=3);if(!c.length)return;const [w,k]=c[Math.floor(Math.random()*c.length)];const q=toks.slice();q[k]=toks[k].replace(w,'___');pr.push({type:'fill',q:q.join(' '),a:w,ex:x.t+' = '+x.m})});
+ sh(S).slice(0,2).forEach(x=>{const toks=x.t.split(' ');const c=toks.map((w,k)=>[w.replace(/[.,!?;:।॥？،؟。！]/g,''),k]).filter(([w])=>w.length>=3);if(!c.length)return;const [w,k]=c[Math.floor(Math.random()*c.length)];const q=toks.slice();q[k]=toks[k].replace(w,'___');pr.push({type:'fill',q:q.join(' '),a:w,ex:x.t+' = '+x.m})});
  sh(S.length>=2?S:all).slice(0,2).forEach(x=>pr.push({type:'translate',q:x.m,a:x.t,ex:x.m+' = '+x.t}));
  if(W.length>=4)pr.push({type:'match',pairs:sh(W).slice(0,4).map(x=>[x.t,x.m])});
  const ss=sh(S.length?S:W);if(ss[0])pr.push({type:'listen',a:ss[0].t,ex:lt('meaning')+': '+ss[0].m});if(ss[1]||ss[0])pr.push({type:'speak',a:(ss[1]||ss[0]).t,ex:lt('meaning')+': '+(ss[1]||ss[0]).m});
