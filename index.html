@@ -1828,19 +1828,19 @@ function llSample(d){const H={hi:{intro:'इस नमूना पाठ मे
 /* ---------- actions ---------- */
 function llPick(step,c){const s=llS();llFont(c);if(step===1){s.def=c;if(s.tgt===c)s.tgt=null;llSave(s);LL.v=s.tgt?'home':'setup2';llUIpack(c)}else{s.tgt=c;llSave(s);LL.v='home'}render();scrollTo(0,0)}
 function llGo(v,extra){Object.assign(LL,{v},extra||{});render();scrollTo(0,0)}
-function llOpen(lv,i){const s=llS();LL.cur={lv,i};LL.w={};LL.sp={};LL.trIdx=0;LL.v='lesson';LL.lerr='';if(!store.get(llCK(s,lv,i),null)&&llAIok())llGen(s,lv,i);render();scrollTo(0,0)}
+function llOpen(lv,i){const s=llS();LL.cur={lv,i};LL.w={};LL.sp={};LL.trIdx=0;LL.v='lesson';LL.lerr='';if(!llGetL(s,lv,i)&&llAIok())llGen(s,lv,i);render();scrollTo(0,0)}
 function llOpenSample(){LL.cur={sample:1};LL.w={};LL.sp={};LL.trIdx=0;LL.v='lesson';render();scrollTo(0,0)}
-function llLesson(){const s=llS();if(!LL.cur)return null;return LL.cur.sample?llSample(s.def):store.get(llCK(s,LL.cur.lv,LL.cur.i),null)}
+function llLesson(){const s=llS();if(!LL.cur)return null;return LL.cur.sample?llSample(s.def):llGetL(s,LL.cur.lv,LL.cur.i)}
 function llStar(t,m,p){const s=llS();const k=llKey(s);const i=s.words.findIndex(w=>w.t===t&&w.k===k);if(i>=0)s.words.splice(i,1);else s.words.unshift({t,m,p,k});llSave(s);render()}
 const llStarred=(t)=>{const s=llS();return s.words.some(w=>w.t===t&&w.k===llKey(s))};
 const llShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function llRun(mode,qs,meta){if(!qs.length){alert(lt('needDone'));return}LL.run=Object.assign({mode,qs,i:0,right:0,res:null,xp:0},meta||{});LL.m=null;LL.v='run';render();scrollTo(0,0)}
 function llPractice(){const L=llLesson();if(L)llRun('lesson',llShuf(L.practice),{cur:LL.cur})}
-function llPool(s,lvOnly){const P=llP(s),out=[];LL_LEVELS.forEach((L,lv)=>{if(lvOnly!==undefined&&lv!==lvOnly)return;L.lessons.forEach((_,i)=>{if(P.done[lv+'-'+i]!==undefined){const c=store.get(llCK(s,lv,i),null);if(c)out.push(...c.practice)}})});return out}
+function llPool(s,lvOnly){const P=llP(s),out=[];LL_LEVELS.forEach((L,lv)=>{if(lvOnly!==undefined&&lv!==lvOnly)return;L.lessons.forEach((_,i)=>{if(P.done[lv+'-'+i]!==undefined){const c=llGetL(s,lv,i);if(c)out.push(...c.practice)}})});return out}
 function llTest(lv){const s=llS();llRun('test',llShuf(llPool(s,lv)).slice(0,15),{lv})}
 function llAnytime(){const s=llS();llRun('any',llShuf(llPool(s)))}
 function llMistakes(){const s=llS();llRun('mis',s.mis.filter(m=>m.k===llKey(s)).map(m=>m.q))}
-async function llMoreAI(){const s=llS();const words=[];llPool(s);const P=llP(s);Object.keys(P.done).forEach(k=>{const[lv,i]=k.split('-');const c=store.get(llCK(s,+lv,+i),null);if(c)words.push(...c.items.map(x=>x.t))});
+async function llMoreAI(){const s=llS();const words=[];llPool(s);const P=llP(s);Object.keys(P.done).forEach(k=>{const[lv,i]=k.split('-');const c=llGetL(s,+lv,+i);if(c)words.push(...c.items.map(x=>x.t))});
  if(!words.length){alert(lt('needDone'));return}const D=LLL(s.def),T2=LLL(s.tgt);LL.moreBusy=true;render();
  try{const t=await llAsk(`Create 10 new practice questions for a learner whose default language is ${D[2]} and who is learning ${T2[2]}. Use only these already-learned ${T2[2]} words/phrases: ${llShuf(words).slice(0,40).join(' | ')}.
 All question stems, meanings and explanations in ${D[2]} script; learned content in ${T2[2]}. Return ONLY JSON {"practice":[...]} with exactly 3 mcq {"type","q","o":[4],"a":index,"ex"}, 2 fill {"type","q":"${T2[2]} sentence with ___","a","ex"}, 2 translate {"type","q":"${D[2]} sentence","a":"${T2[2]}","ex"}, 1 match {"type","pairs":[[t,meaning]x4]}, 1 listen {"type","a","ex"}, 1 speak {"type","a","ex"}.`,{cache:false});
@@ -1903,7 +1903,7 @@ LLV.home=s=>{const P=llP(s);let unlocked=true;
   return `<div class="card lllv${open?'':' lk'}" style="--c:${L.c}"><div class="llvh"><span class="llvi">${L.icon}</span><div><h3>${esc(lt(L.id))} ${passed?`<span class="llbadge" title="${esc(lt('badge'))}">🏅 ${passed}%</span>`:''}</h3><small>${d}/${n} ${esc(lt('lessons'))}${open?'':' · 🔒 '+esc(lt('locked'))}</small></div></div>
   <div class="llbar"><i style="width:${Math.round(100*d/n)}%"></i></div><div class="llls">${ls}</div>
   <button class="btn ${d===n&&open?'p':'ghost'} llwide" ${d===n&&open?`onclick="llTest(${li})"`:'disabled'}>🏆 ${esc(lt('levelTest'))}</button><p class="llnote">${esc(d===n?lt('pass70'):lt('levelDone'))}</p></div>`}).join('');
- const ai=LLC.ready&&!llAIok()?`<div class="card llwarn"><h3>⚠️ ${esc(lt('aiOff'))}</h3><p>${esc(lt('aiOffD'))}</p>${['hi','gu'].includes(s.def)&&s.tgt==='en'?`<button class="btn p" onclick="llOpenSample()">▶ ${esc(lt('sample'))}</button>`:`<p class="llnote">Sample lesson: हिन्दी/ગુજરાતી → English.</p>`}</div>`:!LLC.ready?`<p class="llnote">⏳ Connecting to AI…</p>`:'';
+ const ai=llHomeNote(s);
  return llTop(s)+`<div class="llacts"><button class="llact" onclick="llAnytime()">♾️<b>${esc(lt('anytime'))}</b></button><button class="llact" onclick="llGo('tutor')">💬<b>${esc(lt('tutor'))}</b></button><button class="llact" onclick="llGo('words')">📌<b>${esc(lt('saved'))}</b></button><button class="llact" onclick="llMistakes()">🔁<b>${esc(lt('review'))}</b></button></div>`+ai+`<div class="lllvls">${lv}</div>`};
 LLV.lesson=s=>{const L=llLesson();const C=LL.cur;const title=C.sample?lt('sample'):`${lt(LL_LEVELS[C.lv].id)} · ${lt('lesson')} ${C.i+1}`;const sub=C.sample?'':llTitle(C.lv,C.i);
  const back=`<button class="btn ghost sm" onclick="llGo('home')">← ${esc(lt('back'))}</button>`;
@@ -1917,7 +1917,7 @@ LLV.lesson=s=>{const L=llLesson();const C=LL.cur;const title=C.sample?lt('sample
   ${r?r.checking?`<p class="llfb">⏳ ${esc(lt('checking'))}</p>`:`<div class="llfb ${r.ok?'ok':'bad'}">${r.ok?'✅ '+esc(lt('correct')):'❌ '+esc(lt('wrong'))+' '+esc(lt('answer'))+': '+TG(r.fix||w.a)}${r.fb?`<div>${DF(r.fb)}</div>`:''}</div>`:''}</div>`}).join('');
  const sp=L.speak.map((t,i)=>{const r=LL.sp[i];return `<div class="llwq"><p>${TG(t)}</p><div class="row"><button class="btn ghost sm" onclick="llSay(${esc(JSON.stringify(t))})">🔊 ${esc(lt('play'))}</button>${llHasMic()?`<button class="btn sm llmic" id="llsb${i}" onclick="llSpeakItem(${i})">🎤 ${esc(lt('sayIt'))}</button>`:`<span class="llnote">${esc(lt('micOff'))}</span>`}</div>
   ${r?`<div class="llfb ${r.sim>=.6?'ok':'bad'}">${esc(lt('youSaid'))}: “${esc(r.said)}” — ${r.sim>=.6?'✅ '+esc(lt('correct')):'🔁 '+esc(lt('wrong'))+' '+esc(lt('retry'))}</div>`:''}</div>`}).join('');
- return `${back}<div class="card llhero"><p class="eye" style="color:var(--pri)">${esc(title)}</p><h2>${esc(sub||lt('sample'))}</h2><p>${DF(L.intro)}</p><p class="llnote">${L.ai?'🤖 '+esc(lt('draft')):'📝 Draft – needs teacher review'}</p>
+ return `${back}<div class="card llhero"><p class="eye" style="color:var(--pri)">${esc(title)}</p><h2>${esc(sub||lt('sample'))}</h2><p>${DF(L.intro)}</p><p class="llnote">${llBadge(L)}</p>
  <div class="chips"><a class="chip" href="#llR">📖 ${esc(lt('reading'))}</a><a class="chip" href="#llW">✍️ ${esc(lt('writing'))}</a><a class="chip" href="#llS">🗣️ ${esc(lt('speaking'))}</a></div></div>
  <div class="card llsec" id="llR"><h3>📖 ${esc(lt('words'))} · 🎧 ${esc(lt('listening'))}</h3><div class="llitems">${items}</div></div>
  <div class="card llsec" id="llP"><h3>📰 ${esc(lt('passage'))}</h3><p class="llpass">${TG(L.reading.text)}</p><button class="btn ghost sm" onclick="llSay(${esc(JSON.stringify(L.reading.text))})">🔊 ${esc(lt('play'))}</button><details><summary>${esc(lt('showMeaning'))}</summary><p>${DF(L.reading.meaning)}</p></details></div>
@@ -2052,7 +2052,7 @@ LLV.home=s=>{const P=llP(s);let unlocked=true;const OFF=[0,18,30,18,0,-18,-30,-1
   return `<div class="card lllv${open?'':' lk'}" style="--g1:${g1};--g2:${g2}"><div class="llvhd"><span class="llvi">${L.icon}</span><div class="llvt"><h3>${esc(lt(L.id))}</h3><small>${d}/${n} ${esc(lt('lessons'))}${open?'':' · 🔒 '+esc(lt('locked'))}</small></div>${passed?`<span class="llbadge" title="${esc(lt('badge'))}">🏅 ${passed}%</span>`:''}
   <div class="llbar w"><i style="width:${Math.round(100*d/n)}%"></i></div></div><div class="llpath">${ls}</div>
   <button class="lltest" ${d===n&&open?`onclick="llTest(${li})"`:'disabled'}>🏆 ${esc(lt('levelTest'))}</button><p class="llnote" style="text-align:center">${esc(d===n?lt('pass70'):lt('levelDone'))}</p></div>`}).join('');
- const ai=LLC.ready&&!llAIok()?`<div class="card llwarn"><h3>⚠️ ${esc(lt('aiOff'))}</h3><p>${esc(lt('aiOffD'))}</p>${['hi','gu'].includes(s.def)&&s.tgt==='en'?`<button class="btn p" onclick="llOpenSample()">▶ ${esc(lt('sample'))}</button>`:`<p class="llnote">Sample lesson: हिन्दी/ગુજરાતી → English.</p>`}</div>`:!LLC.ready?`<p class="llnote">⏳ Connecting to AI…</p>`:'';
+ const ai=llHomeNote(s);
  const act=(c,e,k,f)=>`<button class="llact ${c}" onclick="${f}"><span>${e}</span><b>${esc(lt(k))}</b></button>`;
  return llTop(s)+`<div class="llacts">${act('a1','♾️','anytime','llAnytime()')}${act('a2','💬','tutor',"llGo('tutor')")}${act('a3','📌','saved',"llGo('words')")}${act('a4','🔁','review','llMistakes()')}</div>`+ai+`<div class="lllvls">${lv}</div>`};
 
@@ -2175,6 +2175,60 @@ const _llHub=V.langhub;V.langhub=()=>{const h=_llHub();const s=llS();
 [data-theme=dark] .llb.ai{background:linear-gradient(135deg,#2E2152,#16294A)}
 .llwarn{border-radius:22px}
 @media(prefers-reduced-motion:reduce){.llbanner,.llfloat i,.llmasc,.lleye,.llhello span,.llarrow,.llnode.cur,.llgo,.llbar i,.llplay,.llburst span,.llstars3 i{animation:none!important}.llhello span:first-child{opacity:1}.llburst{display:none}}`;document.head.appendChild(st)})();
+
+/* ================= LANGUAGE COURSE BANK (written lessons from the Google Sheet "Language" tab) ================= */
+let LLB=store.get('llb',{});const LLB_INFO={state:'idle'};
+const LLB_PREVIEW=/llpreview/.test(location.search+location.hash);
+Object.assign(LLUI.en,{bkMean:'What does “{W}” mean?',bkWrite:'Write in {T}:',bkOk:'Teacher verified lesson',bkDraft:'Preview – waiting for teacher check',bkSoon:'This course is being written',bkSoonD:'Lessons for this language are being prepared and checked by a teacher. They will appear here as soon as they are ready.',bkReady:'Course ready'});
+Object.assign(LLUI.hi,{bkMean:'“{W}” का मतलब क्या है?',bkWrite:'{T} में लिखिए:',bkOk:'शिक्षक द्वारा जाँचा गया पाठ',bkDraft:'पूर्वावलोकन – शिक्षक की जाँच बाकी है',bkSoon:'यह कोर्स तैयार हो रहा है',bkSoonD:'इस भाषा के पाठ लिखे जा रहे हैं और शिक्षक उन्हें जाँच रहे हैं। तैयार होते ही यहाँ दिखेंगे।',bkReady:'कोर्स तैयार है'});
+Object.assign(LLUI.gu,{bkMean:'“{W}” નો અર્થ શું છે?',bkWrite:'{T} માં લખો:',bkOk:'શિક્ષકે તપાસેલો પાઠ',bkDraft:'પૂર્વાવલોકન – શિક્ષકની તપાસ બાકી છે',bkSoon:'આ કોર્સ તૈયાર થઈ રહ્યો છે',bkSoonD:'આ ભાષાના પાઠ લખાઈ રહ્યા છે અને શિક્ષક તેને તપાસી રહ્યા છે. તૈયાર થતાં જ અહીં દેખાશે.',bkReady:'કોર્સ તૈયાર છે'});
+Object.assign(LLUI.ur,{bkMean:'“{W}” کا مطلب کیا ہے؟',bkWrite:'{T} میں لکھیے:',bkOk:'استاد کا جانچا ہوا سبق',bkDraft:'پیش نظارہ – استاد کی جانچ باقی ہے',bkSoon:'یہ کورس تیار ہو رہا ہے',bkSoonD:'اس زبان کے اسباق لکھے جا رہے ہیں اور استاد انہیں جانچ رہے ہیں۔ تیار ہوتے ہی یہاں نظر آئیں گے۔',bkReady:'کورس تیار ہے'});
+const llbT=(k,W)=>lt(k).replace('{W}',W||'');
+/* Devanagari pronunciation → Gujarati script (parallel Unicode blocks) */
+function llToGu(s){return String(s||'').replace(/़/g,'').replace(/[ऀ-ॿ]/g,c=>{const n=c.charCodeAt(0);if(n===0x0964||n===0x0965)return c;return String.fromCharCode(n+0x180)})}
+function llbParse(resp){const t=resp&&resp.table;if(!t)throw new Error('no table');const cols=t.cols.map(c=>String(c.label||'').trim().toLowerCase());
+ const ix=n=>cols.findIndex(c=>c.startsWith(n));const C={show:ix('show'),rev:ix('reviewed'),lang:ix('language'),lvl:ix('level'),les:ix('lesson'),part:ix('part'),t:ix('text'),ph:ix('say it (hindi'),pl:ix('say it (english'),mh:ix('meaning (hindi'),me:ix('meaning (english'),mg:ix('meaning (gujarati'),th:ix('tip (hindi'),te:ix('tip (english'),tg:ix('tip (gujarati')};
+ const val=(r,k)=>{const i=C[k];if(i<0||!r.c||!r.c[i])return '';const c=r.c[i];return String(c.f!=null?c.f:c.v!=null?c.v:'').trim()};
+ const out={};let n=0;
+ (t.rows||[]).forEach(r=>{const show=val(r,'show').toLowerCase()==='yes';if(!show&&!LLB_PREVIEW)return;
+  const ln=val(r,'lang').toLowerCase();const L=LL_LANGS.find(x=>x[2].toLowerCase()===ln||x[0]===ln||x[1].toLowerCase()===ln);if(!L)return;
+  const lv=['basic','standard','advanced'].indexOf(val(r,'lvl').toLowerCase());const i=parseInt(val(r,'les'),10)-1;if(lv<0||!(i>=0))return;
+  const part=val(r,'part').toLowerCase();const o={t:val(r,'t'),ph:val(r,'ph'),pl:val(r,'pl'),mh:val(r,'mh'),me:val(r,'me'),mg:val(r,'mg'),th:val(r,'th'),te:val(r,'te'),tg:val(r,'tg')};
+  const B=((out[L[0]]=out[L[0]]||{})[lv]=out[L[0]][lv]||{});const X=B[i]=B[i]||{rev:true,pub:true,intro:null,letters:[],words:[],sentences:[],reading:null};
+  if(val(r,'rev').toLowerCase()!=='yes')X.rev=false;if(!show)X.pub=false;n++;
+  if(part==='intro')X.intro=o;else if(part==='letters')X.letters=o.t.split(/\s+/).filter(Boolean);else if(part==='word')X.words.push(o);else if(part==='sentence')X.sentences.push(o);else if(part==='reading')X.reading=o});
+ return {out,n}}
+function llbLoad(manual){if(LLB_INFO.state==='loading'||typeof GSQ_ID==='undefined')return;LLB_INFO.state='loading';
+ const cb='llbCb'+Date.now();const sc=document.createElement('script');let done=false;
+ const finish=(ok,msg)=>{if(done)return;done=true;delete window[cb];sc.remove();LLB_INFO.state=ok?'ok':'error';LLB_INFO.err=msg||'';if(!ok&&manual)alert('Could not read the Language tab: '+msg);if(view==='langhub'||view==='admin')render()};
+ window[cb]=resp=>{try{if(resp.status==='error')throw new Error((resp.errors&&resp.errors[0]&&resp.errors[0].detailed_message)||'sheet error');const {out,n}=llbParse(resp);LLB=out;if(!LLB_PREVIEW)store.set('llb',out);LLB_INFO.n=n;LLB_INFO.at=Date.now();finish(true);if(manual)alert('Synced '+n+' language rows.')}catch(e){finish(false,e.message)}};
+ sc.onerror=()=>finish(false,'network error');setTimeout(()=>finish(false,'timed out'),15000);
+ sc.src='https://docs.google.com/spreadsheets/d/'+GSQ_ID+'/gviz/tq?headers=1&sheet=Language&tqx=responseHandler:'+cb;document.head.appendChild(sc)}
+setTimeout(()=>llbLoad(false),900);
+const llBankHas=c=>!!(LLB[c]&&Object.keys(LLB[c]).length);
+function llbPick(o,d,kind){const hi=['hi','mr','sa'].includes(d);
+ if(kind==='m')return (d==='gu'?(o.mg||o.mh):hi?o.mh:o.me)||o.me||o.mh||'';
+ if(kind==='tip')return (d==='gu'?(o.tg||o.th):hi?o.th:o.te)||'';
+ if(kind==='p')return hi?(o.ph||o.pl):d==='gu'?(o.ph?llToGu(o.ph):o.pl):o.pl;return ''}
+function llbBuild(s,lv,i){const X=LLB[s.tgt]&&LLB[s.tgt][lv]&&LLB[s.tgt][lv][i];if(!X||(!X.words.length&&!X.sentences.length))return null;const d=s.def;
+ const it=o=>({t:o.t,p:llbPick(o,d,'p'),m:llbPick(o,d,'m'),note:llbPick(o,d,'tip')});
+ const W=X.words.map(it),S=X.sentences.map(it),all=W.concat(S);const sh=llShuf;const pr=[];
+ const mq=sh(W.length>=4?W:all).slice(0,3);mq.forEach(w=>{const others=sh(all.filter(x=>x.m!==w.m)).slice(0,3).map(x=>x.m);if(others.length<3)return;const o=sh([w.m,...others]);pr.push({type:'mcq',q:llbT('bkMean',w.t),o,a:o.indexOf(w.m),ex:w.t+' = '+w.m})});
+ sh(S).slice(0,2).forEach(x=>{const toks=x.t.split(' ');const c=toks.map((w,k)=>[w.replace(/[.,!?;:]/g,''),k]).filter(([w])=>w.length>=3);if(!c.length)return;const [w,k]=c[Math.floor(Math.random()*c.length)];const q=toks.slice();q[k]=toks[k].replace(w,'___');pr.push({type:'fill',q:q.join(' '),a:w,ex:x.t+' = '+x.m})});
+ sh(S.length>=2?S:all).slice(0,2).forEach(x=>pr.push({type:'translate',q:x.m,a:x.t,ex:x.m+' = '+x.t}));
+ if(W.length>=4)pr.push({type:'match',pairs:sh(W).slice(0,4).map(x=>[x.t,x.m])});
+ const ss=sh(S.length?S:W);if(ss[0])pr.push({type:'listen',a:ss[0].t,ex:lt('meaning')+': '+ss[0].m});if(ss[1]||ss[0])pr.push({type:'speak',a:(ss[1]||ss[0]).t,ex:lt('meaning')+': '+(ss[1]||ss[0]).m});
+ const rd=X.reading||{t:'',mh:'',me:'',mg:''};const intro=X.intro?llbPick(X.intro,d,'m'):'';
+ return {bank:1,rev:X.rev&&X.pub,pub:X.pub,intro,letters:X.letters,items:all,reading:{text:rd.t,meaning:llbPick(rd,d,'m')},
+  write:S.slice(0,3).map(x=>({q:lt('bkWrite')+' “'+x.m+'”',a:x.t})),speak:S.slice(0,3).map(x=>x.t),practice:pr}}
+const LLB_C={};
+function llGetL(s,lv,i){if(llBankHas(s.tgt)){const k=llKey(s)+'|'+lv+'|'+i;if(!LLB_C[k]||LLB_C[k].src!==LLB)LLB_C[k]={src:LLB,L:llbBuild(s,lv,i)};if(LLB_C[k].L)return LLB_C[k].L}return store.get(llCK(s,lv,i),null)}
+function llBadge(L){if(L.bank)return L.rev?`<span class="llok">✅ ${esc(lt('bkOk'))}</span>`:`📝 ${esc(lt('bkDraft'))}`;return L.ai?'🤖 '+esc(lt('draft')):'📝 Draft – needs teacher review'}
+/* lesson view: friendly "being written" card instead of the AI warning */
+{const _lv=LLV.lesson;LLV.lesson=s=>{const C=LL.cur;if(C&&!C.sample&&!llLesson()&&!LL.loading&&!llAIok())return `<button class="btn ghost sm" onclick="llGo('home')">← ${esc(lt('back'))}</button><div class="card llwarn"><h3>🛠️ ${esc(lt('bkSoon'))}</h3><p>${esc(lt('bkSoonD'))}</p></div>`;return _lv(s)}}
+function llHomeNote(s){if(llBankHas(s.tgt))return `<p class="llnote llok">✅ ${esc(lt('bkReady'))}${LLB_PREVIEW?' · preview mode (drafts visible)':''}</p>`;
+ if(LLC.ready&&!llAIok())return `<div class="card llwarn"><h3>🛠️ ${esc(lt('bkSoon'))}</h3><p>${esc(lt('bkSoonD'))}</p>${['hi','gu'].includes(s.def)&&s.tgt==='en'?`<button class="btn p" onclick="llOpenSample()">▶ ${esc(lt('sample'))}</button>`:''}</div>`;return !LLC.ready?`<p class="llnote">⏳ …</p>`:''}
+document.head.insertAdjacentHTML('beforeend','<style>.llok{color:#15803d;font-weight:700}</style>');
 
 /* =====================================================================
    GAMES & MOTIVATION — ideas inspired by test-prep, language-learning
