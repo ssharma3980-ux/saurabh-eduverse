@@ -2267,7 +2267,9 @@ document.head.insertAdjacentHTML('beforeend','<style>.llok{color:#15803d;font-we
    free public MQTT brokers over secure WebSockets (no account, no server of our own).
    Same API as before: join(name) -> {presence, onPeers, peers, emit, on, leave}.
    Several brokers are used at once and messages are de-duplicated, so the room still
-   works if one broker is down or blocked on a school network. */
+   works if one broker is down or blocked on a school network.
+   Only the side that watches the room (the host, via onPeers) listens to everyone's presence;
+   players only hear the host's broadcasts, so a 200-player room stays light. */
 const MQ_BROKERS=window.MQ_BROKERS||[
   {url:'wss://broker.emqx.io:8084/mqtt'},
   {url:'wss://broker.hivemq.com:8884/mqtt'},
@@ -2312,11 +2314,11 @@ const MQRoom={join(name){return new Promise((resolve,reject)=>{
     else if(rest==='e'){let m;try{m=JSON.parse(txt)}catch(e){return}if(!m.id||seen.has(m.id))return;seen.add(m.id);if(seen.size>500)seen.delete(seen.values().next().value);
       (hs[m.type]||[]).forEach(cb=>{try{cb({type:m.type,data:m.data,from:m.from,peer:m.from})}catch(e){}})}};
   const pubPres=()=>{const s=JSON.stringify({p:myPres,t:Date.now()});conns.forEach(c=>c.pub(base+'p/'+me,s,true))};
-  const conns=MQ_BROKERS.map(b=>{const c=new MQConn(b,me,[base+'p/'+me,''],onMsg);c.sub(base+'p/+');c.sub(base+'e');
+  const conns=MQ_BROKERS.map(b=>{const c=new MQConn(b,me,[base+'p/'+me,''],onMsg);c.sub(base+'e');
     c.onUp=()=>{pubPres();if(!done){done=true;resolve(room)}};return c});
   const room={
     presence(p){myPres=Object.assign({},myPres,p||{});peers[me]=myPres;pubPres();notify();return Promise.resolve()},
-    onPeers(cb){peerCbs.push(cb);return ()=>{const i=peerCbs.indexOf(cb);if(i>=0)peerCbs.splice(i,1)}},
+    onPeers(cb){if(!peerCbs.length)conns.forEach(c=>c.sub(base+'p/+'));peerCbs.push(cb);return ()=>{const i=peerCbs.indexOf(cb);if(i>=0)peerCbs.splice(i,1)}},
     peers(){return Object.keys(peers).map(id=>({peer:id,presence:peers[id],sameTab:id===me}))},
     emit(type,data){const m={id:me+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,data,from:me};const s=JSON.stringify(m);
       seen.add(m.id);const ok=conns.map(c=>c.pub(base+'e',s,false)).some(Boolean);return ok?Promise.resolve():Promise.reject({code:'offline'})},
@@ -2482,7 +2484,7 @@ function lqBoard(){const P=LQ.players;const ids=Object.keys(P).concat(Object.key
 function lqBroadcast(){if(!LQ.g)return;const q=LQ.qs[LQ.qi];const b=lqBoard();const res={};b.forEach((p,i)=>res[p.id]=[p.sc,i+1,p.g]);
  const data={pin:LQ.pin,ph:LQ.phase,qi:LQ.qi,n:LQ.qs.length,T:LQ.T,left:LQ.phase==='q'?Math.max(0,LQ.endAt-Date.now()):0,
   q:(LQ.phase==='q'||LQ.phase==='reveal')&&q?{q:q.q,o:q.o}:null,c:LQ.phase==='reveal'?q.a:null,top:b.slice(0,5).map(p=>[p.name,p.av,p.sc]),res};
- let s=JSON.stringify(data);if(s.length>3900){data.q={q:q.q.slice(0,300),o:q.o.map(o=>o.slice(0,60))};}LQ.g.emit('lq',data).catch(()=>{})}
+ let s=JSON.stringify(data);if(s.length>3900&&data.q&&q&&typeof MQRoom!=='undefined'&&LQR!==MQRoom){data.q={q:q.q.slice(0,300),o:q.o.map(o=>o.slice(0,60))};}LQ.g.emit('lq',data).catch(()=>{})}
 function lqNext(){LQ.qi++;if(LQ.qi>=LQ.qs.length)return lqEnd();LQ.phase='q';LQ.dist=[0,0,0,0];LQ.gain={};LQ.teams.forEach(t=>t.hit=false);LQ.endAt=Date.now()+LQ.T*1000;
  clearInterval(LQ.tick);LQ.tick=setInterval(()=>{const left=LQ.endAt-Date.now();const el=document.getElementById('lqT');if(el){el.textContent=Math.max(0,Math.ceil(left/1000));el.parentNode.style.setProperty('--p',Math.max(0,left/(LQ.T*1000)))}
   if(left<=3000&&left>0&&Math.ceil(left/1000)!==LQ._lb){LQ._lb=Math.ceil(left/1000);lqBeep(880,90)}if(left<=0)lqReveal()},200);lqBroadcast();render()}
