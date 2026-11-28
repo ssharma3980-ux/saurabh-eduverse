@@ -2598,7 +2598,7 @@ function gzList(){const q=GZ.q.trim().toLowerCase();return GZ_GAMES.filter(g=>{
 function gzCard(g,i){const meta=g.cls?`${gzt('cls')} ${g.cls}${g.ch?' · '+gzt('ch')+' '+g.ch:''}`:(g.fun?gzt('fun'):gzt('apps'));
  return `<button class="gzc" onclick="gzPlay(${i})"><div class="gzi"><img loading="lazy" src="${GZ_BASE+g.path}/thumbnail.webp" alt="" onerror="this.remove()"><span>${g.emoji||'🎮'}</span></div>
  <div class="gzb"><small>${esc(meta)}</small><b>${esc(g.title)}</b><p>${esc(gzTopic(g))}</p><em>${esc(gzt('play'))}</em></div></button>`}
-V.games=()=>{const fl=gzFilters();let body;
+V.gamesGrid=()=>{const fl=gzFilters();let body;
  if(GZ.f==='labs')body=`<p class="dim small">${esc(gzt('labNote'))}</p><div class="gzg">${GZ_LABS.map(l=>`<a class="gzc" href="${l.url}" target="_blank" rel="noopener"><div class="gzi"><span>${l.emoji}</span></div><div class="gzb"><b>${esc(l.title)}</b><em>↗ ${esc(gzt('open'))}</em></div></a>`).join('')}</div>`;
  else{const L=gzList();body=L.length?`<p class="dim small">${L.length} ${esc(gzt('count'))}</p><div class="gzg">${L.map(g=>gzCard(g,GZ_GAMES.indexOf(g))).join('')}</div>`:`<div class="card"><p>🛠️ ${esc(gzt('none'))}</p></div>`}
  return `<div class="gzhead"><h2>🎮 ${esc(gzt('title'))}</h2><p>${esc(gzt('sub'))}</p></div>
@@ -2613,6 +2613,8 @@ function gzPlay(i){const g=GZ_GAMES[i];if(!g)return;const url=GZ_BASE+g.path+'/i
 function gzClose(){const d=document.getElementById('gzplay');if(d){d.remove();document.body.style.overflow=''}}
 function gzFull(){const d=document.getElementById('gzplay');if(!d)return;const el=d.querySelector('iframe');(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}
 window.addEventListener('popstate',()=>{if(document.getElementById('gzplay'))gzClose()});
+/* Game Zone shows the Eduverse Lab games page itself, so it looks exactly the same */
+V.games=()=>`<iframe class="gzframe" src="${GZ_BASE}index.html" title="Game Zone" allow="fullscreen; autoplay; camera; microphone; gamepad; accelerometer; gyroscope; xr-spatial-tracking; clipboard-write; web-share" allowfullscreen></iframe>`;
 NAV.splice(NAV.findIndex(n=>n[0]==='live')+1,0,['games','🕹️']);
 document.head.insertAdjacentHTML('beforeend',`<style>
 .gzhead{background:linear-gradient(135deg,#2563eb,#7c3aed 60%,#db2777);color:#fff;border-radius:22px;padding:18px 20px;margin:6px 0 12px;box-shadow:0 10px 30px rgba(79,70,229,.25)}
@@ -2628,6 +2630,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .gzi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.gzi span{font-size:48px}
 .gzb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}.gzb small{color:#2563eb;font-weight:700}.gzb b{font-size:16px;color:#0f172a}
 .gzb p{margin:0;font-size:13px;color:#475569}.gzb em{font-style:normal;margin-top:6px;align-self:flex-start;background:#16a34a;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.wrap:has(.gzframe),#app:has(.gzframe){padding:0!important;max-width:none!important;margin:0 auto!important}
+.gzframe{display:block;width:100%;height:calc(100dvh - var(--gzh,150px));border:0;background:#060b18}
 #gzplay{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column}
 .gzbar{display:flex;align-items:center;gap:8px;padding:8px;background:#0f172a;color:#fff}
 .gzbar b{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -2636,6 +2640,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 [data-theme=dark] .gzc{background:#1e293b}[data-theme=dark] .gzb b{color:#f1f5f9}[data-theme=dark] .gzb p{color:#cbd5e1}[data-theme=dark] .gzf button:not(.on){background:#1e293b;color:#e2e8f0;border-color:#334155}
 @media(max-width:520px){.gzg{grid-template-columns:1fr 1fr;gap:10px}.gzb b{font-size:14px}.gzb p{display:none}.gzbar button:nth-of-type(2){display:none}}
 </style>`);
+{const _gzR=render;render=function(){_gzR.apply(this,arguments);const f=document.querySelector('.gzframe');if(!f)return;
+ const fit=()=>{const top=f.getBoundingClientRect().top+window.scrollY;const bn=document.getElementById('bnav');const bh=bn&&getComputedStyle(bn).display!=='none'?bn.offsetHeight:0;f.style.height=Math.max(320,window.innerHeight-top-bh)+'px'};
+ fit();window.scrollTo(0,0);if(!window._gzFit){window._gzFit=1;window.addEventListener('resize',()=>{if(document.querySelector('.gzframe'))fit()})}}}
 
 /* ===== GK CHALLENGE: topic picker + adaptive difficulty (easy → standard → hard) =====
    Original questions on stable, well-established facts. Correct option is listed first;
