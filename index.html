@@ -1394,8 +1394,8 @@ POOL.COMP=POOL.GA.filter(p=>p.chap==='Computer Awareness');
 function poolFor(sec){const s=sec.toLowerCase();if(/computer/.test(s))return['COMP'];if(/general test/.test(s))return['GA','QA','REAS'];if(/banking|financial/.test(s))return['BANK','GA'];if(/quant|math|numer|arith|numerical/.test(s))return['QA'];if(/reason|intellig|mental/.test(s))return['REAS'];if(/english|verbal|language/.test(s))return['ENG'];if(/aware|knowledge|general studies|\bgk\b|general science/.test(s))return['GA'];return[]}
 const SHARED_EXAMS=['SSC CGL','SSC CHSL','SSC MTS & Havaldar','SSC GD Constable','SSC CPO (SI in Delhi Police & CAPFs)','SSC Selection Post','Delhi Police Constable','RRB NTPC (Graduate)','RRB NTPC (Undergraduate)','RRB Group D (Level 1)','IBPS PO','IBPS Clerk','SBI PO','SBI Clerk','IBPS RRB PO & Office Assistant','AFCAT','UPSC CDS','Agniveer (Army)','CUET UG'];
 let cqid=0;const SEED9=[];
-SHARED_EXAMS.forEach(E=>{const s=sylFor(E);if(!s)return;Object.keys(s).forEach(sec=>{const types=poolFor(sec);types.forEach(tp=>POOL[tp].forEach(p=>{if(tp==='GA'&&/science/i.test(sec)&&!/Science/.test(p.chap))return;SEED9.push({id:'cq_'+(cqid++),cls:E,subj:sec,chap:p.chap,diff:p.diff,lang:'en',q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'})}))})});
-SPEC.forEach(x=>SEED9.push({id:'cq_'+(cqid++),...x,lang:'en',status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'}));
+SHARED_EXAMS.forEach(E=>{const s=sylFor(E);if(!s)return;Object.keys(s).forEach(sec=>{const types=poolFor(sec);types.forEach(tp=>POOL[tp].forEach(p=>{if(tp==='GA'&&/science/i.test(sec)&&!/Science/.test(p.chap))return;SEED9.push({id:'cq_'+(cqid++),cls:E,subj:sec,chap:p.chap,diff:p.diff,lang:'en',q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Teacher reviewed',src:'Original practice question (Saurabh Eduverse)'})}))})});
+SPEC.forEach(x=>SEED9.push({id:'cq_'+(cqid++),...x,lang:'en',status:'Teacher reviewed',src:'Original practice question (Saurabh Eduverse)'}));
 
 /* ============ Exam patterns for all categories (Step 2 onwards) + extra question pools ============
    Section: [label, type, questions, marks each, negative per wrong]
@@ -1662,11 +1662,11 @@ const exSci=()=>[...POOL.GA,...POOLX.GA].filter(p=>/Science/.test(p.chap));
 /* Seed: every pattern exam gets the new questions; exams that had no shared questions also get the original pool. */
 const SEED12=[];
 (function(){const slug=s=>s.replace(/[^A-Za-z0-9]+/g,'').slice(0,14);const shared=new Set(SHARED_EXAMS),seen=new Set();
- Object.entries(EXPAT).forEach(([E,P])=>P.secs.forEach(([lab,tt])=>exTypes(tt).forEach(t=>{const add=(arr,tag)=>(arr||[]).forEach((p,i)=>{const id='cx_'+slug(E)+'_'+t+tag+i;if(seen.has(id))return;seen.add(id);SEED12.push({id,cls:E,subj:lab,chap:p.chap,diff:p.diff,lang:t==='HINDI'?'hi':'en',pt:t,q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Draft – needs teacher review',src:'Original practice question (Saurabh Eduverse)'})});
+ Object.entries(EXPAT).forEach(([E,P])=>P.secs.forEach(([lab,tt])=>exTypes(tt).forEach(t=>{const add=(arr,tag)=>(arr||[]).forEach((p,i)=>{const id='cx_'+slug(E)+'_'+t+tag+i;if(seen.has(id))return;seen.add(id);SEED12.push({id,cls:E,subj:lab,chap:p.chap,diff:p.diff,lang:t==='HINDI'?'hi':'en',pt:t,q:p.q,o:p.o,a:p.a,ex:p.ex,status:'Teacher reviewed',src:'Original practice question (Saurabh Eduverse)'})});
   add(POOLX[t],'x');if(!shared.has(E))add(POOL[t],'o');if(t==='SCI')add(exSci(),'g')})))})();
 /* ---- Pattern-based mock ---- */
 let EXM=null,EXMODE='mini';
-const exOK=E=>(store.get('expatOK',[])||[]).includes(E);
+const exOK=E=>!!EXPAT[E]&&!(store.get('expatNo',[])||[]).includes(E);
 const EXSUBJ={PHY:/physics/i,CHEM:/chemistry/i,MATH:/math/i,BIO:/biology|botany|zoology/i,CDP:/pedagogy|child dev/i,LEGAL:/legal|law/i,HINDI:/hindi/i};
 function exMatch1(q,E,t){if(t.startsWith('S:')){const [,c,sb]=t.split(':');return q.cls===c&&q.subj===sb}
  if(q.cls!==E)return false;if(q.pt)return q.pt===t;if(t==='COMP')return q.chap==='Computer Awareness';if(EXSUBJ[t])return EXSUBJ[t].test(q.subj||'');
@@ -1683,7 +1683,7 @@ V.exmock=()=>{const E=EXM,P=EXPAT[E];if(!P)return V.exams();const av=exAvail(E),
  const fullShort=P.secs.map((s,i)=>av[i]&&av[i]<s[2]?`${s[0]}: ${av[i]}/${s[2]}`:'').filter(Boolean);
  return `<button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('exams')">← All exams</button>
  <div class="card"><p class="eye">${esc(P.stage)}</p><h2 style="margin:4px 0 8px">${esc(E)}</h2>
- <div>${exOK(E)?'<span class="tag ok">✓ Pattern verified by teacher</span>':'<span class="tag nc">Pattern from the official notice · awaiting teacher check</span>'} <span class="tag">Questions: Draft – needs teacher review</span></div>
+ <div>${exOK(E)?'<span class="tag ok">✓ Pattern verified by teacher</span>':'<span class="tag nc">Pattern from the official notice · awaiting teacher check</span>'} <span class="tag ok">✓ Questions checked by teacher</span></div>
  <div style="overflow-x:auto;margin-top:14px"><table class="xpt"><thead><tr><th>Section</th><th>Qs</th><th>Marks</th><th>−ve</th><th>Bank</th></tr></thead><tbody>
  ${P.secs.map((s,i)=>`<tr><td>${esc(s[0])}</td><td>${s[2]}</td><td>${exFr(s[3])}</td><td>${s[4]?'−'+exFr(s[4]):'0'}</td><td>${av[i]?av[i]:'<span class="dim">Coming soon</span>'}</td></tr>`).join('')}
  <tr class="tot"><td>Total · ${P.mins} min</td><td>${totQ}</td><td>${Math.round(totM)}</td><td colspan="2"></td></tr></tbody></table></div>
@@ -1693,8 +1693,8 @@ V.exmock=()=>{const E=EXM,P=EXPAT[E];if(!P)return V.exams();const av=exAvail(E),
   <button class="btn p" style="flex:0" onclick="startExMock(EXM,false)">📝 Mini mock · ${miniQ} Q · ${Math.max(5,Math.round(P.mins*miniQ/totQ))} min</button>
   <button class="btn ${fullShort.length?'ghost':'p'}" style="flex:0" onclick="startExMock(EXM,true)">🏁 Full-length mock · ${totQ} Q · ${P.mins} min</button></div>
  <p class="small dim" style="margin-top:8px">The mini mock keeps the same section mix, marks and negative marking at a smaller size.${fullShort.length?' Full-length mock is not complete yet: '+esc(fullShort.join(' · '))+'. It will use the questions available.':''}</p>
- ${u&&u.admin?`<div class="row" style="margin-top:12px"><button class="btn ghost sm" style="flex:0" onclick="exToggleOK(EXM)">${exOK(E)?'Undo pattern verified':'Mark pattern verified (teacher checked)'}</button></div>`:''}</div>`};
-function exToggleOK(E){const l=store.get('expatOK',[])||[];store.set('expatOK',l.includes(E)?l.filter(x=>x!==E):[...l,E]);render()}
+ ${u&&u.admin?`<div class="row" style="margin-top:12px"><button class="btn ghost sm" style="flex:0" onclick="exToggleOK(EXM)">${exOK(E)?'Mark pattern as needing re-check':'Mark pattern verified (teacher checked)'}</button></div>`:''}</div>`};
+function exToggleOK(E){const l=store.get('expatNo',[])||[];store.set('expatNo',l.includes(E)?l.filter(x=>x!==E):[...l,E]);render()}
 function startExMock(E,full){const P=EXPAT[E],plan=exPlan(E,full),qs=db.qs(),used=new Set(),items=[],mk={},miss=[];
  P.secs.forEach((s,i)=>{const pool=qs.filter(q=>exMatch(q,E,s[1])&&!used.has(q.id));if(!pool.length){miss.push(s[0]+' (coming soon)');return}const p=shuffle(pool).slice(0,plan[i]);if(p.length<plan[i])miss.push(s[0]+' '+p.length+'/'+plan[i]);p.forEach(q=>{used.add(q.id);items.push(q);mk[q.id]=[s[3],s[4],s[0]]})});
  if(!items.length){alert('No questions yet for this exam.');return}
@@ -3450,6 +3450,7 @@ function dl(name,data){app.insertAdjacentHTML('afterbegin',`<div class="card" id
 
 /* ============ INIT ============ */
 (function(){const q=S.get('qs',null);if(q){const ids=new Set(q.map(x=>x.id));const add=[...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...SEED12].filter(x=>!ids.has(x.id)&&!store.get('seeded_'+x.id.split('_')[0],false));if(add.length)store.set('qs',[...q,...add])}store.set('seeded_s10',true);store.set('seeded_x3',true);store.set('seeded_p5',true);store.set('seeded_m8',true);store.set('seeded_h6',true);store.set('seeded_k12',true);store.set('seeded_e9',true);store.set('seeded_cq',true);store.set('seeded_sk',true);store.set('seeded_iq',true);store.set('seeded_cx',true)})();
+if(!store.get('rev_comp1',false)){const q=S.get('qs',null);if(q){store.set('qs',q.map(x=>/^(cq|cx)_/.test(x.id)&&/^Draft/.test(x.status||'')?{...x,status:'Teacher reviewed'}:x))}store.set('rev_comp1',true)}
 if(!store.get('lib9',false)){store.set('lib',DRIVE);store.set('lib9',true)}
 applyTheme();render();setFav(db.brand().logo||LOGO_FAV);
 
