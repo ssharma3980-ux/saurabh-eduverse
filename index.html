@@ -2261,6 +2261,71 @@ function llHomeNote(s){if(llBankHas(s.tgt))return `<p class="llnote llok">✅ ${
  if(LLC.ready&&!llAIok())return `<div class="card llwarn"><h3>🛠️ ${esc(lt('bkSoon'))}</h3><p>${esc(lt('bkSoonD'))}</p>${['hi','gu'].includes(s.def)&&s.tgt==='en'?`<button class="btn p" onclick="llOpenSample()">▶ ${esc(lt('sample'))}</button>`:''}</div>`;return !LLC.ready?`<p class="llnote">⏳ …</p>`:''}
 document.head.insertAdjacentHTML('beforeend','<style>.llok{color:#15803d;font-weight:700}</style>');
 
+/* ================= LIVE ROOMS OVER PUBLIC MQTT =================
+   Live Quiz needs a shared "room" so the host and players can see each other.
+   On claude.ai this came from the artifact runtime; on the public website we use
+   free public MQTT brokers over secure WebSockets (no account, no server of our own).
+   Same API as before: join(name) -> {presence, onPeers, peers, emit, on, leave}.
+   Several brokers are used at once and messages are de-duplicated, so the room still
+   works if one broker is down or blocked on a school network. */
+const MQ_BROKERS=window.MQ_BROKERS||[
+  {url:'wss://broker.emqx.io:8084/mqtt'},
+  {url:'wss://broker.hivemq.com:8884/mqtt'},
+  {url:'wss://public.cloud.shiftr.io',user:'public',pass:'public'}];
+const MQ_NS='saurabh-eduverse/v1/';
+const mqEnc=new TextEncoder(),mqDec=new TextDecoder();
+function mqStr(s){const b=mqEnc.encode(s);return [b.length>>8,b.length&255,...b]}
+function mqLen(n){const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d)}while(n>0);return o}
+function mqPkt(type,flags,body){return new Uint8Array([(type<<4)|flags,...mqLen(body.length),...body])}
+class MQConn{
+  constructor(b,id,will,onMsg){this.b=b;this.id=id;this.will=will;this.onMsg=onMsg;this.subs=new Set();this.mid=1;this.up=false;this.dead=false;this.buf=new Uint8Array(0);this.open()}
+  open(){if(this.dead)return;let ws;try{ws=new WebSocket(this.b.url,['mqtt'])}catch(e){return this.retry()}
+    ws.binaryType='arraybuffer';this.ws=ws;
+    ws.onopen=()=>{const flags=2|(this.will?4|32:0)|(this.b.user?128|64:0);
+      let body=[...mqStr('MQTT'),4,flags,0,30,...mqStr(this.id+'-'+Math.random().toString(36).slice(2,6))];
+      if(this.will)body.push(...mqStr(this.will[0]),...mqStr(this.will[1]));
+      if(this.b.user)body.push(...mqStr(this.b.user),...mqStr(this.b.pass||''));
+      ws.send(mqPkt(1,0,body))};
+    ws.onmessage=e=>{const a=new Uint8Array(e.data);const m=new Uint8Array(this.buf.length+a.length);m.set(this.buf);m.set(a,this.buf.length);this.buf=m;this.parse()};
+    ws.onclose=ws.onerror=()=>{if(this.ws!==ws)return;this.ws=null;const was=this.up;this.up=false;clearInterval(this.ping);if(was&&this.onDown)this.onDown();this.retry()}}
+  retry(){if(this.dead)return;clearTimeout(this.rt);this.tries=(this.tries||0)+1;this.rt=setTimeout(()=>this.open(),Math.min(15000,1000*this.tries))}
+  parse(){for(;;){const B=this.buf;if(B.length<2)return;let mul=1,len=0,i=1,d;do{if(i>=B.length)return;d=B[i++];len+=(d&127)*mul;mul*=128}while(d&128);
+    if(B.length<i+len)return;const type=B[0]>>4,flags=B[0]&15,body=B.slice(i,i+len);this.buf=B.slice(i+len);
+    if(type===2){if(body[1]===0){this.up=true;this.tries=0;this.ping=setInterval(()=>this.raw(mqPkt(12,0,[])),20000);
+        this.subs.forEach(t=>this.sendSub(t));if(this.onUp)this.onUp()}else{this.dead=true;try{this.ws.close()}catch(e){}}}
+    else if(type===3){const tl=(body[0]<<8)|body[1];const topic=mqDec.decode(body.slice(2,2+tl));let p=2+tl;if((flags>>1)&3)p+=2;
+      const txt=mqDec.decode(body.slice(p));try{this.onMsg(topic,txt,!!(flags&1))}catch(e){}}}}
+  raw(p){try{if(this.ws&&this.ws.readyState===1)this.ws.send(p)}catch(e){}}
+  sendSub(t){const id=this.mid++&65535||1;this.raw(mqPkt(8,2,[id>>8,id&255,...mqStr(t),0]))}
+  sub(t){this.subs.add(t);if(this.up)this.sendSub(t)}
+  pub(t,txt,retain){if(!this.up)return false;this.raw(mqPkt(3,retain?1:0,[...mqStr(t),...mqEnc.encode(txt)]));return true}
+  close(){this.dead=true;clearTimeout(this.rt);clearInterval(this.ping);if(this.up)this.raw(mqPkt(14,0,[]));try{this.ws&&this.ws.close()}catch(e){}}
+}
+const MQRoom={join(name){return new Promise((resolve,reject)=>{
+  const me='p'+Math.random().toString(36).slice(2,10);const base=MQ_NS+String(name).replace(/[^\w-]/g,'')+'/';
+  const pres={};const peers={};const seen=new Set();const hs={};const peerCbs=[];let myPres={};let done=false,alive=true;
+  const notify=joined=>{const list=Object.keys(peers).map(id=>({peer:id,presence:peers[id],sameTab:id===me}));peerCbs.forEach(cb=>{try{cb({peers:list,joined:joined||[]})}catch(e){}})};
+  const onMsg=(topic,txt)=>{if(!alive)return;const rest=topic.slice(base.length);
+    if(rest.startsWith('p/')){const id=rest.slice(2);if(!txt){if(peers[id]){delete peers[id];notify()}return}
+      let m;try{m=JSON.parse(txt)}catch(e){return}if(m.t&&Date.now()-m.t>6*3600e3)return;const isNew=!peers[id];
+      if(isNew||JSON.stringify(peers[id])!==JSON.stringify(m.p)){peers[id]=m.p||{};notify(isNew?[id]:[])}}
+    else if(rest==='e'){let m;try{m=JSON.parse(txt)}catch(e){return}if(!m.id||seen.has(m.id))return;seen.add(m.id);if(seen.size>500)seen.delete(seen.values().next().value);
+      (hs[m.type]||[]).forEach(cb=>{try{cb({type:m.type,data:m.data,from:m.from,peer:m.from})}catch(e){}})}};
+  const pubPres=()=>{const s=JSON.stringify({p:myPres,t:Date.now()});conns.forEach(c=>c.pub(base+'p/'+me,s,true))};
+  const conns=MQ_BROKERS.map(b=>{const c=new MQConn(b,me,[base+'p/'+me,''],onMsg);c.sub(base+'p/+');c.sub(base+'e');
+    c.onUp=()=>{pubPres();if(!done){done=true;resolve(room)}};return c});
+  const room={
+    presence(p){myPres=Object.assign({},myPres,p||{});peers[me]=myPres;pubPres();notify();return Promise.resolve()},
+    onPeers(cb){peerCbs.push(cb);return ()=>{const i=peerCbs.indexOf(cb);if(i>=0)peerCbs.splice(i,1)}},
+    peers(){return Object.keys(peers).map(id=>({peer:id,presence:peers[id],sameTab:id===me}))},
+    emit(type,data){const m={id:me+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type,data,from:me};const s=JSON.stringify(m);
+      seen.add(m.id);const ok=conns.map(c=>c.pub(base+'e',s,false)).some(Boolean);return ok?Promise.resolve():Promise.reject({code:'offline'})},
+    on(type,cb){(hs[type]=hs[type]||[]).push(cb);return ()=>{hs[type]=hs[type].filter(x=>x!==cb)}},
+    leave(){alive=false;conns.forEach(c=>{c.pub(base+'p/'+me,'',true);setTimeout(()=>c.close(),150)});return Promise.resolve()},
+    me};
+  peers[me]=myPres;
+  setTimeout(()=>{if(!done){done=true;conns.forEach(c=>c.close());reject({code:'no-connection'})}},12000)})}};
+
 /* =====================================================================
    GAMES & MOTIVATION — ideas inspired by test-prep, language-learning
    and live-quiz platforms, built as Saurabh Eduverse's own features.
@@ -2389,7 +2454,7 @@ V.achieve=()=>{const g=gS();const days=[];for(let i=13;i>=0;i--){const d=new Dat
 
 /* ---------- 3. LIVE QUIZ ---------- */
 let LQ={v:'home',set:{cls:'',subj:'',n:10,T:20,mode:'room'}};let LQR=null,_lqP=null;
-function lqRoom(){if(!_lqP){const c=window.claude;_lqP=(c&&c.use?c.use('room').catch(()=>null):Promise.resolve(null)).then(r=>{LQR=r;LQ.ready=true;if(view==='live')render();return r})}return _lqP}
+function lqRoom(){if(!_lqP){const c=window.claude;_lqP=(c&&c.use?c.use('room').catch(()=>null):Promise.resolve(null)).then(r=>{LQR=r||(typeof MQRoom!=='undefined'?MQRoom:null);LQ.ready=true;if(view==='live')render();return r})}return _lqP}
 function lqClean(html){const d=new DOMParser().parseFromString('<div>'+String(html||'')+'</div>','text/html');const W=/^(SUP|SUB|B|I|EM|STRONG|BR)$/;
  const walk=n=>[...n.childNodes].map(c=>c.nodeType===3?esc(c.textContent):c.nodeType===1&&!/^(SCRIPT|STYLE|SVG)$/.test(c.tagName)?(W.test(c.tagName)?(c.tagName==='BR'?'<br>':`<${c.tagName.toLowerCase()}>${walk(c)}</${c.tagName.toLowerCase()}>`):walk(c)):'').join('');
  const root=d.body.firstChild;return root?walk(root):''}
