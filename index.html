@@ -4703,5 +4703,161 @@ applyTheme();render();setFav(db.brand().logo||LOGO_FAV);
 
 
 </script>
+<script>/* Religious Teachings */
+/* ============ Religious Teachings (preview) ============
+   Original text (public domain scriptures) + our own simple explanations.
+   Admin will add the full texts later from PDFs. */
+const FAITH=[
+{id:'hindu',name:{en:'Hinduism (Sanatan Dharma)',hi:'हिंदू धर्म (सनातन धर्म)'},color:'#E07A1F',tint:'#FFF1E3',sym:'ॐ',
+ books:[
+ {id:'gita',name:{en:'Bhagavad Gita',hi:'श्रीमद्भगवद्गीता'},info:{en:'18 chapters · 700 shlokas',hi:'18 अध्याय · 700 श्लोक'},script:'sa',
+  items:[
+  {ref:'2.47',orig:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥',
+   hi:'तुम्हारा अधिकार केवल अपना कर्म करने पर है, उसके फल पर कभी नहीं। फल पाने की इच्छा को काम करने का कारण मत बनाओ, और काम न करने से भी मोह मत रखो।',
+   en:'You have a right only to your work, never to its results. Do not let the wish for results be your reason to act, and do not cling to doing nothing either.'},
+  {ref:'2.14',orig:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥',
+   hi:'हे अर्जुन! सर्दी-गर्मी और सुख-दुःख इंद्रियों के विषयों के संपर्क से आते-जाते रहते हैं। ये स्थायी नहीं हैं, इसलिए इन्हें धैर्य से सहना सीखो।',
+   en:'Arjuna, heat and cold, pleasure and pain come from the senses meeting their objects. They come and go and do not last, so learn to bear them patiently.'}]},
+ {id:'vedas',name:{en:'The Four Vedas',hi:'चारों वेद'},info:{en:'Rigveda · Yajurveda · Samaveda · Atharvaveda',hi:'ऋग्वेद · यजुर्वेद · सामवेद · अथर्ववेद'},script:'sa',
+  items:[
+  {ref:'Rigveda 1.89.1',orig:'आ नो भद्राः क्रतवो यन्तु विश्वतः ।',
+   hi:'हमारे पास सब दिशाओं से अच्छे और कल्याणकारी विचार आएँ।',
+   en:'Let noble thoughts come to us from every direction.'}]},
+ {id:'upanishad',name:{en:'Upanishads',hi:'उपनिषद'},info:{en:'Isha, Kena, Katha, Mundaka and more',hi:'ईश, केन, कठ, मुण्डक आदि'},script:'sa',
+  items:[
+  {ref:'Brihadaranyaka 1.3.28',orig:'असतो मा सद्गमय ।\nतमसो मा ज्योतिर्गमय ।\nमृत्योर्मा अमृतं गमय ॥',
+   hi:'मुझे असत्य से सत्य की ओर ले चलो, अंधकार से प्रकाश की ओर ले चलो, मृत्यु से अमरता की ओर ले चलो।',
+   en:'Lead me from the unreal to the real, from darkness to light, from death to immortality.'}]},
+ {id:'mahabharata',name:{en:'Mahabharata',hi:'महाभारत'},info:{en:'18 parvas',hi:'18 पर्व'},script:'sa',items:[]},
+ {id:'ramayana',name:{en:'Ramayana',hi:'रामायण'},info:{en:'Valmiki Ramayana · 7 kandas',hi:'वाल्मीकि रामायण · 7 काण्ड'},script:'sa',items:[]},
+ {id:'puranas',name:{en:'The 18 Puranas',hi:'18 पुराण'},info:{en:'Vishnu, Shiva, Bhagavata and more',hi:'विष्णु, शिव, भागवत आदि'},script:'sa',items:[]}]},
+{id:'islam',name:{en:'Islam',hi:'इस्लाम'},color:'#1F8A5B',tint:'#E6F6EE',sym:'☪',
+ books:[
+ {id:'quran',name:{en:'The Holy Quran',hi:'क़ुरआन शरीफ़'},info:{en:'114 Surahs',hi:'114 सूरह'},script:'ar',
+  items:[
+  {ref:'Surah Al-Fatiha 1:1',orig:'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+   hi:'अल्लाह के नाम से, जो बड़ा कृपालु और अत्यंत दयावान है।',
+   en:'In the name of God, the Most Gracious, the Most Merciful.'},
+  {ref:'Surah Al-Ikhlas 112:1–4',orig:'قُلْ هُوَ ٱللَّهُ أَحَدٌ\nٱللَّهُ ٱلصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ',
+   hi:'कहो: वह अल्लाह एक है। अल्लाह बेनियाज़ है, सबको उसकी ज़रूरत है। न उसकी कोई संतान है, न वह किसी की संतान है। और कोई उसके बराबर नहीं।',
+   en:'Say: He is God, the One. God, the Eternal on whom all depend. He has no child and was not born. And there is none equal to Him.'}]},
+ {id:'hadith',name:{en:'Hadith',hi:'हदीस'},info:{en:'Sahih al-Bukhari, Sahih Muslim and more',hi:'सहीह बुख़ारी, सहीह मुस्लिम आदि'},script:'ar',
+  items:[
+  {ref:'Sahih al-Bukhari 1',orig:'إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ',
+   hi:'कर्मों का फल नीयत (इरादे) पर निर्भर करता है।',
+   en:'Actions are judged by their intentions.'}]}]},
+{id:'christian',name:{en:'Christianity',hi:'ईसाई धर्म'},color:'#3B6FD8',tint:'#E8F0FF',sym:'✝',
+ books:[
+ {id:'nt',name:{en:'Bible · New Testament',hi:'बाइबिल · नया नियम'},info:{en:'27 books · King James Version (1611)',hi:'27 पुस्तकें · किंग जेम्स संस्करण (1611)'},script:'en',
+  items:[
+  {ref:'John 3:16',orig:'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.',
+   hi:'परमेश्वर ने संसार से इतना प्रेम किया कि उसने अपना एकलौता पुत्र दे दिया, ताकि जो कोई उस पर विश्वास करे वह नष्ट न हो, बल्कि अनंत जीवन पाए।',
+   en:'God loved the world so much that He gave His only Son, so that everyone who believes in Him will not be lost but will have eternal life.'},
+  {ref:'Matthew 5:9',orig:'Blessed are the peacemakers: for they shall be called the children of God.',
+   hi:'धन्य हैं वे जो शांति लाते हैं, क्योंकि वे परमेश्वर की संतान कहलाएँगे।',
+   en:'Happy are those who work for peace; they will be called children of God.'}]},
+ {id:'ot',name:{en:'Bible · Old Testament',hi:'बाइबिल · पुराना नियम'},info:{en:'39 books · King James Version',hi:'39 पुस्तकें · किंग जेम्स संस्करण'},script:'en',
+  items:[
+  {ref:'Psalm 23:1',orig:'The LORD is my shepherd; I shall not want.',
+   hi:'प्रभु मेरा चरवाहा है, मुझे किसी चीज़ की कमी नहीं होगी।',
+   en:'The Lord takes care of me like a shepherd, so I will have everything I need.'}]}]},
+{id:'sikh',name:{en:'Sikhism',hi:'सिख धर्म'},color:'#C9971C',tint:'#FFF8E1',sym:'☬',
+ books:[
+ {id:'ggs',name:{en:'Sri Guru Granth Sahib Ji',hi:'श्री गुरु ग्रंथ साहिब जी'},info:{en:'1430 Angs · Gurmukhi',hi:'1430 अंग · गुरमुखी'},script:'pa',
+  items:[
+  {ref:'Mool Mantar · Ang 1',orig:'ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥',
+   hi:'ईश्वर एक है। उसका नाम सत्य है। वही सृष्टि का रचयिता है, निडर है, किसी से वैर नहीं रखता, कालातीत है, जन्म-मरण से परे है, स्वयं से प्रकट है, और गुरु की कृपा से मिलता है।',
+   en:'There is one God, whose Name is Truth: the Creator, without fear and without hate, timeless, beyond birth, self-existent, known by the Guru’s grace.'},
+  {ref:'Japji Sahib · Salok · Ang 1',orig:'ਆਦਿ ਸਚੁ ਜੁਗਾਦਿ ਸਚੁ ॥\nਹੈ ਭੀ ਸਚੁ ਨਾਨਕ ਹੋਸੀ ਭੀ ਸਚੁ ॥',
+   hi:'ईश्वर आदि में सत्य था, युगों की शुरुआत में भी सत्य था। नानक कहते हैं, वह आज भी सत्य है और आगे भी सत्य रहेगा।',
+   en:'True in the beginning, true through the ages. Nanak says: He is true now, and will be true forever.'}]}]}
+];
+const FICON={"hindu": "M15,2L13.5,3.5L15,5L16.5,3.5L15,2M11,3C10,9 17,10 20,6L18,4.5C17,6 13,8 11,3M9,7C7,7 4.5,8.5 4.5,8.5L6,11C7,10 9,9.5 10,10C12,11 9,13 7,12V15.5C10,14 12,16 11,17.5C8,22 3,16 3,13C1,19 6,22 9,22C12,22 14,20 12.5,15H14C12.5,19.5 18,24 21,18C22,16 22,9.5 17,9.5C13,9.5 14,15 10.5,13.5C14,10 12,7 9,7M19,12C22,15 15,21 15,15C15,13 17,10.5 19,12Z", "islam": "M12.3,2C12.2,2 12.1,2 12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22C15,22 16.7,21 18.5,19.5C13,21 8,17 8,12C8,7 13,3 18.5,4.5C16.86,2.86 14.62,1.96 12.3,2M16.8,6.2L15.3,9.7L11.6,10L14.5,12.5L13.6,16L16.8,14L20,16L19,12.5L22,10L18.3,9.7L16.8,6.2Z", "christian": "M10.5,2H13.5V8H19V11H13.5V22H10.5V11H5V8H10.5V2Z", "sikh": "M16 20C19.72 18 22 15.27 22 12C22 9.34 20.46 6.9 17.89 5H17.82C19 6.35 19.68 8.09 19.68 10C19.68 13 18 15 15.5 16.83C15.5 16.84 14.38 17.54 13 18.41V17.33L15 16C15 16 14.8 15.4 14.58 14.46C16.6 13.58 18 11.69 18 9.5C18 7.34 16.64 5.47 14.65 4.57C14.84 3.63 15 3 15 3L12 1L9 3C9 3 9.16 3.63 9.35 4.57C7.37 5.47 6 7.34 6 9.5C6 11.69 7.4 13.58 9.42 14.46C9.2 15.4 9 16 9 16L11 17.33V18.41C9.62 17.54 8.5 16.84 8.5 16.83C6 15 4.32 13 4.32 10C4.32 8.09 5 6.35 6.18 5H6.12C3.54 6.9 2 9.34 2 12C2 15.27 4.29 18 8 20L9 18.5L10.92 19.73L7.34 22L8 23L11 21.07V23H13V21.07L16 23L16.66 22L13.08 19.73L15 18.5L16 20M16.75 9.5C16.75 11.09 15.76 12.46 14.31 13.19C14.14 12.23 14 11.12 14 10C14 8.67 14.2 7.15 14.42 5.86C15.81 6.6 16.75 7.95 16.75 9.5M7.25 9.5C7.25 7.95 8.19 6.6 9.59 5.86C9.8 7.15 10 8.67 10 10C10 11.12 9.86 12.23 9.69 13.19C8.24 12.46 7.25 11.09 7.25 9.5Z"};
+const fIcon=(id,sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path fill="currentColor" d="${FICON[id]}"/></svg>`;
+let FAI={r:null,b:null,i:0};
+const fL=()=>store.get('faithLang',store.get('lang','en')==='hi'?'hi':'en');
+const fT=o=>o[fL()]||o.en;
+function fGo(r,b,i){FAI={r:r??null,b:b??null,i:i||0};go('faith')}
+function fLang(l){store.set('faithLang',l);render()}
+const fScript={sa:'font-family:"Noto Serif Devanagari","Tiro Devanagari Sanskrit",serif;font-size:1.35rem;line-height:1.8',ar:'font-family:"Amiri","Noto Naskh Arabic",serif;font-size:1.6rem;line-height:2.1;direction:rtl;text-align:right',pa:'font-family:"Noto Sans Gurmukhi",sans-serif;font-size:1.3rem;line-height:1.9',en:'font-family:Georgia,serif;font-size:1.15rem;line-height:1.7;font-style:italic'};
+const FIMG={hindu:'faith/hindu.webp',islam:'faith/islam.webp',christian:'faith/christian.webp',sikh:'faith/sikh.webp'};
+const FHERO={hindu:'faith/hindu_hero.webp'};const FBOOKIMG={gita:'faith/gita.webp'};const FLOTUS=['faith/book_green.webp','faith/book_blue.webp','faith/book_purple.webp'];
+const fBookSvg='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/></svg>';
+const fChev='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const fBack='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+function fThumb(R,b,k){if(FBOOKIMG[b.id])return `<img src="${FBOOKIMG[b.id]}" alt="" class="fx-th" style="object-position:70% 50%">`;if(R.id==='hindu')return `<img src="${FLOTUS[k%FLOTUS.length]}" alt="" class="fx-th">`;return `<span class="fx-th fx-cssbook" style="--fc:${R.color}">${fIcon(R.id,26)}</span>`}
+V.faith=()=>{const L=fL(),h=L==='hi';const u=db.user();
+ const seg=`<div class="fx-seg" role="group" aria-label="${h?'व्याख्या की भाषा':'Explanation language'}">${[['hi','हिंदी'],['en','English']].map(([k,v])=>`<button class="${L===k?'on':''}" aria-pressed="${L===k}" onclick="fLang('${k}')">${v}</button>`).join('')}</div>`;
+ const R=FAITH.find(x=>x.id===FAI.r),B=R&&R.books.find(x=>x.id===FAI.b);
+ if(!R)return `<div class="fx"><div class="fx-head"><span class="fx-gold">${fBookSvg}</span><h1>${h?'धर्मों को जानिए':'Explore Religions'}</h1><p>${h?'सीखें • समझें • सम्मान करें • साथ बढ़ें':'Learn • Understand • Respect • Grow Together'}</p><div class="fx-div"></div>${seg}</div>
+  <div class="fx-grid">${FAITH.map(x=>`<button class="fx-card" style="--fc:${x.color}" onclick="fGo('${x.id}')"><img src="${FIMG[x.id]}" alt="" loading="lazy"><span class="fx-band"><span class="fx-ico">${fIcon(x.id,30)}</span><b>${esc(fT(x.name)).replace(/ \(.*\)/,'')}</b></span></button>`).join('')}</div>
+  <p class="fx-note">${h?'व्याख्याएँ सरल भाषा में समझाने के लिए हैं। धार्मिक मार्गदर्शन के लिए अपने गुरु, मौलवी, पादरी या ग्रंथी जी से सलाह लें।':'Explanations are simple summaries for learning. For religious guidance, please ask a teacher of your faith.'}</p></div>`;
+ const hero=(img,title,pos)=>`<div class="fx-hero" style="--fc:${R.color}"><img src="${img}" alt="" style="object-position:${pos||'60% 40%'}"><div class="fx-hero-l"><span class="fx-ico big">${fIcon(R.id,34)}</span><h1>${title}</h1><div class="fx-div l"></div></div></div>`;
+ if(!B)return `<div class="fx"><button class="fx-back" onclick="fGo()">${fBack} ${h?'सभी धर्म':'All religions'}</button>${hero(FHERO[R.id]||FIMG[R.id],esc(fT(R.name)).replace(/ \(.*\)/,''))}
+  <div class="fx-panel"><h2 class="fx-h2"><span class="fx-gold">${fBookSvg}</span>${h?'ग्रंथ चुनिए':'Choose a Scripture'}</h2><div class="fx-div"></div>
+  <div class="fx-list">${R.books.map((b,k)=>{const ok=b.items.length;return `<button class="fx-row ${k===0&&ok?'hi':''}" ${ok?`onclick="fGo('${R.id}','${b.id}')"`:'disabled'}>${fThumb(R,b,k)}<span class="fx-rt"><b>${esc(fT(b.name))}</b><span>${esc(fT(b.info))}</span>${ok?'':`<em>${h?'जल्द आ रहा है':'Coming soon'}</em>`}</span><span class="fx-chev">${fChev}</span></button>`}).join('')}</div>
+  ${u&&u.admin?`<div class="fx-admin"><b>${h?'एडमिन: पूरा ग्रंथ जोड़ें':'Admin: add the full scripture'}</b><p>${h?'PDF upload करें। हर श्लोक/आयत मूल पाठ और हिंदी-अंग्रेज़ी व्याख्या के साथ जुड़ेगी।':'Upload a PDF. Each verse is added with its original text and Hindi/English explanation.'}</p><button class="btn ghost sm" style="flex:0" disabled>${h?'PDF upload (setup बाकी)':'Upload PDF (not configured)'}</button></div>`:''}</div></div>`;
+ const n=B.items.length,i=Math.min(FAI.i,n-1),it=B.items[i];
+ return `<div class="fx"><button class="fx-back" onclick="fGo('${R.id}')">${fBack} ${esc(fT(R.name)).replace(/ \(.*\)/,'')}</button>${hero(FBOOKIMG[B.id]||FHERO[R.id]||FIMG[R.id],esc(fT(B.name)),FBOOKIMG[B.id]?'80% 50%':'')}
+  <div class="fx-panel">${seg}<h2 class="fx-h2"><span class="fx-gold">${fBookSvg}</span>${h?'पढ़ें और सीखें':'Read & Learn'}</h2><div class="fx-div"></div>
+  <div class="fx-verse"><span class="fx-ref" style="--fc:${R.color}">${esc(it.ref)}</span><div class="fx-orig" style="${fScript[B.script]||''}">${esc(it.orig).replace(/\n/g,'<br>')}</div><div class="fx-div"></div><p class="fx-lbl">${h?'सरल हिंदी व्याख्या':'Simple English explanation'}</p><p class="fx-exp">${esc(it[L]||it.en)}</p></div>
+  <div class="fx-nav"><button class="fx-prev" ${i?'':'disabled'} onclick="fGo('${R.id}','${B.id}',${i-1})">${fBack} ${h?'पिछला':'Previous'}</button><span>${i+1} / ${n}</span><button class="fx-next" ${i<n-1?'':'disabled'} onclick="fGo('${R.id}','${B.id}',${i+1})">${h?'अगला':'Next'} <span style="display:inline-flex;transform:scaleX(-1)">${fBack}</span></button></div>
+  <p class="fx-note">${h?'नमूना पाठ · व्याख्या हमारी अपनी सरल भाषा में है।':'Sample text · explanations are our own simple wording.'}</p></div></div>`};
+{const _h=V.home;V.home=function(){const h=fL()==='hi';return _h.apply(this,arguments)+`<div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center;cursor:pointer" onclick="fGo()"><span style="display:flex;gap:6px">${FAITH.map(x=>`<span class="fsym" style="--fc:${x.color};width:36px;height:36px">${fIcon(x.id,22)}</span>`).join('')}</span><span style="flex:1"><b>${h?'धार्मिक शिक्षा':'Religious Teachings'}</b><br><span class="small dim">${h?'गीता, वेद, क़ुरआन, बाइबिल, गुरु ग्रंथ साहिब — मूल पाठ और सरल व्याख्या':'Gita, Vedas, Quran, Bible, Guru Granth Sahib — original text with simple meaning'}</span></span><button class="btn p sm" style="flex:0">${h?'खोलें':'Open'}</button></div>`}}
+{const st=document.createElement('style');st.textContent=`@import url('https://fonts.googleapis.com/css2?family=Amiri&family=Noto+Sans+Gurmukhi&family=Noto+Serif+Devanagari&family=Libre+Baskerville:wght@700&family=Tiro+Devanagari+Hindi&display=swap');
+.fx{--gold:#C9962B;--ink:#13245A;width:100%;box-sizing:border-box;max-width:560px;margin:0 auto;background:#FBF6EC;border-radius:24px;overflow:hidden;color:#2a2f3a;position:relative;box-shadow:0 2px 14px rgba(120,90,40,.12)}
+.fx h1,.fx .fx-h2{font-family:'Libre Baskerville','Tiro Devanagari Hindi',Georgia,serif;color:var(--ink)}
+.fx-head{text-align:center;padding:26px 18px 6px;background:radial-gradient(120% 80% at 50% 0,#fff 0,#FBF6EC 70%)}
+.fx-head h1{margin:6px 0 4px;font-size:1.9rem}.fx-head p{margin:0;color:#4b5568;font-size:.95rem}
+.fx-gold{color:var(--gold);display:inline-flex}
+.fx-div{height:12px;margin:10px auto;width:150px;background:linear-gradient(var(--gold),var(--gold)) center/100% 1.5px no-repeat;position:relative}
+.fx-div::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;background:#FBF6EC;border:1.5px solid var(--gold);transform:translate(-50%,-50%) rotate(45deg)}
+.fx-div.l{margin:8px 0;width:120px}.fx-div.l::after{background:transparent;border-color:#fff}
+.fx-seg{display:inline-flex;margin:8px auto 4px;border-radius:999px;background:#fff;border:1px solid #eadfc8;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.fx-panel>.fx-seg{display:flex;width:max-content}
+.fx-seg button{border:0;background:none;font:inherit;font-weight:600;padding:9px 22px;min-height:42px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.fx-seg button.on{background:#1E78D6;color:#fff;box-shadow:0 2px 6px rgba(30,120,214,.35)}
+.fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 14px 4px}
+.fx-card{position:relative;display:block;padding:0;border:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;background:var(--fc);box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .2s}
+.fx-card:hover{transform:translateY(-3px)}
+.fx-card img{position:absolute;inset:0 0 auto 0;width:100%;height:68%;object-fit:cover}
+.fx-band{position:absolute;inset:auto 0 0 0;height:44%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px;color:#fff;background:var(--fc);border-radius:55% 55% 0 0/26% 26% 0 0}
+.fx-band b{font-family:'Libre Baskerville','Tiro Devanagari Hindi',serif;font-size:1.15rem;text-shadow:0 1px 2px rgba(0,0,0,.3);text-align:center;line-height:1.2}
+.fx-ico{width:50px;height:50px;border-radius:50%;background:var(--fc);border:2.5px solid #F3D27A;color:#F8E3A6;display:flex;align-items:center;justify-content:center;margin-top:-26px;margin-bottom:6px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.fx-ico.big{width:62px;height:62px;margin:0 0 8px}
+.fx-note{font-size:.82rem;color:#6b6252;text-align:center;padding:10px 18px 18px;margin:0}
+.fx-back{position:absolute;z-index:2;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;border:0;background:rgba(255,255,255,.92);border-radius:999px;padding:8px 14px;min-height:40px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+.fx-hero{position:relative;height:230px;background:var(--fc);overflow:hidden}
+.fx-hero img{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 35%);mask-image:linear-gradient(90deg,transparent 0,#000 35%)}
+.fx-hero-l{position:absolute;left:18px;bottom:22px;color:#fff;max-width:52%}
+.fx-hero-l h1{color:#fff;margin:0;font-size:1.75rem;line-height:1.15;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.fx-panel{background:#FBF6EC;border-radius:22px 22px 0 0;margin-top:-18px;position:relative;padding:18px 14px 6px;text-align:center}
+.fx-h2{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 0;font-size:1.35rem}
+.fx-list{display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:6px}
+.fx-row{text-align:left;display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;border:1.5px solid #efe4cf;background:#fffdf8;font:inherit;color:inherit;cursor:pointer;min-height:64px;box-shadow:0 1px 4px rgba(120,90,40,.08)}
+.fx-row.hi{border-color:#F0B54A;background:#FFF6E2}
+.fx-row:disabled{cursor:default}.fx-row:disabled .fx-chev{opacity:.45}
+.fx-th{width:58px;height:64px;object-fit:cover;border-radius:6px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.fx-cssbook{display:flex;align-items:center;justify-content:center;background:var(--fc);color:#F8E3A6;border:2px solid #E2C06A;outline:1px solid rgba(0,0,0,.15);outline-offset:-5px;border-radius:4px 8px 8px 4px}
+.fx-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.fx-rt b{font-family:'Libre Baskerville','Tiro Devanagari Hindi',serif;color:var(--ink);font-size:1.05rem}
+.fx-rt span{font-size:.85rem;color:#6b6252}.fx-rt em{font-style:normal;font-size:.78rem;color:#B5651D;font-weight:600}
+.fx-chev{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#FBE7C2;color:#C0761B}
+.fx-row.hi .fx-chev{background:#E8731A;color:#fff}
+.fx-verse{background:#fff;border:1px solid #efe4cf;border-radius:18px;padding:18px 16px;margin-top:8px;text-align:left;box-shadow:0 1px 6px rgba(120,90,40,.08)}
+.fx-ref{display:inline-block;background:var(--fc);color:#fff;font-weight:600;font-size:.82rem;padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.fx-orig{color:#2a2117}
+.fx-lbl{margin:4px 0;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:#8a7a5c;font-weight:600}
+.fx-exp{margin:0;font-size:1.05rem;line-height:1.7;color:#2a2f3a}
+.fx-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 4px}
+.fx-nav span{color:#6b6252;font-size:.9rem}
+.fx-prev,.fx-next{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
+.fx-prev{background:#fff;border:1.5px solid #e4d8c0;color:var(--ink)}.fx-next{background:#1E78D6;border:0;color:#fff;box-shadow:0 2px 8px rgba(30,120,214,.35)}
+.fx-prev:disabled,.fx-next:disabled{opacity:.45;cursor:default}
+.fx-admin{margin:14px 0 4px;padding:14px;border:1px dashed #d9c9a8;border-radius:14px;text-align:left}.fx-admin p{margin:4px 0 8px;font-size:.85rem;color:#6b6252}
+.wrap:has(.fx),#app:has(.fx){padding-left:10px;padding-right:10px}`;document.head.appendChild(st)}
+NAV.splice(NAV.findIndex(n=>n[0]==='langhub')+1,0,['faith','🙏']);Object.assign(T.en,{faith:'Religion'});if(T.hi)T.hi.faith='धर्म';if(T.gu)T.gu.faith='ધર્મ';
+
+try{render()}catch(e){}
+</script>
 </body>
 </html>
