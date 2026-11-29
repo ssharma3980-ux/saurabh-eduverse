@@ -4710,7 +4710,7 @@ applyTheme();render();setFav(db.brand().logo||LOGO_FAV);
 const FAITH=[
 {id:'hindu',name:{en:'Hinduism (Sanatan Dharma)',hi:'हिंदू धर्म (सनातन धर्म)'},color:'#E07A1F',tint:'#FFF1E3',sym:'ॐ',
  books:[
- {id:'gita',name:{en:'Bhagavad Gita',hi:'श्रीमद्भगवद्गीता'},info:{en:'18 chapters · 700 shlokas',hi:'18 अध्याय · 700 श्लोक'},script:'sa',
+ {id:'gita',data:'gita',name:{en:'Bhagavad Gita',hi:'श्रीमद्भगवद्गीता'},info:{en:'18 chapters · 700 shlokas · Sanskrit',hi:'18 अध्याय · 700 श्लोक · संस्कृत'},script:'sa',
   items:[
   {ref:'2.47',orig:'कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि ॥',
    hi:'तुम्हारा अधिकार केवल अपना कर्म करने पर है, उसके फल पर कभी नहीं। फल पाने की इच्छा को काम करने का कारण मत बनाओ, और काम न करने से भी मोह मत रखो।',
@@ -4718,7 +4718,7 @@ const FAITH=[
   {ref:'2.14',orig:'मात्रास्पर्शास्तु कौन्तेय शीतोष्णसुखदुःखदाः ।\nआगमापायिनोऽनित्यास्तांस्तितिक्षस्व भारत ॥',
    hi:'हे अर्जुन! सर्दी-गर्मी और सुख-दुःख इंद्रियों के विषयों के संपर्क से आते-जाते रहते हैं। ये स्थायी नहीं हैं, इसलिए इन्हें धैर्य से सहना सीखो।',
    en:'Arjuna, heat and cold, pleasure and pain come from the senses meeting their objects. They come and go and do not last, so learn to bear them patiently.'}]},
- {id:'vedas',name:{en:'The Four Vedas',hi:'चारों वेद'},info:{en:'Rigveda · Yajurveda · Samaveda · Atharvaveda',hi:'ऋग्वेद · यजुर्वेद · सामवेद · अथर्ववेद'},script:'sa',
+ {id:'vedas',data:'rigveda',name:{en:'Rigveda',hi:'ऋग्वेद'},info:{en:'10 mandalas · 1017 hymns · English (Griffith)',hi:'10 मंडल · 1017 सूक्त · अंग्रेज़ी अनुवाद (ग्रिफ़िथ)'},script:'en',
   items:[
   {ref:'Rigveda 1.89.1',orig:'आ नो भद्राः क्रतवो यन्तु विश्वतः ।',
    hi:'हमारे पास सब दिशाओं से अच्छे और कल्याणकारी विचार आएँ।',
@@ -4733,7 +4733,7 @@ const FAITH=[
  {id:'puranas',name:{en:'The 18 Puranas',hi:'18 पुराण'},info:{en:'Vishnu, Shiva, Bhagavata and more',hi:'विष्णु, शिव, भागवत आदि'},script:'sa',items:[]}]},
 {id:'islam',name:{en:'Islam',hi:'इस्लाम'},color:'#1F8A5B',tint:'#E6F6EE',sym:'☪',
  books:[
- {id:'quran',name:{en:'The Holy Quran',hi:'क़ुरआन शरीफ़'},info:{en:'114 Surahs',hi:'114 सूरह'},script:'ar',
+ {id:'quran',data:'quran',name:{en:'The Holy Quran',hi:'क़ुरआन शरीफ़'},info:{en:'114 Surahs · 6236 ayat · Arabic',hi:'114 सूरह · 6236 आयतें · अरबी'},script:'ar',
   items:[
   {ref:'Surah Al-Fatiha 1:1',orig:'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
    hi:'अल्लाह के नाम से, जो बड़ा कृपालु और अत्यंत दयावान है।',
@@ -4748,22 +4748,17 @@ const FAITH=[
    en:'Actions are judged by their intentions.'}]}]},
 {id:'christian',name:{en:'Christianity',hi:'ईसाई धर्म'},color:'#3B6FD8',tint:'#E8F0FF',sym:'✝',
  books:[
- {id:'nt',name:{en:'Bible · New Testament',hi:'बाइबिल · नया नियम'},info:{en:'27 books · King James Version (1611)',hi:'27 पुस्तकें · किंग जेम्स संस्करण (1611)'},script:'en',
+ {id:'nt',data:'kjv',name:{en:'Holy Bible',hi:'पवित्र बाइबिल'},info:{en:'66 books · 1189 chapters · King James Version',hi:'66 पुस्तकें · 1189 अध्याय · किंग जेम्स संस्करण'},script:'en',
   items:[
   {ref:'John 3:16',orig:'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.',
    hi:'परमेश्वर ने संसार से इतना प्रेम किया कि उसने अपना एकलौता पुत्र दे दिया, ताकि जो कोई उस पर विश्वास करे वह नष्ट न हो, बल्कि अनंत जीवन पाए।',
    en:'God loved the world so much that He gave His only Son, so that everyone who believes in Him will not be lost but will have eternal life.'},
   {ref:'Matthew 5:9',orig:'Blessed are the peacemakers: for they shall be called the children of God.',
    hi:'धन्य हैं वे जो शांति लाते हैं, क्योंकि वे परमेश्वर की संतान कहलाएँगे।',
-   en:'Happy are those who work for peace; they will be called children of God.'}]},
- {id:'ot',name:{en:'Bible · Old Testament',hi:'बाइबिल · पुराना नियम'},info:{en:'39 books · King James Version',hi:'39 पुस्तकें · किंग जेम्स संस्करण'},script:'en',
-  items:[
-  {ref:'Psalm 23:1',orig:'The LORD is my shepherd; I shall not want.',
-   hi:'प्रभु मेरा चरवाहा है, मुझे किसी चीज़ की कमी नहीं होगी।',
-   en:'The Lord takes care of me like a shepherd, so I will have everything I need.'}]}]},
+   en:'Happy are those who work for peace; they will be called children of God.'}]}]},
 {id:'sikh',name:{en:'Sikhism',hi:'सिख धर्म'},color:'#C9971C',tint:'#FFF8E1',sym:'☬',
  books:[
- {id:'ggs',name:{en:'Sri Guru Granth Sahib Ji',hi:'श्री गुरु ग्रंथ साहिब जी'},info:{en:'1430 Angs · Gurmukhi',hi:'1430 अंग · गुरमुखी'},script:'pa',
+ {id:'ggs',data:'sggs',name:{en:'Sri Guru Granth Sahib Ji',hi:'श्री गुरु ग्रंथ साहिब जी'},info:{en:'1430 Angs · Gurmukhi + Devanagari',hi:'1430 अंग · गुरमुखी + देवनागरी'},script:'pa',
   items:[
   {ref:'Mool Mantar · Ang 1',orig:'ੴ ਸਤਿ ਨਾਮੁ ਕਰਤਾ ਪੁਰਖੁ ਨਿਰਭਉ ਨਿਰਵੈਰੁ ਅਕਾਲ ਮੂਰਤਿ ਅਜੂਨੀ ਸੈਭੰ ਗੁਰ ਪ੍ਰਸਾਦਿ ॥',
    hi:'ईश्वर एक है। उसका नाम सत्य है। वही सृष्टि का रचयिता है, निडर है, किसी से वैर नहीं रखता, कालातीत है, जन्म-मरण से परे है, स्वयं से प्रकट है, और गुरु की कृपा से मिलता है।',
@@ -4795,14 +4790,46 @@ V.faith=()=>{const L=fL(),h=L==='hi';const u=db.user();
  const hero=(img,title,pos)=>`<div class="fx-hero" style="--fc:${R.color}"><img src="${img}" alt="" style="object-position:${pos||'60% 40%'}"><div class="fx-hero-l"><span class="fx-ico big">${fIcon(R.id,34)}</span><h1>${title}</h1><div class="fx-div l"></div></div></div>`;
  if(!B)return `<div class="fx"><button class="fx-back" onclick="fGo()">${fBack} ${h?'सभी धर्म':'All religions'}</button>${hero(FHERO[R.id]||FIMG[R.id],esc(fT(R.name)).replace(/ \(.*\)/,''))}
   <div class="fx-panel"><h2 class="fx-h2"><span class="fx-gold">${fBookSvg}</span>${h?'ग्रंथ चुनिए':'Choose a Scripture'}</h2><div class="fx-div"></div>
-  <div class="fx-list">${R.books.map((b,k)=>{const ok=b.items.length;return `<button class="fx-row ${k===0&&ok?'hi':''}" ${ok?`onclick="fGo('${R.id}','${b.id}')"`:'disabled'}>${fThumb(R,b,k)}<span class="fx-rt"><b>${esc(fT(b.name))}</b><span>${esc(fT(b.info))}</span>${ok?'':`<em>${h?'जल्द आ रहा है':'Coming soon'}</em>`}</span><span class="fx-chev">${fChev}</span></button>`}).join('')}</div>
+  <div class="fx-list">${R.books.map((b,k)=>{const ok=b.data||b.items.length;return `<button class="fx-row ${k===0&&ok?'hi':''}" ${ok?`onclick="fGo('${R.id}','${b.id}')"`:'disabled'}>${fThumb(R,b,k)}<span class="fx-rt"><b>${esc(fT(b.name))}</b><span>${esc(fT(b.info))}</span>${ok?'':`<em>${h?'जल्द आ रहा है':'Coming soon'}</em>`}</span><span class="fx-chev">${fChev}</span></button>`}).join('')}</div>
   ${u&&u.admin?`<div class="fx-admin"><b>${h?'एडमिन: पूरा ग्रंथ जोड़ें':'Admin: add the full scripture'}</b><p>${h?'PDF upload करें। हर श्लोक/आयत मूल पाठ और हिंदी-अंग्रेज़ी व्याख्या के साथ जुड़ेगी।':'Upload a PDF. Each verse is added with its original text and Hindi/English explanation.'}</p><button class="btn ghost sm" style="flex:0" disabled>${h?'PDF upload (setup बाकी)':'Upload PDF (not configured)'}</button></div>`:''}</div></div>`;
+ if(B.data)return fReader(R,B,h,L,hero,seg);
  const n=B.items.length,i=Math.min(FAI.i,n-1),it=B.items[i];
  return `<div class="fx"><button class="fx-back" onclick="fGo('${R.id}')">${fBack} ${esc(fT(R.name)).replace(/ \(.*\)/,'')}</button>${hero(FBOOKIMG[B.id]||FHERO[R.id]||FIMG[R.id],esc(fT(B.name)),FBOOKIMG[B.id]?'80% 50%':'')}
   <div class="fx-panel">${seg}<h2 class="fx-h2"><span class="fx-gold">${fBookSvg}</span>${h?'पढ़ें और सीखें':'Read & Learn'}</h2><div class="fx-div"></div>
   <div class="fx-verse"><span class="fx-ref" style="--fc:${R.color}">${esc(it.ref)}</span><div class="fx-orig" style="${fScript[B.script]||''}">${esc(it.orig).replace(/\n/g,'<br>')}</div><div class="fx-div"></div><p class="fx-lbl">${h?'सरल हिंदी व्याख्या':'Simple English explanation'}</p><p class="fx-exp">${esc(it[L]||it.en)}</p></div>
-  <div class="fx-nav"><button class="fx-prev" ${i?'':'disabled'} onclick="fGo('${R.id}','${B.id}',${i-1})">${fBack} ${h?'पिछला':'Previous'}</button><span>${i+1} / ${n}</span><button class="fx-next" ${i<n-1?'':'disabled'} onclick="fGo('${R.id}','${B.id}',${i+1})">${h?'अगला':'Next'} <span style="display:inline-flex;transform:scaleX(-1)">${fBack}</span></button></div>
-  <p class="fx-note">${h?'नमूना पाठ · व्याख्या हमारी अपनी सरल भाषा में है।':'Sample text · explanations are our own simple wording.'}</p></div></div>`};
+  <div class="fx-nav"><button class="fx-prev" ${i?'':'disabled'} onclick="fGo('${R.id}','${B.id}',${i-1})">${fBack} ${h?'पिछला':'Previous'}</button><span>${i+1} / ${n}</span><button class="fx-next" ${i<n-1?'':'disabled'} onclick="fGo('${R.id}','${B.id}',${i+1})">${h?'अगला':'Next'} <span style="display:inline-flex;transform:scaleX(-1)">${fBack}</span></button></div></div></div>`};
+/* ---- Full-book reader (data loaded from faith/data) ---- */
+const FDC={},FPC={};
+function fLoad(url){if(!FPC[url])FPC[url]=fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});return FPC[url]}
+function fBook(id){if(FDC[id])return FDC[id];fLoad('faith/data/'+id+'.json').then(d=>{FDC[id]=d;render()}).catch(()=>{FDC[id]={err:1};render()});return null}
+function fChapters(d){return d.idx?d.idx:d.ch.map((c,k)=>({n:k+1,t:c.t,th:c.th}))}
+function fChapter(d,ci){if(!d.idx)return d.ch[ci];const e=d.idx[ci],key=d.parts[e.p];const p=FDC['part:'+key];if(p)return p.ch.find(c=>c.n===(e.c||e.n));if(!FDC['load:'+key]){FDC['load:'+key]=1;fLoad('faith/data/'+key).then(x=>{FDC['part:'+key]=x;render()}).catch(()=>{FDC['part:'+key]={ch:[]};render()})}return null}
+function fPos(id){return store.get('faithPos_'+id,{c:0,i:0})}
+function fSet(id,c,i){store.set('faithPos_'+id,{c,i});render();try{scrollTo({top:0,behavior:'smooth'})}catch(e){}}
+function fStep(id,dir){const d=FDC[id];if(!d)return;const P=fPos(id),chs=fChapters(d),C=fChapter(d,P.c);if(!C)return;let c=P.c,i=P.i+dir;
+ if(i>=C.v.length){if(c<chs.length-1){c++;i=0}else i=C.v.length-1}else if(i<0){if(c>0){c--;const pc=fChapter(d,c);i=pc?pc.v.length-1:0}else i=0}
+ fSet(id,c,i)}
+function fJump(id,v){const [c,i]=v.split(':').map(Number);fSet(id,c,i||0)}
+function fReader(R,B,h,L,hero,seg){const d=fBook(B.data);
+ const top=`<div class="fx"><button class="fx-back" onclick="fGo('${R.id}')">${fBack} ${esc(fT(R.name)).replace(/ \(.*\)/,'')}</button>${hero(FBOOKIMG[B.id]||FHERO[R.id]||FIMG[R.id],esc(fT(B.name)),FBOOKIMG[B.id]?'80% 50%':'')}<div class="fx-panel">${seg}<h2 class="fx-h2"><span class="fx-gold">${fBookSvg}</span>${h?'पढ़ें और सीखें':'Read & Learn'}</h2><div class="fx-div"></div>`;
+ const wait=m=>top+`<div class="fx-verse" style="text-align:center"><p class="fx-exp">${m}</p></div></div></div>`;
+ if(!d)return wait(h?'ग्रंथ खुल रहा है…':'Opening the book…');
+ if(d.err)return wait(h?'ग्रंथ खुल नहीं पाया। Internet जाँचकर फिर कोशिश करें।':'Could not open the book. Check your internet and try again.');
+ const chs=fChapters(d),P=fPos(B.data),ci=Math.min(P.c,chs.length-1),C=fChapter(d,ci);
+ const ttl=x=>esc(h&&x.th?x.th:x.t);
+ const sel=`<label class="fx-lbl" for="fxCh" style="display:block;text-align:left;margin-top:6px">${h?'अध्याय / भाग चुनें':'Choose chapter / part'}</label><select id="fxCh" class="fx-sel" onchange="fJump('${B.data}',this.value)">${chs.map((x,k)=>`<option value="${k}" ${k===ci?'selected':''}>${ttl(x)}</option>`).join('')}</select>`;
+ if(!C)return top+sel+`<div class="fx-verse" style="text-align:center"><p class="fx-exp">${h?'खुल रहा है…':'Loading…'}</p></div></div></div>`;
+ const n=C.v.length,i=Math.min(P.i,n-1),v=C.v[i],ex=v[L];
+ const vsel=`<select class="fx-sel sm" aria-label="${h?'श्लोक / पंक्ति':'Verse'}" onchange="fJump('${B.data}','${ci}:'+this.value)">${C.v.map((x,k)=>`<option value="${k}" ${k===i?'selected':''}>${esc(x.r)}</option>`).join('')}</select>`;
+ const origLbl=B.script==='en'&&B.data==='rigveda'?(h?'अंग्रेज़ी अनुवाद (R.T.H. ग्रिफ़िथ, 1896)':'English translation (R.T.H. Griffith, 1896)'):'';
+ const first=ci===0&&i===0,last=ci===chs.length-1&&i===n-1;
+ return top+sel+`<div class="fx-verse"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><span class="fx-ref" style="--fc:${R.color};margin:0">${esc(v.r)}</span>${vsel}</div>
+  ${origLbl?`<p class="fx-lbl">${origLbl}</p>`:''}<div class="fx-orig" style="${fScript[B.script]||''}">${esc(v.o).replace(/\n/g,'<br>')}</div>
+  ${v.d&&h?`<div class="fx-orig" style="${fScript.sa};font-size:1.15rem;margin-top:8px;color:#5a4a33">${esc(v.d)}</div>`:''}
+  <div class="fx-div"></div><p class="fx-lbl">${h?'सरल हिंदी व्याख्या':'Simple English explanation'}</p>
+  ${ex?`<p class="fx-exp">${esc(ex)}</p>`:`<p class="fx-exp" style="color:#8a7a5c;font-size:.95rem">${h?'इस पंक्ति की सरल व्याख्या जल्द जोड़ी जाएगी।':'A simple explanation for this verse will be added soon.'}</p>`}</div>
+  <div class="fx-nav"><button class="fx-prev" ${first?'disabled':''} onclick="fStep('${B.data}',-1)">${fBack} ${h?'पिछला':'Previous'}</button><span>${i+1} / ${n}</span><button class="fx-next" ${last?'disabled':''} onclick="fStep('${B.data}',1)">${h?'अगला':'Next'} <span style="display:inline-flex;transform:scaleX(-1)">${fBack}</span></button></div>
+  <p class="fx-note">${esc(d.src||'')}<br>${h?'व्याख्याएँ हमारी अपनी सरल भाषा में हैं।':'Explanations are our own simple wording.'}</p></div></div>`}
 {const st=document.createElement('style');st.textContent=`@import url('https://fonts.googleapis.com/css2?family=Amiri&family=Noto+Sans+Gurmukhi&family=Noto+Serif+Devanagari&family=Libre+Baskerville:wght@700&family=Tiro+Devanagari+Hindi&display=swap');
 .fx{--gold:#C9962B;--ink:#13245A;width:100%;box-sizing:border-box;max-width:560px;margin:0 auto;background:#FBF6EC;border-radius:24px;overflow:hidden;color:#2a2f3a;position:relative;box-shadow:0 2px 14px rgba(120,90,40,.12)}
 .fx h1,.fx .fx-h2{font-family:'Libre Baskerville','Tiro Devanagari Hindi',Georgia,serif;color:var(--ink)}
@@ -4852,9 +4879,9 @@ V.faith=()=>{const L=fL(),h=L==='hi';const u=db.user();
 .fx-prev,.fx-next{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
 .fx-prev{background:#fff;border:1.5px solid #e4d8c0;color:var(--ink)}.fx-next{background:#1E78D6;border:0;color:#fff;box-shadow:0 2px 8px rgba(30,120,214,.35)}
 .fx-prev:disabled,.fx-next:disabled{opacity:.45;cursor:default}
+.fx-sel{width:100%;margin:6px 0 12px;padding:10px 12px;border-radius:12px;border:1px solid #e4d8c0;background:#fff;font:inherit;color:#13245A;min-height:44px}.fx-sel.sm{width:auto;max-width:55%;margin:0;padding:6px 10px;min-height:40px}
 .fx-admin{margin:14px 0 4px;padding:14px;border:1px dashed #d9c9a8;border-radius:14px;text-align:left}.fx-admin p{margin:4px 0 8px;font-size:.85rem;color:#6b6252}
 .wrap:has(.fx),#app:has(.fx){padding-left:10px;padding-right:10px}`;document.head.appendChild(st)}
-NAV.splice(NAV.findIndex(n=>n[0]==='langhub')+1,0,['faith','🙏']);Object.assign(T.en,{faith:'Religion'});if(T.hi)T.hi.faith='धर्म';if(T.gu)T.gu.faith='ધર્મ';
 
 /* Live Quiz moved under Practice */
 {const k=NAV.findIndex(n=>n[0]==='live');if(k>=0)NAV.splice(k,1)}
