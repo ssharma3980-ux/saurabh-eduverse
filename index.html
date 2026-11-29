@@ -4803,7 +4803,6 @@ V.faith=()=>{const L=fL(),h=L==='hi';const u=db.user();
   <div class="fx-verse"><span class="fx-ref" style="--fc:${R.color}">${esc(it.ref)}</span><div class="fx-orig" style="${fScript[B.script]||''}">${esc(it.orig).replace(/\n/g,'<br>')}</div><div class="fx-div"></div><p class="fx-lbl">${h?'सरल हिंदी व्याख्या':'Simple English explanation'}</p><p class="fx-exp">${esc(it[L]||it.en)}</p></div>
   <div class="fx-nav"><button class="fx-prev" ${i?'':'disabled'} onclick="fGo('${R.id}','${B.id}',${i-1})">${fBack} ${h?'पिछला':'Previous'}</button><span>${i+1} / ${n}</span><button class="fx-next" ${i<n-1?'':'disabled'} onclick="fGo('${R.id}','${B.id}',${i+1})">${h?'अगला':'Next'} <span style="display:inline-flex;transform:scaleX(-1)">${fBack}</span></button></div>
   <p class="fx-note">${h?'नमूना पाठ · व्याख्या हमारी अपनी सरल भाषा में है।':'Sample text · explanations are our own simple wording.'}</p></div></div>`};
-{const _h=V.home;V.home=function(){const h=fL()==='hi';return _h.apply(this,arguments)+`<div class="card" style="margin-top:16px;display:flex;gap:14px;align-items:center;cursor:pointer" onclick="fGo()"><span style="display:flex;gap:6px">${FAITH.map(x=>`<span class="fsym" style="--fc:${x.color};width:36px;height:36px">${fIcon(x.id,22)}</span>`).join('')}</span><span style="flex:1"><b>${h?'धार्मिक शिक्षा':'Religious Teachings'}</b><br><span class="small dim">${h?'गीता, वेद, क़ुरआन, बाइबिल, गुरु ग्रंथ साहिब — मूल पाठ और सरल व्याख्या':'Gita, Vedas, Quran, Bible, Guru Granth Sahib — original text with simple meaning'}</span></span><button class="btn p sm" style="flex:0">${h?'खोलें':'Open'}</button></div>`}}
 {const st=document.createElement('style');st.textContent=`@import url('https://fonts.googleapis.com/css2?family=Amiri&family=Noto+Sans+Gurmukhi&family=Noto+Serif+Devanagari&family=Libre+Baskerville:wght@700&family=Tiro+Devanagari+Hindi&display=swap');
 .fx{--gold:#C9962B;--ink:#13245A;width:100%;box-sizing:border-box;max-width:560px;margin:0 auto;background:#FBF6EC;border-radius:24px;overflow:hidden;color:#2a2f3a;position:relative;box-shadow:0 2px 14px rgba(120,90,40,.12)}
 .fx h1,.fx .fx-h2{font-family:'Libre Baskerville','Tiro Devanagari Hindi',Georgia,serif;color:var(--ink)}
@@ -4860,6 +4859,73 @@ NAV.splice(NAV.findIndex(n=>n[0]==='langhub')+1,0,['faith','🙏']);Object.assig
 /* Live Quiz moved under Practice */
 {const k=NAV.findIndex(n=>n[0]==='live');if(k>=0)NAV.splice(k,1)}
 {const _p=V.practice;V.practice=function(){const h=store.get('lang','en')==='hi';return `<div class="card" style="display:flex;gap:14px;align-items:center;margin-bottom:16px;cursor:pointer" onclick="go('live')"><span style="font-size:2.2rem" aria-hidden="true">🎮</span><span style="flex:1"><b>${h?'लाइव क्विज़':'Live Quiz'}</b><br><span class="small dim">${h?'PIN से पूरी class एक साथ quiz खेले':'Host a quiz with a PIN — the whole class plays together'}</span></span><button class="btn p sm" style="flex:0">${h?'खोलें':'Open'}</button></div>`+_p.apply(this,arguments)}}
+
+/* ===== Home redesign (Explore your universe) ===== */
+const UXT=[['practice','Practice','अभ्यास','practice'],['exams','Exams','परीक्षा','exams'],['live','Live Quiz','लाइव क्विज़','live'],['games','Game Zone','गेम ज़ोन','games'],['langhub','Languages','भाषाएँ','languages'],['faith','Religion','धर्म','religion'],['progress','Progress','प्रगति','progress']];
+const uxHi=()=>store.get('lang','en')==='hi';
+const UXI={play:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg>',
+pause:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
+playBig:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',
+mute:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+sound:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>'};
+function uxTiles(){const h=uxHi();return `<div class="ux-ex"><h2 class="ux-h2"><span>${h?'अपनी <em>दुनिया</em> खोजिए':'Explore your <em>universe</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img],k)=>`<button class="ux-tile ${k<4?'s':'w'}" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}</div></div>`}
+function uxHero(){const h=uxHi();return `<section class="ux-hero" aria-label="Welcome">
+ <video id="heroVid" class="ux-vid" muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="ux-shade"></div>
+ <span class="ux-badge">${UXI.play} Video</span>
+ <div class="ux-ctl"><button class="ux-rb" id="vPlay" onclick="heroToggle()" aria-label="Pause video">${UXI.pause}</button><button class="ux-rb" id="vSound" onclick="heroSound()" aria-label="Unmute video">${UXI.mute}</button></div>
+ <div class="ux-txt"><h1>${h?'स्मार्ट अभ्यास।<br>बेहतर सीख।<br><em>बड़ी सफलता।</em>':'Practice smarter.<br>Learn better.<br><em>Achieve more.</em>'}</h1><span class="ux-line"></span></div>
+ <div class="ux-cta"><button class="ux-gold" onclick="go('practice')"><img src="home/practice.webp" alt="">${h?'अभ्यास शुरू करें':'Start Practice'}</button><button class="ux-white" onclick="go('exams')"><img src="home/exams.webp" alt="">${h?'मॉक टेस्ट':'Mock Test'}</button></div>
+</section>`}
+{const _h=V.home;V.home=function(){let o=_h.apply(this,arguments);const i=o.indexOf('<section class="vhero"');if(i>=0){const j=o.indexOf('</section>',i)+10;o=o.slice(0,i)+uxHero()+uxTiles()+o.slice(j)}else o=uxHero()+uxTiles()+o;return o}}
+heroToggle=function(){const v=document.getElementById('heroVid');if(!v)return;if(v.paused)v.play().catch(()=>{});else v.pause();uxIcons()};
+soundLabel=function(){uxIcons()};
+function uxIcons(){const v=document.getElementById('heroVid'),p=document.getElementById('vPlay'),s=document.getElementById('vSound');if(!v)return;
+ if(p){p.innerHTML=v.paused?UXI.playBig:UXI.pause;p.setAttribute('aria-label',v.paused?'Play video':'Pause video')}
+ if(s){s.innerHTML=v.muted?UXI.mute:UXI.sound;s.setAttribute('aria-label',v.muted?'Unmute video':'Mute video')}}
+{const _s=setupHero;setupHero=function(){_s();const v=document.getElementById('heroVid');if(v&&!v.dataset.ux){v.dataset.ux=1;v.addEventListener('play',uxIcons);v.addEventListener('pause',uxIcons)}uxIcons()}}
+/* Bottom menu: Home · Practice · Exams · Quiz · More */
+const UXN={home:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3.2 2.5 11h2.7v9.3h5.3v-6h3v6h5.3V11h2.7z"/></svg>',
+practice:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg>',
+exams:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>',
+live:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="11" r="2"/><path d="M8.5 14.5a5 5 0 117 0M5.6 17.4a9 9 0 1112.8 0M12 13v8"/></svg>',
+more:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>'};
+NAV.splice(0,NAV.length,...['home','practice','exams','live','more'].map(k=>[k,UXN[k]]));
+Object.assign(T.en,{more:'More',live:'Quiz'});if(T.hi)Object.assign(T.hi,{more:'और',live:'क्विज़'});if(T.gu)Object.assign(T.gu,{more:'વધુ',live:'ક્વિઝ'});
+V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>${h?'सभी <em>sections</em>':'All <em>sections</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img])=>`<button class="ux-tile w" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}<button class="ux-tile w" onclick="go('library')"><span class="ux-emo" aria-hidden="true">📚</span><b>${h?'लाइब्रेरी':'Library'}</b></button></div></div>`};
+{const st=document.createElement('style');st.textContent=`@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@1,700&display=swap');
+.ux-hero{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:1/1.02;max-height:640px;background:#0B1A3A url(media/poster_tall.jpg) center 30%/cover;color:#fff;border:2px solid #F2C46B;box-shadow:0 0 0 4px rgba(242,196,107,.18),0 18px 40px rgba(10,30,90,.35)}
+@media (min-width:821px){.ux-hero{aspect-ratio:16/8;background-image:url(media/poster_wide.jpg)}}
+.ux-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.ux-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,40,.15) 0,rgba(6,14,40,0) 30%,rgba(6,14,40,.55) 55%,rgba(6,14,40,.92) 100%)}
+.ux-badge{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(10,20,45,.55);border:1px solid rgba(255,255,255,.45);font-weight:600;font-size:.9rem;backdrop-filter:blur(4px)}
+.ux-ctl{position:absolute;top:12px;right:12px;display:flex;gap:10px}
+.ux-rb{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(10,20,45,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}
+.ux-txt{position:absolute;left:0;right:0;bottom:96px;text-align:center;padding:0 16px}
+.ux-txt h1{margin:0;font-size:clamp(1.6rem,6.4vw,2.6rem);line-height:1.12;font-weight:800;font-style:italic;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.ux-txt em{color:#F6C453}
+.ux-line{display:block;width:60%;height:2px;margin:10px auto 0;background:radial-gradient(closest-side,#F6C453,transparent)}
+.ux-cta{position:absolute;left:14px;right:14px;bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ux-cta button{padding:0 8px;line-height:1.15;white-space:nowrap;font-size:clamp(.9rem,3.8vw,1.05rem)!important;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:999px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;color:#0F1F4B}
+.ux-cta img{width:38px;height:34px;object-fit:contain;flex:none}
+.ux-gold{border:1px solid #E8B44A;background:linear-gradient(180deg,#FCE29A,#F3B947);box-shadow:0 4px 14px rgba(243,185,71,.45)}
+.ux-white{border:1px solid #fff;background:linear-gradient(180deg,#fff,#E6EFFC);box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.ux-ex{margin:26px 0 18px}
+.ux-h2{display:flex;align-items:center;gap:14px;justify-content:center;margin:0 0 16px;font-family:'Libre Baskerville',Georgia,'Tiro Devanagari Hindi',serif;font-style:italic;font-weight:700;font-size:clamp(1.45rem,5.6vw,2rem);color:#13245A}
+.ux-h2 em{color:#9A6A1E}
+.ux-h2 span{white-space:nowrap}.ux-h2::before,.ux-h2::after{content:'';flex:1 1 20px;max-width:80px;height:1.5px;background:linear-gradient(90deg,transparent,#C9962B)}.ux-h2::after{transform:scaleX(-1)}
+.ux-tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.ux-tile{grid-column:span 3;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;padding:12px 6px 14px;border-radius:20px;border:1px solid #fff;background:linear-gradient(170deg,#FFFFFF 0,#EEF5FF 70%,#DCEBFF 100%);box-shadow:0 6px 16px rgba(40,90,170,.14);font:inherit;cursor:pointer;color:#13245A;transition:transform .15s}
+.ux-tile.w{grid-column:span 4}.ux-tile:hover{transform:translateY(-3px)}
+.ux-tile img{width:100%;max-width:120px;height:74px;object-fit:contain}
+.ux-tile b{font-size:clamp(.82rem,3.4vw,1.05rem);text-align:center;line-height:1.15}
+.ux-emo{font-size:2.8rem;height:74px;display:flex;align-items:center}
+@media (min-width:821px){.ux-tile img{height:96px}}
+#bnav{border-radius:24px 24px 0 0}
+#bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px;margin:6px 4px;padding:6px 2px;font-weight:600}
+#bnav button span{display:flex}
+#bnav button.on{background:linear-gradient(180deg,#2E7BE0,#1857B8);color:#fff;box-shadow:0 4px 10px rgba(24,87,184,.35)}
+#bnav button.on span{color:#F6C453}
+[data-theme=dark] .ux-tile{background:linear-gradient(170deg,#1b2a4a,#14203a);border-color:#24365c;color:#e6eefc}[data-theme=dark] .ux-h2{color:#e6eefc}`;document.head.appendChild(st)}
 
 try{render()}catch(e){}
 </script>
