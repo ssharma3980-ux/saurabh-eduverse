@@ -5150,6 +5150,11 @@ V.practice=function(){let h=_pv.apply(this,arguments);if(!/<p class="eye">Build 
 V.english=()=>`<iframe class="gzframe" style="background:#F3F8FF" src="english/index.html" title="English Academy" allow="microphone; autoplay; fullscreen"></iframe>`;
 {const k=NAV.findIndex(n=>n[0]==='langhub');NAV.splice(k>=0?k:NAV.length,0,['english','🇬🇧'])}
 Object.assign(T.en,{english:'English'});if(T.hi)T.hi.english='इंग्लिश';if(T.gu)T.gu.english='અંગ્રેજી';
+
+/* ===== Library: Saurabh Eduverse Q&A notes (local PDFs) ===== */
+const SE_NOTES=[{cls:'Class 6',t:'Kaushal Bodh — Question & Answer Notes',f:'library/kaushal-bodh-class-6-qa.pdf',c:'#2563EB'},{cls:'Class 7',t:'Kaushal Bodh — Question & Answer Notes',f:'library/kaushal-bodh-class-7-qa.pdf',c:'#7C3AED'},{cls:'Class 8',t:'Kaushal Bodh — Question & Answer Notes',f:'library/kaushal-bodh-class-8-qa.pdf',c:'#DB2777'}];
+{const _lib=V.library;V.library=()=>`<div class="sechead"><div><p class="eye">Library</p><h2>📘 Saurabh Eduverse Notes</h2><p>Colourful question &amp; answer PDFs — short answers, long answers and MCQs with answer key. Free to view and download.</p></div></div>
+<div class="grid">${SE_NOTES.map(n=>`<div class="card tile" style="--c:${n.c};background:linear-gradient(135deg,${n.c}14,transparent)"><div class="row between"><div class="ico" style="flex:0 0 48px">🛠️</div><span class="pill" style="flex:0 0 auto">${n.cls}</span></div><h3>${n.t}</h3><p class="dim small">All 6 projects · Kaushal Mela · watermarked PDF</p><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn sm" style="flex:0" href="${n.f}" target="_blank" rel="noopener">📄 Open</a><a class="btn ghost sm" style="flex:0" href="${n.f}" download>⬇ Download</a></div></div>`).join('')}</div><br>`+_lib()}
 </script>
 </body>
 </html>
