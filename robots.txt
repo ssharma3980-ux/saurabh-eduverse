@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saurbheduverse.in/sitemap.xml

@@ -1,0 +1,15 @@
+# Saurabh Eduverse — Hostinger (Apache/LiteSpeed)
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -Indexes
+<FilesMatch "^(sw\.js|index\.html|manifest\.webmanifest)$">
+  Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
