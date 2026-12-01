@@ -321,6 +321,43 @@ footer{background:var(--t1);color:var(--dim);border-top:1px solid var(--line);pa
 .ft2tag{text-align:center;font-size:1.08rem;color:#34446B;margin:4px 0 12px}footer .builtby{display:none}
 [data-theme=dark] .fb2{background:linear-gradient(180deg,#121D36,#0F1830)!important}[data-theme=dark] .fbh,[data-theme=dark] .fb2 label,[data-theme=dark] .ft2 b{color:#EAF2FF}[data-theme=dark] .fb2 textarea,[data-theme=dark] .fb2 input,[data-theme=dark] .fb2 select{background:#0B1530;border-color:#26385E}[data-theme=dark] .ft2tag{color:#B8C7E6}
 @media(max-width:520px){.fbrow{grid-template-columns:1fr 1fr;gap:10px}.fbtop{flex-direction:row}}
+
+/* ===== Login (glass + gold) ===== */
+.ascene{position:relative;min-height:calc(100vh - 150px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 14px 60px;border-radius:30px;overflow:hidden;color:#0B1F5C;
+ background:radial-gradient(60% 50% at 50% 30%,#FFFFFFcc,transparent 70%),radial-gradient(40% 40% at 100% 100%,#FFE9C8aa,transparent 70%),linear-gradient(160deg,#B9CEF2,#DCE7FB 48%,#B4C9EE)}
+.adl,.adr{position:absolute;top:0;bottom:0;width:32%;background-size:cover;pointer-events:none}
+.adl{left:0;background-image:url(home/login-left.webp);background-position:right center;-webkit-mask:linear-gradient(90deg,#000 65%,transparent);mask:linear-gradient(90deg,#000 65%,transparent)}
+.adr{right:0;background-image:url(home/login-right.webp);background-position:left center;-webkit-mask:linear-gradient(270deg,#000 65%,transparent);mask:linear-gradient(270deg,#000 65%,transparent)}
+.aorb{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#9DBBF0 60%,#6C8FD8);opacity:.55;filter:blur(.3px);pointer-events:none;animation:aflo 7s ease-in-out infinite}
+.aorb.o1{width:22px;height:22px;left:8%;top:12%}.aorb.o2{width:14px;height:14px;right:10%;top:22%;animation-delay:-2s}.aorb.o3{width:30px;height:30px;left:14%;bottom:14%;animation-delay:-4s}
+@keyframes aflo{50%{transform:translateY(-12px)}}
+@media(max-width:900px){.adl,.adr{width:42%;opacity:.35}}
+@media(max-width:600px){.adl,.adr{display:none}.ascene{border-radius:22px;padding:22px 10px 46px}}
+.acard{position:relative;z-index:2;width:min(480px,100%);padding:26px 32px 24px;border-radius:34px;background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(240,245,255,.78));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 1.5px #E8C77A66,0 30px 70px rgba(30,60,140,.28),inset 0 1px 0 #fff}
+.aped{position:relative;z-index:1;width:min(560px,96%);height:46px;margin-top:-22px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,#ffffffee,#E9EFFB99 55%,transparent 72%);box-shadow:0 0 0 2px #F3D9A055;filter:blur(.4px)}
+.alogo{width:118px;height:118px;object-fit:cover;border-radius:26px;box-shadow:0 14px 30px rgba(10,30,90,.35),0 0 0 2px #E8C77A}
+.ahead{font:800 2.45rem/1.05 Georgia,'Times New Roman',serif!important;color:#0B1F5C!important;margin:12px 0 4px!important;letter-spacing:-.5px}
+.asub{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:18px}.asub span{font:italic 1.12rem Georgia,serif;color:#33456F}.asub i{flex:0 0 46px;height:1.5px;background:linear-gradient(90deg,transparent,#C9A227)}.asub i:last-child{background:linear-gradient(270deg,transparent,#C9A227)}
+.atabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:32px;background:#E9EFFB;box-shadow:inset 0 1px 3px rgba(20,40,100,.12)}
+.atabs2 button{border:0;border-radius:28px;padding:11px;font:800 1.05rem var(--b);color:#0B1F5C;background:transparent;cursor:pointer;transition:.2s}
+.atabs2 button.on{color:#fff;background:linear-gradient(180deg,#2453D8,#0B2FA0);box-shadow:0 0 0 1.5px #E8C77A,0 8px 18px rgba(20,60,200,.35)}
+.agbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin-top:14px;padding:13px;border-radius:30px;border:1.5px solid #D6E0F5;background:#fff;color:#0B1F5C;font:800 1.02rem var(--b);cursor:pointer;box-shadow:0 4px 12px rgba(20,50,120,.08)}
+.agbtn:hover{border-color:#9DB6EC}.agbtn .gsep{width:1.5px;height:22px;background:#CBD5E8}
+.aor{display:flex;align-items:center;gap:12px;margin:16px 0 6px;color:#4A5B80;font-size:.92rem}.aor:before,.aor:after{content:"";flex:1;height:1px;background:#C9D4EA}
+.alab{display:block;font-weight:800;color:#0B1F5C;margin:12px 0 6px;font-size:.98rem}
+.ainp{position:relative}.ainp .ai{position:absolute;left:17px;top:50%;transform:translateY(-50%);pointer-events:none}
+.ainp input,.aplain{width:100%;box-sizing:border-box;height:50px;border-radius:26px!important;border:1.5px solid #D6E0F5!important;background:#F8FAFF!important;color:#0B1F5C!important;font-size:1rem}
+.ainp input{padding:0 48px 0 50px!important}.aplain{padding:0 16px!important}
+.ainp input:focus,.aplain:focus{outline:none;border-color:#2453D8!important;box-shadow:0 0 0 4px #2453D822}
+.aeye{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;padding:4px;cursor:pointer}
+.afgt{text-align:right;margin:8px 4px 0}.afgt a,.anew a{color:#1D3FD0;font-weight:700;text-decoration:none}
+.amain{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;margin-top:18px;border-radius:32px;border:0;cursor:pointer;color:#fff;font:800 1.25rem var(--b);
+ background:linear-gradient(180deg,#2B5BE6,#0A2C9E);box-shadow:0 0 0 1.8px #E8C77A,0 14px 28px rgba(20,60,200,.38);transition:.2s}.amain:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.amain span{font-size:1.3rem}
+.anew{text-align:center;margin:14px 0 0;color:#33456F}
+.aadm{margin-top:12px;text-align:center}.aadm summary{cursor:pointer;color:#5B6A8E;font-size:.88rem}
+@media(max-width:480px){.acard{padding:22px 18px 20px;border-radius:28px}.ahead{font-size:2rem!important}.alogo{width:96px;height:96px}.asub span{font-size:.95rem;white-space:nowrap}.asub i{flex:0 0 22px}.asub{gap:8px}}
 </style>
 </head>
 <body>
@@ -3351,24 +3388,29 @@ async function authForgot(){const email=(document.getElementById('aEmail').value
 function adminLogin(){const pin=document.getElementById('aPin').value;if(!pinOk(pin))return setAuthMsg('Wrong admin PIN.');store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
 function setTab(t){authTab=t;authMsg='';phoneStep=0;render()}
 V.login=()=>{const b=db.brand(),cfg=!!fbCfg(),su=authTab==='signup';
- return `<div class="card authc"><div style="text-align:center"><img src="${b.logoFull||LOGO_FULL}" alt="logo" class="authlogo"><h2>${su?'Create your account':'Welcome back!'}</h2><p class="dim">${su?'Join '+esc(b.name)+' and save your progress':'Log in to continue learning'}</p></div>
- <div class="atabs"><button class="${!su?'on':''}" onclick="setTab('login')">Log in</button><button class="${su?'on':''}" onclick="setTab('signup')">✨ Sign up</button></div>
- ${cfg?'':`<div class="notice small"><b>🧪 Local test mode.</b> Google sign-in needs Firebase (Admin → Integrations). Email accounts work now but are saved <b>only in this browser</b>.</div>`}
+ const IM='<svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
+ IL='<svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="#475A84"/></svg>',
+ IU='<svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+ EYE='<button type="button" class="aeye" aria-label="Show password" onclick="const i=document.getElementById(\'aPw\');i.type=i.type===\'password\'?\'text\':\'password\'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>';
+ return `<div class="ascene"><div class="adl"></div><div class="adr"></div><span class="aorb o1"></span><span class="aorb o2"></span><span class="aorb o3"></span>
+ <div class="acard"><div style="text-align:center"><img src="${b.logoFull||LOGO_FULL}" alt="logo" class="alogo"><h2 class="ahead">${su?'Create account':'Welcome back'}</h2><div class="asub"><i></i><span>${su?'Join '+esc(b.name)+' today':'Your learning journey starts here'}</span><i></i></div></div>
+ <div class="atabs2"><button class="${!su?'on':''}" onclick="setTab('login')">Log in</button><button class="${su?'on':''}" onclick="setTab('signup')">✨ Sign up</button></div>
  <div id="aMsg" role="alert">${authMsg}</div>
- <button class="sbtn g" onclick="authGoogle()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google ${cfg?'':'<span class="tag nc">Not configured</span>'}</button>
- <div class="ordiv"><span>or with email</span></div>
- ${su?`<label>Full name</label><input id="aName" autocomplete="name">`:''}
- <label>Email</label><input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com">
- <label>Password</label><input id="aPw" type="password" autocomplete="${su?'new-password':'current-password'}" placeholder="At least 6 characters">
- ${su?`<div class="row"><div><label>Class or exam goal</label><input id="aGoal" placeholder="e.g. Class 8 / NEET"></div><div><label>Board</label><select id="aBoard">${BOARDS.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></div></div>
-  <label>Preferred language</label><select id="aLang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${store.get('lang','en')===k?'selected':''}>${v}</option>`).join('')}</select>
+ <button class="agbtn" onclick="authGoogle()"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span class="gsep"></span>Continue with Google ${cfg?'':'<span class="tag nc">Not configured</span>'}</button>
+ <div class="aor"><span>or continue with email</span></div>
+ ${su?`<label class="alab">Full name</label><div class="ainp">${IU}<input id="aName" autocomplete="name" placeholder="Your full name"></div>`:''}
+ <label class="alab">Email address</label><div class="ainp">${IM}<input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+ <label class="alab">Password</label><div class="ainp">${IL}<input id="aPw" type="password" autocomplete="${su?'new-password':'current-password'}" placeholder="At least 6 characters">${EYE}</div>
+ ${su?'':'<p class="afgt"><a href="#" onclick="event.preventDefault();authForgot()">Forgot password?</a></p>'}
+ ${su?`<div class="row"><div><label class="alab">Class or exam goal</label><input class="aplain" id="aGoal" placeholder="e.g. Class 8 / NEET"></div><div><label class="alab">Board</label><select class="aplain" id="aBoard">${BOARDS.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select></div></div>
+  <label class="alab">Preferred language</label><select class="aplain" id="aLang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${store.get('lang','en')===k?'selected':''}>${v}</option>`).join('')}</select>
   <label class="chk"><input type="checkbox" id="aMinor" onchange="document.getElementById('consentBox').classList.toggle('hide',!this.checked)"> I am under 18</label>
   <div id="consentBox" class="hide notice small"><label class="chk" style="margin:0"><input type="checkbox" id="aConsent"> <span><b>Parent / guardian:</b> I agree to my child using ${esc(b.name)}. Only the name, class, board and language are stored.</span></label></div>`:''}
- <button class="btn p" style="width:100%;justify-content:center;margin-top:14px" onclick="authEmail()">${su?'Create account →':'Log in →'}</button>
- ${su?'':'<p style="text-align:right;margin-top:8px"><a href="#" onclick="event.preventDefault();authForgot()">Forgot password?</a></p>'}
- <p class="small dim" style="text-align:center;margin-top:12px">${su?'Already have an account? <a href="#" onclick="event.preventDefault();setTab(\'login\')">Log in</a>':'New to '+esc(b.name)+'? <a href="#" onclick="event.preventDefault();setTab(\'signup\')">Create an account</a>'}</p>
- <details style="margin-top:14px"><summary class="small dim" style="cursor:pointer">👩‍🏫 Teacher / Admin login</summary><label>Admin PIN</label><div class="row"><input id="aPin" type="password" style="flex:2"><button class="btn sm ghost" style="flex:1" onclick="adminLogin()">Enter</button></div></details>
- </div>`};
+ <button class="amain" onclick="authEmail()">${su?'Create account':'Log in'} <span>→</span></button>
+ <p class="anew">${su?'Already have an account? <a href="#" onclick="event.preventDefault();setTab(\'login\')">Log in</a>':'New here? <a href="#" onclick="event.preventDefault();setTab(\'signup\')">Create an account</a>'}</p>
+ ${cfg?'':`<div class="notice small" style="margin-top:12px"><b>🧪 Local test mode.</b> Google sign-in needs Firebase (Admin → Integrations). Email accounts are saved <b>only in this browser</b>.</div>`}
+ <details class="aadm"><summary>👩‍🏫 Teacher / Admin login</summary><div class="row" style="margin-top:8px"><input id="aPin" class="aplain" type="password" placeholder="Admin PIN" style="flex:2"><button class="btn sm ghost" style="flex:1" onclick="adminLogin()">Enter</button></div></details>
+ </div><div class="aped"></div></div>`};
 /* Integrations: paste Firebase config */
 const _aint=A.integrations;A.integrations=()=>_aint()+`<div class="card" style="margin-top:14px"><h3>🔐 Sign-in setup (Firebase)</h3>
  <p class="small dim">Status: ${fbCfg()?'<span class="tag ok">Config saved</span>':'<span class="tag nc">Not configured</span>'}</p>
