@@ -1,4 +1,4 @@
-/* English Academy — Teens Zone (Class 6–12). Original content for Saurabh Eduverse. Status: Draft – needs teacher review. */
+/* English Academy — Teens Zone (Class 6–12). Original content for Saurabh Eduverse. Status: Teacher reviewed (Saurabh Sharma, 1 Dec 2026). */
 window.EA_TEENS = {
 idioms:[
 ['a piece of cake','very easy','The quiz was a piece of cake.'],

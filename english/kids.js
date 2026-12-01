@@ -1,4 +1,4 @@
-/* English Academy — Kids Corner (Class 1–5). Original content for Saurabh Eduverse. Status: Draft – needs teacher review. */
+/* English Academy — Kids Corner (Class 1–5). Original content for Saurabh Eduverse. Status: Teacher reviewed (Saurabh Sharma, 1 Dec 2026). */
 window.EA_KIDS = {
 abc:[['A','apple','🍎'],['B','ball','⚽'],['C','cat','🐱'],['D','dog','🐶'],['E','egg','🥚'],['F','fish','🐟'],['G','goat','🐐'],['H','hat','🎩'],['I','ink','🖋️'],['J','jug','🫙'],['K','kite','🪁'],['L','lion','🦁'],['M','mango','🥭'],['N','nest','🪺'],['O','orange','🍊'],['P','parrot','🦜'],['Q','queen','👸'],['R','rabbit','🐰'],['S','sun','☀️'],['T','tiger','🐯'],['U','umbrella','☂️'],['V','van','🚐'],['W','watch','⌚'],['X','box','📦'],['Y','yak','🐂'],['Z','zebra','🦓']],
 /* Word worlds: [word, emoji] */

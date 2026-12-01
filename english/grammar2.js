@@ -1,4 +1,4 @@
-/* English Academy — Grammar course, part 2 (B1–C1). Original. Status: Draft – needs teacher review. */
+/* English Academy — Grammar course, part 2 (B1–C1). Original. Status: Teacher reviewed (Saurabh Sharma, 1 Dec 2026). */
 window.EA_G = (window.EA_G || []).concat([
 {id:'presentperfect',lv:'B1',t:'Present perfect',hi:'पूर्ण वर्तमान काल',
 learn:`<p>Form: <b>have / has + past participle</b> (done, gone, seen, written, finished).</p>
