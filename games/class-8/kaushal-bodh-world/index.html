@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saurabh Eduverse Kaushal Bodh World</title><script src="config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bungee&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyful classroom game hub · IDEA: a skills fair entrance gate · PICTURE: three glowing game portals
+   COLOUR: light green, light blue, light pink with mango accent · TYPE: Bungee titles + Baloo 2 · LAYOUT: logo hero, then three portal cards */
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Baloo 2',system-ui,sans-serif;color:#1e293b;min-height:100vh;background:linear-gradient(135deg,#dcfce7 0%,#dbeafe 50%,#fce7f3 100%);overflow-x:clip}
+.bg span{position:fixed;border-radius:50%;filter:blur(2px);opacity:.55;animation:float 14s ease-in-out infinite;z-index:0}
+@keyframes float{50%{transform:translateY(-40px) scale(1.1)}}
+header{position:relative;z-index:1;text-align:center;padding:28px 16px 10px}
+.logo{width:clamp(110px,22vw,150px);filter:drop-shadow(0 10px 20px rgba(59,130,246,.35));border-radius:28px;border:4px solid #fff;animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{transform:scale(1.05);filter:drop-shadow(0 10px 28px rgba(236,72,153,.45))}}
+.by{font-weight:800;color:#db2777;font-size:17px;letter-spacing:.5px}
+h1{font-family:'Bungee',cursive;font-weight:400;font-size:clamp(30px,6vw,52px);line-height:1.05;color:#1d4ed8;text-shadow:0 4px 0 #fbcfe8;margin:6px 0}
+.sub{font-size:17px;max-width:620px;margin:0 auto;color:#334155}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.stats div{background:#fff;border-radius:30px;padding:6px 16px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+main{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:1180px;margin:18px auto 30px;padding:0 16px}
+.card{background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 14px 34px rgba(30,41,59,.15);display:flex;flex-direction:column;transition:transform .2s;border:5px solid #fff;text-decoration:none;color:inherit}
+.card.off{filter:grayscale(.9);opacity:.6;pointer-events:none}.card.off .play{background:#94a3b8!important}
+.card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.pic{position:relative;height:200px;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.num{position:absolute;top:10px;left:10px;font-family:'Bungee',cursive;background:#fff;border-radius:14px;padding:2px 12px;font-size:15px}
+.emo{position:absolute;right:10px;bottom:-26px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;border:4px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h2{font-family:'Bungee',cursive;font-weight:400;font-size:21px;line-height:1.15}
+.body p{font-size:15.5px;color:#475569}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.tags span{font-size:13px;font-weight:700;border-radius:10px;padding:1px 8px;background:#f1f5f9}
+.meter{height:12px;background:#f1f5f9;border-radius:8px;overflow:hidden;margin-top:auto}.meter i{display:block;height:100%;border-radius:8px;transition:width .6s}
+.prog{font-size:14px;font-weight:700;color:#475569}
+.play{margin-top:6px;text-align:center;font-weight:800;font-size:18px;color:#fff;border-radius:16px;padding:10px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.g .emo,.g .play{background:linear-gradient(#4ade80,#16a34a)}.g h2{color:#15803d}.g .meter i{background:linear-gradient(90deg,#86efac,#16a34a)}.g{outline:3px solid #bbf7d0}
+.b .emo,.b .play{background:linear-gradient(#60a5fa,#2563eb)}.b h2{color:#1d4ed8}.b .meter i{background:linear-gradient(90deg,#93c5fd,#2563eb)}.b{outline:3px solid #bfdbfe}
+.p .emo,.p .play{background:linear-gradient(#f472b6,#db2777)}.p h2{color:#be185d}.p .meter i{background:linear-gradient(90deg,#f9a8d4,#db2777)}.p{outline:3px solid #fbcfe8}
+footer{position:relative;z-index:1;text-align:center;padding:10px 16px 28px;color:#475569;font-size:14px}
+footer img{width:34px;border-radius:8px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){.logo,.bg span{animation:none}}
+</style></head><body>
+<div class="bg"><span style="width:220px;height:220px;background:#bbf7d0;top:8%;left:-60px"></span><span style="width:260px;height:260px;background:#bfdbfe;top:50%;right:-80px;animation-delay:-5s"></span><span style="width:200px;height:200px;background:#fbcfe8;bottom:-40px;left:30%;animation-delay:-9s"></span></div>
+<header>
+ <img class="logo" src="logo.jpg" alt="Saurabh Eduverse logo">
+ <div class="by">SAURABH EDUVERSE</div>
+ <h1>Kaushal Bodh World</h1>
+ <p class="sub">Grade 8 skill projects as 3D learning adventures — explore, build, experiment and solve real-life quizzes. Pick a world to begin!</p>
+ <div class="stats"><div>⭐ <span id="ts">0</span> stars</div><div>🏅 <span id="tb">0</span> badges</div><div>🌍 <span id="tw">0</span>/3 worlds mastered</div></div>
+</header>
+<main id="m"></main>
+<footer><img src="logo.jpg" alt=""> Made with ❤️ by <b>Saurabh Eduverse</b> · Based on NCERT Kaushal Bodh, Grade 8 · Progress is saved on this device · <a href="admin.html" style="color:#64748b">⚙️ Teacher admin</a></footer>
+<script>
+{
+const W=[
+ {id:'hydro',f:'hydro.html',k:'hydroW',total:9,cls:'g',img:'c1.jpg',n:'Project 1',e:'🌱',t:'Wonderful Hydroponic World',d:'Grow plants without soil! Microgreens, wick, DWC, NFT, compost tea and the pH lab.',tags:['Life Forms','8 stations','Real photos'],doneKey:'done',boss:'boss'},
+ {id:'home',f:'home.html',k:'homeAutoW',total:12,cls:'b',img:'c2.jpg',n:'Project 4',e:'🤖',t:'Smart Home Automation World',d:'Sensors, Arduino Uno, output devices — then wire up and run 5 live automation projects.',tags:['Machines','5 live projects','Arduino'],doneKey:'done',boss:'boss'},
+ {id:'ads',f:'ads.html',k:'adBazaar',total:10,cls:'p',img:'c3.jpg',n:'Project 6',e:'📣',t:'Ad Bazaar',d:'Explore real ads, find logos & taglines, play jingles, then design your own poster for a local shop.',tags:['Human Services','Ad Maker Studio','Real ads'],doneKey:'done',boss:'boss'}
+];
+let TS=0,TB=0,TW=0;let CFG=window.KB_CONFIG||{};try{const o=JSON.parse(localStorage.getItem('kbAdmin')||'null');if(o)CFG=o}catch(e){}
+document.getElementById('m').innerHTML=W.map(w=>{let s={done:[],stars:0};try{s=JSON.parse(localStorage.getItem(w.k))||s}catch(e){}
+ const d=(s.done||[]).length,pct=Math.round(d/w.total*100),master=(s.done||[]).includes('boss');TS+=s.stars||0;TB+=(s.done||[]).filter(x=>x!=='boss').length;if(master)TW++;
+ const off=CFG[w.id]===false;return `<a class="card ${w.cls}${off?' off':''}" href="${off?'#':w.f}"><div class="pic"><img src="${w.img}" alt=""><div class="num">${w.n}</div><div class="emo">${w.e}</div></div><div class="body"><h2>${w.t}</h2><p>${w.d}</p><div class="tags">${w.tags.map(x=>`<span>${x}</span>`).join('')}</div><div class="prog">${master?'🏆 Mastered!':d?`Progress: ${d}/${w.total} stations`:'Not started yet'}</div><div class="meter"><i style="width:${pct}%"></i></div><div class="play">${off?'🔒 Switched off by teacher':d?'▶ Continue':'▶ Play'}</div></div></a>`}).join('');
+document.getElementById('ts').textContent=TS;document.getElementById('tb').textContent=TB;document.getElementById('tw').textContent=TW;
+}
+</script></body></html>

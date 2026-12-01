@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Saurabh Eduverse Kaushal Bodh World</title><script src="config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Baloo 2',system-ui,sans-serif;min-height:100vh;background:linear-gradient(135deg,#dcfce7,#dbeafe,#fce7f3);color:#1e293b;padding:20px 14px}
+.box{max-width:560px;margin:0 auto;background:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 34px rgba(30,41,59,.15)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}.top img{width:64px;height:64px;border-radius:16px}
+h1{font-size:24px;line-height:1.1;color:#1d4ed8}h1 small{display:block;font-size:14px;color:#db2777}
+p{font-size:15.5px;margin:6px 0;color:#475569}
+input{width:100%;font:700 20px 'Baloo 2';padding:10px 14px;border-radius:14px;border:3px solid #bfdbfe;text-align:center;letter-spacing:6px;margin:8px 0}
+.btn{display:inline-block;border:none;border-radius:14px;padding:10px 18px;font:800 16px 'Baloo 2';cursor:pointer;margin:6px 4px 0 0;background:linear-gradient(#60a5fa,#2563eb);color:#fff;box-shadow:0 4px 0 #1e40af;min-height:44px}
+.btn.g{background:linear-gradient(#4ade80,#16a34a);box-shadow:0 4px 0 #166534}.btn.p{background:linear-gradient(#f472b6,#db2777);box-shadow:0 4px 0 #9d174d}.btn.l{background:#f1f5f9;color:#334155;box-shadow:0 4px 0 #cbd5e1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:16px;margin:10px 0;border:3px solid #e2e8f0}
+.row b{font-size:17px}.row span{font-size:13px;color:#64748b;display:block}
+.sw{position:relative;width:64px;height:36px;flex:none}.sw input{opacity:0;width:0;height:0;position:absolute}
+.sl{position:absolute;inset:0;background:#cbd5e1;border-radius:30px;cursor:pointer;transition:.2s}.sl:before{content:'';position:absolute;width:28px;height:28px;left:4px;top:4px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.sw input:checked+.sl{background:#22c55e}.sw input:checked+.sl:before{transform:translateX(28px)}
+.msg{font-weight:800;min-height:24px;margin-top:8px}
+pre{background:#0f172a;color:#a5f3fc;border-radius:12px;padding:10px;font-size:13px;overflow-x:auto;margin-top:8px;white-space:pre-wrap;word-break:break-all}
+details{margin-top:14px}summary{font-weight:800;cursor:pointer;color:#1d4ed8}
+.hide{display:none}
+</style></head><body>
+<div class="box">
+ <div class="top"><img src="logo.jpg" alt="Saurabh Eduverse logo"><h1>Teacher Admin<small>Saurabh Eduverse Kaushal Bodh World</small></h1></div>
+ <div id="login"><p>Enter the admin PIN to manage the games.</p><input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••"><button class="btn" id="go">Unlock</button><div class="msg" id="lm"></div><p style="font-size:13px">First time? The default PIN is <b>1234</b>. Change it after you log in.</p></div>
+ <div id="panel" class="hide">
+  <p>Switch a world <b>OFF</b> to hide it from students — it shows as "🔒 Switched off by teacher" and cannot be opened.</p>
+  <div id="list"></div>
+  <button class="btn g" id="save">💾 Save on this device</button><button class="btn l" id="allon">All ON</button><button class="btn l" id="alloff">All OFF</button>
+  <div class="msg" id="sm"></div>
+  <details><summary>🌐 Apply to ALL students (GitHub website)</summary>
+   <p>"Save on this device" changes only this phone/computer/smartboard. To switch games for every student, replace the file <b>config.js</b> in your GitHub repository with this text, then commit:</p>
+   <pre id="cfg"></pre><button class="btn p" id="copy">📋 Copy config.js text</button><div class="msg" id="cm"></div>
+   <p style="font-size:13px">GitHub: open your repository → config.js → ✏️ Edit → paste → Commit changes. The website updates in 1–2 minutes.</p>
+  </details>
+  <details><summary>🔑 Change admin PIN</summary><input id="np" type="password" inputmode="numeric" maxlength="8" placeholder="New PIN"><button class="btn" id="cp">Save new PIN</button><div class="msg" id="pm"></div></details>
+  <details><summary>♻️ Reset student progress on this device</summary><p>Clears stars and badges for all three worlds on this device only.</p><button class="btn p" id="rp">Reset progress</button><div class="msg" id="rm"></div></details>
+  <p style="margin-top:14px"><a href="index.html">⬅ Back to Kaushal Bodh World</a> · <button class="btn l" id="out" style="padding:4px 12px;min-height:0">Log out</button></p>
+ </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const W=[['hydro','🌱 Wonderful Hydroponic World','Project 1'],['home','🤖 Smart Home Automation World','Project 4'],['ads','📣 Ad Bazaar','Project 6']];
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};const set=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+let cfg=Object.assign({hydro:true,home:true,ads:true},window.KB_CONFIG||{});try{const o=JSON.parse(get('kbAdmin','null'));if(o)cfg=Object.assign(cfg,o)}catch(e){}
+const pinOK=p=>p===get('kbPin','1234');
+function draw(){$('list').innerHTML=W.map(([id,n,s])=>`<div class="row"><div><b>${n}</b><span>${s} · ${cfg[id]?'✅ ON — students can play':'🔒 OFF — hidden from students'}</span></div><label class="sw"><input type="checkbox" data-id="${id}" ${cfg[id]?'checked':''}><span class="sl"></span></label></div>`).join('');
+ document.querySelectorAll('.sw input').forEach(c=>c.onchange=()=>{cfg[c.dataset.id]=c.checked;draw();$('sm').textContent='Not saved yet — tap Save.'});
+ $('cfg').textContent=`// Saurabh Eduverse Kaushal Bodh World — which worlds are ON for students.\nwindow.KB_CONFIG = ${JSON.stringify({hydro:cfg.hydro,home:cfg.home,ads:cfg.ads})};`}
+function enter(){$('login').classList.add('hide');$('panel').classList.remove('hide');draw()}
+if(sessionStorage.getItem('kbIn')==='1')enter();
+$('go').onclick=()=>{if(pinOK($('pin').value)){try{sessionStorage.setItem('kbIn','1')}catch(e){}enter()}else{$('lm').textContent='❌ Wrong PIN'}};
+$('pin').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
+$('save').onclick=()=>{$('sm').textContent=set('kbAdmin',JSON.stringify(cfg))?'✅ Saved on this device.':'⚠️ This browser blocked saving.'};
+$('allon').onclick=()=>{W.forEach(w=>cfg[w[0]]=true);draw();$('sm').textContent='Not saved yet — tap Save.'};
+$('alloff').onclick=()=>{W.forEach(w=>cfg[w[0]]=false);draw();$('sm').textContent='Not saved yet — tap Save.'};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('cfg').textContent);$('cm').textContent='✅ Copied!'}catch(e){$('cm').textContent='Select the text above and copy it manually.'}};
+$('cp').onclick=()=>{const v=$('np').value.trim();if(v.length<4){$('pm').textContent='PIN must be at least 4 digits.';return}$('pm').textContent=set('kbPin',v)?'✅ PIN changed on this device.':'⚠️ Could not save.'};
+$('rp').onclick=()=>{['hydroW','homeAutoW','adBazaar'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});$('rm').textContent='✅ Progress reset.'};
+$('out').onclick=()=>{try{sessionStorage.removeItem('kbIn')}catch(e){}location.reload()};
+}
+</script></body></html>
