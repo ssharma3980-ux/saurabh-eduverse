@@ -3240,9 +3240,14 @@ V.home=()=>{const h=_homeV();const i=h.indexOf('<section class="hero">');const j
  </section>`+h.slice(j)};
 function heroSrc(){const tall=matchMedia('(max-width: 820px) and (orientation: portrait)').matches;return tall?['media/hero_tall.mp4','media/poster_tall.jpg']:['media/hero_wide.mp4','media/poster_wide.jpg']}
 function setupHero(){const v=document.getElementById('heroVid');if(!v)return;const [src,poster]=heroSrc();
- if(v.dataset.src!==src){v.dataset.src=src;v.poster=poster;v.src=src}
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!reduce){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{const b=document.getElementById('vPlay');if(b)b.textContent='Play'}soundLabel()}
+ v.poster=poster;
+ const conn=navigator.connection;if(conn&&conn.saveData){soundLabel();return}
+ const start=()=>{
+  if(v.dataset.src!==src){v.dataset.src=src;v.src=src}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{const b=document.getElementById('vPlay');if(b)b.textContent='Play'}soundLabel()};
+ /* Video is ~3 MB: start it only after the page has finished loading, so text and images appear first */
+ if(document.readyState==='complete')setTimeout(start,300);else addEventListener('load',()=>setTimeout(start,300),{once:true})}
 function heroSound(){const v=document.getElementById('heroVid');if(!v)return;v.muted=!v.muted;store.set('heroSound',!v.muted);if(!v.muted){v.volume=.8;v.play().catch(()=>{})}soundLabel()}
 function soundLabel(){const v=document.getElementById('heroVid'),b=document.getElementById('vSound');if(!v||!b)return;
  b.textContent=v.muted?'🔇 Tap for sound':'🔊 Mute';b.setAttribute('aria-label',v.muted?'Unmute video':'Mute video');b.classList.toggle('pulse',v.muted);b.classList.toggle('on',!v.muted)}
@@ -3994,7 +3999,7 @@ function llbLoad(manual){if(LLB_INFO.state==='loading'||typeof GSQ_ID==='undefin
  window[cb]=resp=>{try{if(resp.status==='error')throw new Error((resp.errors&&resp.errors[0]&&resp.errors[0].detailed_message)||'sheet error');const {out,n}=llbParse(resp);LLB=out;if(!LLB_PREVIEW)store.set('llb',out);llbMerge();LLB_INFO.n=n;LLB_INFO.at=Date.now();finish(true);if(manual)alert('Synced '+n+' language rows.')}catch(e){finish(false,e.message)}};
  sc.onerror=()=>finish(false,'network error');setTimeout(()=>finish(false,'timed out'),15000);
  sc.src='https://docs.google.com/spreadsheets/d/'+GSQ_ID+'/gviz/tq?headers=1&sheet=Language&tqx=responseHandler:'+cb;document.head.appendChild(sc)}
-setTimeout(()=>llbLoad(false),900);
+addEventListener('load',()=>setTimeout(()=>llbLoad(false),1500),{once:true});
 /* built-in courses (langdata.js) merged with the sheet; sheet rows for a language replace its built-in lessons */
 const LLB_OFF={bn:0x80,as:0x80,pa:0x100,gu:0x180,or:0x200,ta:0x280,te:0x300,kn:0x380,ml:0x400};
 function llIndicToDeva(s,code){if(code==='mr'||code==='sa'||code==='hi')return s;const o=LLB_OFF[code];if(o===undefined)return '';
@@ -4900,7 +4905,7 @@ function gsqLoad(manual){if(GSQ_INFO.state==='loading')return;GSQ_INFO.state='lo
  s.onerror=()=>finish(false,'network error');setTimeout(()=>finish(false,'timed out'),15000);
  s.src='https://docs.google.com/spreadsheets/d/'+GSQ_ID+'/gviz/tq?headers=1&sheet=Questions&tqx=responseHandler:'+cb;document.head.appendChild(s)}
 gsqApplyGK(store.get('gsqGK',[]));
-setTimeout(()=>gsqLoad(false),600);
+addEventListener('load',()=>setTimeout(()=>gsqLoad(false),1500),{once:true});
 if(typeof A!=='undefined'&&A.integrations){const _gsA=A.integrations;A.integrations=()=>`<div class="card" style="margin-bottom:14px;border-top:5px solid #16A34A"><h3>📗 Google Sheet question bank</h3>
 <p>Status: <b>${GSQ_INFO.state==='ok'?'✅ Connected':GSQ_INFO.state==='loading'?'⏳ Syncing…':GSQ_INFO.state==='error'?'⚠️ Could not sync ('+esc(GSQ_INFO.err||'')+')':'💾 Using saved copy'}</b> · <b>${GSQ.length}</b> questions live${GSQ_INFO.skipped?` · ${GSQ_INFO.skipped} incomplete rows skipped`:''}${GSQ_INFO.at?` · last sync ${new Date(GSQ_INFO.at).toLocaleString('en-IN')}`:''}</p>
 <p class="dim small">Add a row in the sheet, set <b>Show on site</b> to Yes, and every student gets it the next time they open or refresh the website. Rows with Class or exam = "General Knowledge" and Subject = a GK topic name (for example "Sports") are also added to the GK Challenge.</p>
