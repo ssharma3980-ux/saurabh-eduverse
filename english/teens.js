@@ -56,3 +56,24 @@ tips:[
 ['Keep an error diary','Note your mistakes from tests and conversations, and the correct version next to each.'],
 ['Speak without fear','Mistakes are part of learning. Every conversation, even a short one, makes you better.']]
 };
+Object.assign(window.EA_TEENS,{
+exam:[
+['Reading — skimming and scanning','Skim first (read titles, first lines) to get the main idea in 1 minute. Then scan for names, dates and numbers to answer detail questions. Underline key words in each question before you search.'],
+['Writing — plan before you write','Spend 3–5 minutes planning: purpose, reader, format, 3 main points. Use paragraphs, linkers (firstly, however, therefore) and check spelling and tenses in the last 2 minutes.'],
+['Listening — predict the answer','Read the questions before the audio starts and guess the type of answer (a number? a place? a feeling?). Write short notes; don\'t try to write every word.'],
+['Speaking — extend your answers','Never answer with one word. Use the A-R-E method: Answer, give a Reason, add an Example. "I prefer mornings because I can concentrate better. For example, I revise maths before school."'],
+['Grammar sections — read the whole sentence','Look for time words (yesterday, since, by next year) and subject–verb clues before choosing a tense or form.'],
+['Time management','Divide time by marks. Attempt questions you are sure about first, mark doubtful ones and come back. Leave 10 minutes to revise.']],
+scramble:['library','teacher','science','holiday','festival','computer','umbrella','elephant','journey','question','language','practice','tomorrow','beautiful','knowledge','important'],
+mag:[
+{t:'Why Do We Yawn?',lv:'B1',p:`<p>Everyone yawns — babies before they are born, students in long lectures, even dogs and cats. But scientists still debate why. One popular idea is that yawning helps to cool the brain: when we take a deep breath, cooler air reaches the blood vessels near the brain.</p><p>Another idea is social. Yawns are "contagious": seeing or even reading about a yawn can make you yawn too. Some researchers think this helped groups of early humans stay alert together. Are you yawning now?</p>`,
+q:[['Which is one idea about why we yawn?',['to cool the brain','to grow taller','to digest food','to see better'],0],['"Contagious" here means…',['dangerous','spreading from person to person','very loud','rare'],1],['What does the writer say about scientists?',['They fully agree','They still debate it','They never study yawning','They think it is useless'],1]]},
+{t:'The Girl Who Mapped the Monsoon',lv:'B2',p:`<p>When Anna Mani joined a weather laboratory in the 1940s, few women worked in Indian science. She went on to design and build instruments to measure solar radiation, ozone and wind, many of which were used across the country. Her careful work helped India depend less on imported equipment and gave scientists more reliable data about the atmosphere.</p><p>Mani is often remembered not only for her research but also for her determination. She showed that patient, precise work — calibrating an instrument again and again until it was right — can have an impact that lasts for decades.</p>`,
+q:[['What did Anna Mani design?',['ships','weather instruments','computers','bridges'],1],['How did her work help India?',['by importing more equipment','by depending less on imported equipment','by stopping the monsoon','by building dams'],1],['Which quality is highlighted?',['impatience','determination and precision','luck','wealth'],1]]}],
+culture:[
+['🪔 Diwali in English','Useful words: diya (oil lamp), rangoli (floor art made with coloured powder), firecrackers, sweets, to light up, to exchange gifts. Sentence: "We light diyas and make rangoli at the entrance to welcome guests."'],
+['🎄 Christmas around the world','Useful words: carol (a festive song), decorations, to wrap presents, midnight mass, plum cake. Sentence: "Many families in Goa and Kerala bake plum cakes in December."'],
+['🌙 Eid greetings','Useful words: crescent moon, to break the fast, feast, Eid Mubarak, sheer khurma. Sentence: "After a month of fasting, families visit relatives and share a festive meal."'],
+['🏏 Talking about cricket','Useful words: to bat, to bowl, a boundary, a wicket, a century, to be out. Sentence: "She hit a boundary off the last ball to win the match."'],
+['🇬🇧 British vs American English','colour / color · centre / center · lift / elevator · flat / apartment · holiday / vacation · maths / math. Indian schools usually follow British spelling.']]
+});
