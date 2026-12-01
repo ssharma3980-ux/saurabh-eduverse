@@ -322,6 +322,9 @@ footer{background:var(--t1);color:var(--dim);border-top:1px solid var(--line);pa
 [data-theme=dark] .fb2{background:linear-gradient(180deg,#121D36,#0F1830)!important}[data-theme=dark] .fbh,[data-theme=dark] .fb2 label,[data-theme=dark] .ft2 b{color:#EAF2FF}[data-theme=dark] .fb2 textarea,[data-theme=dark] .fb2 input,[data-theme=dark] .fb2 select{background:#0B1530;border-color:#26385E}[data-theme=dark] .ft2tag{color:#B8C7E6}
 @media(max-width:520px){.fbrow{grid-template-columns:1fr 1fr;gap:10px}.fbtop{flex-direction:row}}
 
+.abadge{display:table;margin:12px auto 0;padding:4px 14px;border-radius:20px;background:linear-gradient(180deg,#2453D8,#0B2FA0);color:#FDE68A;font:800 .78rem var(--b);letter-spacing:2px;box-shadow:0 0 0 1.5px #E8C77A}
+.aadmi{list-style:none;padding:12px 14px;margin:16px 0 0;border-radius:18px;background:#EEF3FD;color:#33456F;font-size:.9rem;line-height:1.8}
+.aadm a{color:#5B6A8E;font-weight:700;text-decoration:none}.aadm a:hover{color:#1D3FD0}
 /* ===== Login (glass + gold) ===== */
 .ascene{position:relative;min-height:calc(100vh - 150px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 14px 60px;border-radius:30px;overflow:hidden;color:#0B1F5C;
  background:radial-gradient(60% 50% at 50% 30%,#FFFFFFcc,transparent 70%),radial-gradient(40% 40% at 100% 100%,#FFE9C8aa,transparent 70%),linear-gradient(160deg,#B9CEF2,#DCE7FB 48%,#B4C9EE)}
@@ -3385,9 +3388,18 @@ async function authEmail(){const email=document.getElementById('aEmail').value.t
 async function authForgot(){const email=(document.getElementById('aEmail').value||'').trim();if(!email)return setAuthMsg('Type your email above first, then tap “Forgot password?”.');
  if(fbCfg()){try{await loadFirebase();await firebase.auth().sendPasswordResetEmail(email);setAuthMsg('Password reset link sent to '+esc(email)+'.','ok')}catch(e){setAuthMsg(esc(e.message||e))}}
  else setAuthMsg('Password reset by email needs Firebase (Admin → Integrations). In local test mode, ask your teacher to reset your account.')}
-function adminLogin(){const pin=document.getElementById('aPin').value;if(!pinOk(pin))return setAuthMsg('Wrong admin PIN.');store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
+function adminLogin(){if((store.get('pinLock',0)||0)>Date.now())return render();const pin=document.getElementById('aPin').value;if(!pinOk(pin)){const n=(store.get('pinFails',0)||0)+1;store.set('pinFails',n);if(n>=5){store.set('pinLock',Date.now()+60000);store.set('pinFails',0);setTimeout(render,61000);authMsg='';return render()}return setAuthMsg('Wrong admin PIN. '+(5-n)+' attempt(s) left.')}store.set('pinFails',0);authTab='login';authMsg='';store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
 function setTab(t){authTab=t;authMsg='';phoneStep=0;render()}
 V.login=()=>{const b=db.brand(),cfg=!!fbCfg(),su=authTab==='signup';
+ if(authTab==='admin'){const lk=Math.max(0,Math.ceil(((store.get('pinLock',0)||0)-Date.now())/1000));return `<div class="ascene"><div class="adl"></div><div class="adr"></div><span class="aorb o1"></span><span class="aorb o2"></span><span class="aorb o3"></span>
+ <div class="acard"><div style="text-align:center"><img src="${b.logoFull||LOGO_FULL}" alt="logo" class="alogo"><div class="abadge">🛡️ ADMIN ACCESS</div><h2 class="ahead">Admin Login</h2><div class="asub"><i></i><span>For the ${esc(b.name)} team</span><i></i></div></div>
+ <div id="aMsg" role="alert">${authMsg}</div>
+ <label class="alab">Admin PIN</label><div class="ainp"><svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><input id="aPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your admin PIN" onkeydown="if(event.key==='Enter')adminLogin()" ${lk?'disabled':''}><button type="button" class="aeye" aria-label="Show PIN" onclick="const i=document.getElementById('aPin');i.type=i.type==='password'?'text':'password'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+ ${lk?`<div class="notice small" style="margin-top:10px">Too many wrong attempts. Please wait ${lk} seconds.</div>`:''}
+ <button class="amain" onclick="adminLogin()" ${lk?'disabled style="opacity:.6"':''}>Enter Admin Panel <span>→</span></button>
+ <ul class="aadmi"><li>📝 Add &amp; review questions, exams and notes</li><li>🎨 Change logo, name and colours</li><li>🔐 Set up Google sign-in (Firebase)</li></ul>
+ <p class="anew"><a href="#" onclick="event.preventDefault();setTab('login')">← Back to student login</a></p>
+ </div><div class="aped"></div></div>`}
  const IM='<svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>',
  IL='<svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="#475A84"/></svg>',
  IU='<svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
@@ -3409,7 +3421,7 @@ V.login=()=>{const b=db.brand(),cfg=!!fbCfg(),su=authTab==='signup';
  <button class="amain" onclick="authEmail()">${su?'Create account':'Log in'} <span>→</span></button>
  <p class="anew">${su?'Already have an account? <a href="#" onclick="event.preventDefault();setTab(\'login\')">Log in</a>':'New here? <a href="#" onclick="event.preventDefault();setTab(\'signup\')">Create an account</a>'}</p>
  ${cfg?'':`<div class="notice small" style="margin-top:12px"><b>🧪 Local test mode.</b> Google sign-in needs Firebase (Admin → Integrations). Email accounts are saved <b>only in this browser</b>.</div>`}
- <details class="aadm"><summary>👩‍🏫 Teacher / Admin login</summary><div class="row" style="margin-top:8px"><input id="aPin" class="aplain" type="password" placeholder="Admin PIN" style="flex:2"><button class="btn sm ghost" style="flex:1" onclick="adminLogin()">Enter</button></div></details>
+ <p class="aadm"><a href="#" onclick="event.preventDefault();setTab('admin')">🛡️ Teacher / Admin login</a></p>
  </div><div class="aped"></div></div>`};
 /* Integrations: paste Firebase config */
 const _aint=A.integrations;A.integrations=()=>_aint()+`<div class="card" style="margin-top:14px"><h3>🔐 Sign-in setup (Firebase)</h3>
@@ -5316,5 +5328,5 @@ document.head.insertAdjacentHTML('beforeend',`<style>@media(min-width:900px){.fx
 .fxbook:before,.fxbook:after{font-size:46px!important}.fxmarig{font-size:30px!important}.fx-say button{font-size:1rem;padding:10px 18px}.fx-sel{max-width:720px}}</style>`);
 {const _r=render;render=function(){_r.apply(this,arguments);if(view==='faith')try{fxBookify()}catch(e){}}}
 </script>
-</body>
+<script>(function(){if(/^#admin$/i.test(location.hash)||/[?&]admin\b/.test(location.search)){try{authTab='admin';go('login')}catch(e){}}})()</script></body>
 </html>
