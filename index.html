@@ -5193,6 +5193,26 @@ Object.assign(T.en,{kaushal:'Kaushal Bodh'});if(T.hi)T.hi.kaushal='कौशल 
 document.head.insertAdjacentHTML('beforeend',`<style>.kbh{border-radius:26px;padding:28px 26px;margin:6px 0 16px;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#1E3A8A,#0B1F4D 60%,#060F2B);border-bottom:3px solid #D4AF37}.kbh h2{color:#fff;font:700 clamp(1.8rem,4vw,2.6rem) Georgia,serif;margin:4px 0}.kbh p{opacity:.9;margin:0}
 .kbtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.kbtabs button{border:2px solid var(--line);background:var(--sf);border-radius:18px;padding:14px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}.kbtabs button b{font:700 1.25rem Georgia,serif}.kbtabs button small{color:var(--dim)}.kbtabs button.on{background:linear-gradient(135deg,#1E3A8A,#0B1F4D);color:#fff;border-color:#D4AF37}.kbtabs button.on small{color:#F4D58D}
 .kbpdf{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-left:6px solid var(--c)!important}</style>`);
+
+/* ===== Religion: read aloud (original text + explanation) ===== */
+function fxLang(t){if(/[਀-੿]/.test(t))return'pa-IN';if(/[؀-ۿ]/.test(t))return'ar-SA';if(/[ऀ-ॿ]/.test(t))return'hi-IN';return'en-IN'}
+function fxVoice(lang){try{const vs=speechSynthesis.getVoices();return vs.find(v=>v.lang.replace('_','-')===lang)||vs.find(v=>v.lang.slice(0,2)===lang.slice(0,2))||null}catch(e){return null}}
+let fxQ=[],fxOn=false;
+function fxStop(){fxOn=false;fxQ=[];try{speechSynthesis.cancel()}catch(e){}document.querySelectorAll('.fx-say button').forEach(b=>b.classList.remove('on'))}
+function fxSay(which,btn){if(!('speechSynthesis' in window)){alert('This browser cannot read aloud. Please use Chrome, Edge or Safari.');return}
+ const box=btn.closest('.fx-verse');if(!box)return;const was=btn.classList.contains('on');fxStop();if(was)return;
+ const get=sel=>[...box.querySelectorAll(sel)].map(e=>e.innerText.trim()).filter(Boolean);
+ let parts=[];if(which!=='exp')parts.push(...get('.fx-orig'));if(which!=='orig')parts.push(...get('.fx-exp'));
+ fxQ=[];parts.forEach(t=>{t.split(/(?<=[.!?।॥\n])\s+/).reduce((a,x)=>{if(a.length&&(a[a.length-1]+' '+x).length<180)a[a.length-1]+=' '+x;else a.push(x);return a},[]).forEach(c=>c.trim()&&fxQ.push(c))});
+ if(!fxQ.length)return;fxOn=true;btn.classList.add('on');
+ const miss=new Set();
+ const next=()=>{if(!fxOn||!fxQ.length){btn.classList.remove('on');fxOn=false;return}const t=fxQ.shift(),lang=fxLang(t),u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=lang==='en-IN'?.92:.85;const v=fxVoice(lang);if(v)u.voice=v;else miss.add(lang);
+  u.onend=next;u.onerror=next;speechSynthesis.speak(u)};
+ next();
+ setTimeout(()=>{if(miss.has('pa-IN')||miss.has('ar-SA')){const n=box.querySelector('.fx-saynote');if(n)n.textContent='Your phone may not have a voice for this script. Install it in phone Settings → Text-to-speech → Install voice data.'}},600)}
+{const _vf=V.faith;V.faith=()=>{fxStop();const h=fL()==='hi';const bar=`<div class="fx-say"><button onclick="fxSay('all',this)">🔊 ${h?'पूरा सुनें':'Listen'}</button><button onclick="fxSay('orig',this)">📜 ${h?'मूल पाठ':'Original'}</button><button onclick="fxSay('exp',this)">💬 ${h?'व्याख्या':'Explanation'}</button><button onclick="fxStop()" aria-label="Stop">⏹</button><span class="fx-saynote"></span></div>`;
+ return _vf().replace(/<div class="fx-verse">(?![\s\S]{0,200}?fx-exp">[^<]{0,40}<\/p><\/div><\/div><\/div>$)/g,'<div class="fx-verse">'+bar)}}
+document.head.insertAdjacentHTML('beforeend','<style>.fx-say{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.fx-say button{border:1.5px solid #E3C98A;background:linear-gradient(180deg,#FFF9EA,#F8ECCB);color:#5A4214;border-radius:999px;padding:8px 14px;font:800 .92rem Nunito,system-ui,sans-serif;cursor:pointer}.fx-say button.on{background:linear-gradient(180deg,#E3A72F,#B7791F);color:#fff;border-color:#B7791F;animation:fxp 1.2s ease-in-out infinite}.fx-saynote{font-size:.82rem;color:#8A6D3B;flex-basis:100%}@keyframes fxp{50%{box-shadow:0 0 0 6px rgba(227,167,47,.25)}}</style>');
 </script>
 </body>
 </html>
