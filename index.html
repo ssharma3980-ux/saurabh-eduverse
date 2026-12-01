@@ -202,6 +202,55 @@ footer{background:var(--t1);color:var(--dim);border-top:1px solid var(--line);pa
  body{padding-bottom:72px}.brand small{display:none}.res{flex-direction:column;text-align:center}}
 @media (max-width:480px){.brand{font-size:.95rem}.top{gap:6px}.top select{max-width:84px;padding:0 6px}.top .btn{white-space:nowrap;padding:6px 10px}.mark{width:40px;height:40px}}
 .casebox{background:var(--t1,rgba(127,127,127,.08));border-left:4px solid var(--pri);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:.95em;line-height:1.5}.ctbl{border-collapse:collapse;margin:8px 0;font-size:.92em}.ctbl th,.ctbl td{border:1px solid var(--line,rgba(127,127,127,.35));padding:4px 10px;text-align:center}.mockrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.mockrow .btn{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.mockrow small{opacity:.75;font-weight:400}.offp{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.offp a{border:1px solid var(--line,rgba(127,127,127,.35));border-radius:999px;padding:6px 12px;font-size:.9em;text-decoration:none}
+
+/* ===== Practice — "Practice your way" design ===== */
+.pv-hero{position:relative;overflow:hidden;border-radius:28px;padding:46px 22px 70px;margin-bottom:18px;text-align:center;
+ background:radial-gradient(120% 90% at 50% 0%,#FFFFFF 0%,#EAF4FF 55%,#DCEBFF 100%)}
+.pv-hero:before{content:"";position:absolute;left:-10%;right:-10%;top:40%;height:120px;border-radius:50%;border-top:2px solid rgba(47,143,232,.16);transform:rotate(-6deg)}
+.pv-hero h2{font:800 clamp(2rem,7vw,3rem)/1.05 Georgia,"Times New Roman",serif;color:#0B1F4D;letter-spacing:-.5px;margin:0;position:relative}
+.pv-hero h2 i{color:#1D4ED8;font-style:italic;position:relative;white-space:nowrap}
+.pv-hero h2 i:after{content:"";position:absolute;left:18%;right:4%;bottom:-6px;height:6px;border-radius:50%;border-bottom:3px solid #E3A72F}
+.pv-hero p{font:500 1.08rem Georgia,serif;color:#4A5B7D;margin:16px 0 0;position:relative}
+.pv-hero .pv-atom{position:absolute;right:6px;top:6px;width:58px;opacity:.75}
+.pv-hero .pv-books{position:absolute;right:-6px;bottom:6px;width:110px}
+.pv-hero .pv-open{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:200px;opacity:.85}
+.pv-modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.pv-mode{position:relative;display:flex;align-items:center;gap:12px;text-align:left;padding:18px 14px;border-radius:20px;border:1.5px solid var(--line);background:linear-gradient(180deg,#fff,#F5F9FF);box-shadow:0 8px 24px rgba(29,78,216,.08);cursor:pointer;font:inherit;color:var(--ink);transition:.18s}
+.pv-mode:hover{transform:translateY(-2px)}
+.pv-mode.on{border:2px solid #1D4ED8;box-shadow:0 10px 28px rgba(29,78,216,.18),inset 0 -3px 0 #E3A72F}
+.pv-mode .ic{font-size:2.3rem;line-height:1}
+.pv-mode b{display:block;font:800 1.12rem Georgia,serif;color:#0B1F4D}
+.pv-mode span.s{font:500 .95rem Georgia,serif;color:var(--dim)}
+.pv-mode .tick{position:absolute;right:8px;top:8px;width:26px;height:26px;border-radius:50%;background:#1D4ED8;display:grid;place-items:center;box-shadow:0 4px 10px rgba(29,78,216,.35)}.pv-mode .tick svg{width:14px;height:14px}
+.pv-form{border-radius:24px!important;box-shadow:0 14px 40px rgba(29,78,216,.10)!important}
+.pv-form label{display:flex;align-items:center;gap:8px;font:800 1rem var(--b);color:#0B1F4D}
+.pv-form select{border-radius:16px!important;min-height:52px;font-size:1.02rem;background-color:#FBFDFF;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(29,78,216,.06)}
+.pv-form .fld>b{display:flex;align-items:center;gap:8px;font:800 1.02rem var(--b);color:#0B1F4D;margin-bottom:10px}
+.pv-ico{font-size:1.25rem;line-height:1}
+.pv-div{display:flex;align-items:center;gap:12px;margin:18px 0 6px;color:#E3A72F}
+.pv-div:before,.pv-div:after{content:"";flex:1;height:1.5px;background:linear-gradient(90deg,transparent,#E3C98A,transparent)}
+.pv-form .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}
+.pv-form .chip{border-radius:16px;padding:12px 6px;font-size:.95rem;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;min-width:0;background:linear-gradient(180deg,#fff,#F3F8FF);border:1.5px solid #D6E4F7;box-shadow:0 2px 6px rgba(29,78,216,.06)}
+.pv-form .chip.on{background:linear-gradient(180deg,#1E4FD8,#0B2E8A);color:#fff;border-color:#E3A72F;box-shadow:0 6px 16px rgba(11,46,138,.35),inset 0 -2px 0 #E3A72F}
+.pv-form .pv-qt .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F2F7FF;border:1.5px solid #D6E4F7;border-radius:18px;padding:6px}
+.pv-form .pv-qt .chip{background:transparent;border:0;box-shadow:none;padding:9px 8px;font-size:.85rem;display:flex;align-items:center;justify-content:flex-start;gap:8px;white-space:normal;text-align:left}
+.pv-form .pv-qt .chip:before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid #9DB4D6;background:#fff;flex:0 0 auto}
+.pv-form .pv-qt .chip.on{background:#fff;color:#0B1F4D;border:0;box-shadow:0 2px 8px rgba(29,78,216,.12)}
+.pv-form .pv-qt .chip.on:before{background:#1D4ED8;border-color:#1D4ED8;box-shadow:inset 0 0 0 3px #1D4ED8;content:"✓";color:#fff;font:900 .8rem/14px var(--b);text-align:center}
+.pv-start{width:100%;min-height:64px;border-radius:999px!important;font:800 1.35rem Georgia,serif!important;background:linear-gradient(180deg,#2457E6,#0B2E8A)!important;color:#fff!important;border:0!important;box-shadow:0 12px 28px rgba(11,46,138,.38),inset 0 -3px 0 #E3A72F!important;display:flex;align-items:center;justify-content:center;gap:12px}
+.pv-start:after{content:"›";font-size:1.8rem;margin-left:auto;padding-right:6px}
+.pv-start:before{content:"🎓";font-size:1.6rem;padding-left:8px;margin-right:auto}
+.pv-start[disabled]{opacity:.55}
+[data-theme=dark] .pv-hero{background:radial-gradient(120% 90% at 50% 0%,#16274A 0%,#0F1C38 60%,#0B1530 100%)}
+[data-theme=dark] .pv-hero h2,[data-theme=dark] .pv-mode b,[data-theme=dark] .pv-form label,[data-theme=dark] .pv-form .fld>b{color:#EAF2FF}
+[data-theme=dark] .pv-hero h2 i{color:#7FB2FF}
+[data-theme=dark] .pv-mode,[data-theme=dark] .pv-form .chip{background:linear-gradient(180deg,#16233F,#111C33);border-color:#26385E;color:#DCE8FF}
+[data-theme=dark] .pv-form select{background-color:#111C33}
+[data-theme=dark] .pv-form .pv-qt .chips{background:#111C33;border-color:#26385E}
+[data-theme=dark] .pv-form .pv-qt .chip.on{background:#1A2A4C;color:#fff}
+@media(max-width:420px){.pv-mode{padding:14px 10px;gap:8px}.pv-mode .ic{font-size:1.8rem}.pv-mode b{font-size:1rem}}
+.pv-form .pv-diff .chips{grid-template-columns:.7fr 1fr 1.25fr 1.25fr;gap:6px}.pv-form .pv-diff .chip,.pv-form .fld:last-child .chip{font-size:.86rem;padding:12px 4px;gap:4px}
+@media(prefers-reduced-motion:reduce){.pv-mode{transition:none}}
 </style>
 </head>
 <body>
@@ -2355,8 +2404,8 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
   ${sel}${info}<br>
   <div class="fld"><b>${t('diff')}</b><div class="chips">${chip('diff','',t('any'))}${chip('diff','easy','🟢 '+t('easy'))}${chip('diff','std','🟡 '+t('std'))}${chip('diff','adv','🔴 '+t('adv'))}</div></div>
   <div class="fld"><b>Question type</b><div class="chips">${chip('qt','','All types')}${chip('qt','board','📘 Board / exam pattern')}${chip('qt','ar','🔁 Assertion–Reason')}${chip('qt','case','📖 Case / source-based')}</div></div>
-  <div class="fld"><b>${t('num')}</b><div class="chips">${[5,10,15,20,30].map(x=>chip('num',x,x)).join('')}</div></div>
-  <div class="fld" style="margin:0"><b>${t('timed')}</b><div class="chips">${chip('time',0,'∞ '+t('untimed'))}${[5,10,20,30,60].map(x=>chip('time',x,'⏱ '+x+' '+t('min'))).join('')}</div></div>
+  <div class="fld"><b>${t('num')}</b><div class="chips">${[5,10,20,50].map(x=>chip('num',x,x)).join('')}</div></div>
+  <div class="fld" style="margin:0"><b>${t('timed')}</b><div class="chips">${chip('time',0,'∞ '+t('untimed'))}${[10,20,30].map(x=>chip('time',x,'⏱ '+x+' '+t('min'))).join('')}</div></div>
  </div>
  <div class="card" style="position:sticky;top:130px;display:flex;flex-direction:column;gap:12px">
   <p class="eye">Your quiz</p><div style="font:700 2.6rem var(--d);color:var(--pri)">${ready?Math.min(n,pf.num):0}</div><p class="dim small" style="margin-top:-8px">${ready?`questions of ${n} ${t('avail')}`:'Choose an exam to begin'}</p>
@@ -4988,6 +5037,34 @@ V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 c
 [data-theme=dark] .ux-tile{background:linear-gradient(170deg,#1b2a4a,#14203a);border-color:#24365c;color:#e6eefc}[data-theme=dark] .ux-h2{color:#e6eefc}`;document.head.appendChild(st)}
 
 try{render()}catch(e){}
+
+/* ============ PRACTICE: "Practice your way" design layer ============ */
+{const _pv=V.practice;
+const PV_ATOM='<svg class="pv-atom" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#7FA8E8" stroke-width="2.2"><ellipse cx="50" cy="50" rx="44" ry="16"/><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="44" ry="16" transform="rotate(120 50 50)"/></g><circle cx="50" cy="50" r="9" fill="#C9D6EA"/><circle cx="94" cy="50" r="3.5" fill="#2F8FE8"/><circle cx="28" cy="12" r="3.5" fill="#2F8FE8"/></svg>';
+const PV_BOOKS='<svg class="pv-books" viewBox="0 0 120 90" aria-hidden="true"><g><rect x="18" y="52" width="100" height="22" rx="4" fill="#1D4ED8"/><rect x="22" y="56" width="92" height="14" rx="2" fill="#F8FBFF"/><rect x="18" y="68" width="100" height="6" rx="2" fill="#0B2E8A"/></g><g transform="rotate(-8 70 36)"><rect x="26" y="26" width="92" height="22" rx="4" fill="#2457E6"/><rect x="30" y="30" width="84" height="14" rx="2" fill="#F8FBFF"/><rect x="26" y="42" width="92" height="6" rx="2" fill="#0B2E8A"/><rect x="96" y="26" width="6" height="22" fill="#E3A72F"/></g></svg>';
+const PV_OPEN='<svg class="pv-open" viewBox="0 0 200 40" aria-hidden="true"><defs><radialGradient id="pvg" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#FFE7A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7A8" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="38" rx="90" ry="26" fill="url(#pvg)"/><path d="M100 36 C70 22 40 22 14 30 L14 36 C40 30 70 30 100 40 C130 30 160 30 186 36 L186 30 C160 22 130 22 100 36Z" fill="#fff" stroke="#C9D6EA"/></svg>';
+V.practice=function(){let h=_pv.apply(this,arguments);if(!/<p class="eye">Build your quiz<\/p>/.test(h))return h;
+ const hi=store.get('lang','en')==='hi';
+ let live='';if(h.startsWith('<div class="card" style="display:flex;gap:14px')){const e=h.indexOf('</div>')+6;live=h.slice(0,e).replace('margin-bottom:16px','margin-top:18px');h=h.slice(e)}
+ // hero
+ h=h.replace(/<div class="sechead"><div><p class="eye">Build your quiz<\/p><h2>[\s\S]*?<\/h2><\/div><\/div>/,`<section class="pv-hero">${PV_ATOM}<h2>${hi?'अपने <i>तरीके से</i> अभ्यास':'Practice <i>your way</i>'}</h2><p>${hi?'हर प्रश्न आपको आगे ले जाता है।':'Every question takes you further.'}</p>${PV_OPEN}${PV_BOOKS}</section>`);
+ // mode cards
+ const sc=pf.mode!=='exam';
+ const card=(m,ic,t1,t2,on)=>`<button class="pv-mode ${on?'on':''}" onclick="setPf('mode','${m}')" aria-pressed="${on}"><span class="ic" aria-hidden="true">${ic}</span><span><b>${t1}</b><span class="s">${t2}</span></span>${on?'<span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>':''}</button>`;
+ h=h.replace(/<div class="chips" style="margin-bottom:6px">[\s\S]*?Exam preparation<\/button><\/div>/,'');
+ h=h.replace('<div class="qwrap"><div class="card">',`<div class="pv-modes">${card('school','🏫',hi?'स्कूल ·':'School ·',hi?'कक्षा 1 – 12':'Class 1 – 12',sc)}${card('exam','🎯',hi?'परीक्षा':'Exam',hi?'तैयारी':'preparation',!sc)}</div><div class="qwrap"><div class="card pv-form">`);
+ // label icons
+ const L={board:'📚',cls:'🎓',subj:'📖',chap:'🔖',stream:'🧭',cat:'🗂️',state:'🗺️',exam:'🎯',sboard:'🏛️'};
+ h=h.replace(/<label for="dd_(\w+)">/g,(m,k)=>`<label for="dd_${k}"><span class="pv-ico" aria-hidden="true">${L[k]||'•'}</span>`);
+ // field headings
+ const F=[[t('diff'),'📶'],['Question type','🗂️'],[t('num'),'☰'],[t('timed'),'⏱️']];
+ F.forEach(([k,ic],i)=>{h=h.replace(`<div class="fld"><b>${k}</b>`,`${i===0?'<div class="pv-div" aria-hidden="true">📖</div>':''}<div class="fld${k==='Question type'?' pv-qt':i===0?' pv-diff':''}"><b><span class="pv-ico" aria-hidden="true">${ic}</span>${k}</b>`);
+  h=h.replace(`<div class="fld" style="margin:0"><b>${k}</b>`,`<div class="fld" style="margin:0"><b><span class="pv-ico" aria-hidden="true">${ic}</span>${k}</b>`)});
+ h=h.replace('>🟢 '+t('easy')+'<','>🍃 '+t('easy')+'<').replace('>🟡 '+t('std')+'<','>⭐ '+t('std')+'<').replace('>🔴 '+t('adv')+'<','>📶 '+t('adv')+'<');
+ // start button
+ h=h.replace(/<button class="btn" ([^>]*)onclick="startQuiz\(\)">🚀 ([^<]*)<\/button>/,(m,a,txt)=>`<button class="btn pv-start" ${a}onclick="startQuiz()">${hi?'अभ्यास शुरू करें':'Start practice'}</button>`);
+ return h+live}}
+
 </script>
 </body>
 </html>
