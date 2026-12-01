@@ -5027,14 +5027,14 @@ function fReader(R,B,h,L,hero,seg){const d=fBook(B.data);
 {const _p=V.practice;V.practice=function(){const h=store.get('lang','en')==='hi';return `<div class="card" style="display:flex;gap:14px;align-items:center;margin-bottom:16px;cursor:pointer" onclick="go('live')"><span style="font-size:2.2rem" aria-hidden="true">🎮</span><span style="flex:1"><b>${h?'लाइव क्विज़':'Live Quiz'}</b><br><span class="small dim">${h?'PIN से पूरी class एक साथ quiz खेले':'Host a quiz with a PIN — the whole class plays together'}</span></span><button class="btn p sm" style="flex:0">${h?'खोलें':'Open'}</button></div>`+_p.apply(this,arguments)}}
 
 /* ===== Home redesign (Explore your universe) ===== */
-const UXT=[['practice','Practice','अभ्यास','practice'],['exams','Exams','परीक्षा','exams'],['live','Live Quiz','लाइव क्विज़','live'],['games','Game Zone','गेम ज़ोन','games'],['langhub','Languages','भाषाएँ','languages'],['faith','Religion','धर्म','religion'],['progress','Progress','प्रगति','progress']];
+const UXT=[['practice','Practice','अभ्यास','practice'],['exams','Exams','परीक्षा','exams'],['live','Live Quiz','लाइव क्विज़','live'],['games','Game Zone','गेम ज़ोन','games'],['english','English Academy','इंग्लिश अकादमी','english'],['langhub','Languages','भाषाएँ','languages'],['faith','Religion','धर्म','religion'],['progress','Progress','प्रगति','progress']];
 const uxHi=()=>store.get('lang','en')==='hi';
 const UXI={play:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg>',
 pause:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
 playBig:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>',
 mute:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
 sound:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>'};
-function uxTiles(){const h=uxHi();return `<div class="ux-ex"><h2 class="ux-h2"><span>${h?'अपनी <em>दुनिया</em> खोजिए':'Explore your <em>universe</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img],k)=>`<button class="ux-tile ${k<4?'s':'w'}" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}</div></div>`}
+function uxTiles(){const h=uxHi();return `<div class="ux-ex"><h2 class="ux-h2"><span>${h?'अपनी <em>दुनिया</em> खोजिए':'Explore your <em>universe</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img],k)=>`<button class="ux-tile ${UXT.length===8||k<4?'s':'w'}" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}</div></div>`}
 function uxHero(){const h=uxHi();return `<section class="ux-hero" aria-label="Welcome">
  <video id="heroVid" class="ux-vid" muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="ux-shade"></div>
  <span class="ux-badge">${UXI.play} Video</span>
@@ -5140,6 +5140,11 @@ V.practice=function(){let h=_pv.apply(this,arguments);if(!/<p class="eye">Build 
  h=h.replace(/(<div class="card pv-sum"[^>]*>)/,'$1'+sum);
  return h+live}}
 
+
+/* ===== English Academy (english/ folder) ===== */
+V.english=()=>`<iframe class="gzframe" style="background:#F3F8FF" src="english/index.html" title="English Academy" allow="microphone; autoplay; fullscreen"></iframe>`;
+{const k=NAV.findIndex(n=>n[0]==='langhub');NAV.splice(k>=0?k:NAV.length,0,['english','🇬🇧'])}
+Object.assign(T.en,{english:'English'});if(T.hi)T.hi.english='इंग्लिश';if(T.gu)T.gu.english='અંગ્રેજી';
 </script>
 </body>
 </html>
