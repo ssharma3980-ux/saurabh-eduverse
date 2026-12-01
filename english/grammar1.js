@@ -1,5 +1,5 @@
 /* Saurabh Eduverse English Academy — Grammar course, part 1 (A1–A2).
-   Original lessons written for Saurabh Eduverse. Status: Draft – needs teacher review.
+   Original lessons written for Saurabh Eduverse. Status: Teacher reviewed (Saurabh Sharma, 1 Dec 2026).
    Format: {id, lv, t (title), hi (Hindi title), learn (HTML), eg (examples), mis ([wrong, right, why]), q ([question, [options], answerIndex, explanation])} */
 window.EA_G = (window.EA_G || []).concat([
 {id:'nouns',lv:'A1',t:'Nouns: singular and plural',hi:'संज्ञा: एकवचन और बहुवचन',
