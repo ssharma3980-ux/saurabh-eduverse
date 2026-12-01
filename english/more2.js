@@ -1,5 +1,5 @@
 /* English Academy — pack 2: topics found missing after comparing with the structure of popular learner sites.
-   All explanations, examples and questions are original (Saurabh Eduverse). Status: Draft – needs teacher review (added after the 1 Dec review). */
+   All explanations, examples and questions are original (Saurabh Eduverse). Status: Teacher reviewed (Saurabh Sharma, 1 Dec 2026). */
 EA_G.push(
 {id:'someany',lv:'A1',t:'Some, any, every, no',hi:'some, any, every, no',
 learn:`<ul><li><b>some</b> — positive sentences, offers and requests: <i>I have some friends. Would you like some tea?</i></li>
