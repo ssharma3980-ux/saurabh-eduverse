@@ -5213,6 +5213,31 @@ function fxSay(which,btn){if(!('speechSynthesis' in window)){alert('This browser
 {const _vf=V.faith;V.faith=()=>{fxStop();const h=fL()==='hi';const bar=`<div class="fx-say"><button onclick="fxSay('all',this)">🔊 ${h?'पूरा सुनें':'Listen'}</button><button onclick="fxSay('orig',this)">📜 ${h?'मूल पाठ':'Original'}</button><button onclick="fxSay('exp',this)">💬 ${h?'व्याख्या':'Explanation'}</button><button onclick="fxStop()" aria-label="Stop">⏹</button><span class="fx-saynote"></span></div>`;
  return _vf().replace(/<div class="fx-verse">(?![\s\S]{0,200}?fx-exp">[^<]{0,40}<\/p><\/div><\/div><\/div>$)/g,'<div class="fx-verse">'+bar)}}
 document.head.insertAdjacentHTML('beforeend','<style>.fx-say{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.fx-say button{border:1.5px solid #E3C98A;background:linear-gradient(180deg,#FFF9EA,#F8ECCB);color:#5A4214;border-radius:999px;padding:8px 14px;font:800 .92rem Nunito,system-ui,sans-serif;cursor:pointer}.fx-say button.on{background:linear-gradient(180deg,#E3A72F,#B7791F);color:#fff;border-color:#B7791F;animation:fxp 1.2s ease-in-out infinite}.fx-saynote{font-size:.82rem;color:#8A6D3B;flex-basis:100%}@keyframes fxp{50%{box-shadow:0 0 0 6px rgba(227,167,47,.25)}}</style>');
+
+/* ===== Religion: every verse shown as an open book on a stand (both pages) ===== */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.fx-verse{position:relative;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:8px}
+.fxbook{position:relative;padding:22px 14px 54px;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#3a2410 0%,#1d1208 70%);box-shadow:0 18px 40px rgba(40,20,0,.35)}
+.fxbook:before,.fxbook:after{content:var(--lamp,"🪔");position:absolute;bottom:14px;font-size:30px;filter:drop-shadow(0 0 10px rgba(255,170,40,.9))}.fxbook:before{left:16px}.fxbook:after{right:16px}
+.fxpages{display:grid;grid-template-columns:1fr 1fr;gap:0;perspective:1200px}
+.fxpg{min-height:250px;padding:22px 18px;background:linear-gradient(90deg,#f6ead0,#fbf3e2 40%,#f3e4c4);color:#3b2a12;border:1px solid #d8c08c;box-shadow:inset 0 0 30px rgba(150,110,40,.18)}
+.fxpg.l{border-radius:14px 4px 4px 14px;transform:rotateY(4deg);transform-origin:right;box-shadow:inset -18px 0 22px -14px rgba(90,60,20,.45),inset 0 0 30px rgba(150,110,40,.15)}
+.fxpg.r{border-radius:4px 14px 14px 4px;transform:rotateY(-4deg);transform-origin:left;box-shadow:inset 18px 0 22px -14px rgba(90,60,20,.45),inset 0 0 30px rgba(150,110,40,.15)}
+.fxpg h4{margin:0 0 10px;font:700 .78rem Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#9a6b1f;text-align:center;border-bottom:1px solid #d9bf86;padding-bottom:6px}
+.fxpg .fx-orig{font-size:1.18rem!important;line-height:1.85!important;text-align:center;color:#4a2a07!important}
+.fxpg .fx-exp{font-size:1rem!important;line-height:1.7!important;color:#3b2a12!important;margin:0!important}
+.fxstand{height:22px;margin:-4px 26px 0;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#7a4a1d,#4a2a0d);box-shadow:0 6px 10px rgba(0,0,0,.35)}
+.fxmarig{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:20px;letter-spacing:4px;opacity:.95}
+@media(max-width:640px){.fxpg{min-height:0}.fxpages{grid-template-columns:1fr}.fxpg.l,.fxpg.r{transform:none;border-radius:14px}.fxpg.l{border-radius:14px 14px 4px 4px}.fxpg.r{border-radius:4px 4px 14px 14px}}
+</style>`);
+function fxBookify(){document.querySelectorAll('.fx-verse').forEach(v=>{if(v.dataset.bk||!v.querySelector('.fx-orig')||!v.querySelector('.fx-exp'))return;v.dataset.bk=1;
+ const origs=[...v.querySelectorAll('.fx-orig')],lbls=[...v.querySelectorAll('.fx-lbl')],exp=v.querySelector('.fx-exp');const h=fL()==='hi';
+ const L=document.createElement('div');L.className='fxpg l';L.innerHTML=`<h4>${h?'मूल पाठ':'Original text'}</h4>`;origs.forEach(o=>L.appendChild(o));
+ const R=document.createElement('div');R.className='fxpg r';const lb=lbls.find(x=>x.compareDocumentPosition(exp)&Node.DOCUMENT_POSITION_FOLLOWING);R.innerHTML=`<h4>${lb?lb.textContent:(h?'व्याख्या':'Explanation')}</h4>`;if(lb)lb.remove();R.appendChild(exp);
+ v.querySelectorAll(':scope > .fx-div').forEach(d=>d.remove());
+ const bk=document.createElement('div');bk.className='fxbook';const DEC={hindu:['"🪔"','🌼🌼🌼'],islam:['"🌙"','✨🕌✨'],christian:['"🕯️"','✨🕊️✨'],sikh:['"🕯️"','🌼☬🌼']}[FAI.r]||['"🕯️"','✨✨✨'];bk.style.setProperty('--lamp',DEC[0]);const pg=document.createElement('div');pg.className='fxpages';pg.append(L,R);bk.append(pg);bk.insertAdjacentHTML('beforeend','<div class="fxmarig">'+DEC[1]+'</div>');
+ const say=v.querySelector('.fx-say');const rf=v.querySelector('.fx-ref');const rr=rf&&(rf.parentElement===v?rf:rf.parentElement);const anchor=(rr&&rr.parentElement===v)?rr:say;if(anchor)anchor.after(bk);else v.prepend(bk);bk.insertAdjacentHTML('afterend','<div class="fxstand"></div>')})}
+{const _r=render;render=function(){_r.apply(this,arguments);if(view==='faith')try{fxBookify()}catch(e){}}}
 </script>
 </body>
 </html>
