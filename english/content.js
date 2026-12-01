@@ -131,3 +131,19 @@ m:`HANIFA SCHOOL, BORSAD\nNOTICE\n1 December 2026\n\nINTER-HOUSE QUIZ COMPETITIO
 {t:'Formal email',lv:'B2',s:['Subject: clear and specific','Greeting: Dear Mr/Ms Surname,','First line: purpose of the email','Details in short paragraphs','Polite request or next step','Closing: Kind regards, + full name and contact'],
 m:`Subject: Request for internship information\n\nDear Ms Mehta,\n\nI am a second-year B.Sc. student and I am writing to ask about summer internships at your laboratory.\n\nI have completed courses in organic chemistry and data analysis, and I am keen to gain practical research experience.\n\nCould you please let me know whether any positions are available and how to apply?\n\nKind regards,\nKavya Joshi\nkavya.joshi@example.com`}
 ];
+
+/* Listening: dictation sentences by level and short audio passages with questions. */
+window.EA_LISTEN = {
+dict:[
+['A1','I have a red bag.'],['A1','My father is a doctor.'],['A1','We go to school by bus.'],['A1','The cat is under the table.'],
+['A2','She bought three mangoes yesterday.'],['A2','Can you open the window, please?'],['A2','My brother is taller than me.'],['A2','We will visit our grandparents on Sunday.'],
+['B1','I have been learning English for two years.'],['B1','If it rains tomorrow, the match will be cancelled.'],['B1','The book was written by a famous Indian author.'],['B1','She asked me where I had kept the keys.'],
+['B2','Despite the heavy traffic, we reached the station on time.'],['B2','The results will be announced at the end of the month.'],['B2','He must have forgotten about the meeting.'],['B2','Not only did she win the race, but she also broke the record.']],
+audio:[
+{t:'Announcement at school',lv:'A2',s:'Good morning, students. Tomorrow is Sports Day. Please come to school by seven thirty in your house T-shirts. Bring a water bottle and a cap. Parents are welcome to watch the events from ten o\'clock. Lunch will be served in the canteen at one.',
+q:[['What is happening tomorrow?',['An exam','Sports Day','A trip','A holiday'],1],['What time should students arrive?',['7:00','7:30','10:00','1:00'],1],['What should students bring?',['A book and pen','A water bottle and a cap','Lunch','Money'],1],['When can parents watch?',['From 7:30','From 10:00','From 1:00','They cannot'],1]]},
+{t:'Phone message',lv:'B1',s:'Hi Meera, this is Rohan. I\'m calling about our science project. The library is closed on Saturday, so let\'s meet at my house instead, at four in the afternoon. Could you bring the chart paper and your laptop? I\'ll arrange the batteries and wires. Call me back if four o\'clock doesn\'t suit you.',
+q:[['Why are they not meeting at the library?',['It is too far','It is closed on Saturday','It is noisy','They don\'t like it'],1],['Where will they meet?',['At school','At Meera\'s house','At Rohan\'s house','In a park'],2],['What should Meera bring?',['Batteries and wires','Chart paper and a laptop','Food','Books'],1],['What should Meera do if 4 o\'clock is not good?',['Come at 5','Call Rohan back','Send an email','Go to the library'],1]]},
+{t:'Radio weather report',lv:'B2',s:'And now the weather. Light showers are expected across Gujarat this evening, with heavier rain likely along the coast overnight. Temperatures will drop by about three degrees, reaching a low of nineteen. Fishermen are advised not to go out to sea until Thursday morning, when the winds are expected to calm down. The weekend should be sunny and pleasant.',
+q:[['Where is heavier rain likely?',['Inland','Along the coast','In the mountains','Nowhere'],1],['What will the lowest temperature be?',['16','19','22','3'],1],['Who is given advice?',['Students','Farmers','Fishermen','Drivers'],2],['What will the weekend be like?',['Rainy','Stormy','Sunny and pleasant','Cold and windy'],2]]}]
+};
