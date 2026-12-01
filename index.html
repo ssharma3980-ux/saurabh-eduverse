@@ -4378,17 +4378,18 @@ function gzCard(g,i){const meta=g.cls?`${gzt('cls')} ${g.cls}${g.ch?' · '+gzt('
  return `<button class="gzc" onclick="gzPlay(${i})"><div class="gzi"><img loading="lazy" src="${GZ_BASE+g.path}/thumbnail.webp" alt="" onerror="this.remove()"><span>${g.emoji||'🎮'}</span></div>
  <div class="gzb"><small>${esc(meta)}</small><b>${esc(g.title)}</b><p>${esc(gzTopic(g))}</p><em>${esc(gzt('play'))}</em></div></button>`}
 V.gamesGrid=()=>{const fl=gzFilters();let body;
- if(GZ.f==='labs')body=`<p class="dim small">${esc(gzt('labNote'))}</p><div class="gzg">${GZ_LABS.map(l=>`<a class="gzc" href="${l.url}" target="_blank" rel="noopener"><div class="gzi"><span>${l.emoji}</span></div><div class="gzb"><b>${esc(l.title)}</b><em>↗ ${esc(gzt('open'))}</em></div></a>`).join('')}</div>`;
+ if(GZ.f==='labs')body=`<p class="dim small">${esc(gzt('labNote'))}</p><div class="gzg">${GZ_LABS.map((l,i)=>`<button class="gzc" onclick="gzLab(${i})"><div class="gzi"><span>${l.emoji}</span></div><div class="gzb"><b>${esc(l.title)}</b><em>${esc(gzt("play"))}</em></div></button>`).join('')}</div>`;
  else{const L=gzList();body=L.length?`<p class="dim small">${L.length} ${esc(gzt('count'))}</p><div class="gzg">${L.map(g=>gzCard(g,GZ_GAMES.indexOf(g))).join('')}</div>`:`<div class="card"><p>🛠️ ${esc(gzt('none'))}</p></div>`}
  return `<div class="gzhead"><h2>🎮 ${esc(gzt('title'))}</h2><p>${esc(gzt('sub'))}</p></div>
  <input class="gzs" type="search" placeholder="${esc(gzt('search'))}" value="${esc(GZ.q)}" oninput="GZ.q=this.value;gzRefresh()">
  <div class="gzf">${fl.map(([k,v])=>{const n=k.startsWith('c')?GZ_GAMES.filter(g=>g.cls===+k.slice(1)).length:null;return `<button class="${GZ.f===k?'on':''}${n===0?' em':''}" onclick="GZ.f='${k}';render()">${esc(v)}${n?` <i>${n}</i>`:''}</button>`}).join('')}</div>
  <div id="gzbody">${body}</div>`};
 function gzRefresh(){const b=document.getElementById('gzbody');if(!b)return;const L=gzList();b.innerHTML=L.length?`<p class="dim small">${L.length} ${esc(gzt('count'))}</p><div class="gzg">${L.map(g=>gzCard(g,GZ_GAMES.indexOf(g))).join('')}</div>`:`<div class="card"><p>🛠️ ${esc(gzt('none'))}</p></div>`}
-function gzPlay(i){const g=GZ_GAMES[i];if(!g)return;const url=GZ_BASE+g.path+'/index.html';gzClose();
+function gzPlay(i,ext){const g=ext||GZ_GAMES[i];if(!g)return;const url=ext?ext.url:GZ_BASE+g.path+'/index.html';gzClose();
  const d=document.createElement('div');d.id='gzplay';d.innerHTML=`<div class="gzbar"><button onclick="gzClose()">${esc(gzt('back'))}</button><b>${g.emoji||'🎮'} ${esc(g.title)}</b><button onclick="gzFull()">${esc(gzt('full'))}</button><a href="${url}" target="_blank" rel="noopener">${esc(gzt('tab'))}</a></div>
  <iframe src="${url}" title="${esc(g.title)}" allow="fullscreen; autoplay; camera; microphone; gamepad; accelerometer; gyroscope; xr-spatial-tracking; clipboard-write; web-share" allowfullscreen></iframe>`;
  document.body.appendChild(d);document.body.style.overflow='hidden';try{history.pushState({gz:1},'')}catch(e){}}
+function gzLab(i){const l=GZ_LABS[i];if(!l)return;gzPlay(-1,{title:l.title,emoji:l.emoji,url:l.url})}
 function gzClose(){const d=document.getElementById('gzplay');if(d){d.remove();document.body.style.overflow=''}}
 function gzFull(){const d=document.getElementById('gzplay');if(!d)return;const el=d.querySelector('iframe');(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}
 window.addEventListener('popstate',()=>{if(document.getElementById('gzplay'))gzClose()});
