@@ -38,3 +38,11 @@ grammar:[
 ['in, on, under','These words tell where something is.',['The cat is on the mat.','The ball is under the table.','The fish is in the bowl.']]
 ]
 };
+Object.assign(window.EA_KIDS,{
+twisters:['Six slippery snails slid slowly seaward.','Red lorry, yellow lorry, red lorry, yellow lorry.','Pinku picks plump pink plums.','Betty bought a bit of better butter.','Five frantic frogs fled from fifty fierce fish.','Ravi rolled a round red rubber ring.','Fresh fried fish, fish fresh fried.','A tiny tiger tied a tie tighter.'],
+riddles:[['What has hands but cannot clap?','A clock ⏰'],['What has keys but cannot open locks?','A piano 🎹'],['What gets wetter the more it dries?','A towel 🧺'],['What has a neck but no head?','A bottle 🍾'],['I have many teeth but I cannot bite. What am I?','A comb'],['What goes up but never comes down?','Your age 🎂'],['What has one eye but cannot see?','A needle 🪡'],['What can you catch but not throw?','A cold 🤧'],['What has legs but cannot walk?','A table 🪑'],['Why did the student bring a ladder to class?','Because she wanted to go to high school! 🪜']],
+search:[['CAT','DOG','COW','HEN','PIG','OWL'],['RED','BLUE','PINK','GREEN','GOLD','GREY'],['SUN','RAIN','SNOW','WIND','CLOUD','STORM'],['APPLE','MANGO','PEAR','LIME','PLUM','FIG']],
+colour:[{t:'House',d:'M60 150 L150 70 L240 150 Z|M80 150 H220 V260 H80 Z|M135 200 H165 V260 H135 Z|M95 170 H125 V200 H95 Z|M175 170 H205 V200 H175 Z|M20 260 H280 V290 H20 Z|M240 30 a20 20 0 1 0 0.1 0 Z'},
+{t:'Fish',d:'M60 150 Q140 70 220 150 Q140 230 60 150 Z|M220 150 L270 110 L270 190 Z|M100 145 a8 8 0 1 0 0.1 0 Z|M140 110 Q160 150 140 190|M170 105 Q190 150 170 195'},
+{t:'Flower',d:'M150 140 a20 20 0 1 0 0.1 0 Z|M150 80 a25 25 0 1 0 0.1 0 Z|M150 200 a25 25 0 1 0 0.1 0 Z|M90 140 a25 25 0 1 0 0.1 0 Z|M210 140 a25 25 0 1 0 0.1 0 Z|M146 185 H154 V280 H146 Z|M150 240 Q190 220 200 250 Q170 260 150 240 Z'}]
+});
