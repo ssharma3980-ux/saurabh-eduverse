@@ -104,6 +104,51 @@ pre.model{white-space:pre-wrap;font-family:var(--b);background:var(--sf2);border
 .pic{font-size:5rem;text-align:center;margin:6px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .fade{animation:fd .35s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== 2026-12 redesign: light-blue + gold academy theme ===== */
+body{background:linear-gradient(180deg,#EAF3FF 0%,#F5F9FF 40%,#EEF5FF 100%)}
+.ehd{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px clamp(12px,3vw,36px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(29,78,216,.08);margin:-18px calc(-1*clamp(14px,3vw,40px)) 18px}
+.ehd .lg{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.ehd .lg img{width:46px;height:46px;border-radius:12px;box-shadow:0 4px 12px rgba(11,46,138,.25)}
+.ehd .lg span{white-space:nowrap}.ehd .lg b{display:block;font:800 1.25rem/1.1 var(--b);color:#0B1F4D}.ehd .lg small{font-size:.75rem;color:#33456E}
+.ehd .acad{border-left:1.5px solid #D6E2F5;padding-left:14px;font-weight:900;letter-spacing:3px;font-size:.78rem;color:#0B1F4D;white-space:nowrap}
+.ehd nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}.ehd nav button,.ehd nav a{flex:none;border:0;background:none;border-radius:12px;padding:8px 12px;font-weight:800;color:#0B1F4D;text-decoration:none;font-size:.92rem}
+.ehd nav .on{background:#DCEBFF;color:#1D4ED8}.ehd nav button:hover{background:#EEF5FF}
+.ehd .xp{border-radius:999px;padding:6px 12px;background:#FFF6DE;border:1.5px solid #F2D58A;font-weight:900;font-size:.85rem;color:#6B4A00;white-space:nowrap}
+.ehd select{border:1.5px solid #D6E2F5;border-radius:999px;padding:6px 8px;background:#fff;font-weight:800;font-size:.85rem}
+@media(max-width:900px){.ehd{flex-wrap:wrap}.ehd .acad{display:none}.ehd nav{order:3;width:100%;margin:0}.ehd .lg small{display:none}}
+.eh{position:relative;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:10px;padding:10px 0 6px}
+.eh .kick{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:3px;font-size:.8rem;color:#1E3A8A}.eh .kick:before{content:"";width:4px;height:18px;background:#E3A72F;border-radius:2px}
+.eh h1{font:800 clamp(2.1rem,5.2vw,4rem)/1.05 var(--d);color:#0B1F4D;margin-top:14px;letter-spacing:-.5px}
+.eh h1 i{font-style:italic;background:linear-gradient(90deg,#B7791F,#E3A72F,#B7791F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eh p.s{font-size:clamp(1rem,2vw,1.3rem);color:#33456E;margin-top:12px}
+.eh .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.eh .art{width:100%;max-width:620px;justify-self:end;filter:drop-shadow(0 20px 40px rgba(29,78,216,.18));-webkit-mask-image:radial-gradient(ellipse 60% 58% at 52% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 60% 58% at 52% 50%,#000 55%,transparent 100%)}
+.btn.out{background:#fff;color:#1D4ED8;border:2px solid #1D4ED8}
+.eh .lvl{display:inline-flex;gap:8px;align-items:center;margin-top:14px;border-radius:14px;padding:8px 14px;background:#fff;border:1.5px solid #F2D58A;font-weight:800}.eh .lvl b{font:800 1.4rem var(--d);color:#B7791F}
+@media(max-width:800px){.eh{grid-template-columns:1fr}.eh .art{order:-1;max-width:420px;justify-self:center;margin-bottom:-10px}}
+.cefr2{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:18px 0 26px}
+.cefr2 div{position:relative;border-radius:20px;padding:14px 6px 46px;text-align:center;background:linear-gradient(180deg,#fff,#F1F7FF);border:1.5px solid #fff;box-shadow:0 10px 26px rgba(29,78,216,.12);overflow:hidden}
+.cefr2 div:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:url(img/mtn.webp) center bottom/cover no-repeat}
+.cefr2 b{display:block;font:800 clamp(1.3rem,3vw,2rem)/1 var(--d);color:#0B1F4D}.cefr2 small{font-size:clamp(.66rem,1.4vw,.9rem);color:#33456E;font-weight:700}
+.cefr2 .on{outline:3px solid #E3A72F}.cefr2 .on b{color:#B7791F}
+@media(max-width:640px){.cefr2{grid-template-columns:repeat(3,1fr);gap:8px}}
+.zones2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.zones2 button{border:0;padding:0;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(29,78,216,.16);background:#fff;transition:transform .18s}.zones2 button:hover{transform:translateY(-4px)}
+.zones2 img{display:block;width:100%;height:auto}
+@media(max-width:700px){.zones2{grid-template-columns:1fr}}
+.h2g{display:flex;align-items:center;gap:16px;font:800 clamp(1.6rem,3.6vw,2.4rem) var(--d);color:#0B1F4D;margin:10px 0 16px}
+.h2g:after{content:"";flex:1;height:3px;background:linear-gradient(90deg,#E3A72F 0,#E3A72F 160px,#C9D9F2 160px,transparent);border-radius:2px}
+.paths{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:560px){.pc{grid-template-columns:36% 1fr;min-height:0}.pc img{width:100%;margin:0}}@media(max-width:1100px){.paths{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.paths{grid-template-columns:1fr}}
+.pc{position:relative;display:grid;grid-template-columns:46% 1fr;align-items:center;gap:6px;text-align:left;border:1.5px solid #fff;border-radius:24px;padding:16px 16px 18px;background:linear-gradient(160deg,#fff 0%,#F2F8FF 100%);box-shadow:0 12px 30px rgba(29,78,216,.12);overflow:hidden;transition:transform .18s,box-shadow .18s;min-height:200px}
+.pc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(29,78,216,.2)}
+.pc:after{content:"";position:absolute;right:-30px;bottom:-40px;width:220px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(227,167,47,.35),transparent);pointer-events:none}
+.pc img{width:118%;margin-left:-8%;height:auto;max-height:190px;object-fit:contain}
+.pc h3{font:800 clamp(1.2rem,2vw,1.55rem)/1.1 var(--d);color:#0B1F4D}.pc p{font-size:.84rem;line-height:1.4;color:#33456E;margin-top:6px}
+.pc .m{display:block;font-size:.72rem;font-weight:900;color:#6B7FA6;margin-top:6px}
+.pc .go{white-space:nowrap;display:inline-flex;margin-top:10px;border-radius:999px;padding:7px 12px;background:linear-gradient(180deg,#2563EB,#1D4ED8);color:#fff;font-weight:900;font-size:.78rem;box-shadow:0 6px 14px rgba(29,78,216,.3)}
+.card,.mod{border:1.5px solid #fff;background:linear-gradient(160deg,#fff,#F5F9FF)}
+.hero{background:linear-gradient(135deg,#1D4ED8,#2F8FE8 60%,#7FB8FF)}
 </style>
 </head>
 <body>
@@ -138,7 +183,8 @@ async function recFallback(target,el){if(!navigator.mediaDevices||!window.MediaR
   rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const url=URL.createObjectURL(new Blob(ch));el.innerHTML=`<audio controls src="${url}" style="height:34px;vertical-align:middle"></audio> ← your voice · compare with 🔊`};
   el.textContent='🔴 Recording for 4 seconds… speak now';rec.start();setTimeout(()=>rec.state==='recording'&&rec.stop(),4000)}
  catch(e){el.innerHTML='⚠️ Allow microphone access to record your voice.'}}
-const topbar=(back=true)=>`<div class="top">${back?`<button class="back" onclick="go('home')">← English Academy</button>`:`<a class="back" href="../index.html" target="_top" style="text-decoration:none;color:inherit">← Saurabh Eduverse</a>`}<span class="sp"></span><select class="pillx" title="Speaking speed" onchange="st.rate=+this.value;save()">${[['.7','🐢 Slow'],['.9','🔊 Normal'],['1.1','🐇 Fast']].map(([v,l])=>`<option value="${v}" ${String(st.rate||.9)===v||(!st.rate&&v==='.9')?'selected':''}>${l}</option>`).join('')}</select><span class="pillx">⭐ ${st.xp} XP</span>${st.level?`<span class="pillx">🎯 ${st.level}</span>`:''}</div>`;
+const NAV=[['home','🏠 Home'],['grammar','📘 Grammar'],['speak','🎙️ Speaking'],['vocab','📚 Vocabulary'],['listen','🎧 Listening'],['test','🎯 Level test']];
+const topbar=(back=true)=>`<header class="ehd"><a class="lg" href="../index.html" target="_top"><img src="../app/icons/icon-192.png" alt="Saurabh Eduverse logo"><span><b>Saurabh Eduverse</b><small>Practice Smarter. Learn Better. Achieve More.</small></span></a><span class="acad">ENGLISH ACADEMY</span><nav>${NAV.map(([k,l])=>`<button class="${S.v===k?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}<a href="../index.html" target="_top">⬅ Main site</a></nav><select title="Speaking speed" onchange="st.rate=+this.value;save()">${[['.7','🐢 Slow'],['.9','🔊 Normal'],['1.1','🐇 Fast']].map(([v,l])=>`<option value="${v}" ${(String(st.rate||'.9')===v||(!st.rate&&v==='.9'))?'selected':''}>${l}</option>`).join('')}</select><span class="xp">⭐ ${st.xp} XP${st.level?' · '+st.level:''}</span></header>`+(back?`<div class="top"><button class="back" onclick="go('home')">← English Academy</button></div>`:'');
 const GLOBE=`<svg class="globe" viewBox="0 0 400 400" aria-hidden="true"><defs><radialGradient id="gl" cx="35%" cy="30%"><stop offset="0" stop-color="#9CC8FF"/><stop offset="1" stop-color="#2457E6"/></radialGradient></defs><circle cx="200" cy="200" r="150" fill="url(#gl)" opacity=".55"/><g fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"><ellipse cx="200" cy="200" rx="150" ry="60"/><ellipse cx="200" cy="200" rx="60" ry="150"/><ellipse cx="200" cy="200" rx="115" ry="150"/><line x1="50" y1="200" x2="350" y2="200"/></g><g font-family="Fraunces,serif" font-weight="800" fill="#FFD98A"><text x="250" y="110" font-size="44">Aa</text><text x="80" y="300" font-size="34" fill="#fff">Hello!</text><text x="245" y="320" font-size="28" fill="#C4B5FD">ABC</text></g><circle cx="320" cy="90" r="10" fill="#FFD98A"/><circle cx="90" cy="130" r="6" fill="#fff"/></svg>`;
 const MODS=[['test','🎯','Level Test','Find your CEFR level (A1–C2) in 40 questions','#1D4ED8',()=>st.level?'Your level: '+st.level:'40 questions · 15 min'],
 ['grammar','📘','Grammar Course','Every grammar topic: rules, examples, mistakes, practice','#7C3AED',()=>`${EA_G.length} topics · ${EA_G.reduce((a,g)=>a+g.q.length,0)} questions`],
@@ -148,13 +194,15 @@ const MODS=[['test','🎯','Level Test','Find your CEFR level (A1–C2) in 40 qu
 ['vocab','📚','Vocabulary','Themed words with meaning, Hindi and examples — flashcards + quiz','#E3A72F',()=>`${EA_VOCAB.reduce((a,v)=>a+v.w.length,0)} words`],
 ['read','📖','Reading','Graded stories and articles with comprehension questions','#16A34A',()=>`${EA_READ.length} passages`],
 ['write','✍️','Writing','Letters, emails, notices and paragraphs — format, model, practise','#2F8FE8',()=>`${EA_WRITE.length} formats`]];
+const BL={test:'Take the level test',grammar:'Start grammar',listen:'Practise listening',speak:'Practise speaking',pron:'Practise pronunciation',vocab:'Build vocabulary',read:'Practise reading',write:'Practise writing'};
 const gDone=()=>EA_G.filter(g=>st.done['g_'+g.id]).length;
 V={};
-V.home=()=>topbar(false)+`<section class="hero fade">${GLOBE}<p style="font-weight:900;letter-spacing:2px;font-size:.8rem;opacity:.8">SAURABH EDUVERSE · ENGLISH ACADEMY</p><h1>Speak, write and think<br>in English — <i>confidently.</i></h1><p>Grammar, spoken English, pronunciation, vocabulary, reading and writing — from your first words (A1) to advanced English (C2), all in one place.</p>
-<div class="cta"><button class="btn gold" onclick="go('test')">🎯 ${st.level?'Retake':'Take'} the level test</button><button class="btn glass" onclick="go('grammar')">📘 Start grammar</button><button class="btn glass" onclick="go('speak')">🗣️ Practise speaking</button></div>
-${st.level?`<div class="lvl">Your level <b>${st.level}</b> ${LVN[st.level]}</div>`:''}</section>
-<div class="cefr">${LV.map(l=>`<div class="${st.level===l?'on':''}"><b>${l}</b><small>${LVN[l]}</small></div>`).join('')}</div>
-<div class="zones"><button class="zone k" onclick="go('kids')"><h3>Kids Corner</h3><p>Class 1–5 · ABC, picture words, stories, rhymes and games</p><span class="big">🧸</span></button><button class="zone t" onclick="go('teens')"><h3>Teens Zone</h3><p>Class 6–12 · idioms, confusing words, real-life English, debates</p><span class="big">🎧</span></button></div><h2 class="h2">Your learning path</h2><div class="mods">${MODS.map(([k,ic,t,d,c,m])=>`<button class="mod fade" style="--c:${c}" onclick="go('${k}')"><div class="ic">${ic}</div><h3>${t}</h3><p>${d}</p><div class="meta"><span>${m()}</span></div>${k==='grammar'?`<div class="bar"><i style="width:${Math.round(100*gDone()/EA_G.length)}%"></i></div>`:''}</button>`).join('')}</div>
+V.home=()=>topbar(false)+`<section class="eh fade"><div><div class="kick">SAURABH EDUVERSE – ENGLISH ACADEMY</div><h1>Speak, write and think<br>in English — <i>confidently.</i></h1><p class="s">Learn English step by step, from beginner to advanced.</p>
+<div class="cta"><button class="btn gold" onclick="go('test')">🎯 ${st.level?'Retake':'Take'} the level test</button><button class="btn p" onclick="go('grammar')">📖 Start grammar</button><button class="btn out" onclick="go('speak')">🎙️ Practise speaking</button></div>
+${st.level?`<div class="lvl">Your level <b>${st.level}</b> ${LVN[st.level]}</div>`:''}</div><img class="art" src="img/hero.webp" alt="" width="615" height="400"></section>
+<div class="cefr2">${LV.map(l=>`<div class="${st.level===l?'on':''}"><b>${l}</b><small>${LVN[l]}</small></div>`).join('')}</div>
+<div class="zones2"><button onclick="go('kids')" aria-label="Kids Corner, Class 1 to 5"><img src="img/kids.webp" alt="Kids Corner – Class 1–5: ABC, picture words, stories, rhymes and games" width="771" height="295"></button><button onclick="go('teens')" aria-label="Teens Zone, Class 6 to 12"><img src="img/teens.webp" alt="Teens Zone – Class 6–12: idioms, confusing words, real-life English, debates" width="775" height="295"></button></div>
+<h2 class="h2g">Your learning path</h2><div class="paths">${MODS.map(([k,ic,t,d,c,m])=>`<button class="pc fade" onclick="go('${k}')"><img src="img/${k}.webp" alt="" loading="lazy"><span><h3>${t}</h3><p>${d}</p><span class="m">${m()}</span><span class="go">${BL[k]} →</span></span></button>`).join('')}</div>
 <p class="note" style="margin-top:18px">All lessons and questions are original, written for Saurabh Eduverse, and have been reviewed by a teacher. Level names follow the Common European Framework of Reference (CEFR). Progress is saved in this browser.</p>`;
 /* ---------- quiz engine ---------- */
 let Q=null;
