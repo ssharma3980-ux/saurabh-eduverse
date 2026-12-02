@@ -1,4 +1,4 @@
-/* English Academy — Vocabulary bank part 2 (A1–C2): 27 themed sets, 540 words. Original. Status: Draft – needs teacher review. */
+/* English Academy — Vocabulary bank part 2 (A1–C2): 27 themed sets, 540 words. Original. Status: Teacher reviewed (Saurabh Sharma, 2 Dec 2026). */
 (function(){const S=(t,ic,lv,txt)=>({t,ic,lv,w:txt.trim().split('\n').map(l=>l.split('|').map(x=>x.trim()))});
 window.EA_VOCAB=(window.EA_VOCAB||[]).concat([
 S('Family & relations','👨‍👩‍👧','A1',`
