@@ -108,7 +108,7 @@ pre.model{white-space:pre-wrap;font-family:var(--b);background:var(--sf2);border
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<script src="grammar1.js"></script><script src="grammar2.js"></script><script src="grammar3.js"></script><script src="grammar4.js"></script><script src="content.js"></script><script src="kids.js"></script><script src="teens.js"></script><script src="more.js"></script><script src="more2.js"></script>
+<script src="grammar1.js"></script><script src="grammar2.js"></script><script src="grammar3.js"></script><script src="grammar4.js"></script><script src="content.js"></script><script src="kids.js"></script><script src="teens.js"></script><script src="more.js"></script><script src="more2.js"></script><script src="vocab2.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
 const LV=['A1','A2','B1','B2','C1','C2'],LVN={A1:'Beginner',A2:'Elementary',B1:'Intermediate',B2:'Upper-intermediate',C1:'Advanced',C2:'Proficient'};
@@ -210,7 +210,12 @@ V.vset=()=>{const v=EA_VOCAB[S.id],k=S.k||0,w=v.w[k];return topbar()+`<div class
 <div class="flash"><div class="fc" id="fc" onclick="this.classList.toggle('flip')"><div class="f"><b>${esc(w[0])}</b><span style="opacity:.8;margin-top:8px">tap to see the meaning</span></div><div class="k"><b style="font:800 1.4rem var(--d)">${esc(w[0])}</b><p style="margin-top:8px">${esc(w[1])}</p><p style="color:var(--pur);font-weight:800">${esc(w[2])}</p><p class="note" style="margin-top:8px"><i>${esc(w[3])}</i></p></div></div></div>
 <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn g" ${k?'':'disabled'} onclick="go('vset',{id:${S.id},k:${k-1}})">← Prev</button><button class="btn g" onclick='say(${JSON.stringify(w[0]+". "+w[3])})'>🔊 Listen</button>${k+1<v.w.length?`<button class="btn p" onclick="go('vset',{id:${S.id},k:${k+1}})">Next →</button>`:`<button class="btn p" onclick="vquiz(${S.id})">Take the quiz →</button>`}</div></div>`};
 function shuf(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])}
-function vquiz(i){const v=EA_VOCAB[i];startQuiz(v.t+' quiz',shuf(v.w).map(w=>{const o=shuf([w[1],...shuf(v.w.filter(x=>x!==w)).slice(0,3).map(x=>x[1])]);return{q:`What does “${w[0]}” mean?`,o,a:o.indexOf(w[1]),ex:w[3]}}),Q=>{st.done['v_'+i]=Math.max(Math.round(100*Q.right/Q.qs.length),st.done['v_'+i]||0);save()},`go('vocab')`)}
+function vocabQs(ws,all){const out=[];const pick=(arr,k,x)=>shuf(arr.filter(y=>y!==x)).slice(0,k);ws.forEach(w=>{const ot=pick(all,3,w);if(ot.length<3)return;let o;
+o=shuf([w[1],...ot.map(x=>x[1])]);out.push({q:`What does “${w[0]}” mean?`,o,a:o.indexOf(w[1]),ex:`${w[0]} = ${w[1]} (${w[2]}). ${w[3]}`});
+o=shuf([w[0],...ot.map(x=>x[0])]);out.push({q:`Which word means “${w[1]}”?`,o,a:o.indexOf(w[0]),ex:`${w[0]} = ${w[1]}. ${w[3]}`});
+o=shuf([w[0],...ot.map(x=>x[0])]);out.push({q:`Which English word means “${w[2]}”?`,o,a:o.indexOf(w[0]),ex:`${w[2]} = ${w[0]}`});
+const re=new RegExp('\\b'+w[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');if(re.test(w[3])){o=shuf([w[0],...ot.map(x=>x[0])]);out.push({q:'Fill in the blank: '+w[3].replace(re,'______'),o,a:o.indexOf(w[0]),ex:`${w[3]} — ${w[0]} = ${w[1]}`})}});return out}
+function vquiz(i){const v=EA_VOCAB[i];startQuiz(v.t+' quiz',shuf(vocabQs(v.w,v.w)).slice(0,40),Q=>{st.done['v_'+i]=Math.max(Math.round(100*Q.right/Q.qs.length),st.done['v_'+i]||0);save()},`go('vocab')`)}
 /* ---------- reading ---------- */
 V.read=()=>topbar()+`<div class="card sec fade"><h2>📖 Reading</h2><p class="sub">Read the passage, listen to it, then answer the questions.</p><div class="list" style="margin-top:14px">${EA_READ.map((r,i)=>`<button class="item" onclick="go('rp',{id:${i}})"><span class="n" style="background:linear-gradient(135deg,#16A34A,#0EA5A4)">${r.lv}</span><span><b>${esc(r.t)}</b><small>${r.q.length} questions</small></span>${st.done['r_'+i]?'<span class="done">✔ '+st.done['r_'+i]+'%</span>':''}</button>`).join('')}</div></div>`;
 V.rp=()=>{const r=EA_READ[S.id];return topbar()+`<div class="card sec fade learn"><button class="btn g" onclick="go('read')" style="padding:8px 14px">← All passages</button><h2 style="margin-top:12px">${esc(r.t)}</h2><p><span class="tag">${r.lv}</span> <button class="btn g" style="padding:6px 14px;font-size:.85rem" onclick='say(${JSON.stringify(r.p.replace(/<[^>]+>/g," "))})'>🔊 Listen</button></p><div style="font-size:1.08rem">${r.p}</div>

@@ -5365,7 +5365,7 @@ LQ.set=LQ.set||{};
 /* ---------- English Academy ---------- */
 let EA_LOAD=null;
 function eaLoad(){if(window.EA_G&&window.EA_TEST&&window.EA_VOCAB)return Promise.resolve();if(EA_LOAD)return EA_LOAD;
- const files=['grammar1','grammar2','grammar3','grammar4','content','kids','teens','more','more2'];
+ const files=['grammar1','grammar2','grammar3','grammar4','content','kids','teens','more','more2','vocab2'];
  EA_LOAD=files.reduce((p,f)=>p.then(()=>new Promise((res,rej)=>{const s=document.createElement('script');s.src='english/'+f+'.js';s.onload=res;s.onerror=()=>rej(f);document.head.appendChild(s)})),Promise.resolve()).then(()=>{if(view==='live')render()}).catch(()=>{EA_LOAD=null});
  return EA_LOAD}
 const LVMAP={easy:['A1','A2'],std:['B1','B2'],adv:['C1','C2']};
@@ -5375,8 +5375,11 @@ function mk(q,o,a,ex){return {q:String(q),o:o.map(String),a,ex:String(ex||'')}}
 function engPool(){if(!window.EA_G)return[];const s=LQ.set,sel=s.eng&&s.eng.length?s.eng:null,lv=s.lv?LVMAP[s.lv]:null;const out=[];
  EA_G.forEach(g=>{if(sel&&!sel.includes(g.id))return;if(lv&&!lv.includes(g.lv))return;(g.q||[]).forEach(r=>{if(r[1]&&r[1].length===4)out.push(mk(r[0],r[1],r[2],r[3]+' 📘 '+g.t))})});
  if(!sel||sel.includes('_test'))EA_TEST.forEach(r=>{if(lv&&!lv.includes(r[0]))return;if(r[2].length===4)out.push(mk(r[1],r[2],r[3],'Level '+r[0]+' · English level test'))});
- if(!sel||sel.includes('_vocab')){const words=[].concat(...EA_VOCAB.map(v=>v.w.map(w=>({w,lv:v.lv,t:v.t}))));
-  words.forEach((x,i)=>{if(lv&&!lv.includes(x.lv))return;const others=shuffle(words.filter(y=>y.w[1]!==x.w[1])).slice(0,3).map(y=>y.w[1]);if(others.length<3)return;const o=shuffle([x.w[1]].concat(others));out.push(mk(`What does “${x.w[0]}” mean?`,o,o.indexOf(x.w[1]),`${x.w[0]} = ${x.w[1]} (${x.w[2]}). Example: ${x.w[3]}`))})}
+ if(!sel||sel.includes('_vocab')){const shuf=shuffle;const vocabQs=function(ws,all){const out=[];const pick=(arr,k,x)=>shuf(arr.filter(y=>y!==x)).slice(0,k);ws.forEach(w=>{const ot=pick(all,3,w);if(ot.length<3)return;let o;
+o=shuf([w[1],...ot.map(x=>x[1])]);out.push({q:`What does “${w[0]}” mean?`,o,a:o.indexOf(w[1]),ex:`${w[0]} = ${w[1]} (${w[2]}). ${w[3]}`});
+o=shuf([w[0],...ot.map(x=>x[0])]);out.push({q:`Which word means “${w[1]}”?`,o,a:o.indexOf(w[0]),ex:`${w[0]} = ${w[1]}. ${w[3]}`});
+o=shuf([w[0],...ot.map(x=>x[0])]);out.push({q:`Which English word means “${w[2]}”?`,o,a:o.indexOf(w[0]),ex:`${w[2]} = ${w[0]}`});
+const re=new RegExp('\\b'+w[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');if(re.test(w[3])){o=shuf([w[0],...ot.map(x=>x[0])]);out.push({q:'Fill in the blank: '+w[3].replace(re,'______'),o,a:o.indexOf(w[0]),ex:`${w[3]} — ${w[0]} = ${w[1]}`})}});return out};const sets=EA_VOCAB.filter(v=>!lv||lv.includes(v.lv));const all=[].concat(...EA_VOCAB.map(v=>v.w));sets.forEach(v=>vocabQs(v.w,v.w).forEach(q=>out.push(mk(q.q,q.o,q.a,q.ex+' · '+v.t))))}
  return out}
 /* ---------- File reading ---------- */
 const LIBS={pdf:'vendor/pdf.min.js',mammoth:'vendor/mammoth.browser.min.js',tess:'vendor/tess/tesseract.min.js',zip:'vendor/jszip.min.js',xlsx:'vendor/xlsx.full.min.js'};
