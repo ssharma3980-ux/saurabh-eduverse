@@ -5365,7 +5365,7 @@ LQ.set=LQ.set||{};
 /* ---------- English Academy ---------- */
 let EA_LOAD=null;
 function eaLoad(){if(window.EA_G&&window.EA_TEST&&window.EA_VOCAB)return Promise.resolve();if(EA_LOAD)return EA_LOAD;
- const files=['grammar1','grammar2','grammar3','content','kids','teens','more','more2'];
+ const files=['grammar1','grammar2','grammar3','grammar4','content','kids','teens','more','more2'];
  EA_LOAD=files.reduce((p,f)=>p.then(()=>new Promise((res,rej)=>{const s=document.createElement('script');s.src='english/'+f+'.js';s.onload=res;s.onerror=()=>rej(f);document.head.appendChild(s)})),Promise.resolve()).then(()=>{if(view==='live')render()}).catch(()=>{EA_LOAD=null});
  return EA_LOAD}
 const LVMAP={easy:['A1','A2'],std:['B1','B2'],adv:['C1','C2']};
