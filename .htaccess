@@ -35,3 +35,8 @@ RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
   AddType application/octet-stream .fbx
   AddType application/wasm .wasm
 </IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "^bank[0-9]+\.js$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
