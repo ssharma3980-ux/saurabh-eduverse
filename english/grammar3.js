@@ -1,4 +1,4 @@
-/* English Academy — Grammar & usage, part 3 (A1–C2). Original content by Saurabh Eduverse. Status: Draft – needs teacher review. */
+/* English Academy — Grammar & usage, part 3 (A1–C2). Original content by Saurabh Eduverse. Status: Teacher reviewed (Saurabh Sharma, 2 Dec 2026). */
 window.EA_G = (window.EA_G || []).concat([
 {id:'thereis',lv:'A1',t:'There is / There are',hi:'वहाँ है / वहाँ हैं',
 learn:`<p>Use <b>there is</b> + singular / uncountable and <b>there are</b> + plural to say something exists.</p><table><tr><th>Form</th><th>Example</th></tr><tr><td>There is + a/an + singular</td><td>There is a pen on the desk.</td></tr><tr><td>There are + plural</td><td>There are 30 students in my class.</td></tr><tr><td>Negative</td><td>There isn't any milk. There aren't any chairs.</td></tr><tr><td>Question</td><td>Is there a bank near here? Are there any shops?</td></tr><tr><td>Past</td><td>There was / There were</td></tr></table>`,
