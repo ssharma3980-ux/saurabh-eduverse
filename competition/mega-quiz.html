@@ -529,7 +529,7 @@ function finish(auto,silent){
   S.result={score:r.c,wrong:r.w,skipped:r.k,used,date:new Date().toISOString(),tabs:S.tabs||0,auto:!!auto};
   save();
   const all=getResults();
-  all.push({name:S.name,cls:S.cls,sec:S.sec,score:r.c,total:N,wrong:r.w,skipped:r.k,used,date:S.result.date,tabs:S.tabs||0});
+  all.push({name:S.name,cls:S.cls,sec:S.sec,score:r.c,total:N,wrong:r.w,skipped:r.k,used,date:S.result.date,tabs:S.tabs||0});try{fetch("../api/quiz-results.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({quiz:"Mega Quiz",name:S.name,cls:S.cls,sec:S.sec,score:r.c,total:N,wrong:r.w,skipped:r.k,used,date:S.result.date,tabs:S.tabs||0}),keepalive:true}).catch(()=>{})}catch(e){};
   try{localStorage.setItem(STORE_RESULTS,JSON.stringify(all))}catch(e){}
   if(silent){return}
   if(auto)toast("⏰ Time's up! Your quiz was auto-submitted.");

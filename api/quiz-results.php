@@ -1,0 +1,30 @@
+<?php
+// Live competition quiz results store. Data kept outside the public web folder.
+header('Content-Type: application/json'); header('Cache-Control: no-store');
+$dir = dirname(__DIR__, 2) . '/eduverse-data';
+if (!is_dir($dir)) @mkdir($dir, 0700, true);
+if (!is_writable($dir)) { $dir = __DIR__ . '/data'; if (!is_dir($dir)) { @mkdir($dir, 0700, true); file_put_contents($dir.'/.htaccess', "Require all denied\nDeny from all\n"); } }
+$file = $dir . '/quiz-results.jsonl';
+$PIN_HASH = 'af7b703f4db6a0aba5c8bfd78f267e9f94fa4b6f2a1c1ab8ec8ca8215769cc8d';
+function pin_ok($p){ global $PIN_HASH; return is_string($p) && hash_equals($PIN_HASH, hash('sha256', $p)); }
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $raw = file_get_contents('php://input', false, null, 0, 4000);
+  $d = json_decode($raw, true);
+  if (!is_array($d)) { http_response_code(400); echo '{"ok":false}'; exit; }
+  $clean = function($v,$n){ return mb_substr(trim(strip_tags((string)$v)),0,$n); };
+  $row = [
+    'quiz'=>$clean($d['quiz']??'',60),'name'=>$clean($d['name']??'',40),'cls'=>$clean($d['cls']??'',10),'sec'=>$clean($d['sec']??'',5),
+    'score'=>intval($d['score']??0),'total'=>intval($d['total']??0),'wrong'=>intval($d['wrong']??0),'skipped'=>intval($d['skipped']??0),
+    'used'=>intval($d['used']??0),'tabs'=>intval($d['tabs']??0),'date'=>$clean($d['date']??'',40),'at'=>gmdate('c')
+  ];
+  if ($row['name']==='' || $row['total']<=0 || $row['total']>500) { http_response_code(400); echo '{"ok":false}'; exit; }
+  if (file_exists($file) && filesize($file) > 20*1024*1024) { http_response_code(507); echo '{"ok":false}'; exit; }
+  file_put_contents($file, json_encode($row, JSON_UNESCAPED_UNICODE)."\n", FILE_APPEND|LOCK_EX);
+  echo '{"ok":true}'; exit;
+}
+$pin = $_SERVER['HTTP_X_ADMIN_PIN'] ?? '';
+if (!pin_ok($pin)) { http_response_code(403); echo '{"ok":false,"error":"pin"}'; exit; }
+if (($_GET['action'] ?? '') === 'clear' && ($_SERVER['HTTP_X_CONFIRM'] ?? '') === 'yes') { @unlink($file); echo '{"ok":true}'; exit; }
+$rows = [];
+if (file_exists($file)) foreach (file($file, FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if ($r) $rows[] = $r; }
+echo json_encode(['ok'=>true,'rows'=>$rows], JSON_UNESCAPED_UNICODE);
