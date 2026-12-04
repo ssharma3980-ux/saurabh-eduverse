@@ -381,6 +381,7 @@ footer{background:var(--t1);color:var(--dim);border-top:1px solid var(--line);pa
 .hs-hot{position:absolute;top:69.4%;height:13.4%;border:0;border-radius:40px;background:transparent;cursor:pointer;transition:.2s}
 .hs-hot:hover,.hs-hot:focus-visible{background:rgba(255,255,255,.15);box-shadow:0 0 25px rgba(255,210,120,.7);outline:none}
 .hs-a{left:4.7%;width:21%}.hs-b{left:26.9%;width:18%}
+.cq{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.cqc{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:22px;background:linear-gradient(160deg,#fff,#EAF3FF);box-shadow:0 0 0 1.5px #E8C77A,0 12px 30px rgba(20,60,140,.12);text-decoration:none;color:#0B2A6B;transition:.2s}.cqc:hover{transform:translateY(-3px)}.cqc span{font-size:2.2rem}.cqc b{font-size:1.2rem}.cqc small{color:#4A5B85}.cqc i{font-style:normal;color:#D62828;font-weight:800;font-size:.8rem;animation:hsG 1.5s infinite}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){.hs *{animation:none!important}}
 </style>
@@ -5117,7 +5118,7 @@ function fReader(R,B,h,L,hero,seg){const d=fBook(B.data);
 {const _p=V.practice;V.practice=function(){const h=store.get('lang','en')==='hi';return `<div class="card" style="display:flex;gap:14px;align-items:center;margin-bottom:16px;cursor:pointer" onclick="go('live')"><span style="font-size:2.2rem" aria-hidden="true">🎮</span><span style="flex:1"><b>${h?'लाइव क्विज़':'Live Quiz'}</b><br><span class="small dim">${h?'PIN से पूरी class एक साथ quiz खेले':'Host a quiz with a PIN — the whole class plays together'}</span></span><button class="btn p sm" style="flex:0">${h?'खोलें':'Open'}</button></div>`+_p.apply(this,arguments)}}
 
 /* ===== Home redesign (Explore your universe) ===== */
-const UXT=[['practice','Practice','अभ्यास','practice'],['exams','Exams','परीक्षा','exams'],['live','Live Quiz','लाइव क्विज़','live'],['games','Game Zone','गेम ज़ोन','games'],['english','English Academy','इंग्लिश अकादमी','english'],['kaushal','Kaushal Bodh','कौशल बोध','kaushal'],['langhub','Languages','भाषाएँ','languages'],['faith','Religion','धर्म','religion'],['progress','Progress','प्रगति','progress']];
+const UXT=[['compete','Competition Quiz Live','प्रतियोगिता क्विज़ लाइव','compete'],['practice','Practice','अभ्यास','practice'],['exams','Exams','परीक्षा','exams'],['live','Live Quiz','लाइव क्विज़','live'],['games','Game Zone','गेम ज़ोन','games'],['english','English Academy','इंग्लिश अकादमी','english'],['kaushal','Kaushal Bodh','कौशल बोध','kaushal'],['langhub','Languages','भाषाएँ','languages'],['faith','Religion','धर्म','religion'],['progress','Progress','प्रगति','progress']];
 const uxHi=()=>store.get('lang','en')==='hi';
 const UXI={play:'<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg>',
 pause:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>',
@@ -5146,6 +5147,9 @@ live:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="curren
 more:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>'};
 NAV.splice(0,NAV.length,...['home','practice','exams','live','more'].map(k=>[k,UXN[k]]));
 Object.assign(T.en,{more:'More',live:'Quiz'});if(T.hi)Object.assign(T.hi,{more:'और',live:'क्विज़'});if(T.gu)Object.assign(T.gu,{more:'વધુ',live:'ક્વિઝ'});
+
+window.COMPETE=[{t:'Hanifa Mega Quiz',d:'MIQ Practice Challenge',u:'competition/hanifa-mega-quiz.html',e:'🏆'}];
+V.compete=()=>`<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>Competition <em>Quiz Live</em></span></h2><div class="cq">${COMPETE.map(q=>`<a class="cqc" href="${q.u}"><span>${q.e}</span><b>${q.t}</b><small>${q.d}</small><i>● LIVE</i></a>`).join('')}</div></div>`;
 V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>${h?'सभी <em>sections</em>':'All <em>sections</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img])=>`<button class="ux-tile w" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}<button class="ux-tile w" onclick="go('library')"><span class="ux-emo" aria-hidden="true">📚</span><b>${h?'लाइब्रेरी':'Library'}</b></button><button class="ux-tile w" onclick="location.href='apps/xray-mirror/'"><span class="ux-emo" aria-hidden="true">🩻</span><b>X-Ray Mirror</b></button></div></div>`};
 {const st=document.createElement('style');st.textContent=`@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@1,700&display=swap');
 .ux-hero{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:1/1.02;max-height:640px;background:#0B1A3A url(media/poster_tall.jpg) center 30%/cover;color:#fff;border:2px solid #F2C46B;box-shadow:0 0 0 4px rgba(242,196,107,.18),0 18px 40px rgba(10,30,90,.35)}
