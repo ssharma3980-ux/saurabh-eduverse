@@ -214,15 +214,31 @@ canvas#confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
 }
 </style>
 </head>
-<body><div id="qGate" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 30%,#1E4FA8,#06122E);font-family:Poppins,sans-serif">
-<form onsubmit="return qGateTry(event)" style="background:#fff;border-radius:24px;padding:28px 24px;width:min(340px,90vw);text-align:center;box-shadow:0 0 0 2px #E8C77A,0 20px 50px rgba(0,0,0,.4)">
-<img src="../app/icons/icon-512.png" alt="Saurabh Eduverse" style="width:84px;border-radius:18px">
-<h2 style="margin:12px 0 4px;color:#0B2A6B">Enter Quiz Code</h2><p style="margin:0 0 14px;color:#4A5B85;font-size:.9rem">Apne teacher se code lo</p>
-<input id="qGateIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" autofocus style="width:100%;box-sizing:border-box;padding:12px;font-size:1.4rem;text-align:center;letter-spacing:.4em;border:2px solid #C9D6F2;border-radius:14px">
-<p id="qGateErr" style="color:#D62828;min-height:1.2em;margin:8px 0"></p>
-<button style="width:100%;padding:12px;border:0;border-radius:30px;background:linear-gradient(180deg,#2B5BE6,#0A2C9E);color:#fff;font-weight:800;font-size:1.05rem;cursor:pointer">Start</button></form></div>
-<script>(function(){if(sessionStorage.getItem('qg_mega')==='1'){document.getElementById('qGate').remove()}})();
-function qGateTry(e){e.preventDefault();if(document.getElementById('qGateIn').value.trim()==='2005'){sessionStorage.setItem('qg_mega','1');document.getElementById('qGate').remove()}else{document.getElementById('qGateErr').textContent='Galat code'}return false}</script>
+<body><style>
+#qGate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 20%,#1E4FA8 0%,#0B1F4A 55%,#06122E 100%);font-family:Poppins,system-ui,sans-serif}
+#qGate .g-card{width:min(400px,100%);padding:36px 30px 30px;border-radius:26px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1.5px solid rgba(232,199,122,.55);box-shadow:0 30px 70px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+#qGate .g-logo{width:92px;height:92px;border-radius:22px;box-shadow:0 0 0 3px rgba(232,199,122,.7),0 0 40px rgba(80,160,255,.6)}
+#qGate .g-eye{margin:18px 0 6px;color:#E8C77A;font-size:.72rem;font-weight:700;letter-spacing:.3em}
+#qGate h2{margin:0;color:#fff;font:800 1.7rem/1.2 'Playfair Display',Georgia,serif}
+#qGate .g-sub{margin:8px 0 22px;color:#A9BCE0;font-size:.92rem}
+#qGate input{width:100%;box-sizing:border-box;padding:14px;font:700 1.6rem Poppins,sans-serif;letter-spacing:.5em;text-align:center;color:#0B2A6B!important;background:#fff!important;border:2px solid #E8C77A!important;border-radius:16px;outline:none}
+#qGate input:focus{box-shadow:0 0 0 5px rgba(232,199,122,.3)}
+#qGate .g-err{min-height:1.3em;margin:10px 0 4px;color:#FF7A8A;font-size:.9rem;font-weight:600}
+#qGate button{width:100%;padding:14px;border:0;border-radius:40px;cursor:pointer;color:#0B1F4A;font:800 1.05rem Poppins,sans-serif;letter-spacing:.04em;background:linear-gradient(180deg,#F7D98C,#E0A93C);box-shadow:0 10px 26px rgba(224,169,60,.45);transition:.2s}
+#qGate button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+#qGate .g-shake{animation:gShake .4s}@keyframes gShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<div id="qGate"><form class="g-card" id="qGateF" autocomplete="off">
+<img class="g-logo" src="../app/icons/icon-512.png" alt="Saurabh Eduverse">
+<p class="g-eye">SAURABH EDUVERSE</p><h2>Mega Quiz Challenge</h2>
+<p class="g-sub">Enter the access code provided by your teacher to begin.</p>
+<input id="qGateIn" type="password" inputmode="numeric" maxlength="8" placeholder="••••" aria-label="Access code">
+<p class="g-err" id="qGateErr" role="alert"></p>
+<button type="submit">Start Quiz</button></form></div>
+<script>(function(){var g=document.getElementById('qGate'),i=document.getElementById('qGateIn'),f=document.getElementById('qGateF');
+if(sessionStorage.getItem('qg_mega')==='1'){g.remove();return}
+i.addEventListener('keydown',function(e){e.stopPropagation()},true);setTimeout(function(){i.focus()},100);
+f.addEventListener('submit',function(e){e.preventDefault();e.stopPropagation();if(i.value.trim()==='2005'){sessionStorage.setItem('qg_mega','1');g.remove()}else{document.getElementById('qGateErr').textContent='Incorrect access code. Please try again.';f.classList.remove('g-shake');void f.offsetWidth;f.classList.add('g-shake');i.value='';i.focus()}});})();</script>
 
 <div id="bg"></div><canvas id="stars"></canvas><div class="vignette"></div>
 <div class="bar top"></div><div class="bar bot"></div>
