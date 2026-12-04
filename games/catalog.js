@@ -7,6 +7,7 @@
    The website's Game Zone reads this file directly, so a new line here is all
    it takes for the game to appear on the site. */
 window.EDU_GAMES = [
+  { cls: 1,  path: 'class-1/plant-explorer-3d',       title: 'Plant Explorer 3D',             ch: 13, topicText: 'World of Plants', emoji: '🌳' },
   { cls: 1,  path: 'class-1/festival-islands-3d',     title: 'Festival Islands 3D',           ch: 12, topic: 'fest',    emoji: '🪔' },
   { cls: 1,  path: 'class-1/helper-town-express',     title: 'Helper Town Express',           ch: 10, topic: 'work',    emoji: '🛺' },
   { cls: 1,  path: 'class-1/utsav-express-3d',        title: 'Utsav Express 3D',              ch: 12, topicText: "Let's Celebrate — festival train", emoji: '🚂' },

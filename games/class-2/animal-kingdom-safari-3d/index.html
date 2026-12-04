@@ -365,8 +365,8 @@ const N=k=>A[k][0],E=k=>A[k][1];
 const PHOTO={},PURL={};
 const TL=new THREE.TextureLoader();TL.setCrossOrigin('anonymous');
 async function loadPhoto(k){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+WIKI[k]);const j=await r.json();
- let url=(j.thumbnail||j.originalimage||{}).source;if(!url)return;url=url.replace(/\/(\d+)px-/,'/960px-');
- const t=await new Promise((ok,no)=>TL.load(url,ok,undefined,no));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;PHOTO[k]=t;PURL[k]=url}catch(e){}}
+ let url=(j.thumbnail||j.originalimage||{}).source;if(!url)return;url=url.replace(/\/(\d+)px-/,'/800px-');
+ const t=await new Promise((ok,no)=>TL.load(url,ok,undefined,no));t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;PHOTO[k]=t;PURL[k]=url;if(k===curKey&&viewer.visible){panelMat.uniforms.map.value=t;panelMat.uniforms.uImgA.value=t.image.width/t.image.height}if(typeof refreshMenu==='function')refreshMenu()}catch(e){}}
 function emojiTex(k){const cv=document.createElement('canvas');cv.width=1024;cv.height=680;const x=cv.getContext('2d');const g=x.createRadialGradient(512,300,50,512,340,620);g.addColorStop(0,'#7fd3a0');g.addColorStop(1,'#1d5b3a');x.fillStyle=g;x.fillRect(0,0,1024,680);
  x.font='400 380px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(E(k),512,330);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t}
 
@@ -403,8 +403,8 @@ viewer.position.set(0,.75,0);
 
 /* ================= VIEWER CONTROL ================= */
 let vMode='idle',vt=0,curKey='',flyFrom=new THREE.Vector3(),flyTo=new THREE.Vector3();
-function showAnimal(k){curKey=k;const t=PHOTO[k]||emojiTex(k);panelMat.uniforms.map.value=t;const im=t.image;panelMat.uniforms.uImgA.value=(im.width||1024)/(im.height||680);
- panelMat.uniforms.uReveal.value=0;panelMat.uniforms.uTint.value=0;plate.visible=false;viewer.visible=true;viewer.scale.setScalar(1);viewer.position.set(0,.75,0);viewer.rotation.set(0,0,0);vMode='reveal';vt=0;sfx.whoosh()}
+function showAnimal(k){if(k===curKey&&viewer.visible&&vMode!=='gone'&&vMode!=='fly'){vMode='happy';vt=0;return}curKey=k;const t=PHOTO[k]||emojiTex(k);panelMat.uniforms.map.value=t;const im=t.image;panelMat.uniforms.uImgA.value=(im.width||1024)/(im.height||680);
+ panelMat.uniforms.uReveal.value=1;panelMat.uniforms.uTint.value=0;plate.visible=false;viewer.visible=true;viewer.scale.setScalar(1);viewer.position.set(0,.75,0);viewer.rotation.set(0,0,0);vMode='reveal';vt=0;sfx.whoosh()}
 function revealName(){drawPlate(E(curKey)+' '+N(curKey));plate.visible=true;plate.scale.setScalar(.01)}
 function flyToZone(z){flyFrom.copy(viewer.position);flyTo.copy(z).sub(STAGE).setY(3);vMode='fly';vt=0}
 let ringTarget=new THREE.Color(0xffc857);
@@ -489,6 +489,7 @@ function buildMenu(){const box=$('#levels');box.innerHTML='';
  $('#certBtn').style.display=save.stars.every(s=>s>0)?'':'none'}
 $('#certBtn').onclick=()=>{sfx.click();certificate()};
 
+let rmT;function refreshMenu(){clearTimeout(rmT);rmT=setTimeout(()=>{if($('#menu').classList.contains('on'))buildMenu()},400)}
 function goMenu(){camMode='menu';$('#menu').classList.add('on');$('#brand').style.display='';$('#hud').classList.remove('on');$('#panel').classList.remove('on');$('#boss').style.display='none';$('#modal').classList.remove('on');buildMenu();viewer.visible=false;try{speechSynthesis.cancel()}catch(e){}}
 function modal(html){const m=$('#modal');m.innerHTML=`<div class="card glass">${html}</div>`;m.classList.add('on');return m}
 
@@ -562,8 +563,8 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  {const p=spark.geometry.attributes.position,sd=spark.userData.seed;sd.forEach((s,i)=>{const a=s[0]+t*s[3];p.setXYZ(i,Math.cos(a)*s[1],s[2]+Math.sin(t+i)*.2,Math.sin(a)*s[1])});p.needsUpdate=true}
  ringMat.emissive.lerp(ringTarget,.08);beam.material.uniforms.uC.value.lerp(ringTarget,.05);
  // viewer
- if(viewer.visible){vt+=dt;const pu=panelMat.uniforms;
-  if(vMode==='reveal'){pu.uReveal.value=Math.min(vt/1.1,1);viewer.position.y=.75+(1-Math.min(vt/1.1,1))*.6;viewer.rotation.y=(1-Math.min(vt/1.1,1))*.6;if(vt>1.1)vMode='idle'}
+ if(viewer.visible){const nowS=performance.now()/1000;if(!viewer.userData.last)viewer.userData.last=nowS;vt+=Math.min(nowS-viewer.userData.last,.25);viewer.userData.last=nowS;const pu=panelMat.uniforms;
+  if(vMode==='reveal'){pu.uReveal.value=1;const q=Math.min(vt/.45,1),e=1-Math.pow(1-q,3);viewer.scale.setScalar(.82+.18*e+Math.sin(q*Math.PI)*.05);viewer.position.y=.75;viewer.rotation.y=(1-e)*.25;if(q>=1){viewer.scale.setScalar(1);vMode='idle'}}
   else if(vMode==='idle'){viewer.position.y=.75+Math.sin(t*1.4)*.06;viewer.rotation.y=Math.sin(t*.5)*.12;viewer.rotation.x=Math.sin(t*.7)*.02}
   else if(vMode==='happy'){viewer.position.y=.75+Math.abs(Math.sin(vt*7))*.35*Math.max(0,1-vt/1.2);viewer.rotation.y=Math.sin(vt*10)*.08*Math.max(0,1-vt);if(vt>1.2)vMode='idle'}
   else if(vMode==='shake'){viewer.position.x=Math.sin(vt*40)*.15*Math.max(0,1-vt/.6);pu.uTint.value=Math.max(0,1-vt/.8);if(vt>.8){viewer.position.x=0;vMode='idle'}}
@@ -577,7 +578,7 @@ viewer.visible=false;animate();
 setLoad(70,'Fetching real animal photos…');
 {const keys=Object.keys(WIKI);let done=0;
  const all=Promise.all(keys.map(k=>loadPhoto(k).then(()=>{done++;setLoad(70+done/keys.length*30,`Real animal photos ${done}/${keys.length}`)})));
- Promise.race([all,new Promise(r=>setTimeout(r,14000))]).then(()=>{setLoad(100,'Ready!');setTimeout(()=>{$('#load').style.transition='opacity .8s';$('#load').style.opacity=0;setTimeout(()=>{$('#load').classList.remove('on')},800);goMenu()},400)});}
+ Promise.race([all,new Promise(r=>setTimeout(r,3000))]).then(()=>{setLoad(100,'Ready!');setTimeout(()=>{$('#load').style.transition='opacity .8s';$('#load').style.opacity=0;setTimeout(()=>{$('#load').classList.remove('on')},800);goMenu()},400)});}
 </script>
 </body>
 </html>
