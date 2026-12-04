@@ -5519,5 +5519,79 @@ const _lv=V.live;setTimeout(function f(){},0);V.live=function(){if(LQ.ddOpen){LQ
 @media(max-width:600px){.lq2srcs,.lq2grid,.lq2modes{grid-template-columns:1fr}.lq2hero img{min-height:120px;object-fit:cover;object-position:18% center}.lq2ban img{min-height:90px;object-fit:cover;object-position:8% center}.lq2card h3{font-size:1.45rem!important}.lq2src img{width:90px}.lq2src .lq2ic{width:80px;flex-basis:80px;height:64px}.lq2lv img{width:38px}.lq2lv{padding:8px 32px 8px 8px;gap:6px}.lq2lv b{font-size:1rem}.lq2lv small{font-size:.78rem}.lq2lv .lq2chk{width:20px;height:20px;right:8px}.lq2steps{justify-content:flex-start}.lq2panel{padding:14px}}
 </style>
 <script>addEventListener('load',function(){try{if(typeof view!=='undefined'&&view!=='home')loadBanks()}catch(e){}})</script>
+<style>
+.rd{--b1:#1D4ED8;--b2:#3B82F6;--g:#D4A017;--ok:#16A34A;--bad:#DC2626;--sk:#94A3B8;max-width:1180px;margin:0 auto;color:#0B1F4D}
+.rd h2{font:800 clamp(1.6rem,4vw,2.4rem)/1.1 var(--d,inherit);color:#0B1F4D}.rd .sub{color:#475569;margin:4px 0 14px}
+.rd .row{display:grid;gap:14px;margin-bottom:14px}.rd .r4{grid-template-columns:1.3fr 1fr 1fr 1fr}.rd .r2{grid-template-columns:1fr 1.2fr}.rd .r3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.rd .r4{grid-template-columns:1fr 1fr}.rd .r2,.rd .r3{grid-template-columns:1fr}}
+.rd .c{background:linear-gradient(160deg,#fff,#F4F8FF);border:1px solid #E2EAF7;border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(29,78,216,.08);animation:rdIn .5s both}
+@keyframes rdIn{from{opacity:0;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){.rd .c{animation:none}}
+.rd .c h3{font-weight:800;font-size:1.1rem;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.rd .big{display:flex;align-items:center;gap:14px}.rd .big b{font-size:clamp(2.4rem,7vw,3.4rem);font-weight:900;color:var(--b1);line-height:1}
+.rd .k{display:flex;align-items:center;gap:12px}.rd .k i{font-style:normal;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;font-weight:900}
+.rd .k b{font-size:2rem;font-weight:900}.rd .ok i{background:#DCFCE7;color:var(--ok)}.rd .ok b{color:var(--ok)}.rd .bad i{background:#FEE2E2;color:var(--bad)}.rd .bad b{color:var(--bad)}.rd .sk i{background:#F1F5F9;color:#475569}
+.rd .leg div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-weight:700}.rd .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.rd .rdbar{display:grid;grid-template-columns:minmax(90px,38%) 1fr 54px;gap:8px;align-items:center;margin:7px 0;font-weight:700;font-size:.92rem}
+.rd .rdbar .t{height:14px;border-radius:8px;background:#E8EEF8;overflow:hidden}.rd .rdbar .t span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--b1),var(--b2));transition:width .8s}
+.rd .rdbar .t span.lo{background:repeating-linear-gradient(45deg,#F59E0B,#F59E0B 6px,#FBBF24 6px,#FBBF24 12px)}
+.rd .note{font-size:.8rem;color:#64748B;margin-top:6px}
+.rd .ins{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rd .ins div{border-radius:16px;padding:12px;font-weight:700}@media(max-width:600px){.rd .ins{grid-template-columns:1fr}}
+.rd .s{background:#ECFDF5;border:1px solid #A7F3D0}.rd .w{background:#FFF1F2;border:1px solid #FECDD3}.rd .o{background:#EFF6FF;border:1px solid #BFDBFE}.rd .ch{background:#FFFBEB;border:1px solid #FDE68A}
+.rd ul{margin:6px 0 0 18px;font-weight:500}.rd ol{margin-left:20px}
+.rd .btns{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}.rd .btns button{border:0;border-radius:999px;padding:12px 20px;font-weight:800;cursor:pointer;background:linear-gradient(180deg,#2563EB,#1D4ED8);color:#fff;box-shadow:0 6px 16px rgba(29,78,216,.3)}.rd .btns button.g{background:linear-gradient(180deg,#F5C451,#D4A017);color:#3B2A00}.rd .btns button.l{background:#fff;color:#1D4ED8;border:2px solid #1D4ED8;box-shadow:none}
+.rd .flt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.rd .flt button{border:1.5px solid #CBD5E1;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer}.rd .flt button.on{background:#1D4ED8;color:#fff;border-color:#1D4ED8}
+.rd .qv{border:1px solid #E2EAF7;border-radius:16px;padding:12px;margin:8px 0;background:#fff}.rd .qv .tag{font-size:.75rem;font-weight:800;border-radius:999px;padding:2px 10px;margin-right:6px}
+.rd .qv .tok{background:#DCFCE7;color:#166534}.rd .qv .tbad{background:#FEE2E2;color:#991B1B}.rd .qv .tsk{background:#F1F5F9;color:#334155}
+.rd .qv p{margin:6px 0}.rd .day{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:6px 0;border-bottom:1px dashed #E2E8F0}
+.rd .spark{width:100%;height:120px}
+</style>
+<script>
+(function(){
+const H=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let RF='all';
+window.rdFilter=f=>{RF=f;render()};
+window.rdWeak=()=>{const ch=window._rdWeak||[];const l=db.qs().filter(q=>ch.includes(q.chap)&&q.cls===(quiz.items[0]||{}).cls);if(!l.length){alert('No practice questions found for these topics yet.');return}startQuiz(shuffle(l).slice(0,15),'Practise weak topics')};
+window.rdRetry=()=>{const it=quiz.items.map(q=>q);startQuiz(it,quiz.label,{keep:false})};
+const prev=V.result;
+V.result=()=>{
+ const it=quiz.items,A=quiz.ans,N=it.length;
+ const st=q=>!(q.id in A)?'sk':A[q.id]===q.a?'ok':'bad';
+ const ok=it.filter(q=>st(q)==='ok').length,sk=it.filter(q=>st(q)==='sk').length,wr=N-ok-sk;
+ const pct=N?Math.round(ok/N*100):0,att=N-sk,acc=att?Math.round(ok/att*100):0;
+ const at=db.attempts();const last=at[0]&&at[0].label===quiz.label?at[0]:null;const secs=last?last.secs:Math.round((Date.now()-quiz.start)/1000);
+ const tm=Math.floor(secs/60)+' min '+(secs%60)+' s';
+ // by chapter
+ const by={};it.forEach(q=>{const k=q.chap||q.subj||'General';by[k]=by[k]||{n:0,ok:0,bad:0,sk:0};by[k].n++;by[k][st(q)]++});
+ const rows=Object.entries(by).map(([k,v])=>({k,...v,p:Math.round(v.ok/v.n*100)})).sort((a,b)=>b.p-a.p);
+ const enough=rows.filter(r=>r.n>=2);const strong=enough.filter(r=>r.p>=75),weak=enough.filter(r=>r.p<60).sort((a,b)=>a.p-b.p);
+ window._rdWeak=(weak.length?weak:rows.slice().reverse()).slice(0,3).map(r=>r.k);
+ const msg=pct>=90?'Outstanding work! You really know this. 🌟':pct>=75?'Great job! A little more practice and you will master it. 💪':pct>=50?'Good effort! Revise the topics below and try again. 📘':'Every expert was once a beginner. Revise the key ideas and try again — you can do it! 🌱';
+ // doughnut
+ const C=2*Math.PI*52;let off=0;const seg=(v,c)=>{const l=N?v/N*C:0;const s=`<circle cx="70" cy="70" r="52" fill="none" stroke="${c}" stroke-width="22" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=l;return s};
+ const donut=`<svg viewBox="0 0 140 140" width="160" height="160" role="img" aria-label="Correct ${ok}, incorrect ${wr}, unanswered ${sk}"><circle cx="70" cy="70" r="52" fill="none" stroke="#EEF2F7" stroke-width="22"/>${seg(ok,'#16A34A')}${seg(wr,'#DC2626')}${seg(sk,'#94A3B8')}<text x="70" y="68" text-anchor="middle" font-size="24" font-weight="900" fill="#0B1F4D">${pct}%</text><text x="70" y="88" text-anchor="middle" font-size="11" fill="#475569">Score</text></svg>`;
+ const P=v=>N?Math.round(v/N*100):0;
+ // history (real attempts, same label)
+ const hist=at.filter(a=>a.label===quiz.label&&a.r&&a.r.length).slice(0,6).reverse().map(a=>Math.round(a.r.filter(x=>x.ok).length/a.r.length*100));
+ let spark='';if(hist.length>=2){const w=300,h=110,px=i=>20+i*(w-40)/(hist.length-1),py=v=>h-15-v*(h-30)/100;spark=`<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Score history"><polyline fill="none" stroke="#1D4ED8" stroke-width="3" points="${hist.map((v,i)=>px(i)+','+py(v)).join(' ')}"/>${hist.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="4" fill="#fff" stroke="#1D4ED8" stroke-width="2"/><text x="${px(i)}" y="${py(v)-8}" font-size="10" text-anchor="middle" fill="#0B1F4D" font-weight="700">${v}%</text>`).join('')}</svg><div class="note">Your last ${hist.length} attempts of this quiz.</div>`}else spark='<p class="note">Take this quiz again to see your progress over time.</p>';
+ const bars=rows.map(r=>`<div class="rdbar"><span>${H(r.k)}${r.n<2?' *':''}</span><div class="t" title="${r.ok}/${r.n} correct"><span class="${r.p<60?'lo':''}" style="width:${r.p}%"></span></div><span>${r.p}% <small>(${r.ok}/${r.n})</small></span></div>`).join('');
+ const plan=window._rdWeak;const days=[`Revise the key ideas of ${H(plan[0]||'your weakest topic')} from your book or notes.`,`Practise 10 questions on ${H(plan[0]||'this topic')}.`,`Revise ${H(plan[1]||plan[0]||'the next topic')} and note down important points.`,`Practise 10 questions on ${H(plan[1]||plan[0]||'it')}.`,`Revise ${H(plan[2]||plan[0]||'one more topic')} and solve 10 questions.`,'Look at every question you got wrong in this quiz and read the explanations again.','Retake this quiz and compare your score.'];
+ const qrev=it.map((q,i)=>({q,i,s:st(q)})).filter(x=>RF==='all'||x.s===RF).map(({q,i,s})=>`<div class="qv"><span class="tag ${s==='ok'?'tok':s==='bad'?'tbad':'tsk'}">${s==='ok'?'✓ Correct':s==='bad'?'✗ Incorrect':'— Unanswered'}</span><small>Q${i+1} · ${H(q.chap||q.subj||'')}</small><p><b>${H(q.q)}</b></p><p>Your answer: <b>${q.id in A?H(q.o[A[q.id]]):'—'}</b></p><p>Correct answer: <b style="color:#166534">${H(q.o[q.a])}</b></p>${q.ex?`<p class="note">💡 ${H(q.ex)}</p>`:''}</div>`).join('')||'<p class="note">No questions in this filter.</p>';
+ return `<div class="rd fade"><h2>Quiz Results</h2><p class="sub">${H(quiz.label)} · Saurabh Eduverse</p>
+ <div class="row r4"><div class="c big"><span style="font-size:3rem">🏆</span><div><small>Score</small><br><b>${pct}%</b><div class="note">${ok} / ${N} marks · ⏱ ${tm}</div></div></div>
+ <div class="c k ok"><i>✓</i><div><b>${ok}</b><br>Correct</div></div><div class="c k bad"><i>✗</i><div><b>${wr}</b><br>Incorrect</div></div><div class="c k sk"><i>—</i><div><b>${sk}</b><br>Unanswered</div></div></div>
+ <div class="c" style="margin-bottom:14px;font-weight:700">${msg} <span class="note">Accuracy on attempted questions: ${acc}%.</span></div>
+ <div class="btns"><button onclick="document.getElementById('rdRev').scrollIntoView({behavior:'smooth'})">📄 Review Answers</button><button class="g" onclick="rdWeak()">🎯 Practise Weak Topics</button><button class="l" onclick="rdRetry()">↻ Try Again</button></div>
+ <div class="row r2"><div class="c"><h3>🎯 Answer Breakdown</h3><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${donut}<div class="leg" style="flex:1;min-width:170px"><div><span><span class="dot" style="background:#16A34A"></span>✓ Correct</span><span>${ok} (${P(ok)}%)</span></div><div><span><span class="dot" style="background:#DC2626"></span>✗ Incorrect</span><span>${wr} (${P(wr)}%)</span></div><div><span><span class="dot" style="background:#94A3B8"></span>— Unanswered</span><span>${sk} (${P(sk)}%)</span></div></div></div></div>
+ <div class="c"><h3>📊 Topic Performance</h3>${bars}<div class="note">Striped bars = below 60%, needs practice.${rows.some(r=>r.n<2)?' * Based on only 1 question, so the result is limited.':''}</div></div></div>
+ <div class="row r2"><div class="c"><h3>📈 Progress Over Time</h3>${spark}</div>
+ <div class="c"><h3>💡 Key Insights</h3><div class="ins"><div class="s">💪 Strength<br>${strong.length?strong.slice(0,3).map(r=>H(r.k)+' ('+r.p+'%)').join(', '):'Keep going — no topic above 75% yet with 2+ questions.'}</div><div class="w">🎯 Focus area<br>${weak.length?weak.slice(0,3).map(r=>H(r.k)+' ('+r.p+'%)').join(', '):'No topic below 60% with 2+ questions. Well done!'}</div></div></div></div>
+ <div class="c" style="margin-bottom:14px"><h3>🧭 Your SWOT</h3><div class="ins"><div class="s"><b>Strengths</b><ul>${(strong.length?strong:rows.filter(r=>r.ok)).slice(0,3).map(r=>`<li>${H(r.k)}: ${r.ok}/${r.n} correct</li>`).join('')||'<li>You completed the quiz — that is the first step!</li>'}</ul></div><div class="w"><b>Weaknesses</b><ul>${(weak.length?weak:rows.filter(r=>r.bad||r.sk)).slice(0,3).map(r=>`<li>${H(r.k)}: ${r.bad} wrong, ${r.sk} unanswered</li>`).join('')||'<li>No clear weak topic in this quiz.</li>'}</ul></div><div class="o"><b>Opportunities</b><ul><li>Read the explanations of the questions you missed.</li><li>Practise 10 more questions in your focus topics.</li><li>Retake this quiz after revision.</li></ul></div><div class="ch"><b>Challenges</b><ul>${sk?`<li>${sk} question${sk>1?'s were':' was'} left unanswered — try every question.</li>`:''}${wr?`<li>${wr} answer${wr>1?'s were':' was'} incorrect.</li>`:''}${!sk&&!wr?'<li>None seen in this quiz. Try a harder level!</li>':''}</ul></div></div></div>
+ <div class="row r2"><div class="c"><h3>📌 Revise First</h3><ol>${plan.map(k=>{const r=by[k];return `<li><b>${H(k)}</b> — ${r.ok}/${r.n} correct. Revise the concept, then solve practice questions.</li>`}).join('')}</ol><p class="note">Next: tap “Practise Weak Topics” for a quick 15-question set.</p></div>
+ <div class="c"><h3>🗓️ 7-Day Study Plan</h3>${days.map((d,i)=>`<div class="day"><b>Day ${i+1}</b><span>${d}</span></div>`).join('')}</div></div>
+ <div class="c" id="rdRev"><h3>📄 Question Review</h3><div class="flt">${[['all','All '+N],['ok','Correct '+ok],['bad','Incorrect '+wr],['sk','Unanswered '+sk]].map(([k,l])=>`<button class="${RF===k?'on':''}" onclick="rdFilter('${k}')">${l}</button>`).join('')}</div>${qrev}</div>
+ <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:800">More details</summary>${prev()}</details></div>`};
+})();
+</script>
+
 </body>
 </html>
