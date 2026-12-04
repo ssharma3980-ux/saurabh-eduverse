@@ -5148,7 +5148,7 @@ more:'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="curren
 NAV.splice(0,NAV.length,...['home','practice','exams','live','more'].map(k=>[k,UXN[k]]));
 Object.assign(T.en,{more:'More',live:'Quiz'});if(T.hi)Object.assign(T.hi,{more:'और',live:'क्विज़'});if(T.gu)Object.assign(T.gu,{more:'વધુ',live:'ક્વિઝ'});
 
-window.COMPETE=[{t:'Hanifa Mega Quiz',d:'MIQ Practice Challenge',u:'competition/hanifa-mega-quiz.html',e:'🏆'}];
+window.COMPETE=[{t:'Saurabh Eduverse Mega Quiz',d:'MIQ Practice Challenge',u:'competition/mega-quiz.html',e:'🏆'}];
 V.compete=()=>`<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>Competition <em>Quiz Live</em></span></h2><div class="cq">${COMPETE.map(q=>`<a class="cqc" href="${q.u}"><span>${q.e}</span><b>${q.t}</b><small>${q.d}</small><i>● LIVE</i></a>`).join('')}</div></div>`;
 V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>${h?'सभी <em>sections</em>':'All <em>sections</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img])=>`<button class="ux-tile w" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}<button class="ux-tile w" onclick="go('library')"><span class="ux-emo" aria-hidden="true">📚</span><b>${h?'लाइब्रेरी':'Library'}</b></button><button class="ux-tile w" onclick="location.href='apps/xray-mirror/'"><span class="ux-emo" aria-hidden="true">🩻</span><b>X-Ray Mirror</b></button></div></div>`};
 {const st=document.createElement('style');st.textContent=`@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@1,700&display=swap');
