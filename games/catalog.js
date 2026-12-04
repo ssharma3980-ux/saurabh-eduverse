@@ -11,6 +11,7 @@ window.EDU_GAMES = [
   { cls: 1,  path: 'class-1/helper-town-express',     title: 'Helper Town Express',           ch: 10, topic: 'work',    emoji: '🛺' },
   { cls: 1,  path: 'class-1/utsav-express-3d',        title: 'Utsav Express 3D',              ch: 12, topicText: "Let's Celebrate — festival train", emoji: '🚂' },
   { cls: 1,  path: 'class-1/utsav-pattern-mela-3d',   title: 'Utsav Pattern Mela 3D',         ch: 9,  topicText: 'Patterns at Indian festivals', emoji: '🎨' },
+  { cls: 2,  path: 'class-2/animal-kingdom-safari-3d', title: 'Animal Kingdom Safari 3D',     ch: 16, topicText: 'Animals Around Us', emoji: '🦁' },
   { cls: 3,  path: 'class-3/bubbly-healthy-island-3d',title: "Bubbly's Healthy Happy Island 3D", ch: 9, topic: 'health', emoji: '🫧' },
   { cls: 3,  path: 'class-3/birbal-crow-count',       title: "Birbal's Crow Count",           ch: 0,  topic: 'hund',    emoji: '🐦' },
   { cls: 6,  path: 'class-6/bharat-ki-yatra-3d',      title: 'Bharat ki Yatra 3D',            ch: 9,  topic: 'sep',     emoji: '🚂' },
