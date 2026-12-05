@@ -4093,6 +4093,9 @@ function nvClear(){const q=quiz.items[quiz.i];if(quiz.nv)delete quiz.nv[q.id];de
 /* Mistake practice for test-series questions */
 {const _r=V.result;V.result=function(){let h=_r.apply(this,arguments);if(quiz&&quiz.items[0]&&String(quiz.items[0].id).startsWith('ts_'))h=h.split('db.qs().filter(').join('tsAll().filter(');return h}}
 /* Exams page — glass theme: banner, search + category, group tabs, exam cards */
+{const _hE=V.home;V.home=function(){const h=_hE.apply(this,arguments);
+ const card=`<section class="reveal" style="max-width:1100px;margin:18px auto;padding:0 14px"><div style="background:linear-gradient(135deg,#e0f2fe,#ede9fe);border:1px solid #cfe0f7;border-radius:20px;padding:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="font-size:44px">🎓</div><div style="flex:1 1 240px"><p class="eye" style="margin:0">For teachers, students &amp; parents</p><h2 style="margin:.1em 0">Saurabh Eduverse E-Class</h2><p style="margin:0;color:#4b5d78">A virtual classroom: join with a 4-digit class key, take teacher quizzes, practise and track progress.</p></div><a class="btn" href="eclass/" style="text-decoration:none">Open E-Class →</a></div></section>`;
+ const i=h.indexOf('</section>');return i<0?h+card:h.slice(0,i+10)+card+h.slice(i+10)};try{if(view==='home')render()}catch(e){}}
 {const GRP={Board:{ico:'📚',cats:['School-level & Olympiads'],board:1},Entrance:{ico:'🎓',cats:['Engineering','Medical','Science & Research','Management (MBA)','Law','Commerce & Professional','Design & Architecture']},Government:{ico:'🏛️',cats:['SSC','RRB (Railways)','UPSC','State PSC','Defence','Banking & Insurance','Teaching']},International:{ico:'🌐',cats:['International']}};
 const grpOf=c=>Object.keys(GRP).find(g=>GRP[g].cats.includes(c))||'';
 const EXI={'SSC CGL':'📋','SSC CHSL':'🪪','SSC MTS & Havaldar':'🧢','SSC GD Constable':'🛡️'};
