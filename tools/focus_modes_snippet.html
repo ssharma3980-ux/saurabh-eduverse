@@ -1,0 +1,26 @@
+<script>
+/* ===== Practice: NEET UG, JEE Main, CA and CUET as their own mode cards ===== */
+const PV_FOCUS=[
+ {exam:'NEET UG',cat:'Medical',ic:'🩺',t1:'NEET ·',t2:'UG Medical',h1:'NEET ·',h2:'यूजी मेडिकल',ts:'neet'},
+ {exam:'JEE Main',cat:'Engineering',ic:'⚙️',t1:'JEE ·',t2:'Main',h1:'JEE ·',h2:'मेन',ts:'jee'},
+ {exam:'CA Foundation',cat:'Commerce & Professional',ic:'📒',t1:'CA ·',t2:'Foundation',h1:'CA ·',h2:'फाउंडेशन'},
+ {exam:'CUET UG',cat:'Science & Research',ic:'🎓',t1:'CUET ·',t2:'UG',h1:'CUET ·',h2:'यूजी'}];
+function pvFocus(i){const f=PV_FOCUS[i];pf={...pf,mode:'exam',cat:f.cat,state:'',exam:f.exam,subj:'',sec:'',chap:''};render()}
+function pvGeneric(){pf={...pf,mode:'exam',cat:'',state:'',exam:'',subj:'',sec:'',chap:''};render()}
+{const _pvF=V.practice;V.practice=function(){let h=_pvF.apply(this,arguments);if(h.indexOf('<div class="pv-modes">')<0)return h;
+ const hi=store.get('lang','en')==='hi';const ex=pf.mode==='exam';const fi=ex?PV_FOCUS.findIndex(f=>f.exam===pf.exam):-1;
+ const tick='<span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+ const card=(on,click,ic,t1,t2)=>`<button class="pv-mode ${on?'on':''}" onclick="${click}" aria-pressed="${on}"><span class="ic" aria-hidden="true">${ic}</span><span><b>${t1}</b><span class="s">${t2}</span></span>${on?tick:''}</button>`;
+ const cards=card(!ex,"setPf('mode','school')",'🏫',hi?'स्कूल ·':'School ·',hi?'कक्षा 1 – 12':'Class 1 – 12')+
+  PV_FOCUS.map((f,i)=>card(fi===i,`pvFocus(${i})`,f.ic,hi?f.h1:f.t1,hi?f.h2:f.t2)).join('')+
+  card(ex&&fi<0,'pvGeneric()','🎯',hi?'परीक्षा':'Exam',hi?'तैयारी':'preparation');
+ h=h.replace(/<div class="pv-modes">[\s\S]*?<\/div>/,`<div class="pv-modes">${cards}</div>`);
+ if(fi>=0){const f=PV_FOCUS[fi];
+  // hide category / exam pickers, keep the section picker
+  h=h.replace(/<div><label for="dd_cat">[\s\S]*?<\/select><\/div>/,'').replace(/<div><label for="dd_exam">[\s\S]*?<\/select><\/div>/,'');
+  if(f.ts&&typeof TS!=='undefined'){const n=TS.filter(g=>g.key.startsWith(f.ts)).reduce((a,g)=>a+g.tests.length,0);
+   h=h.replace('<div class="pv-modes">'+cards+'</div>',`<div class="pv-modes">${cards}</div><div class="notice t small" style="margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:1.4rem">🏁</span><span style="flex:1;min-width:180px"><b>${esc(f.exam)} full mock tests</b> · ${n} timed tests with +4/−1 marking</span><button class="btn p sm" style="flex:0" onclick="go('tseries')">Open →</button></div>`)}}
+ else if(ex){const drop=new Set(PV_FOCUS.map(f=>f.exam));
+  h=h.replace(/(<select[^>]*id="dd_exam"[\s\S]*?<\/select>)/,m=>m.replace(/<option value="([^"]*)"[^>]*>[^<]*<\/option>/g,(o,v)=>drop.has(v.replace(/&amp;/g,'&'))?'':o))}
+ return h}}
+</script>

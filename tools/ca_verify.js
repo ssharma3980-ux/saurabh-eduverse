@@ -1,0 +1,138 @@
+// Independent re-check of CA Foundation numeric answer keys: re-solves each question from its text.
+const all = require('/tmp/loadall.js');
+const N = s => Number(String(s).replace(/[₹,\s]/g, '').replace('−', '-'));
+const num = s => { const r2 = s.match(/^(-?\d+) and (-?\d+)$/); if (r2) return r2[1] * 1000 + +r2[2];
+ const pr = s.match(/^(\d+) : (\d+)$/); if (pr) return pr[1] / pr[2];
+ const cr = s.match(/^(-?[\d.]+), (substitutes|complements)$/); if (cr) return +cr[1]; s = s.replace(/[₹,%]/g, '').replace(/ crore| years/g, '').trim(); const m = s.match(/^(-?\d+)\/(\d+)$/); return m ? m[1] / m[2] : Number(s) };
+const fact = n => n <= 1 ? 1 : n * fact(n - 1);
+const C = (n, r) => fact(n) / (fact(r) * fact(n - r));
+const nums = s => (s.match(/-?\d[\d,]*(?:\.\d+)?/g) || []).map(N);
+const rules = [
+ [/^Simple interest on ₹([\d,]+) at ([\d.]+)% per annum for (\d+) years/, m => N(m[1]) * m[2] * m[3] / 100],
+ [/^Compound interest on ₹([\d,]+) at (\d+)% per annum compounded annually for (\d+) years/, m => N(m[1]) * ((1 + m[2] / 100) ** m[3] - 1)],
+ [/difference between compound interest and simple interest on ₹([\d,]+) for 2 years at (\d+)%/, m => N(m[1]) * (m[2] / 100) ** 2],
+ [/effective annual rate equivalent to (\d+)% per annum compounded (half-yearly|quarterly)/, m => { const k = m[2] === 'quarterly' ? 4 : 2; return ((1 + m[1] / 100 / k) ** k - 1) * 100 }],
+ [/^₹([\d,]+) is deposited at the end of every year for (\d+) years at (\d+)%/, m => N(m[1]) * ((1 + m[3] / 100) ** m[2] - 1) / (m[3] / 100)],
+ [/present value of an annuity of ₹([\d,]+) payable at the end of each year for (\d+) years at (\d+)%/, m => N(m[1]) * (1 - (1 + m[3] / 100) ** -m[2]) / (m[3] / 100)],
+ [/^₹([\d,]+) is divided among X, Y and Z in the ratio (\d+) : (\d+) : (\d+)\. Y's share/, m => N(m[1]) * m[3] / (+m[2] + +m[3] + +m[4])],
+ [/^The value of (\d+)P(\d+) is/, m => fact(+m[1]) / fact(m[1] - m[2])],
+ [/^The value of (\d+)C(\d+) is/, m => C(+m[1], +m[2])],
+ [/arrangements of the letters of the word (\w+) is/, m => { const c = {}; for (const ch of m[1]) c[ch] = (c[ch] || 0) + 1; return Object.values(c).reduce((a, v) => a / fact(v), fact(m[1].length)) }],
+ [/In how many ways can (\d+) persons sit around a round table/, m => fact(m[1] - 1)],
+ [/committee of (\d+) is to be formed from (\d+) men and (\d+) women so that it has exactly (\d+) women/, m => C(+m[3], +m[4]) * C(+m[2], m[1] - m[4])],
+ [/The (\d+)th term of the AP (-?\d+), (-?\d+),/, m => +m[2] + (m[1] - 1) * (m[3] - m[2])],
+ [/sum of the first (\d+) terms of the AP (-?\d+), (-?\d+),/, m => m[1] / 2 * (2 * m[2] + (m[1] - 1) * (m[3] - m[2]))],
+ [/The (\d+)th term of the GP (\d+), (\d+),/, m => m[2] * (m[3] / m[2]) ** (m[1] - 1)],
+ [/sum of the first (\d+) terms of the GP (\d+), (\d+),/, m => { const r = m[3] / m[2]; return m[2] * (r ** m[1] - 1) / (r - 1) }],
+ [/(\d+) students study Accounts, (\d+) study Economics and (\d+) study both/, m => +m[1] + +m[2] - m[3]],
+ [/number of subsets of a set with (\d+) elements/, m => 2 ** m[1]],
+ [/number of proper subsets of a set with (\d+) elements/, m => 2 ** m[1] - 1],
+ [/lim \(x → (\d+)\) \(x² − (\d+)\)/, m => 2 * m[1]],
+ [/lim \(x → (\d+)\) \(x³ − (\d+)\)/, m => 3 * m[1] ** 2],
+ [/C\(x\) = (\d+)x² \+ (\d+)x \+ (\d+)\. The marginal cost when x = (\d+)/, m => 2 * m[1] * m[4] + +m[2]],
+ [/mean proportional between (\d+) and (\d+)/, m => Math.sqrt(m[1] * m[2])],
+ [/fourth proportional to (\d+), (\d+) and (\d+)/, m => m[2] * m[3] / m[1]],
+ [/At simple interest of ([\d.]+)% per annum, a sum doubles/, m => 100 / m[1]],
+ [/^The arithmetic mean of ([\d, ]+) is/, m => { const x = nums(m[1].replace(/, /g, ' ')); return x.reduce((a, b) => a + b) / x.length }],
+ [/^The median of ([\d, ]+) is/, m => { const x = m[1].split(', ').map(Number).sort((a, b) => a - b); const n = x.length; return n % 2 ? x[(n - 1) / 2] : (x[n / 2 - 1] + x[n / 2]) / 2 }],
+ [/mean = (\d+) and median = (\d+)\. The mode/, m => 3 * m[2] - 2 * m[1]],
+ [/Group A has (\d+) students with mean marks (\d+); group B has (\d+) students with mean marks (\d+)/, m => (m[1] * m[2] + m[3] * m[4]) / (+m[1] + +m[3])],
+ [/^The coefficient of range of ([\d, ]+) is/, m => { const x = m[1].split(', ').map(Number); const L = Math.max(...x), S = Math.min(...x); return (L - S) / (L + S) }],
+ [/^The standard deviation of ([\d, ]+) is/, m => { const x = m[1].split(', ').map(Number); const mu = x.reduce((a, b) => a + b) / x.length; return Math.sqrt(x.reduce((a, b) => a + (b - mu) ** 2, 0) / x.length) }],
+ [/^Mean = (\d+) and standard deviation = (\d+)\. The coefficient of variation/, m => m[2] / m[1] * 100],
+ [/Two fair dice are thrown\. The probability that the sum is (\d+)/, m => { let c = 0; for (let a = 1; a < 7; a++)for (let b = 1; b < 7; b++)if (a + b == m[1]) c++; return c / 36 }],
+ [/^(\d) fair coins are tossed\. The probability of getting exactly (\d) head/, m => C(+m[1], +m[2]) / 2 ** m[1]],
+ [/^(\d) fair coins are tossed\. The probability of getting at least one head/, m => 1 - 1 / 2 ** m[1]],
+ [/binomial distribution with n = (\d+), p = 1\/2\. P\(X = (\d+)\)/, m => C(+m[1], +m[2]) / 2 ** m[1]],
+ [/Poisson distribution with mean (\d) \(e\^−\d = ([\d.]+)\), P\(X = (\d)\)/, m => m[2] * m[1] ** m[3] / fact(+m[3])],
+ [/For (\d+) pairs of ranks, Σd² = (\d+)/, m => 1 - 6 * m[2] / (m[1] * (m[1] ** 2 - 1))],
+ [/Laspeyres' index = (\d+) and Paasche's index = (\d+)/, m => Math.sqrt(m[1] * m[2])],
+ [/y = (\d+) \+ ([\d.]+)x\. The estimated y when x = (\d+)/, m => +m[1] + m[2] * m[3]],
+ [/Cov\(x, y\) = (-?[\d.]+), σx = (\d+) and σy = (\d+)/, m => m[1] / (m[2] * m[3])],
+ [/If MPC = ([\d.]+), the investment multiplier/, m => 1 / (1 - m[1])],
+ [/With MPC = ([\d.]+), investment rises by ₹(\d+) crore/, m => m[2] / (1 - m[1])],
+ [/C = (\d+) \+ ([\d.]+)Y and investment I = (\d+)/, m => (+m[1] + +m[3]) / (1 - m[2])],
+ [/reserve ratio is ([\d.]+)% and the public holds no currency, the money multiplier/, m => 100 / m[1]],
+ [/fresh deposit of ₹([\d,]+)\. With a reserve ratio of ([\d.]+)%/, m => N(m[1]) * 100 / m[2]],
+ [/Currency–deposit ratio = (\d+(?:\.\d+)?) and reserve–deposit ratio = (\d+(?:\.\d+)?)/, m => (1 + +m[1]) / (+m[1] + +m[2])],
+ [/M = ₹([\d,]+), V = (\d+) and T = ([\d,]+) units/, m => N(m[1]) * m[2] / N(m[3])],
+ [/Nominal GDP is ₹([\d,]+) crore and the GDP deflator is (\d+)/, m => N(m[1]) * 100 / m[2]],
+ [/Average revenue is ₹(\d+) and price elasticity of demand is (\d+(?:\.\d+)?)/, m => m[1] * (1 - 1 / m[2])],
+ [/price of a good rises by (\d+)%, its quantity demanded falls by ([\d.]+)%/, m => m[2] / m[1]],
+ [/A machine costs ₹([\d,]+), has a scrap value of ₹([\d,]+) and a useful life of (\d+) years/, m => (N(m[1]) - N(m[2])) / m[3]],
+ [/An asset costing ₹([\d,]+) is depreciated at (\d+)% p\.a\. on the WDV method\. Its book value at the end of year (\d)/, m => N(m[1]) * (1 - m[2] / 100) ** m[3]],
+ [/An asset costing ₹([\d,]+) is depreciated at (\d+)% p\.a\. on the WDV method\. Depreciation for year (\d)/, m => N(m[1]) * (1 - m[2] / 100) ** (m[3] - 1) * m[2] / 100],
+ [/Cash book shows a debit balance of ₹([\d,]+)\. Cheques issued but not presented ₹([\d,]+); cheques deposited but not credited ₹([\d,]+); bank charges not entered in cash book ₹([\d,]+); interest credited by bank not entered ₹([\d,]+)/, m => N(m[1]) + N(m[2]) - N(m[3]) - N(m[4]) + N(m[5])],
+ [/Net profit before charging manager's commission is ₹([\d,]+)\. The manager gets 10% commission on net profit (after|before)/, m => m[2] === 'after' ? N(m[1]) / 11 : N(m[1]) / 10],
+ [/withdrew ₹([\d,]+) at the beginning of every month for a year\. Interest on drawings at (\d+)%/, m => N(m[1]) * 12 * m[2] / 100 * 6.5 / 12],
+ [/Capital employed ₹([\d,]+); normal rate of return (\d+)%; average profit ₹([\d,]+)\. Goodwill at (\d) years' purchase of super profit/, m => (N(m[3]) - N(m[1]) * m[2] / 100) * m[4]],
+ [/Profits of the last \d years are (.*)\. Goodwill at (\d) years' purchase of average profit/, m => { const x = m[1].split(', ').map(N); return x.reduce((a, b) => a + b) / x.length * m[2] }],
+ [/(\d+) shares of ₹10 each, on which ₹(\d+) per share was paid, are forfeited and all re-issued at ₹(\d+)/, m => m[1] * (m[2] - (10 - m[3]))],
+ [/Subscriptions received during the year ₹([\d,]+); outstanding at start ₹([\d,]+); outstanding at end ₹([\d,]+); received in advance at start ₹([\d,]+); received in advance at end ₹([\d,]+)/, m => N(m[1]) - N(m[2]) + N(m[3]) + N(m[4]) - N(m[5])],
+ [/Debtors ₹([\d,]+); further bad debts ₹([\d,]+); provision for doubtful debts to be kept at (\d+)% of debtors; existing provision ₹([\d,]+)/, m => N(m[2]) + (N(m[1]) - N(m[2])) * m[3] / 100 - N(m[4])],
+ [/An ad valorem tariff of (\d+)% is levied on (\d+) units imported at ₹([\d,]+) each/, m => m[1] / 100 * N(m[3]) * m[2]],
+ [/compound tariff of (\d+)% ad valorem plus ₹(\d+) per unit is levied on (\d+) units imported at ₹([\d,]+) each/, m => (m[1] / 100 * N(m[4]) + +m[2]) * m[3]],
+
+ [/^A machine bought for ₹([\d,]+) is depreciated at (\d+)% p\.a\. by SLM \(no scrap value\)\. After (\d) full years it is sold for ₹([\d,]+)/, m => Math.abs(N(m[4]) - N(m[1]) * (1 - m[2] * m[3] / 100))],
+ [/Opening stock (\d+) units at ₹(\d+); purchases (\d+) units at ₹(\d+); (\d+) units issued\. Value of closing stock under FIFO/, m => { const rem = +m[1] + +m[3] - m[5]; return rem <= m[3] ? rem * m[4] : (rem - m[3]) * m[2] + m[3] * m[4] }],
+ [/Opening stock (\d+) units at ₹(\d+); purchases (\d+) units at ₹(\d+); (\d+) units issued\. Value of closing stock under weighted/, m => (+m[1] + +m[3] - m[5]) * (m[1] * m[2] + m[3] * m[4]) / (+m[1] + +m[3])],
+ [/Cost of closing inventory is ₹([\d,]+) and its net realisable value is ₹([\d,]+)/, m => Math.min(N(m[1]), N(m[2]))],
+ [/Opening stock ₹([\d,]+); purchases ₹([\d,]+); direct expenses ₹([\d,]+); closing stock ₹([\d,]+); sales ₹([\d,]+)\. Gross profit/, m => N(m[5]) - (N(m[1]) + N(m[2]) + N(m[3]) - N(m[4]))],
+ [/Cost of goods sold is ₹([\d,]+) and goods are sold at a gross profit of ([\d.]+)% on (cost|sales)/, m => m[3] === 'cost' ? N(m[1]) * (1 + m[2] / 100) : N(m[1]) / (1 - m[2] / 100)],
+ [/capital of ₹([\d,]+) was used in the business for (\d+) months of the year\. Interest on capital at (\d+)%/, m => N(m[1]) * m[3] / 100 * m[2] / 12],
+ [/club has assets of ₹([\d,]+) and liabilities of ₹([\d,]+)/, m => N(m[1]) - N(m[2])],
+ [/Total assets of a business are ₹([\d,]+) and outside liabilities are ₹([\d,]+)/, m => N(m[1]) - N(m[2])],
+ [/^Capital is ₹([\d,]+) and liabilities are ₹([\d,]+)\. Total assets/, m => N(m[1]) + N(m[2])],
+ [/issues ([\d,]+) equity shares of ₹10 each at a premium of ₹(\d+)/, m => N(m[1]) * m[2]],
+ [/issues ([\d,]+) equity shares of ₹10 each at par, payable ₹(\d+) on application, ₹(\d+) on allotment/, m => N(m[1]) * m[3]],
+ [/^([\d,]+) shares of ₹10 each are fully called up\. All money is received except the final call of ₹(\d+) per share on ([\d,]+) shares/, m => N(m[1]) * 10 - N(m[3]) * m[2]],
+ [/has ₹([\d,]+) of (\d+)% debentures/, m => N(m[1]) * m[2] / 100],
+ [/(\d+) units costing ₹(\d+) each are sent on consignment; consignor's expenses are ₹([\d,]+)\. The consignee sells (\d+) units/, m => (m[1] - m[4]) * (+m[2] + N(m[3]) / m[1])],
+ [/Given log 2 = 0\.3010, log 3 = 0\.4771 and log 7 = 0\.8451, the value of log (\d+) is/, m => { let n = +m[1], v = 0; const L = { 2: .3010, 3: .4771, 7: .8451 }; if (n % 5 === 0) { v += 1 - .3010; n /= 5 } for (const p of [2, 3, 7]) while (n % p === 0) { v += L[p]; n /= p } return n === 1 ? v : NaN }],
+ [/^The value of log base (\d+) of (\d+) is/, m => Math.log(m[2]) / Math.log(m[1])],
+ [/^The value of \((\d)\^(\d+) × \d\^(\d+)\) ÷ \d\^(\d+) is/, m => m[1] ** (+m[2] + +m[3] - m[4])],
+ [/^If f\(x\) = (.*) and g\(x\) = (.*), then f\(g\((\d)\)\)/, m => { const ev = (e, x) => Function('x', 'return ' + e.replace(/−/g, '-').replace(/(\d)x/g, '$1*x'))(x); return ev(m[1], ev(m[2], +m[3])) }],
+ [/^If y = (.*), then dy\/dx at x = (\d)/, m => { const e = m[1].replace(/−/g, '-').replace(/\s/g, ''); const ev = x => Function('x', 'return ' + e.replace(/x³/g, 'x**3').replace(/x²/g, 'x**2').replace(/(\d)x/g, '$1*x'))(x); const x = +m[2], h = 1e-4; return Math.round((ev(x + h) - ev(x - h)) / (2 * h) * 1000) / 1000 }],
+ [/^The value of ∫ from 0 to (\d) of \((.*)\) dx/, m => { const e = m[2].replace(/−/g, '-').replace(/\s/g, '').replace(/(\d)x/g, '$1*x'); const f = Function('x', 'return ' + e); let s = 0, n = 1000, b = +m[1]; for (let i = 0; i < n; i++) s += f((i + .5) * b / n) * b / n; return Math.round(s * 1000) / 1000 }],
+ [/Profit P\(x\) = −(\d+)x² \+ (\d+)x/, m => m[2] / (2 * m[1])],
+ [/^Solve: (.*) = (.*)\. The value of x is/, m => { const p = e => { e = e.replace(/−/g, '-').replace(/\s/g, ''); const a = (e.match(/^(-?\d*)x/) || [0, '0'])[1]; const A = a === '' ? 1 : a === '-' ? -1 : +a; const c = Function('return ' + (e.replace(/^-?\d*x/, '') || '0'))(); return [A, c] }; const [a, b] = p(m[1]), [c, d] = p(m[2]); return (d - b) / (a - c) }],
+ [/^If x \+ y = (\d+) and (\d+)x − (\d+)y = (-?\d+), then x equals/, m => (+m[4] + m[3] * m[1]) / (+m[2] + +m[3])],
+ [/^The roots of x² ([−+]) (\d+)x ([−+]) (\d+) = 0 are/, m => { const b = (m[1] === '−' ? -1 : 1) * m[2], c = (m[3] === '−' ? -1 : 1) * m[4]; const d = Math.sqrt(b * b - 4 * c); return (-b - d) / 2 * 1000 + (-b + d) / 2 }],
+ [/^The compound ratio of (\d+) : (\d+) and (\d+) : (\d+) is/, m => m[1] * m[3] / (m[2] * m[4])],
+ [/^The (duplicate|triplicate|sub-duplicate) ratio of (\d+) : (\d+) is/, m => m[1] === 'duplicate' ? (m[2] / m[3]) ** 2 : m[1] === 'triplicate' ? (m[2] / m[3]) ** 3 : Math.sqrt(m[2] / m[3])],
+ [/The SD of x is (\d+)\. If y = (-?\d*)x/, m => m[1] * Math.abs(m[2] === '' ? 1 : m[2] === '-' ? 1 : +m[2])],
+ [/takes values (\d), (\d), (\d) with probabilities (\d\/\d), (\d\/\d), (\d\/\d)\. E\(X\)/, m => { const f = s => s.split('/')[0] / s.split('/')[1]; return m[1] * f(m[4]) + m[2] * f(m[5]) + m[3] * f(m[6]) }],
+ [/binomial distribution with n = (\d+) and p = (\d\/\d), the (mean|variance)/, m => { const p = m[2].split('/')[0] / m[2].split('/')[1]; return m[3] === 'mean' ? m[1] * p : m[1] * p * (1 - p) }],
+ [/normal distribution with standard deviation (\d+), the (quartile|mean) deviation/, m => m[2] === 'quartile' ? m[1] * 2 / 3 : m[1] * 4 / 5],
+ [/byx = (-?[\d.]+) and bxy = (-?[\d.]+)\. The correlation/, m => Math.sign(+m[1]) * Math.sqrt(m[1] * m[2])],
+ [/P\(A\) = (\d\/\d) and P\(B\) = (\d\/\d)\. P\(A (and|or) B\)/, m => { const f = s => s.split('/')[0] / s.split('/')[1]; const a = f(m[1]), b = f(m[2]); return m[3] === 'and' ? a * b : a + b - a * b }],
+ [/probability that it is (a king|a red card|a heart|a face card|a red king|an ace or a king|a black face card)/, m => ({ 'a king': 4, 'a red card': 26, 'a heart': 13, 'a face card': 12, 'a red king': 2, 'an ace or a king': 8, 'a black face card': 6 })[m[1]] / 52],
+ [/^Data — (.*)\. The (simple aggregative price index|Laspeyres' price index|Paasche's price index)/, m => { const it = m[1].split('; ').map(s => s.match(/p₀=(\d+), p₁=(\d+), q₀=(\d+), q₁=(\d+)/).slice(1).map(Number)); const S = f => it.reduce((a, x) => a + f(x), 0); return m[2].startsWith('simple') ? S(x => x[1]) / S(x => x[0]) * 100 : m[2].startsWith('Lasp') ? S(x => x[1] * x[2]) / S(x => x[0] * x[2]) * 100 : S(x => x[1] * x[3]) / S(x => x[0] * x[3]) * 100 }],
+ [/Price falls from ₹(\d+) to ₹(\d+) and quantity demanded rises from (\d+) to (\d+) units/, m => ((m[4] - m[3]) / (m[1] - m[2])) * (m[1] / m[3])],
+ [/When price changes from ₹(\d+) to ₹(\d+), demand changes from (\d+) to (\d+) units/, m => Math.abs((m[4] - m[3]) / (+m[4] + +m[3])) / Math.abs((m[2] - m[1]) / (+m[2] + +m[1]))],
+ [/income rises from ₹([\d,]+) to ₹([\d,]+), her purchase of a good changes from (\d+) to (\d+) units/, m => ((m[4] - m[3]) / m[3]) / ((N(m[2]) - N(m[1])) / N(m[1]))],
+ [/willing to pay ₹(\d+), ₹(\d+), ₹(\d+) and ₹(\d+) for the 1st to 4th units of a good\. The market price is ₹(\d+)/, m => [1, 2, 3, 4].map(i => +m[i]).filter(x => x >= m[5]).reduce((a, x) => a + x - m[5], 0)],
+ [/Total utility from 1 to 5 units is ([\d, ]+)\. Marginal utility of unit (\d)/, m => { const t = [0, ...m[1].split(', ').map(Number)]; return t[m[2]] - t[m[2] - 1] }],
+ [/total fixed cost is ₹(\d+) and average variable cost is ₹(\d+) at an output of (\d+) units\. Its (AFC|AC|TVC)/, m => m[4] === 'AFC' ? m[1] / m[3] : m[4] === 'AC' ? (+m[1] + m[2] * m[3]) / m[3] : m[2] * m[3]],
+ [/Total cost at output 0 to 6 units is ₹([\d, ]+)\. The marginal cost of unit (\d)/, m => { const t = m[1].split(', ').map(Number); return t[m[2]] - t[m[2] - 1] }],
+ [/Total product with 1 to 6 workers is ([\d, ]+)\. The (MP|AP) of worker (\d)/, m => { const t = [0, ...m[1].split(', ').map(Number)]; return m[2] === 'MP' ? t[m[3]] - t[m[3] - 1] : t[m[3]] / m[3] }],
+ [/sells 1, 2, 3, 4, 5, 6 units at prices ₹([\d, ]+) respectively\. The marginal revenue from unit (\d)/, m => { const p = m[1].split(', ').map(Number); const k = +m[2]; return k * p[k - 1] - (k - 1) * p[k - 2] }],
+ [/When income rises from ₹([\d,]+) to ₹([\d,]+), consumption rises from ₹([\d,]+) to ₹([\d,]+)\. The MPS/, m => 1 - (N(m[4]) - N(m[3])) / (N(m[2]) - N(m[1]))],
+ [/GDP at market price = ₹([\d,]+) crore, depreciation = ₹(\d+) crore, net factor income from abroad = (−?)₹(\d+) crore, net indirect taxes = ₹(\d+) crore\. (\w+) at (factor cost|market price)/, m => { const g = N(m[1]), d = +m[2], nf = (m[3] ? -1 : 1) * m[4], t = +m[5]; return m[6] === 'NNP' ? g - d + nf - t : m[6] === 'GNP' ? g + nf : g - d - t }],
+ [/Total expenditure = ₹([\d,]+) crore, revenue receipts = ₹([\d,]+) crore, non-debt capital receipts = ₹([\d,]+) crore, interest payments = ₹([\d,]+) crore\. The (fiscal|primary) deficit/, m => { const fd = N(m[1]) - N(m[2]) - N(m[3]); return m[5] === 'fiscal' ? fd : fd - N(m[4]) }],
+ [/A (\d+)% rise in the price of good Y changes the demand for good X by ([+-]\d+)%/, m => m[2] / m[1]],
+];
+let checked = 0, bad = 0; const seenRule = new Array(rules.length).fill(0);
+for (const q of all) {
+  for (let i = 0; i < rules.length; i++) {
+    const m = q.q.match(rules[i][0]); if (!m) continue;
+    const want = rules[i][1](m); const got = num(q.o[q.a]); checked++; seenRule[i]++;
+    const tol = Math.max(0.006, Math.abs(want) * 1e-4);
+    if (!(Math.abs(want - got) <= tol)) { bad++; if (bad < 30) console.log('MISMATCH', q.id, q.q.slice(0, 120), 'key', q.o[q.a], 'expected', want) }
+    // no other option may equal the expected value
+    const kd = Math.abs(got - want); q.o.forEach((o, k) => { if (k !== q.a && Math.abs(num(o) - want) <= Math.max(kd, 1e-6) && !/substitutes|complements/.test(o)) { bad++; console.log('DUP-CORRECT', q.id, q.o) } });
+    break;
+  }
+}
+console.log('checked', checked, 'of', all.length, 'mismatches', bad);
+console.log('rules never matched:', rules.map((r, i) => seenRule[i] ? null : String(r[0]).slice(0, 50)).filter(Boolean));
