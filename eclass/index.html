@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Saurabh Eduverse E-Class</title>
+<meta name="theme-color" content="#2563eb">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--b:#2563eb;--sky:#e0f2fe;--navy:#16325c;--pu:#7c3aed;--te:#0d9488;--ye:#f59e0b;--rd:#dc2626;--gr:#16a34a;--bg:#f4f9ff;--card:#fff;--mut:#5b6b82;--bd:#d6e4f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans','Noto Sans Devanagari',system-ui,sans-serif;background:var(--bg);color:var(--navy);font-size:16px;line-height:1.45}
+header{background:linear-gradient(90deg,#1d4ed8,#0ea5e9);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header b{font-size:18px}header .sp{flex:1}
+header button{background:#ffffff26;color:#fff;border:0;border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer}
+.ribbon{background:#fff7e0;border-bottom:2px solid var(--ye);color:#7a4b00;padding:8px 14px;font-size:14px}
+.live{background:#e6f9ee;border-bottom:2px solid var(--gr);color:#0b5a2b;padding:6px 14px;font-size:13px}
+main{max-width:1100px;margin:0 auto;padding:14px}
+h1,h2,h3{margin:.2em 0 .5em}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tile{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:18px 12px;text-align:center;cursor:pointer;font:inherit;color:inherit}
+.tile:hover,.tile:focus{border-color:var(--b);box-shadow:0 4px 14px #2563eb22;outline:0}
+.tile .i{font-size:40px;display:block;margin-bottom:6px}
+.tile b{display:block;font-size:17px}.tile small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border:1.5px solid var(--bd);border-radius:10px;font:inherit;background:#fff;color:inherit}
+input[type=checkbox],input[type=radio]{width:auto}
+.btn{background:var(--b);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}
+.btn.sec{background:#e8f0fe;color:var(--b)}.btn.red{background:var(--rd)}.btn.grn{background:var(--gr)}.btn.pu{background:var(--pu)}.btn.sm{padding:5px 10px;font-size:14px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1 1 140px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:#e8f0fe;color:var(--b)}
+.pill.Attempted{background:#fff4d6;color:#8a5a00}.pill.Familiar{background:#dff4ff;color:#0369a1}.pill.Proficient{background:#e6e0ff;color:#5b21b6}.pill.Mastered{background:#d9f7e4;color:#0b6b32}
+.pill.bad{background:#fde2e2;color:#a31515}.pill.ok{background:#d9f7e4;color:#0b6b32}
+.key{font-size:56px;font-weight:700;letter-spacing:10px;color:var(--pu);text-align:center;background:#f3ecff;border-radius:16px;padding:10px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--bd);padding:7px 6px;text-align:left;vertical-align:top}th{background:#eef5ff}
+.scroll{overflow-x:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:8px 0}.tabs button{border:0;background:#e8f0fe;color:var(--b);padding:9px 14px;border-radius:12px;font:inherit;font-weight:600;white-space:nowrap;cursor:pointer}.tabs button.on{background:var(--b);color:#fff}
+.bar{height:16px;background:#e8f0fe;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
+.muted{color:var(--mut);font-size:14px}.err{color:var(--rd);font-weight:600}.good{color:var(--gr);font-weight:600}
+.q{border:1px solid var(--bd);border-radius:12px;padding:10px;margin:8px 0;background:#fff}
+.q label{font-weight:400;margin:4px 0;padding:6px;border-radius:8px;display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.q label:hover{background:#f0f7ff}
+.opt-ok{background:#d9f7e4!important}.opt-bad{background:#fde2e2!important}
+.timer{position:sticky;top:0;background:#fff;border:2px solid var(--b);border-radius:12px;padding:6px 12px;font-weight:700;z-index:5;display:flex;justify-content:space-between}
+.chaps{max-height:260px;overflow:auto;border:1.5px solid var(--bd);border-radius:10px;padding:6px}
+.chaps label{font-weight:400;margin:2px 0;display:flex;gap:8px}
+.back{background:none;border:0;color:var(--b);font:inherit;font-weight:600;cursor:pointer;padding:4px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16325c;color:#fff;padding:10px 18px;border-radius:12px;z-index:50;max-width:90%}
+.overlay{position:fixed;inset:0;background:#fff;z-index:40;display:flex;flex-direction:column}.overlay iframe{flex:1;border:0;width:100%}
+.chat{max-height:260px;overflow:auto;background:#f6faff;border-radius:12px;padding:8px}.chat p{margin:6px 0;padding:6px 10px;border-radius:10px;background:#fff}.chat p.me{background:#e0f2fe;text-align:right}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,.ribbon,.live,.noprint{display:none!important}}
+</style>
+<script src="config.js"></script>
+<script src="chapters.js"></script>
+<script src="../games/catalog.js"></script>
+</head>
+<body>
+<header><b>🎓 Saurabh Eduverse E-Class</b><span class="sp"></span><span id="who"></span><button id="out" hidden onclick="A.logout()">Log out</button></header>
+<div id="mode"></div>
+<main id="app"><p>Loading…</p></main>
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+const nowIso=()=>new Date().toISOString();
+const dayOf=iso=>new Date(iso).toLocaleDateString('en-CA');
+const today=()=>dayOf(nowIso());
+const fmtT=iso=>iso?new Date(iso).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+const ago=iso=>{if(!iso)return'—';const s=(Date.now()-new Date(iso))/1000;return s<90?'just now':s<3600?Math.round(s/60)+' min ago':s<86400?Math.round(s/3600)+' h ago':Math.round(s/86400)+' d ago'};
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9ऀ-ॿ]/g,'');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)};
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)});
+const CFG=window.ECLASS_CONFIG||{};
+const LIVE=!!(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY);
+const listeners=new Set();const emit=t=>listeners.forEach(f=>{try{f(t)}catch(e){}});
+
+/* ================= local DEMO backend (browser only) ================= */
+const L={
+  t(n){try{return JSON.parse(localStorage.getItem('ec_t_'+n))||[]}catch(e){return[]}},
+  w(n,a){localStorage.setItem('ec_t_'+n,JSON.stringify(a));localStorage.setItem('ec_bump',n+':'+Date.now());emit(n)},
+  async list(n,m){m=m||{};return L.t(n).filter(r=>Object.keys(m).every(k=>r[k]===m[k]))},
+  async insert(n,row){const r=Object.assign({id:uid(),created_at:nowIso()},row);const a=L.t(n);a.push(r);L.w(n,a);return r},
+  async update(n,id,p){const a=L.t(n);const r=a.find(x=>x.id===id);if(r)Object.assign(r,p);L.w(n,a);return r},
+  async remove(n,id){L.w(n,L.t(n).filter(x=>x.id!==id))},
+  hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h)},
+  async signUp(email,pw,role,name){email=email.trim().toLowerCase();if(L.t('users').some(u=>u.email===email))throw new Error('This email is already registered. Please log in.');
+    const u=await L.insert('users',{email,pw:L.hash(pw),role,name});sessionStorage.setItem('ec_me',u.id);return {id:u.id,email,role,name}},
+  async signIn(email,pw){email=email.trim().toLowerCase();const u=L.t('users').find(x=>x.email===email&&x.pw===L.hash(pw));if(!u)throw new Error('Wrong email or password.');
+    sessionStorage.setItem('ec_me',u.id);return {id:u.id,email,role:u.role,name:u.name}},
+  async session(){const id=sessionStorage.getItem('ec_me');const u=L.t('users').find(x=>x.id===id);return u?{id:u.id,email:u.email,role:u.role,name:u.name}:null},
+  async signOut(){sessionStorage.removeItem('ec_me')},
+  freeKey(){const used=new Set(L.t('classes').filter(c=>c.active).map(c=>c.key));if(used.size>=10000)throw new Error('No free class key');let k;do{k=String(Math.floor(Math.random()*10000)).padStart(4,'0')}while(used.has(k));return k},
+  async rpc(name,a){const me=ME;const R={
+    async create_class(){if(me.role!=='teacher')throw new Error('Only teachers can create classes');
+      return L.insert('classes',{teacher_id:me.id,name:a.p_name,subject:a.p_subject,chapters:a.p_chapters,level:a.p_level,key:L.freeKey(),active:true,leaderboard_visible:false})},
+    async regen_class_key(){const c=L.t('classes').find(x=>x.id===a.p_class&&x.teacher_id===me.id);if(!c)throw new Error('Not your class');const k=L.freeKey();await L.update('classes',c.id,{key:k});return k},
+    async create_quiz(){const c=L.t('classes').find(x=>x.id===a.p_class&&x.teacher_id===me.id);if(!c)throw new Error('Not your class');
+      const q=await L.insert('quizzes',{class_id:c.id,title:a.p_title,total_marks:a.p_marks,minutes:a.p_minutes,deadline:a.p_deadline,show_score:a.p_show,questions:a.p_questions});
+      await L.insert('quiz_keys',{quiz_id:q.id,answers:a.p_answers});return q},
+    async join_class(){if(me.role!=='student')throw new Error('Only students can join');const c=L.t('classes').find(x=>x.key===a.p_key&&x.active);if(!c)throw new Error('Wrong class key');
+      const m=L.t('members').find(x=>x.class_id===c.id&&x.student_id===me.id);if(m&&m.removed)throw new Error('You were removed from this class');
+      if(m)return L.update('members',m.id,{name:a.p_name,cls:a.p_cls,section:a.p_section,last_active:nowIso()});
+      return L.insert('members',{class_id:c.id,student_id:me.id,name:a.p_name,cls:a.p_cls,section:a.p_section,removed:false,joined_at:nowIso(),last_active:nowIso(),parent_code:Math.random().toString(36).slice(2,8).toUpperCase()})},
+    async link_child(){if(me.role!=='parent')throw new Error('Only parents can link a child');
+      const code=(a.p_code||'').trim().toUpperCase();const nm=(a.p_name||'').trim().toLowerCase();
+      const m=L.t('members').find(x=>{if(x.removed)return false;const c=L.t('classes').find(y=>y.id===x.class_id);if(!c||!c.active)return false;
+        return (code&&x.parent_code.toUpperCase()===code)||(c.key===a.p_key&&x.name.trim().toLowerCase()===nm)});
+      if(!m)throw new Error('No matching child found. Check the name and class key, or use the parent code.');
+      if(!L.t('parent_links').some(p=>p.parent_id===me.id&&p.member_id===m.id))await L.insert('parent_links',{parent_id:me.id,member_id:m.id});return m},
+    async submit_quiz(){const q=L.t('quizzes').find(x=>x.id===a.p_quiz);if(!q)throw new Error('Quiz not found');
+      const m=L.t('members').find(x=>x.class_id===q.class_id&&x.student_id===me.id&&!x.removed);if(!m)throw new Error('You are not in this class');
+      if(Date.now()>new Date(q.deadline).getTime()+60000)throw new Error('Deadline has passed');
+      if(L.t('attempts').some(x=>x.quiz_id===q.id&&x.student_id===me.id))throw new Error('Already submitted');
+      const keys=L.t('quiz_keys').find(x=>x.quiz_id===q.id).answers;const n=q.questions.length,per=q.total_marks/n;let sc=0;
+      const det=q.questions.map((qq,i)=>{const ch=a.p_answers[i]==null?-1:a.p_answers[i];const ok=ch===keys[i];if(ok)sc+=per;return {i,chap:qq.chap,chosen:ch,correct:ok}});
+      await L.insert('attempts',{quiz_id:q.id,class_id:q.class_id,member_id:m.id,student_id:me.id,score:Math.round(sc*100)/100,total:q.total_marks,seconds:Math.min(Math.max(a.p_seconds|0,0),q.minutes*60+60),detail:det,submitted_at:nowIso()});
+      return {submitted:true,score:q.show_score?Math.round(sc*100)/100:null,total:q.show_score?q.total_marks:null}},
+    async my_attempts(){return L.t('attempts').filter(x=>x.student_id===me.id).map(x=>{const q=L.t('quizzes').find(y=>y.id===x.quiz_id)||{};return {quiz_id:x.quiz_id,submitted_at:x.submitted_at,score:q.show_score?x.score:null,total:q.show_score?x.total:null}})},
+    async class_leaderboard(){const c=L.t('classes').find(x=>x.id===a.p_class);const mem=L.t('members').find(x=>x.class_id===a.p_class&&x.student_id===me.id&&!x.removed);
+      if(!c||!c.leaderboard_visible||!mem)return[];
+      return L.t('members').filter(m=>m.class_id===c.id&&!m.removed).map(m=>({name:m.name,points:Math.round((L.t('attempts').filter(x=>x.member_id===m.id).reduce((s,x)=>s+x.score,0)+L.t('practice').filter(x=>x.member_id===m.id&&x.correct).length)*10)/10})).sort((x,y)=>y.points-x.points)},
+    async parent_report(){if(!L.t('parent_links').some(p=>p.parent_id===me.id&&p.member_id===a.p_member))throw new Error('Not linked');
+      const m=L.t('members').find(x=>x.id===a.p_member);const c=L.t('classes').find(x=>x.id===m.class_id);
+      return {member:Object.assign({},m,{parent_code:undefined}),class:{name:c.name,subject:c.subject},
+        attempts:L.t('attempts').filter(x=>x.member_id===m.id).map(x=>({quiz_id:x.quiz_id,title:(L.t('quizzes').find(q=>q.id===x.quiz_id)||{}).title,score:x.score,total:x.total,seconds:x.seconds,submitted_at:x.submitted_at,detail:x.detail})),
+        practice:L.t('practice').filter(x=>x.member_id===m.id).map(x=>({topic:x.topic,correct:x.correct})),
+        activity:L.t('activity').filter(x=>x.member_id===m.id).map(x=>({kind:x.kind,label:x.label,minutes:x.minutes,day:x.day})),
+        notices:L.t('notices').filter(x=>x.class_id===m.class_id).sort((x,y)=>y.created_at.localeCompare(x.created_at))}},
+  };return R[name]()},
+  async tutor(){throw new Error('not_configured')},
+  async myLinks(){return L.t('parent_links').filter(p=>p.parent_id===ME.id)}
+};
+window.addEventListener('storage',e=>{if(e.key==='ec_bump')emit(String(e.newValue||'').split(':')[0])});
+
+/* ================= Supabase backend (needs config.js + schema.sql) ================= */
+const SB={sb:null,
+  async init(){await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');SB.sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY);
+    SB.sb.channel('ec-live').on('postgres_changes',{event:'*',schema:'public'},p=>emit(p.table)).subscribe()},
+  async list(n,m){let q=SB.sb.from(n).select('*');Object.keys(m||{}).forEach(k=>{q=q.eq(k,m[k])});const r=await q;if(r.error)throw r.error;return r.data},
+  async insert(n,row){const r=await SB.sb.from(n).insert(row).select().single();if(r.error)throw r.error;return r.data},
+  async update(n,id,p){const r=await SB.sb.from(n).update(p).eq('id',id).select().single();if(r.error)throw r.error;return r.data},
+  async remove(n,id){const r=await SB.sb.from(n).delete().eq('id',id);if(r.error)throw r.error},
+  async signUp(email,pw,role,name){const r=await SB.sb.auth.signUp({email:email.trim(),password:pw,options:{data:{role,name}}});if(r.error)throw r.error;
+    if(!r.data.session)throw new Error('CHECK_EMAIL');return SB.ensureProfile(r.data.user)},
+  async signIn(email,pw){const r=await SB.sb.auth.signInWithPassword({email:email.trim(),password:pw});if(r.error)throw r.error;return SB.ensureProfile(r.data.user)},
+  async ensureProfile(u){let p=(await SB.list('profiles',{id:u.id}))[0];
+    if(!p){const md=u.user_metadata||{};p=await SB.insert('profiles',{id:u.id,role:md.role,name:md.name||u.email})}
+    return {id:u.id,email:u.email,role:p.role,name:p.name}},
+  async session(){const r=await SB.sb.auth.getSession();return r.data.session?SB.ensureProfile(r.data.session.user):null},
+  async signOut(){await SB.sb.auth.signOut()},
+  async rpc(name,a){const r=await SB.sb.rpc(name,a);if(r.error)throw new Error(r.error.message);return r.data},
+  async tutor(body){const r=await SB.sb.functions.invoke('ai-tutor',{body});
+    if(r.error){let m='';try{const j=await r.error.context.json();m=j.error}catch(e){}throw new Error(m==='not_configured'?'not_configured':(m||r.error.message))}
+    if(r.data&&r.data.error)throw new Error(r.data.error);return r.data},
+  async myLinks(){return SB.list('parent_links',{})}
+};
+const DB=LIVE?SB:L;
+let ME=null;
+
+/* ================= question bank (from the main Saurabh Eduverse data files) ================= */
+const BANK_FILES=['bank1','bank2','bank3','bank4','bank5','bank6','bank7','bank8','bank9','bank10','bank11','bank12','kaushal-vikas','class9-maths-gm','class9-social-science'];
+const SEED_NAMES=['SEED19','SEED20','SEED21','SEED22','SEED23','SEED24','SEED25','SEED26','SEED28','SEED29','SEED30','SEED31','SEED_KV9','SEED_GM9','SEED_SS9'];
+const PENDING=/^(s29_|s30_|s31_|gm9_|ss9_)/; /* same rule as the main site: unchecked drafts stay out */
+let QS=null;
+async function loadQs(){if(QS)return QS;
+  await Promise.all(BANK_FILES.map(f=>new Promise(r=>{const s=document.createElement('script');s.src='../data/'+f+'.js?v=ec1';s.onload=s.onerror=r;document.head.appendChild(s)})));
+  const out=[],seen=new Set();
+  SEED_NAMES.forEach(n=>{let a=[];try{a=(0,eval)('typeof '+n+'!=="undefined"?'+n+':[]')}catch(e){}
+    a.forEach(q=>{if(!q||!q.id||seen.has(q.id)||!/^Class (6|7|8|9|10|11|12)$/.test(q.cls||'')||!Array.isArray(q.o)||q.o.length<2)return;
+      if(/^Draft/.test(q.status||'')&&PENDING.test(q.id))return;seen.add(q.id);out.push(q)})});
+  QS=out;return QS}
+const LEVELS={Low:['easy'],Standard:['easy','std'],High:['std','adv']};
+function poolFor(cls,subj,chaps,level,qs){const cn=chaps.map(norm);
+  let p=qs.filter(q=>q.cls===cls&&q.subj===subj&&cn.some(c=>{const x=norm(q.chap);return x&&c&&(x===c||x.includes(c)||c.includes(x))}));
+  const lv=LEVELS[level]||LEVELS.Standard;const f=p.filter(q=>lv.includes(q.diff));return f.length>=5?f:p}
+const qChapCount=(cls,subj,chap,qs)=>poolFor(cls,subj,[chap],'Standard',qs).length;
+
+/* ================= mastery, weak topics, badges ================= */
+function mastery(n,c){const a=n?c/n:0;return n>=12&&a>=.9?'Mastered':n>=8&&a>=.75?'Proficient':n>=5&&a>=.5?'Familiar':'Attempted'}
+function topicStats(practice,attempts){const t={};
+  (practice||[]).forEach(p=>{const o=t[p.topic]||(t[p.topic]={n:0,c:0});o.n++;if(p.correct)o.c++});
+  (attempts||[]).forEach(a=>(a.detail||[]).forEach(d=>{if(!d.chap)return;const o=t[d.chap]||(t[d.chap]={n:0,c:0});o.n++;if(d.correct)o.c++}));
+  Object.values(t).forEach(o=>{o.level=mastery(o.n,o.c);o.acc=o.n?o.c/o.n:0;o.weak=o.n>=3&&o.acc<.5});return t}
+const weakList=t=>Object.keys(t).filter(k=>t[k].weak).sort((a,b)=>t[a].acc-t[b].acc);
+function streak(days){const s=new Set(days);let d=new Date(),n=0;if(!s.has(dayOf(d)))d.setDate(d.getDate()-1);while(s.has(dayOf(d))){n++;d.setDate(d.getDate()-1)}return n}
+function badges(practice,attempts,activity){const b=[];const t=topicStats(practice,attempts);
+  if((attempts||[]).some(a=>a.total&&a.score/a.total>=.9))b.push('🏆 Quiz Champion');
+  const days=[...(practice||[]).map(p=>dayOf(p.at||p.created_at)),...(activity||[]).map(a=>a.day)];const st=streak(days);
+  if(st>=7)b.push('🔥 7-Day Streak');
+  if(Object.values(t).some(o=>o.level==='Mastered'))b.push('⭐ Topic Master');
+  return {list:b,streak:st}}
+const minutesOn=(act,day)=>Math.round((act||[]).filter(a=>a.day===day).reduce((s,a)=>s+(+a.minutes||0),0)*10)/10;
+const minutesAll=act=>Math.round((act||[]).reduce((s,a)=>s+(+a.minutes||0),0)*10)/10;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const bar=p=>`<div class="bar"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div>`;
+
+/* ================= app state + router ================= */
+const ST={v:'login',role:'',cid:'',mid:'',tab:'quizzes',auth:'login'};
+const A={};
+function go(v,x){Object.assign(ST,{v},x||{});location.hash='#'+v;render()}
+window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==ST.v&&ME){ST.v=v;render()}});
+async function render(){if(ST.v!=='s-practice'&&!$('#ov'))stopStudy();stopQuizTimer();const app=$('#app');
+  $('#who').textContent=ME?`${ME.name} (${ME.role})`:'';$('#out').hidden=!ME;
+  $('#mode').innerHTML=LIVE?'<div class="live">● Live database connected — data syncs across devices.</div>':
+   '<div class="ribbon"><b>Demo mode — database not configured.</b> Data stays only in this browser. Live sync across devices, the AI Tutor and other devices need Supabase set up (see <code>eclass/README.md</code>). Demo logins are not secure; do not use real passwords.</div>';
+  try{const V=VIEWS[ME?ST.v:'login']||VIEWS.home;app.innerHTML=await V();if(POST[ST.v])POST[ST.v]()}catch(e){app.innerHTML=`<div class="card err">Something went wrong: ${esc(e.message||e)}</div><button class="btn" onclick="A.home()">Back</button>`}}
+A.home=()=>go(ME?(ME.role==='teacher'?'t-home':ME.role==='student'?'s-home':'p-home'):'login');
+const back=(to,label)=>`<button class="back" onclick="go('${to}')">← ${label||'Back'}</button>`;
+let refreshT=null;listeners.add(()=>{if(!LIVEVIEWS.has(ST.v)||document.querySelector('.noRefresh'))return;clearTimeout(refreshT);refreshT=setTimeout(render,500)});
+const LIVEVIEWS=new Set(['t-live','t-classes','p-home']);
+
+/* ================= AUTH ================= */
+const ZONES={teacher:{i:'👩‍🏫',t:'Teacher Zone',d:'Create E-Classes, quizzes and reports'},student:{i:'🧑‍🎓',t:'Student Zone',d:'Join your class and practise'},parent:{i:'👨‍👩‍👧',t:'Parent Zone',d:'See your child’s progress'}};
+const VIEWS={};const POST={};
+VIEWS.login=async()=>{
+  if(!ST.role)return `<div style="text-align:center;margin:10px 0 18px"><h1>Saurabh Eduverse E-Class</h1><p class="muted">Practice Smarter. Learn Better. Achieve More.</p></div>
+  <div class="grid">${Object.keys(ZONES).map(r=>`<button class="tile" onclick="A.zone('${r}')"><span class="i">${ZONES[r].i}</span><b>${ZONES[r].t}</b><small>${ZONES[r].d}</small></button>`).join('')}</div>
+  <p class="muted" style="text-align:center;margin-top:20px"><a href="../">← Back to Saurabh Eduverse</a></p>`;
+  const z=ZONES[ST.role],su=ST.auth==='signup';
+  return `<button class="back" onclick="A.zone('')">← All zones</button>
+  <div class="card" style="max-width:440px;margin:auto"><h2>${z.i} ${z.t}</h2>
+  <div class="tabs"><button class="${su?'':'on'}" onclick="A.authTab('login')">Log in</button><button class="${su?'on':''}" onclick="A.authTab('signup')">Sign up</button></div>
+  <form onsubmit="return A.auth(event)">${su?'<label>Your name</label><input id="an" required maxlength="60" autocomplete="name">':''}
+  <label>Email</label><input id="ae" type="email" required autocomplete="email">
+  <label>Password</label><input id="ap" type="password" required minlength="6" autocomplete="${su?'new-password':'current-password'}">
+  <p id="am" class="err"></p><button class="btn" style="width:100%">${su?'Create account':'Log in'}</button></form></div>`};
+A.zone=r=>{ST.role=r;ST.auth='login';render()};
+A.authTab=t=>{ST.auth=t;render()};
+A.auth=async e=>{e.preventDefault();const m=$('#am');m.textContent='Please wait…';
+  try{const em=$('#ae').value,pw=$('#ap').value;let u;
+    if(ST.auth==='signup')u=await DB.signUp(em,pw,ST.role,$('#an').value.trim());else u=await DB.signIn(em,pw);
+    if(u.role!==ST.role){await DB.signOut();throw new Error(`This is a ${u.role} account. Please use the ${ZONES[u.role].t}.`)}
+    ME=u;go(u.role==='teacher'?'t-home':u.role==='student'?'s-home':'p-home')}
+  catch(err){m.textContent=err.message==='CHECK_EMAIL'?'Account created. Please open the email we sent, confirm it, then log in.':(err.message||'Failed')}
+  return false};
+A.logout=async()=>{await DB.signOut();ME=null;ST.role='';ST.v='login';location.hash='';render()};
+
+/* ================= shared data loaders ================= */
+async function classData(cid){
+  const [cls,members,quizzes,attempts,activity,practice,notices]=await Promise.all(['classes','members','quizzes','attempts','activity','practice','notices'].map(t=>DB.list(t,t==='classes'?{id:cid}:{class_id:cid})));
+  const keys={};for(const q of quizzes){const k=(await DB.list('quiz_keys',{quiz_id:q.id}))[0];keys[q.id]=k?k.answers:[]}
+  return {cls:cls[0],members:members.filter(m=>!m.removed),quizzes:quizzes.sort((a,b)=>b.created_at>a.created_at?1:-1),attempts,activity,practice,notices:notices.sort((a,b)=>b.created_at>a.created_at?1:-1),keys}}
+const myClasses=async()=>(await DB.list('classes',{teacher_id:ME.id})).filter(c=>c.active!==false).sort((a,b)=>b.created_at>a.created_at?1:-1);
+const classPick=(list,id)=>`<label>E-Class</label><select onchange="ST.cid=this.value;render()">${list.map(c=>`<option value="${c.id}" ${c.id===id?'selected':''}>${esc(c.name)} — ${esc(c.subject)} (key ${esc(c.key)})</option>`).join('')}</select>`;
+function studentRow(m,d){const pr=d.practice.filter(x=>x.member_id===m.id),at=d.attempts.filter(x=>x.member_id===m.id),ac=d.activity.filter(x=>x.member_id===m.id);
+  const ts=topicStats(pr,at);const live=ac.filter(a=>a.kind!=='tutor'&&Date.now()-new Date(a.at)<90000).sort((a,b)=>b.at>a.at?1:-1)[0];
+  const lv={Attempted:0,Familiar:0,Proficient:0,Mastered:0};Object.values(ts).forEach(o=>lv[o.level]++);
+  return {m,ts,weak:weakList(ts),live,lv,today:minutesOn(ac,today()),total:minutesAll(ac),bd:badges(pr,at,ac),at,ac,pr}}
+
+/* ================= TEACHER ================= */
+VIEWS['t-home']=async()=>`<h2>Welcome, ${esc(ME.name)}</h2><div class="grid">${[
+ ['t-create','➕','Create E-Class','New class + 4-digit key'],['t-classes','📚','My E-Classes','Keys, students, leaderboard'],['t-quizzes','📝','Quizzes','Assign timed quizzes'],
+ ['t-live','📡','Live Activity','Real-time student progress'],['t-reports','📊','Reports','Excel and PDF downloads'],['t-notices','📢','Notices & Homework','Post to your class']
+ ].map(t=>`<button class="tile" onclick="go('${t[0]}')"><span class="i">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}</div>`;
+
+VIEWS['t-create']=async()=>{const cl=Object.keys(window.EC_CHAP);ST.cc=ST.cc||{cls:'Class 8',subj:'Science'};
+  const subs=Object.keys(EC_CHAP[ST.cc.cls]||{});if(!subs.includes(ST.cc.subj))ST.cc.subj=subs[0];
+  const qs=await loadQs();const chaps=EC_CHAP[ST.cc.cls][ST.cc.subj]||[];
+  return `${back('t-home','Dashboard')}<h2>➕ Create E-Class</h2><div class="card"><form onsubmit="return A.createClass(event)">
+  <div class="row"><div><label>Class name</label><select id="cc_cls" onchange="A.ccSel()">${cl.map(c=>`<option ${c===ST.cc.cls?'selected':''}>${c}</option>`).join('')}</select></div>
+  <div><label>Subject</label><select id="cc_sub" onchange="A.ccSel()">${subs.map(s=>`<option ${s===ST.cc.subj?'selected':''}>${esc(s)}</option>`).join('')}</select></div>
+  <div><label>Level</label><select id="cc_lvl"><option>Low</option><option selected>Standard</option><option>High</option></select></div></div>
+  <label>Chapters <button type="button" class="btn sec sm" onclick="document.querySelectorAll('.cc_ch').forEach(c=>c.checked=true)">Select all</button><button type="button" class="btn sec sm" onclick="document.querySelectorAll('.cc_ch').forEach(c=>c.checked=false)">Clear</button></label>
+  <div class="chaps">${chaps.map((c,i)=>`<label><input type="checkbox" class="cc_ch" value="${i}" checked> <span>${esc(c)} <span class="muted">(${qChapCount(ST.cc.cls,ST.cc.subj,c,qs)} questions)</span></span></label>`).join('')||'<p class="muted">No chapters listed.</p>'}</div>
+  <p id="cc_m" class="err"></p><button class="btn grn" style="width:100%;margin-top:10px">Create</button></form></div>
+  <div id="cc_res"></div>`};
+A.ccSel=()=>{ST.cc={cls:$('#cc_cls').value,subj:$('#cc_sub').value};if(!(EC_CHAP[ST.cc.cls]||{})[ST.cc.subj])ST.cc.subj='';render()};
+A.createClass=async e=>{e.preventDefault();const {cls,subj}=ST.cc;const all=EC_CHAP[cls][subj]||[];const sel=[...document.querySelectorAll('.cc_ch:checked')].map(c=>all[+c.value]);
+  if(!sel.length){$('#cc_m').textContent='Please choose at least one chapter.';return false}
+  try{const c=await DB.rpc('create_class',{p_name:cls,p_subject:subj,p_chapters:sel,p_level:$('#cc_lvl').value});ST.cid=c.id;
+    $('#cc_res').innerHTML=`<div class="card"><h3>✅ E-Class created</h3><p>Class key — share it with your students:</p><div class="key">${esc(c.key)}</div>${keyButtons(c)}</div>`;
+    window.scrollTo(0,document.body.scrollHeight)}catch(err){$('#cc_m').textContent=err.message}return false};
+const waText=c=>`Join my E-Class "${c.name} ${c.subject}" on Saurabh Eduverse.\n1) Open ${location.origin}${location.pathname}\n2) Student Zone → sign up / log in\n3) Join E-Class with key: ${c.key}`;
+const keyButtons=c=>`<button class="btn sec" onclick="A.copy('${c.key}')">📋 Copy</button><a class="btn grn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(waText(c))}">Share on WhatsApp</a>`;
+A.copy=async t=>{try{await navigator.clipboard.writeText(t);toast('Copied '+t)}catch(e){prompt('Copy this:',t)}};
+
+VIEWS['t-classes']=async()=>{const list=await myClasses();if(!list.length)return `${back('t-home','Dashboard')}<div class="card">No E-Class yet. <button class="btn" onclick="go('t-create')">Create one</button></div>`;
+  if(!list.some(c=>c.id===ST.cid))ST.cid=list[0].id;const d=await classData(ST.cid);const c=d.cls;
+  return `${back('t-home','Dashboard')}<h2>📚 My E-Classes</h2><div class="card">${classPick(list,ST.cid)}
+  <h3>${esc(c.name)} — ${esc(c.subject)} <span class="pill">${esc(c.level)}</span></h3><div class="key">${esc(c.key)}</div>${keyButtons(c)}
+  <button class="btn sec" onclick="A.regen('${c.id}')">🔄 New key</button>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${c.leaderboard_visible?'checked':''} onchange="A.lb('${c.id}',this.checked)"> Students can see the class leaderboard</label>
+  <p class="muted">Chapters: ${c.chapters.map(esc).join(', ')}</p></div>
+  <div class="card"><h3>Students (${d.members.length})</h3><div class="scroll"><table><tr><th>Name</th><th>Class</th><th>Section</th><th>Joined</th><th>Parent code</th><th></th></tr>
+  ${d.members.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.cls)}</td><td>${esc(m.section)}</td><td>${fmtT(m.joined_at)}</td><td><code>${esc(m.parent_code)}</code></td><td><button class="btn red sm" onclick="A.removeStu('${m.id}')">Remove</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">No students have joined yet.</td></tr>'}</table></div></div>`};
+A.regen=async id=>{if(!confirm('Make a new key? The old key will stop working for new students. Students already in the class stay.'))return;try{await DB.rpc('regen_class_key',{p_class:id});toast('New key created');render()}catch(e){toast(e.message)}};
+A.lb=async(id,v)=>{await DB.update('classes',id,{leaderboard_visible:v});toast(v?'Leaderboard visible to students':'Leaderboard hidden')};
+A.removeStu=async id=>{if(!confirm('Remove this student from the class?'))return;await DB.update('members',id,{removed:true});toast('Student removed');render()};
+
+/* ---- quizzes (teacher) ---- */
+let QDRAFT=null;
+VIEWS['t-quizzes']=async()=>{const list=await myClasses();if(!list.length)return `${back('t-home','Dashboard')}<div class="card">Create an E-Class first.</div>`;
+  if(!list.some(c=>c.id===ST.cid))ST.cid=list[0].id;const d=await classData(ST.cid);const qs=await loadQs();
+  const dl=new Date(Date.now()+7*864e5);dl.setMinutes(dl.getMinutes()-dl.getTimezoneOffset());
+  return `${back('t-home','Dashboard')}<h2>📝 Quizzes</h2><div class="card">${classPick(list,ST.cid)}</div>
+  <div class="card"><h3>Create a quiz</h3><div class="row"><div><label>Title</label><input id="qz_t" value="Quiz 1" maxlength="80"></div>
+  <div><label>Number of questions</label><input id="qz_n" type="number" min="1" max="60" value="20"></div><div><label>Total marks</label><input id="qz_m" type="number" min="1" max="500" value="20"></div>
+  <div><label>Timer (minutes)</label><input id="qz_min" type="number" min="1" max="300" value="20"></div></div>
+  <div class="row"><div><label>Deadline (date & time)</label><input id="qz_dl" type="datetime-local" value="${dl.toISOString().slice(0,16)}"></div>
+  <div><label>Chapters</label><select id="qz_ch"><option value="all">All class chapters</option>${d.cls.chapters.map((c,i)=>`<option value="${i}">${esc(c)}</option>`).join('')}</select></div></div>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="qz_show"> Show score to student after submit</label>
+  <p class="muted">Quiz uses ${esc(d.cls.name)} ${esc(d.cls.subject)} questions at <b>${esc(d.cls.level)}</b> level. Students get no hints and no AI Tutor in this quiz.</p>
+  <button class="btn pu" onclick="A.pickQs()">🎲 Pick questions</button><div id="qz_prev"></div></div>
+  <div class="card"><h3>Assigned quizzes</h3>${d.quizzes.map(q=>`<p><b>${esc(q.title)}</b> — ${q.questions.length} Qs, ${q.total_marks} marks, ${q.minutes} min, deadline ${fmtT(q.deadline)} · score ${q.show_score?'shown':'hidden'} · ${d.attempts.filter(a=>a.quiz_id===q.id).length}/${d.members.length} submitted</p>`).join('')||'<p class="muted">None yet.</p>'}</div>`};
+A.pickQs=async()=>{const d=await classData(ST.cid);const qs=await loadQs();const ci=$('#qz_ch').value;const chaps=ci==='all'?d.cls.chapters:[d.cls.chapters[+ci]];
+  const pool=poolFor(d.cls.name,d.cls.subject,chaps,d.cls.level,qs);const n=Math.min(+$('#qz_n').value||20,pool.length);
+  if(!pool.length){$('#qz_prev').innerHTML='<p class="err">No questions found for these chapters in the Saurabh Eduverse question bank.</p>';return}
+  QDRAFT=shuffle(pool).slice(0,n);drawPrev(pool.length)};
+function drawPrev(total){$('#qz_prev').innerHTML=`<p class="muted">${QDRAFT.length} questions picked (bank has ${total||'more'}). Untick any you do not want.</p><div class="scroll" style="max-height:340px;overflow:auto">${QDRAFT.map((q,i)=>`<label style="font-weight:400;display:flex;gap:8px"><input type="checkbox" class="qz_c" value="${i}" checked><span>${esc(q.q)} <span class="muted">[${esc(q.chap)} · ${esc(q.diff)}]</span></span></label>`).join('')}</div>
+  <button class="btn sec" onclick="A.pickQs()">🔀 Pick again</button><button class="btn grn" onclick="A.saveQuiz()">✅ Assign quiz to class</button><p id="qz_m2" class="err"></p>`}
+A.saveQuiz=async()=>{const chosen=[...document.querySelectorAll('.qz_c:checked')].map(c=>QDRAFT[+c.value]);const m=$('#qz_m2');if(!chosen.length){m.textContent='Select at least one question.';return}
+  const dl=$('#qz_dl').value;if(!dl){m.textContent='Please set a deadline.';return}
+  try{await DB.rpc('create_quiz',{p_class:ST.cid,p_title:$('#qz_t').value.trim()||'Quiz',p_marks:+$('#qz_m').value||chosen.length,p_minutes:+$('#qz_min').value||20,p_deadline:new Date(dl).toISOString(),p_show:$('#qz_show').checked,
+    p_questions:chosen.map(q=>({id:q.id,chap:q.chap,q:q.q,o:q.o})),p_answers:chosen.map(q=>q.a)});QDRAFT=null;toast('Quiz assigned');render()}catch(e){m.textContent=e.message}};
+
+/* ---- live activity (teacher) ---- */
+VIEWS['t-live']=async()=>{const list=await myClasses();if(!list.length)return `${back('t-home','Dashboard')}<div class="card">Create an E-Class first.</div>`;
+  if(!list.some(c=>c.id===ST.cid))ST.cid=list[0].id;const d=await classData(ST.cid);const rows=d.members.map(m=>studentRow(m,d));
+  const ctop={};rows.forEach(r=>Object.keys(r.ts).forEach(k=>{const o=ctop[k]||(ctop[k]={n:0,c:0});o.n+=r.ts[k].n;o.c+=r.ts[k].c}));
+  const cw=Object.keys(ctop).filter(k=>ctop[k].n>=5&&ctop[k].c/ctop[k].n<.5).sort((a,b)=>ctop[a].c/ctop[a].n-ctop[b].c/ctop[b].n);
+  const qAvg=d.quizzes.map(q=>{const a=d.attempts.filter(x=>x.quiz_id===q.id);return {q,n:a.length,avg:a.length?a.reduce((s,x)=>s+x.score/x.total,0)/a.length*100:0}});
+  const perf=rows.map(r=>{const a=r.at;return {r,avg:a.length?a.reduce((s,x)=>s+x.score/x.total,0)/a.length*100:-1}}).filter(x=>x.avg>=0).sort((a,b)=>b.avg-a.avg).slice(0,5);
+  return `${back('t-home','Dashboard')}<h2>📡 Live Activity <span class="pill ok">updates automatically</span></h2><div class="card">${classPick(list,ST.cid)}</div>
+  <div class="card"><h3>Students (${rows.length})</h3><div class="scroll"><table><tr><th>Name</th><th>Class/Sec</th><th>Joined</th><th>Last active</th><th>Studying now</th><th>Min today / total</th><th>Mastery</th><th>Weak topics</th><th>Badges</th></tr>
+  ${rows.map(r=>`<tr><td><b>${esc(r.m.name)}</b></td><td>${esc(r.m.cls)}-${esc(r.m.section)}</td><td>${fmtT(r.m.joined_at)}</td><td>${ago(r.m.last_active)}</td>
+  <td>${r.live?`<span class="pill ok">${esc(r.live.kind)}</span> ${esc(r.live.label)}`:'—'}</td><td>${r.today} / ${r.total}</td>
+  <td>${Object.keys(r.lv).map(k=>r.lv[k]?`<span class="pill ${k}">${k[0]} ${r.lv[k]}</span>`:'').join(' ')||'—'}</td><td>${r.weak.map(w=>`<span class="pill bad">${esc(w)}</span>`).join(' ')||'—'}</td><td>${r.bd.list.join('<br>')||'—'}</td></tr>`).join('')||'<tr><td colspan="9" class="muted">No students yet.</td></tr>'}</table></div>
+  <p class="muted">Mastery: A = Attempted, F = Familiar, P = Proficient, M = Mastered (counts of topics).</p></div>
+  <div class="card"><h3>Class charts</h3><h4>Average score per quiz</h4>${qAvg.map(x=>`<p>${esc(x.q.title)} — ${Math.round(x.avg)}% (${x.n}/${rows.length} submitted)${bar(x.avg)}</p>`).join('')||'<p class="muted">No quizzes yet.</p>'}
+  <h4>Top performers</h4>${perf.map((p,i)=>`<p>${i+1}. ${esc(p.r.m.name)} — ${Math.round(p.avg)}%</p>`).join('')||'<p class="muted">No quiz results yet.</p>'}
+  <h4>Weak topics of the whole class</h4>${cw.map(k=>`<span class="pill bad">${esc(k)} · ${pct(ctop[k].c,ctop[k].n)}%</span> `).join('')||'<p class="muted">None detected yet.</p>'}</div>
+  ${d.quizzes.map(q=>quizBlock(q,d,rows)).join('')}`};
+function quizBlock(q,d,rows){const keys=d.keys[q.id]||[];
+  return `<div class="card"><h3>📝 ${esc(q.title)} <span class="muted">(${q.total_marks} marks, ${q.minutes} min, deadline ${fmtT(q.deadline)})</span></h3><div class="scroll"><table><tr><th>Student</th><th>Status</th><th>Score</th><th>Time taken</th><th>Per question</th></tr>
+  ${rows.map(r=>{const a=d.attempts.find(x=>x.quiz_id===q.id&&x.member_id===r.m.id);
+   return `<tr><td>${esc(r.m.name)}</td><td>${a?'<span class="pill ok">Submitted</span>':'<span class="pill bad">Not submitted</span>'}</td><td>${a?`${a.score}/${a.total}`:'—'}</td><td>${a?Math.floor(a.seconds/60)+'m '+a.seconds%60+'s':'—'}</td>
+   <td>${a?`<details><summary>View ${a.detail.filter(x=>x.correct).length}✓ ${a.detail.filter(x=>!x.correct).length}✗</summary>${a.detail.map(x=>{const qq=q.questions[x.i];return `<div class="muted">${x.i+1}. ${x.correct?'✅':'❌'} ${esc(qq.q)}<br>Chose: <b>${x.chosen>=0?esc(qq.o[x.chosen]):'(no answer)'}</b>${x.correct?'':` · Correct: <b>${esc(qq.o[keys[x.i]])}</b>`}</div>`}).join('')}</details>`:'—'}</td></tr>`}).join('')}</table></div></div>`}
+
+/* ---- reports ---- */
+VIEWS['t-reports']=async()=>{const list=await myClasses();if(!list.length)return `${back('t-home','Dashboard')}<div class="card">Create an E-Class first.</div>`;
+  if(!list.some(c=>c.id===ST.cid))ST.cid=list[0].id;const d=await classData(ST.cid);
+  return `${back('t-home','Dashboard')}<h2>📊 Reports</h2><div class="card">${classPick(list,ST.cid)}<h3>Full class report</h3>
+  <button class="btn grn" onclick="A.report('xlsx')">⬇ Excel</button><button class="btn pu" onclick="A.report('pdf')">⬇ PDF</button></div>
+  <div class="card"><h3>Individual student report</h3>${d.members.map(m=>`<p>${esc(m.name)} <button class="btn grn sm" onclick="A.report('xlsx','${m.id}')">Excel</button><button class="btn pu sm" onclick="A.report('pdf','${m.id}')">PDF</button></p>`).join('')||'<p class="muted">No students yet.</p>'}</div>`};
+function reportSheets(d,rows){const S=[];
+  S.push({name:'Students',head:['Name','Class','Section','Joined','Last active','Minutes today','Total minutes','Weak topics','Badges'],rows:rows.map(r=>[r.m.name,r.m.cls,r.m.section,fmtT(r.m.joined_at),fmtT(r.m.last_active),r.today,r.total,r.weak.join('; '),r.bd.list.join('; ').replace(/[^\x00-\x7F]/g,'').trim()])});
+  const qr=[];d.quizzes.forEach(q=>rows.forEach(r=>{const a=d.attempts.find(x=>x.quiz_id===q.id&&x.member_id===r.m.id);qr.push([q.title,r.m.name,a?'Submitted':'Not submitted',a?a.score:'',a?a.total:'',a?Math.round(a.seconds/60*10)/10:''])}));
+  S.push({name:'Quiz results',head:['Quiz','Student','Status','Score','Out of','Minutes taken'],rows:qr});
+  const mr=[];rows.forEach(r=>Object.keys(r.ts).forEach(k=>mr.push([r.m.name,k,r.ts[k].level,r.ts[k].n,Math.round(r.ts[k].acc*100)+'%'])));
+  S.push({name:'Mastery',head:['Student','Topic','Level','Questions','Accuracy'],rows:mr});
+  const ar=[];rows.forEach(r=>{const by={};r.ac.forEach(a=>{by[a.day]=(by[a.day]||0)+(+a.minutes||0)});Object.keys(by).sort().forEach(k=>ar.push([r.m.name,k,Math.round(by[k]*10)/10]))});
+  S.push({name:'Minutes per day',head:['Student','Day','Minutes'],rows:ar});return S}
+A.report=async(kind,mid)=>{try{const d=await classData(ST.cid);let rows=d.members.map(m=>studentRow(m,d));if(mid)rows=rows.filter(r=>r.m.id===mid);
+  const sheets=reportSheets(d,rows);const title=`${d.cls.name} ${d.cls.subject}${mid?' - '+rows[0].m.name:' - class report'}`;const file=title.replace(/[^A-Za-z0-9 _-]/g,'').replace(/\s+/g,'_');
+  if(kind==='xlsx'){if(!window.XLSX)await loadScript('../vendor/xlsx.full.min.js');const wb=XLSX.utils.book_new();sheets.forEach(s=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([s.head,...s.rows]),s.name.slice(0,31)));XLSX.writeFile(wb,file+'.xlsx');return}
+  try{if(!window.jspdf){await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');await loadScript('https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js')}
+    const doc=new window.jspdf.jsPDF({orientation:'landscape'});doc.setFontSize(14);doc.text('Saurabh Eduverse E-Class - '+title,14,14);let y=22;
+    sheets.forEach(s=>{if(!s.rows.length)return;doc.setFontSize(11);doc.text(s.name,14,y);doc.autoTable({head:[s.head],body:s.rows.map(r=>r.map(String)),startY:y+3,styles:{fontSize:8},margin:{left:14,right:14}});y=doc.lastAutoTable.finalY+10;if(y>180){doc.addPage();y=16}});
+    doc.save(file+'.pdf')}catch(e){toast('PDF library could not load (needs internet). Opening print view instead.');printReport(title,sheets)}}catch(e){toast(e.message)}};
+function printReport(title,sheets){const w=window.open('','_blank');w.document.write(`<title>${esc(title)}</title><style>body{font-family:sans-serif}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #999;padding:3px}</style><h2>Saurabh Eduverse E-Class — ${esc(title)}</h2>`+sheets.map(s=>`<h3>${esc(s.name)}</h3><table><tr>${s.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${s.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`).join(''));w.document.close();w.print()}
+
+/* ---- notices & homework (teacher) ---- */
+VIEWS['t-notices']=async()=>{const list=await myClasses();if(!list.length)return `${back('t-home','Dashboard')}<div class="card">Create an E-Class first.</div>`;
+  if(!list.some(c=>c.id===ST.cid))ST.cid=list[0].id;const n=(await DB.list('notices',{class_id:ST.cid})).sort((a,b)=>b.created_at>a.created_at?1:-1);
+  return `${back('t-home','Dashboard')}<h2>📢 Notices & Homework</h2><div class="card">${classPick(list,ST.cid)}<form onsubmit="return A.postNotice(event)">
+  <div class="row"><div><label>Type</label><select id="nt_k"><option value="notice">Notice</option><option value="homework">Homework</option></select></div><div><label>Due date (homework)</label><input id="nt_d" type="date"></div></div>
+  <label>Title</label><input id="nt_t" required maxlength="100"><label>Details</label><textarea id="nt_b" rows="3" maxlength="1500"></textarea><button class="btn grn">Post to class</button></form></div>
+  <div class="card"><h3>Posted</h3>${n.map(x=>`<p><span class="pill">${x.kind}</span> <b>${esc(x.title)}</b> ${x.due?`· due ${esc(x.due)}`:''}<br>${esc(x.body)}<br><span class="muted">${fmtT(x.created_at)}</span> <button class="btn red sm" onclick="A.delNotice('${x.id}')">Delete</button></p>`).join('')||'<p class="muted">Nothing posted yet.</p>'}</div>`};
+A.postNotice=async e=>{e.preventDefault();await DB.insert('notices',{class_id:ST.cid,kind:$('#nt_k').value,title:$('#nt_t').value.trim(),body:$('#nt_b').value.trim(),due:$('#nt_d').value||null});toast('Posted');render();return false};
+A.delNotice=async id=>{if(confirm('Delete this post?')){await DB.remove('notices',id);render()}};
+
+/* ================= STUDENT ================= */
+VIEWS['s-home']=async()=>{const mem=(await DB.list('members',{student_id:ME.id})).filter(m=>!m.removed);const cls=await Promise.all(mem.map(async m=>(await DB.list('classes',{id:m.class_id}))[0]));
+  return `<h2>Hi ${esc(ME.name)} 👋</h2>${mem.length?`<div class="grid">${mem.map((m,i)=>cls[i]?`<button class="tile" onclick="A.openClass('${m.id}','${m.class_id}')"><span class="i">🎒</span><b>${esc(cls[i].name)}</b><small>${esc(cls[i].subject)}</small></button>`:'').join('')}</div>`:'<p class="muted">You have not joined an E-Class yet.</p>'}
+  <div class="card" style="max-width:480px"><h3>Join an E-Class</h3><form onsubmit="return A.join(event)"><label>Your name</label><input id="j_n" required maxlength="60" value="${esc(ME.name)}">
+  <div class="row"><div><label>Class</label><input id="j_c" required maxlength="20" placeholder="e.g. 8"></div><div><label>Section</label><input id="j_s" required maxlength="10" placeholder="e.g. A"></div></div>
+  <label>4-digit class key</label><input id="j_k" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="4827"><p id="j_m" class="err"></p><button class="btn grn" style="width:100%">Join</button></form></div>`};
+A.join=async e=>{e.preventDefault();try{const m=await DB.rpc('join_class',{p_key:$('#j_k').value.trim(),p_name:$('#j_n').value.trim(),p_cls:$('#j_c').value.trim(),p_section:$('#j_s').value.trim().toUpperCase()});
+  ST.mid=m.id;ST.cid=m.class_id;ST.tab='quizzes';go('s-class')}catch(err){$('#j_m').textContent=/key/i.test(err.message)?'That key did not match any class. Please check with your teacher and try again. 🙂':err.message}return false};
+A.openClass=(mid,cid)=>{ST.mid=mid;ST.cid=cid;ST.tab='quizzes';go('s-class')};
+const TABS=[['quizzes','📝 Quizzes'],['notices','📢 Notices'],['study','📖 Study'],['progress','⭐ My progress'],['board','🏅 Leaderboard']];
+VIEWS['s-class']=async()=>{const mem=(await DB.list('members',{id:ST.mid}))[0];if(!mem||mem.removed){return `<div class="card err">You are no longer in this class.</div>${back('s-home','Home')}`}
+  const c=(await DB.list('classes',{id:mem.class_id}))[0];const tabs=`<div class="tabs">${TABS.map(t=>`<button class="${ST.tab===t[0]?'on':''}" onclick="ST.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>`;
+  let body='';
+  if(ST.tab==='quizzes'){const qz=(await DB.list('quizzes',{class_id:c.id})).sort((a,b)=>a.deadline>b.deadline?1:-1);const my=await DB.rpc('my_attempts',{});
+    body=qz.map(q=>{const a=my.find(x=>x.quiz_id===q.id);const late=Date.now()>new Date(q.deadline).getTime();
+      return `<div class="card"><b>${esc(q.title)}</b><br><span class="muted">${q.questions.length} questions · ${q.minutes} min · deadline ${fmtT(q.deadline)}</span><br>
+      ${a?`<span class="pill ok">Quiz submitted successfully</span>${a.score!=null?` <b>Score: ${a.score}/${a.total}</b>`:''}`:late?'<span class="pill bad">Deadline passed</span>':`<button class="btn" onclick="A.startQuiz('${q.id}')">Start quiz</button>`}</div>`}).join('')||'<p class="muted">No quizzes yet.</p>'}
+  if(ST.tab==='notices'){const n=(await DB.list('notices',{class_id:c.id})).sort((a,b)=>b.created_at>a.created_at?1:-1);
+    body=n.map(x=>`<div class="card"><span class="pill">${x.kind}</span> <b>${esc(x.title)}</b>${x.due?` · due ${esc(x.due)}`:''}<p>${esc(x.body)}</p><span class="muted">${fmtT(x.created_at)}</span></div>`).join('')||'<p class="muted">No notices or homework yet.</p>'}
+  if(ST.tab==='study'){const g=(window.EDU_GAMES||[]).filter(x=>String(x.cls)===c.name.replace(/\D/g,''));
+    body=`<div class="card"><h3>Practice by chapter <span class="muted">(AI Tutor and hints available)</span></h3>${c.chapters.map((ch,i)=>`<p><button class="btn sm" onclick="A.practice(${i})">Practise</button> ${esc(ch)}</p>`).join('')}</div>
+    <div class="card"><h3>🔬 Simulations</h3>${[['Saurabh Eduverse Laboratory','../lab/index.html'],['3D Biology Discovery Lab','../lab/bio/index.html'],['Chemistry Lab','../lab/chemlab/index.html'],['Periodic Table','../lab/ptable/index.html']].map(s=>`<button class="btn sec sm" onclick="A.play('simulation','${s[1]}','${s[0]}')">${s[0]}</button>`).join('')}</div>
+    <div class="card"><h3>🎮 Games for ${esc(c.name)}</h3>${g.map(x=>`<button class="btn pu sm" onclick="A.play('game','../games/${x.path}/','${esc(x.title).replace(/'/g,'')}')">${x.emoji||'🎮'} ${esc(x.title)}</button>`).join('')||'<p class="muted">No games for this class yet.</p>'}</div>`}
+  if(ST.tab==='progress'){const [pr,ac]=await Promise.all([DB.list('practice',{member_id:mem.id}),DB.list('activity',{member_id:mem.id})]);
+    const ts=topicStats(pr,[]);const bd=badges(pr,[],ac);const wk=weakList(ts);
+    body=`<div class="card"><p>🔥 Streak: <b>${bd.streak}</b> day(s) · ⏱ Studied today: <b>${minutesOn(ac,today())}</b> min · total <b>${minutesAll(ac)}</b> min</p><p>Badges: ${bd.list.join(' · ')||'<span class="muted">None yet — keep practising!</span>'}</p>
+    <p class="muted">Your parent code: <b>${esc(mem.parent_code)}</b> (give it to your parent to link their account)</p></div>
+    <div class="card"><h3>Topic mastery</h3>${c.chapters.map(ch=>{const o=ts[ch];return `<p>${esc(ch)} <span class="pill ${o?o.level:''}">${o?o.level:'Not started'}</span>${o?bar(o.acc*100):''}</p>`}).join('')}
+    ${wk.length?`<h4>Needs more practice</h4>${wk.map(w=>`<span class="pill bad">${esc(w)}</span> `).join('')}`:''}</div>`}
+  if(ST.tab==='board'){if(!c.leaderboard_visible)body='<p class="muted">Your teacher has not turned on the leaderboard.</p>';else{const lb=await DB.rpc('class_leaderboard',{p_class:c.id});
+    body=`<div class="card">${lb.map((x,i)=>`<p>${['🥇','🥈','🥉'][i]||i+1+'.'} ${esc(x.name)} — ${x.points} pts</p>`).join('')}</div>`}}
+  return `${back('s-home','My classes')}<h2>🎒 ${esc(c.name)} — ${esc(c.subject)}</h2>${tabs}${body}`};
+
+/* ---- study time tracking ---- */
+let STUDY=null;
+async function startStudy(kind,label){await stopStudy();try{const mem=(await DB.list('members',{id:ST.mid}))[0];
+  const row=await DB.insert('activity',{class_id:mem.class_id,member_id:mem.id,student_id:ME.id,kind,label,minutes:0,day:today(),at:nowIso()});
+  STUDY={id:row.id,label,t0:Date.now(),mid:mem.id,timer:setInterval(()=>tickStudy(),20000)}}catch(e){}}
+async function tickStudy(){if(!STUDY||document.hidden)return;const min=Math.round((Date.now()-STUDY.t0)/6000)/10;try{await DB.update('activity',STUDY.id,{minutes:min,at:nowIso()});await DB.update('members',STUDY.mid,{last_active:nowIso()})}catch(e){}}
+async function stopStudy(){if(!STUDY)return;clearInterval(STUDY.timer);const s=STUDY;STUDY=null;try{await DB.update('activity',s.id,{minutes:Math.round((Date.now()-s.t0)/6000)/10,at:nowIso()})}catch(e){}}
+window.addEventListener('pagehide',()=>{if(STUDY){try{tickStudy()}catch(e){}}});
+A.play=async(kind,url,label)=>{await startStudy(kind,label);const o=document.createElement('div');o.className='overlay';o.id='ov';o.innerHTML=`<div style="padding:8px;background:#e8f0fe"><button class="btn red sm" onclick="A.closePlay()">✖ Close</button> <b>${esc(label)}</b> <span class="muted">— time spent is counted for your teacher</span></div><iframe src="${url}" allowfullscreen></iframe>`;document.body.appendChild(o)};
+A.closePlay=async()=>{await stopStudy();const o=$('#ov');if(o)o.remove()};
+
+/* ---- teacher quiz taking (NO hints, NO AI tutor) ---- */
+let QZ=null,QT=null;
+function stopQuizTimer(){clearInterval(QT);QT=null}
+A.startQuiz=async id=>{const q=(await DB.list('quizzes',{id}))[0];const k='ec_qs_'+ME.id+'_'+id;let t0=+localStorage.getItem(k);
+  if(!t0){if(!confirm(`Start "${q.title}"? The timer is ${q.minutes} minutes and cannot be paused.`))return;t0=Date.now();localStorage.setItem(k,t0)}
+  QZ={q,t0,ans:{}};ST.v='s-quiz';render()};
+VIEWS['s-quiz']=async()=>{const {q}=QZ;return `<div class="noRefresh"></div><div class="timer"><span>📝 ${esc(q.title)}</span><span id="qt">--:--</span></div>
+  <p class="muted">No hints or help are available in this quiz.</p>
+  ${q.questions.map((x,i)=>`<div class="q"><b>${i+1}. ${esc(x.q)}</b>${x.o.map((o,j)=>`<label><input type="radio" name="q${i}" onchange="QZ.ans[${i}]=${j}"> <span>${esc(o)}</span></label>`).join('')}</div>`).join('')}
+  <button class="btn grn" style="width:100%" onclick="A.submitQuiz(false)">Submit quiz</button>`};
+POST['s-quiz']=()=>{const end=Math.min(QZ.t0+QZ.q.minutes*60000,new Date(QZ.q.deadline).getTime());
+  const tick=()=>{const left=Math.max(0,end-Date.now());const e=$('#qt');if(e)e.textContent=Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<=0){stopQuizTimer();A.submitQuiz(true)}};tick();QT=setInterval(tick,1000)};
+A.submitQuiz=async auto=>{if(!QZ||QZ.busy)return;const n=QZ.q.questions.length;if(!auto){const un=n-Object.keys(QZ.ans).length;if(un&&!confirm(`${un} question(s) are not answered. Submit anyway?`))return}
+  QZ.busy=true;stopQuizTimer();const secs=Math.round((Date.now()-QZ.t0)/1000);const arr=Array.from({length:n},(_,i)=>QZ.ans[i]==null?-1:QZ.ans[i]);
+  try{const r=await DB.rpc('submit_quiz',{p_quiz:QZ.q.id,p_answers:arr,p_seconds:secs});QZ=null;ST.v='s-done';ST.res=r;render()}catch(e){QZ.busy=false;toast(e.message);if(/Already|Deadline/.test(e.message)){QZ=null;ST.v='s-class';render()}}};
+VIEWS['s-done']=async()=>{const r=ST.res||{};return `<div class="card" style="text-align:center;max-width:460px;margin:30px auto"><div style="font-size:60px">✅</div><h2>Quiz submitted successfully</h2>${r.score!=null?`<p style="font-size:22px">Your score: <b>${r.score}/${r.total}</b></p>`:''}<button class="btn" onclick="ST.tab='quizzes';go('s-class')">Back to my class</button></div>`};
+
+/* ---- self-practice (hints + AI tutor) ---- */
+let PR=null;
+A.practice=async i=>{const mem=(await DB.list('members',{id:ST.mid}))[0];const c=(await DB.list('classes',{id:mem.class_id}))[0];const qs=await loadQs();const chap=c.chapters[i];
+  PR={mem,c,chap,pool:shuffle(poolFor(c.name,c.subject,[chap],c.level,qs)).slice(0,10),i:0,right:0,hist:[],answered:false};
+  if(!PR.pool.length){toast('No questions for this chapter yet.');return}ST.v='s-practice';render()};
+VIEWS['s-practice']=async()=>{const p=PR;if(p.i>=p.pool.length)return `${back('s-class','Back')}<div class="card" style="text-align:center"><h2>Round finished 🎉</h2><p>You got <b>${p.right}</b> of ${p.pool.length} right.</p><button class="btn" onclick="A.practice(${p.c.chapters.indexOf(p.chap)})">Practise again</button></div>`;
+  const q=p.pool[p.i];return `${back('s-class','Stop practice')}<h3>${esc(p.chap)} <span class="muted">Q${p.i+1}/${p.pool.length}</span></h3><div class="q"><b>${esc(q.q)}</b>${q.o.map((o,j)=>`<label id="po${j}"><input type="radio" name="pq" ${p.answered?'disabled':''} onchange="A.ansPractice(${j})"> <span>${esc(o)}</span></label>`).join('')}<div id="pfb"></div></div>
+  <div class="card"><h4>🤖 AI Tutor</h4><div class="chat" id="chat">${p.hist.map(h=>`<p class="${h.role==='user'?'me':''}">${esc(h.text)}</p>`).join('')||'<p class="muted">Ask me about this topic. I will guide you with questions — I will not just give the answer.</p>'}</div>
+  <div class="row"><input id="tq" placeholder="Type your doubt…" maxlength="500"><button class="btn pu" style="flex:0 0 auto" onclick="A.ask()">Ask</button></div></div>`};
+POST['s-practice']=()=>{if(!STUDY||STUDY.label!==PR.chap)startStudy('topic',PR.chap)};
+A.ansPractice=async j=>{const p=PR,q=p.pool[p.i];if(p.answered)return;p.answered=true;const ok=j===q.a;if(ok)p.right++;
+  document.querySelectorAll('.q input').forEach(i=>i.disabled=true);$('#po'+q.a).classList.add('opt-ok');if(!ok)$('#po'+j).classList.add('opt-bad');
+  $('#pfb').innerHTML=ok?`<p class="good">✅ Correct!</p>`:`<p class="err">❌ Not quite.</p><p><b>💡 Hint:</b> ${esc(q.ex||'Read the chapter again and think about the key idea.')}</p><p>📖 <a href="../" target="_blank" rel="noopener">Revise "${esc(p.chap)}" on Saurabh Eduverse</a> · 🔬 <a href="../lab/index.html" target="_blank" rel="noopener">Try a simulation</a></p>`;
+  $('#pfb').innerHTML+=`<button class="btn" onclick="PR.i++;PR.answered=false;render()">Next →</button>`;
+  try{await DB.insert('practice',{class_id:p.c.id,member_id:p.mem.id,student_id:ME.id,topic:p.chap,correct:ok,at:nowIso()})}catch(e){}};
+A.ask=async()=>{const t=$('#tq').value.trim();if(!t)return;const p=PR;const chat=$('#chat');p.hist.push({role:'user',text:t});chat.innerHTML+=`<p class="me">${esc(t)}</p><p id="tw" class="muted">Thinking…</p>`;$('#tq').value='';
+  try{const r=await DB.tutor({class_id:p.c.id,topic:p.chap,cls:p.c.name,subject:p.c.subject,history:p.hist.slice(0,-1),message:t});p.hist.push({role:'model',text:r.reply});$('#tw').outerHTML=`<p>${esc(r.reply)}</p>`}
+  catch(e){const nc=e.message==='not_configured';p.hist.pop();$('#tw').outerHTML=`<p class="err">${nc?'AI Tutor is not configured yet. Ask your teacher to finish the setup (Gemini key on the server).':esc(e.message)}</p>`;
+    if(nc&&!LIVE){try{await DB.insert('activity',{class_id:p.c.id,member_id:p.mem.id,student_id:ME.id,kind:'tutor',label:p.chap+' (tutor not configured)',minutes:0,day:today(),at:nowIso()})}catch(e2){}}}
+  chat.scrollTop=chat.scrollHeight};
+
+/* ================= PARENT ================= */
+VIEWS['p-home']=async()=>{const links=await DB.myLinks();const reps=[];for(const l of links){try{reps.push(await DB.rpc('parent_report',{p_member:l.member_id}))}catch(e){}}
+  return `<h2>Hello, ${esc(ME.name)}</h2><div class="card" style="max-width:480px"><h3>Link your child</h3><form onsubmit="return A.link(event)"><label>Child's name</label><input id="l_n" maxlength="60"><label>Class key (4 digits)</label><input id="l_k" inputmode="numeric" maxlength="4"><p class="muted">— or —</p><label>Parent code (from your child's “My progress”)</label><input id="l_c" maxlength="10">
+  <p id="l_m" class="err"></p><button class="btn grn" style="width:100%">Link child</button></form></div>
+  ${reps.map(parentCard).join('')||'<p class="muted">No child linked yet.</p>'}`};
+A.link=async e=>{e.preventDefault();try{await DB.rpc('link_child',{p_name:$('#l_n').value,p_key:$('#l_k').value.trim(),p_code:$('#l_c').value.trim()});toast('Child linked');render()}catch(err){$('#l_m').textContent=err.message}return false};
+function parentCard(r){const ts=topicStats(r.practice,r.attempts);const wk=weakList(ts);const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dayOf(d))}
+  const mins=days.map(d=>minutesOn(r.activity,d));const mx=Math.max(1,...mins);
+  return `<div class="card"><h2>🎒 ${esc(r.member.name)} <span class="muted">${esc(r.class.name)} — ${esc(r.class.subject)}</span></h2><p class="muted">Read-only view</p>
+  <h3>Quiz scores</h3>${r.attempts.map(a=>`<p>${esc(a.title)} — <b>${a.score}/${a.total}</b> (${Math.round(a.seconds/60)} min)</p>`).join('')||'<p class="muted">No quizzes taken yet.</p>'}
+  <h3>Minutes studied (last 7 days)</h3>${days.map((d,i)=>`<p class="muted" style="margin:2px 0">${d.slice(5)} — ${mins[i]} min${bar(mins[i]/mx*100)}</p>`).join('')}
+  <h3>Mastery</h3>${Object.keys(ts).map(k=>`<p>${esc(k)} <span class="pill ${ts[k].level}">${ts[k].level}</span></p>`).join('')||'<p class="muted">No practice yet.</p>'}
+  <h3>Weak topics</h3>${wk.map(w=>`<span class="pill bad">${esc(w)}</span> `).join('')||'<p class="muted">None detected.</p>'}
+  <h3>Teacher notices</h3>${(r.notices||[]).map(n=>`<p><span class="pill">${n.kind}</span> <b>${esc(n.title)}</b> ${n.due?`· due ${esc(n.due)}`:''}<br>${esc(n.body)}</p>`).join('')||'<p class="muted">No notices.</p>'}</div>`}
+
+/* ================= boot ================= */
+(async()=>{try{if(LIVE)await SB.init();ME=await DB.session();const h=location.hash.slice(1);
+  if(ME){ST.v=(h&&VIEWS[h]&&!/^s-(quiz|done|practice)$/.test(h))?h:(ME.role==='teacher'?'t-home':ME.role==='student'?'s-home':'p-home');
+    if(ST.v==='s-class'){ST.v='s-home'}}
+  render()}catch(e){$('#app').innerHTML=`<div class="card err">Could not start: ${esc(e.message)}<br>Check eclass/config.js and the Supabase setup.</div>`}})();
+</script>
+</body>
+</html>
