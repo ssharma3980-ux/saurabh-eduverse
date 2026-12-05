@@ -161,7 +161,23 @@ const SB={sb:null,
     if(r.data&&r.data.error)throw new Error(r.data.error);return r.data},
   async myLinks(){return SB.list('parent_links',{})}
 };
-const DB=LIVE?SB:L;
+/* ================= Saurabh Eduverse server backend (PHP + SQLite on the Hostinger site) ================= */
+const API=(CFG.API_URL||'../api/eclass.php');
+const HX={tok:null,
+  async call(op,body){let r;try{r=await fetch(API+'?op='+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({tok:HX.tok||localStorage.getItem('ec_tok')||''},body||{}))})}catch(e){throw new Error('No internet connection. Please try again.')}
+    let j;try{j=await r.json()}catch(e){throw new Error('Server error. Please try again.')}
+    if(!r.ok||j.error){if(r.status===401&&op!=='login'){localStorage.removeItem('ec_tok')}throw new Error(j.error||'Server error')}return j.data},
+  async ping(){try{const r=await fetch(API+'?op=ping',{cache:'no-store'});const j=await r.json();return !!(j.data&&j.data.ok)}catch(e){return false}},
+  list:(t,m)=>HX.call('list',{t,m:m||{}}),insert:(t,row)=>HX.call('insert',{t,row}),update:(t,id,patch)=>HX.call('update',{t,id,patch}),remove:(t,id)=>HX.call('remove',{t,id}),
+  async signUp(email,pw,role,name){const d=await HX.call('signup',{email,pw,role,name});localStorage.setItem('ec_tok',d.token);return d.user},
+  async signIn(email,pw){const d=await HX.call('login',{email,pw});localStorage.setItem('ec_tok',d.token);return d.user},
+  async session(){if(!localStorage.getItem('ec_tok'))return null;try{return (await HX.call('session')).user}catch(e){return null}},
+  async signOut(){try{await HX.call('logout')}catch(e){}localStorage.removeItem('ec_tok')},
+  rpc:(name,a)=>HX.call('rpc',{name,a}),
+  async tutor(b){try{return await HX.call('tutor',b)}catch(e){throw e}},
+  myLinks:()=>HX.list('parent_links',{})
+};
+let DB=L,MODE='demo';
 let ME=null;
 
 /* ================= question bank (from the main Saurabh Eduverse data files) ================= */
@@ -208,8 +224,8 @@ function go(v,x){Object.assign(ST,{v},x||{});location.hash='#'+v;render()}
 window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v!==ST.v&&ME){ST.v=v;render()}});
 async function render(){if(ST.v!=='s-practice'&&!$('#ov'))stopStudy();stopQuizTimer();const app=$('#app');
   $('#who').textContent=ME?`${ME.name} (${ME.role})`:'';$('#out').hidden=!ME;
-  $('#mode').innerHTML=LIVE?'<div class="live">● Live database connected — data syncs across devices.</div>':
-   '<div class="ribbon"><b>Demo mode — database not configured.</b> Data stays only in this browser. Live sync across devices, the AI Tutor and other devices need Supabase set up (see <code>eclass/README.md</code>). Demo logins are not secure; do not use real passwords.</div>';
+  $('#mode').innerHTML=MODE!=='demo'?'<div class="live">● Connected to the shared Saurabh Eduverse database — accounts, class keys and results work on every device.</div>':
+   '<div class="ribbon"><b>Demo mode — shared database not reachable.</b> Data stays only in this browser, so a teacher and students on different devices cannot see each other. Live sync across devices, the AI Tutor and other devices need Supabase set up (see <code>eclass/README.md</code>). Demo logins are not secure; do not use real passwords.</div>';
   try{const V=VIEWS[ME?ST.v:'login']||VIEWS.home;app.innerHTML=await V();if(POST[ST.v])POST[ST.v]()}catch(e){app.innerHTML=`<div class="card err">Something went wrong: ${esc(e.message||e)}</div><button class="btn" onclick="A.home()">Back</button>`}}
 A.home=()=>go(ME?(ME.role==='teacher'?'t-home':ME.role==='student'?'s-home':'p-home'):'login');
 const back=(to,label)=>`<button class="back" onclick="go('${to}')">← ${label||'Back'}</button>`;
@@ -230,7 +246,10 @@ VIEWS.login=async()=>{
   <form onsubmit="return A.auth(event)">${su?'<label>Your name</label><input id="an" required maxlength="60" autocomplete="name">':''}
   <label>Email</label><input id="ae" type="email" required autocomplete="email">
   <label>Password</label><input id="ap" type="password" required minlength="6" autocomplete="${su?'new-password':'current-password'}">
-  <p id="am" class="err"></p><button class="btn" style="width:100%">${su?'Create account':'Log in'}</button></form></div>`};
+  <p id="am" class="err"></p><button class="btn" style="width:100%">${su?'Create account':'Log in'}</button></form></div>
+  ${ST.role==='student'&&MODE!=='supabase'?`<div class="card" style="max-width:440px;margin:12px auto"><h3>🔑 Join without an account</h3><p class="muted">Just your name and your teacher's 4-digit class key. Your progress is saved on this device only.</p>
+  <form onsubmit="return A.quick(event)"><label>Your name</label><input id="q_n" required maxlength="60"><div class="row"><div><label>Class</label><input id="q_c" required maxlength="20" placeholder="e.g. 8"></div><div><label>Section</label><input id="q_s" required maxlength="10" placeholder="e.g. A"></div></div>
+  <label>4-digit class key</label><input id="q_k" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"><p id="q_m" class="err"></p><button class="btn grn" style="width:100%">Join class</button></form></div>`:''}`};
 A.zone=r=>{ST.role=r;ST.auth='login';render()};
 A.authTab=t=>{ST.auth=t;render()};
 A.auth=async e=>{e.preventDefault();const m=$('#am');m.textContent='Please wait…';
@@ -240,7 +259,12 @@ A.auth=async e=>{e.preventDefault();const m=$('#am');m.textContent='Please wait�
     ME=u;go(u.role==='teacher'?'t-home':u.role==='student'?'s-home':'p-home')}
   catch(err){m.textContent=err.message==='CHECK_EMAIL'?'Account created. Please open the email we sent, confirm it, then log in.':(err.message||'Failed')}
   return false};
-A.logout=async()=>{await DB.signOut();ME=null;ST.role='';ST.v='login';location.hash='';render()};
+A.quick=async e=>{e.preventDefault();const m=$('#q_m');m.textContent='Please wait…';
+  try{const r=()=>Math.random().toString(36).slice(2);const u=await DB.signUp('g'+r()+'@guest.eduverse.local',r()+r(),'student',$('#q_n').value.trim());ME=u;
+    try{const mm=await DB.rpc('join_class',{p_key:$('#q_k').value.trim(),p_name:$('#q_n').value.trim(),p_cls:$('#q_c').value.trim(),p_section:$('#q_s').value.trim().toUpperCase()});ST.mid=mm.id;ST.cid=mm.class_id;ST.tab='quizzes';go('s-class')}
+    catch(err){go('s-home');toast(/key/i.test(err.message)?'That key did not match any class. Check with your teacher and try again below. 🙂':err.message)}}
+  catch(err){m.textContent=err.message}return false};
+A.logout=async()=>{if(ME&&/@guest\.eduverse\.local$/.test(ME.email||'')&&!confirm('You joined without an account, so you cannot log back in after logging out. Log out anyway?'))return;await DB.signOut();ME=null;ST.role='';ST.v='login';location.hash='';render()};
 
 /* ================= shared data loaders ================= */
 async function classData(cid){
@@ -455,7 +479,7 @@ A.ansPractice=async j=>{const p=PR,q=p.pool[p.i];if(p.answered)return;p.answered
 A.ask=async()=>{const t=$('#tq').value.trim();if(!t)return;const p=PR;const chat=$('#chat');p.hist.push({role:'user',text:t});chat.innerHTML+=`<p class="me">${esc(t)}</p><p id="tw" class="muted">Thinking…</p>`;$('#tq').value='';
   try{const r=await DB.tutor({class_id:p.c.id,topic:p.chap,cls:p.c.name,subject:p.c.subject,history:p.hist.slice(0,-1),message:t});p.hist.push({role:'model',text:r.reply});$('#tw').outerHTML=`<p>${esc(r.reply)}</p>`}
   catch(e){const nc=e.message==='not_configured';p.hist.pop();$('#tw').outerHTML=`<p class="err">${nc?'AI Tutor is not configured yet. Ask your teacher to finish the setup (Gemini key on the server).':esc(e.message)}</p>`;
-    if(nc&&!LIVE){try{await DB.insert('activity',{class_id:p.c.id,member_id:p.mem.id,student_id:ME.id,kind:'tutor',label:p.chap+' (tutor not configured)',minutes:0,day:today(),at:nowIso()})}catch(e2){}}}
+    if(nc&&MODE==='demo'){try{await DB.insert('activity',{class_id:p.c.id,member_id:p.mem.id,student_id:ME.id,kind:'tutor',label:p.chap+' (tutor not configured)',minutes:0,day:today(),at:nowIso()})}catch(e2){}}}
   chat.scrollTop=chat.scrollHeight};
 
 /* ================= PARENT ================= */
@@ -474,7 +498,8 @@ function parentCard(r){const ts=topicStats(r.practice,r.attempts);const wk=weakL
   <h3>Teacher notices</h3>${(r.notices||[]).map(n=>`<p><span class="pill">${n.kind}</span> <b>${esc(n.title)}</b> ${n.due?`· due ${esc(n.due)}`:''}<br>${esc(n.body)}</p>`).join('')||'<p class="muted">No notices.</p>'}</div>`}
 
 /* ================= boot ================= */
-(async()=>{try{if(LIVE)await SB.init();ME=await DB.session();const h=location.hash.slice(1);
+(async()=>{try{if(LIVE){await SB.init();DB=SB;MODE='supabase'}else if(await HX.ping()){DB=HX;MODE='server';setInterval(()=>{if(!document.hidden)emit('poll')},6000)}
+  ME=await DB.session();const h=location.hash.slice(1);
   if(ME){ST.v=(h&&VIEWS[h]&&!/^s-(quiz|done|practice)$/.test(h))?h:(ME.role==='teacher'?'t-home':ME.role==='student'?'s-home':'p-home');
     if(ST.v==='s-class'){ST.v='s-home'}}
   render()}catch(e){$('#app').innerHTML=`<div class="card err">Could not start: ${esc(e.message)}<br>Check eclass/config.js and the Supabase setup.</div>`}})();

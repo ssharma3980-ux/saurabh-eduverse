@@ -18,6 +18,11 @@ Open it at `/eclass/` on the site.
 
 **Demo mode** (when `config.js` is empty): everything is stored only in the browser, so teacher and student must use the same browser (separate tabs work and sync live). Demo logins are not secure.
 
+## Shared database on your Hostinger site (no extra account)
+`api/eclass.php` stores accounts, classes, quizzes and results in a SQLite file next to the site (outside the public folder when the server allows it). E-Class uses it automatically when `config.js` has no Supabase values and `/api/eclass.php?op=ping` answers. Passwords are hashed, quiz answers never reach students, and every request is checked on the server. Live updates refresh every 6 seconds.
+Students can also **join without an account** (name + class key); their progress stays on that device.
+Optional AI Tutor on this server: put the Gemini key in a file `gemini.key` inside the server data folder (or the `GEMINI_API_KEY` environment variable). Not tested against Gemini yet.
+
 ## Question coverage
 Quizzes and practice use the question files in `data/`. At the moment that is about 6,000 questions for **Classes 6–10** (Science, Maths, Social Science, English, Hindi). Class 11–12 questions that live inside `index.html` are **not** loaded here yet. Chapters with no matching questions show "0 questions" in the Create form.
 
