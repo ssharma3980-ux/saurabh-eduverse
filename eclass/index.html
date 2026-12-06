@@ -51,6 +51,40 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#16325c;color:#fff;padding:10px 18px;border-radius:12px;z-index:50;max-width:90%}
 .overlay{position:fixed;inset:0;background:#fff;z-index:40;display:flex;flex-direction:column}.overlay iframe{flex:1;border:0;width:100%}
 .chat{max-height:260px;overflow:auto;background:#f6faff;border-radius:12px;padding:8px}.chat p{margin:6px 0;padding:6px 10px;border-radius:10px;background:#fff}.chat p.me{background:#e0f2fe;text-align:right}
+
+/* ===== Eduverse royal-blue theme (landing + teacher dashboard) ===== */
+:root{--gold:#d9a21b;--royal:#0b3a9a;--royal2:#0a2f7d}
+body{background:linear-gradient(180deg,#eaf3ff 0,#f6faff 340px,#f4f9ff 100%)}
+header.top{background:rgba(255,255,255,.92);backdrop-filter:blur(6px);color:var(--navy);padding:8px 16px;border-bottom:1px solid #dbe8fa;gap:14px;position:sticky;top:0;z-index:20}
+header.top .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;cursor:pointer}
+header.top .logo img{width:46px;height:40px;border-radius:10px;object-fit:cover}
+header.top .logo b{font:700 22px/1.1 Georgia,'Noto Serif',serif;display:block}header.top .logo small{font-size:12px;color:#334;display:block}
+header.top nav{display:flex;gap:4px;flex-wrap:wrap}
+header.top nav a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;text-decoration:none;color:var(--navy);font-weight:600;font-size:15px;cursor:pointer}
+header.top nav a:hover,header.top nav a.on{background:#e4effd;box-shadow:inset 0 0 0 1px #cfe0f6}
+header.top #who{font-weight:600}
+header.top button{background:linear-gradient(180deg,#1747b8,var(--royal2));color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:700;box-shadow:0 0 0 2px #e3b53f55}
+.ev-hero{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(100deg,#eaf3ff 0,#f5f9ff 45%,#dcecff 100%);min-height:250px;display:flex;align-items:center;margin:0 0 6px}
+.ev-hero:before{content:"";position:absolute;left:-40px;bottom:-30px;width:60%;height:120px;background:radial-gradient(ellipse at 20% 100%,#f1c75a66,transparent 60%);pointer-events:none}
+.ev-hero .tx{position:relative;z-index:2;padding:22px 26px;max-width:52%}
+.ev-hero h1{font:700 clamp(30px,4.4vw,54px)/1.05 Georgia,'Noto Serif',serif;margin:0 0 10px;color:#0e2a66;border-left:4px solid var(--gold);padding-left:14px}
+.ev-hero p{font:italic 18px Georgia,serif;margin:0 0 14px;color:#1b2f57}
+.ev-hero img{position:absolute;right:0;top:0;height:100%;width:56%;object-fit:cover;object-position:left center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+.ev-cta,.ev-open{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#1b4fc4,var(--royal2));color:#fff;border:0;border-radius:99px;padding:11px 26px;font:700 18px 'Noto Sans',sans-serif;cursor:pointer;box-shadow:0 0 0 2px #e3b53f88,0 6px 14px #0b3a9a33}
+.ev-open{padding:8px 26px;font-size:16px}
+.ev-h{display:flex;align-items:center;gap:16px;margin:22px 0 14px}.ev-h:before,.ev-h:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}.ev-h:after{transform:scaleX(-1)}
+.ev-h h2{font:700 clamp(24px,3.2vw,36px) Georgia,'Noto Serif',serif;margin:0;color:#0e2a66;text-align:center}
+.ev-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ev-card{background:linear-gradient(180deg,#fff,#f1f7ff);border:1.5px solid #e6c46a;border-radius:20px;padding:10px 12px 18px;text-align:center;cursor:pointer;font:inherit;color:inherit;box-shadow:0 6px 18px #16325c14;transition:transform .15s,box-shadow .15s}
+.ev-card:hover,.ev-card:focus{transform:translateY(-3px);box-shadow:0 10px 24px #16325c26;outline:0}
+.ev-card img{width:100%;height:150px;object-fit:contain;mix-blend-mode:multiply}
+.ev-card b{display:block;font:700 26px Georgia,'Noto Serif',serif;color:#0e2a66;margin:2px 0}.ev-card small{display:block;color:#243b66;margin-bottom:12px;min-height:2.6em}
+.ev-card hr{border:0;height:2px;width:70px;background:var(--gold);margin:8px auto 12px}
+.ev-dash{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.ev-dash .ev-card{display:grid;grid-template-columns:42% 1fr;align-items:center;text-align:left;gap:8px;padding:12px}
+.ev-dash .ev-card img{height:130px}.ev-dash .ev-card b{font-size:22px}.ev-dash .ev-card small{min-height:0;margin-bottom:10px}
+.ev-hero.dash .tx{max-width:46%}.ev-hero.dash h1{border:0;padding:0;font-size:clamp(28px,4vw,48px)}.ev-hero.dash img{width:66%}
+@media(max-width:700px){header.top nav{display:none}header.top .logo b{font-size:17px}.ev-hero{flex-direction:column;align-items:stretch;min-height:0}.ev-hero .tx{max-width:100%;padding:18px}.ev-hero img,.ev-hero.dash img{position:relative;width:100%;height:170px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%);mask-image:linear-gradient(180deg,transparent 0,#000 30%)}.ev-hero.dash .tx{max-width:100%}.ev-dash .ev-card{grid-template-columns:38% 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{header,.ribbon,.live,.noprint{display:none!important}}
 </style>
@@ -59,7 +93,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px
 <script src="../games/catalog.js"></script>
 </head>
 <body>
-<header><b>🎓 Saurabh Eduverse E-Class</b><span class="sp"></span><span id="who"></span><button id="out" hidden onclick="A.logout()">Log out</button></header>
+<header class="top"><a class="logo" onclick="A.home()"><img src="img/logo.jpg" alt="Saurabh's Eduverse"><span><b>Saurabh Eduverse E-Class</b><small>Practice Smarter, Learn Better, Achieve More.</small></span></a><span class="sp"></span>
+<nav><a onclick="A.home()">🏠 Home</a><a onclick="A.vc()">🎥 Virtual Class</a><a href="../">📚 Practice &amp; Exams</a></nav><span id="who"></span><button id="out" hidden onclick="A.logout()">Log out</button></header>
 <div id="mode"></div>
 <main id="app"><p>Loading…</p></main>
 <script>
@@ -236,8 +271,9 @@ const LIVEVIEWS=new Set(['t-live','t-classes','p-home']);
 const ZONES={teacher:{i:'👩‍🏫',t:'Teacher Zone',d:'Create E-Classes, quizzes and reports'},student:{i:'🧑‍🎓',t:'Student Zone',d:'Join your class and practise'},parent:{i:'👨‍👩‍👧',t:'Parent Zone',d:'See your child’s progress'}};
 const VIEWS={};const POST={};
 VIEWS.login=async()=>{
-  if(!ST.role)return `<div style="text-align:center;margin:10px 0 18px"><h1>Saurabh Eduverse E-Class</h1><p class="muted">Practice Smarter. Learn Better. Achieve More.</p></div>
-  <div class="grid">${Object.keys(ZONES).map(r=>`<button class="tile" onclick="A.zone('${r}')"><span class="i">${ZONES[r].i}</span><b>${ZONES[r].t}</b><small>${ZONES[r].d}</small></button>`).join('')}<button class="tile" onclick="A.vc()"><span class="i">🎥</span><b>Virtual Class</b><small>Live video, smartboard and PDF</small></button></div>
+  if(!ST.role)return `<section class="ev-hero"><div class="tx"><h1>A world of learning, together.</h1><p>One inspiring space for teachers, students and parents.</p><button class="ev-cta" onclick="document.getElementById('ev-spaces').scrollIntoView({behavior:'smooth'})">Explore E-Class →</button></div><img src="img/hero-home.jpg" alt="" loading="eager"></section>
+  <div class="ev-h" id="ev-spaces"><h2>Choose your learning space</h2></div>
+  <div class="ev-grid">${[['teacher','t-teacher','Teacher Zone','Create classes, quizzes & reports'],['student','t-student','Student Zone','Join your class & practise'],['parent','t-parent','Parent Zone','Follow your child’s progress']].map(t=>`<button class="ev-card" onclick="A.zone('${t[0]}')"><img src="img/${t[1]}.jpg" alt=""><b>${t[2]}</b><small>${t[3]}</small><hr><span class="ev-open">Enter →</span></button>`).join('')}<button class="ev-card" onclick="A.vc()"><img src="img/t-virtual.jpg" alt=""><b>Virtual Class</b><small>Live video, smartboard & PDFs</small><hr><span class="ev-open">Enter →</span></button></div>
   <p class="muted" style="text-align:center;margin-top:20px"><a href="../">← Back to Saurabh Eduverse</a></p>`;
   if(ST.role==='vc')return `<button class="back" onclick="A.zone('')">← All zones</button><div class="card" style="max-width:440px;margin:auto"><h2>🎥 Virtual Class</h2><p class="muted">Log in to join your live class.</p><button class="btn" style="width:100%;margin:6px 0" onclick="A.vcAs('teacher')">👩‍🏫 I am a teacher</button><button class="btn grn" style="width:100%;margin:6px 0" onclick="A.vcAs('student')">🧑‍🎓 I am a student</button></div>`;
   const z=ZONES[ST.role],su=ST.auth==='signup';
@@ -282,10 +318,11 @@ function studentRow(m,d){const pr=d.practice.filter(x=>x.member_id===m.id),at=d.
   return {m,ts,weak:weakList(ts),live,lv,today:minutesOn(ac,today()),total:minutesAll(ac),bd:badges(pr,at,ac),at,ac,pr}}
 
 /* ================= TEACHER ================= */
-VIEWS['t-home']=async()=>`<h2>Welcome, ${esc(ME.name)}</h2><div class="grid">${[
- ['t-create','➕','Create E-Class','New class + 4-digit key'],['t-classes','📚','My E-Classes','Keys, students, leaderboard'],['t-quizzes','📝','Quizzes','Assign timed quizzes'],
- ['t-live','📡','Live Activity','Real-time student progress'],['t-reports','📊','Reports','Excel and PDF downloads'],['t-notices','📢','Notices & Homework','Post to your class']
- ].map(t=>`<button class="tile" onclick="go('${t[0]}')"><span class="i">${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small></button>`).join('')}</div>`;
+VIEWS['t-home']=async()=>`<section class="ev-hero dash"><div class="tx"><h1>Welcome back, ${esc((ME.name||'').split(' ')[0])}</h1><p>Your teaching makes a difference.</p></div><img src="img/hero-dash.jpg" alt=""></section>
+<div class="ev-h"><h2>Your teaching workspace</h2></div><div class="ev-dash">${[
+ ['t-create','d-create','Create E-Class','New class + 4-digit key.'],['t-classes','d-classes','My E-Classes','Keys, students, leaderboard.'],['t-quizzes','d-quiz','Quizzes','Assign timed quizzes.'],
+ ['t-live','d-live','Live Activity','Real-time student progress.'],['t-reports','d-reports','Reports','Excel and PDF downloads.'],['t-notices','d-notices','Notices & Homework','Post to your class.'],['vc','t-virtual','Virtual Class','Live video, smartboard & PDFs.']
+ ].map(t=>`<button class="ev-card" onclick="${t[0]==='vc'?'A.vc()':`go('${t[0]}')`}"><img src="img/${t[1]}.jpg" alt=""><span><b>${t[2]}</b><small>${t[3]}</small><span class="ev-open">Open →</span></span></button>`).join('')}</div>`;
 
 VIEWS['t-create']=async()=>{const cl=Object.keys(window.EC_CHAP);ST.cc=ST.cc||{cls:'Class 8',subj:'Science'};
   const subs=Object.keys(EC_CHAP[ST.cc.cls]||{});if(!subs.includes(ST.cc.subj))ST.cc.subj=subs[0];
