@@ -40,3 +40,19 @@ RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
 </IfModule>
+
+# ---- Security hardening ----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+# Never serve version-control files, dotfiles, database/schema/key files or server notes
+RedirectMatch 404 /\.git
+<FilesMatch "(^\.|\.(sql|sqlite|sqlite3|db|key|pin|env|bak|log|jsonl|py|sh)$)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(README|CHANGELOG)\.md$">
+  Require all denied
+</FilesMatch>

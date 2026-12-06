@@ -12,8 +12,20 @@ $dir = dirname(__DIR__, 2) . '/eduverse-data';
 if (!is_dir($dir)) @mkdir($dir, 0700, true);
 if (!is_writable($dir)) { $dir = __DIR__ . '/data'; if (!is_dir($dir)) { @mkdir($dir, 0700, true); file_put_contents($dir.'/.htaccess', "Require all denied\nDeny from all\n"); } }
 $file = $dir . '/quiz-results.jsonl';
+// Admin PIN hash: put the sha256 of the PIN in the file <data folder>/admin.pin (outside the public repo).
+// Until that file exists the old hash below is used; it is public in GitHub, so replace it soon.
 $PIN_HASH = 'af7b703f4db6a0aba5c8bfd78f267e9f94fa4b6f2a1c1ab8ec8ca8215769cc8d';
+if (is_file($dir . '/admin.pin')) { $h = trim((string)@file_get_contents($dir . '/admin.pin')); if (preg_match('/^[a-f0-9]{64}$/', $h)) $PIN_HASH = $h; }
 function pin_ok($p){ global $PIN_HASH; return is_string($p) && hash_equals($PIN_HASH, hash('sha256', $p)); }
+// Simple per-visitor rate limit kept in a small file (visitor = hashed IP).
+function rate($name, $max, $win, $hit) {
+  global $dir; $f = $dir . '/rate-' . $name . '.json'; $k = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '0') . 'qr'), 0, 16); $now = time();
+  $d = is_file($f) ? (json_decode((string)@file_get_contents($f), true) ?: []) : [];
+  foreach ($d as $kk => $arr) { $d[$kk] = array_values(array_filter($arr, function ($t) use ($now, $win) { return $t > $now - $win; })); if (!$d[$kk]) unset($d[$kk]); }
+  $over = count($d[$k] ?? []) >= $max; if ($hit && !$over) { $d[$k][] = $now; }
+  if (count($d) > 5000) $d = [];
+  @file_put_contents($f, json_encode($d), LOCK_EX); return $over;
+}
 // Email each finished quiz to the teacher (one email per submission; a Live Quiz game = one email with all players).
 function notify_email($rows) {
   global $dir; if (!$rows) return;
@@ -39,6 +51,7 @@ function notify_email($rows) {
   @mail($to, '=?UTF-8?B?'.base64_encode($subj).'?=', $body, $headers, '-fnoreply@saurbheduverse.in');
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  if (rate('post', 300, 3600, true)) { http_response_code(429); echo '{"ok":false}'; exit; }
   $raw = file_get_contents('php://input', false, null, 0, 60000);
   $d = json_decode($raw, true);
   if (!is_array($d)) { http_response_code(400); echo '{"ok":false}'; exit; }
@@ -63,7 +76,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   echo '{"ok":true}'; exit;
 }
 $pin = $_SERVER['HTTP_X_ADMIN_PIN'] ?? '';
-if (!pin_ok($pin)) { http_response_code(403); echo '{"ok":false,"error":"pin"}'; exit; }
+if (rate('pin', 8, 900, false)) { http_response_code(429); echo '{"ok":false,"error":"locked"}'; exit; }
+if (!pin_ok($pin)) { rate('pin', 8, 900, true); http_response_code(403); echo '{"ok":false,"error":"pin"}'; exit; }
 if (($_GET['action'] ?? '') === 'clear' && ($_SERVER['HTTP_X_CONFIRM'] ?? '') === 'yes') { @unlink($file); echo '{"ok":true}'; exit; }
 $rows = [];
 if (file_exists($file)) foreach (file($file, FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if ($r) $rows[] = $r; }

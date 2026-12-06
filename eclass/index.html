@@ -282,7 +282,7 @@ VIEWS.login=async()=>{
   <div class="tabs"><button class="${su?'':'on'}" onclick="A.authTab('login')">Log in</button><button class="${su?'on':''}" onclick="A.authTab('signup')">Sign up</button></div>
   <form onsubmit="return A.auth(event)">${su?'<label>Your name</label><input id="an" required maxlength="60" autocomplete="name">':''}
   <label>Email</label><input id="ae" type="email" required autocomplete="email">
-  <label>Password</label><input id="ap" type="password" required minlength="6" autocomplete="${su?'new-password':'current-password'}">
+  <label>Password</label><input id="ap" type="password" required minlength="8" autocomplete="${su?'new-password':'current-password'}">
   <p id="am" class="err"></p><button class="btn" style="width:100%">${su?'Create account':'Log in'}</button></form></div>
   ${ST.role==='student'&&MODE!=='supabase'?`<div class="card" style="max-width:440px;margin:12px auto"><h3>🔑 Join without an account</h3><p class="muted">Just your name and your teacher's 4-digit class key. Your progress is saved on this device only.</p>
   <form onsubmit="return A.quick(event)"><label>Your name</label><input id="q_n" required maxlength="60"><div class="row"><div><label>Class</label><input id="q_c" required maxlength="20" placeholder="e.g. 8"></div><div><label>Section</label><input id="q_s" required maxlength="10" placeholder="e.g. A"></div></div>

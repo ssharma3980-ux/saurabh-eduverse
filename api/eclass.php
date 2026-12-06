@@ -8,6 +8,9 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+@ini_set('display_errors', '0');
+set_exception_handler(function ($e) { http_response_code(500); echo json_encode(['error' => 'Something went wrong on the server. Please try again.']); exit; });
 
 function out($d, $code = 200) { http_response_code($code); echo json_encode(['data' => $d], JSON_UNESCAPED_UNICODE); exit; }
 function fail($m, $code = 400) { http_response_code($code); echo json_encode(['error' => $m], JSON_UNESCAPED_UNICODE); exit; }
@@ -81,10 +84,10 @@ function newSession($uid) { global $pdo; $t = bin2hex(random_bytes(24)); $pdo->p
 if ($op === 'signup') {
   $email = strtolower(s($in['email'], 120)); $pw = (string)($in['pw'] ?? ''); $role = $in['role'] ?? ''; $name = s($in['name'], 60);
   if (!filter_var($email, FILTER_VALIDATE_EMAIL)) fail('Please enter a valid email.');
-  if (strlen($pw) < 6) fail('Password must be at least 6 characters.');
+  if (strlen($pw) < 8) fail('Password must be at least 8 characters.');
   if (!in_array($role, ['teacher', 'student', 'parent'], true)) fail('Bad role');
   if ($name === '') fail('Please enter your name.');
-  if (throttled('su' . ip(), 400, 3600)) fail('Too many sign-ups from this network. Please try later.', 429);
+  if (throttled('su' . ip(), 150, 3600)) fail('Too many sign-ups from this network. Please try later.', 429);
   $q = $pdo->prepare('SELECT 1 FROM users WHERE email=?'); $q->execute([$email]);
   if ($q->fetch()) fail('This email is already registered. Please log in.');
   fails('su' . ip()); $id = uid();
@@ -146,7 +149,7 @@ if ($op === 'insert') {
 }
 if ($op === 'update') {
   $t = $in['t'] ?? ''; $id = $in['id'] ?? ''; $p = is_array($in['patch'] ?? null) ? $in['patch'] : []; $r = dbGet($t, $id); if (!$r) fail('Not found', 404);
-  if ($t === 'classes' && $r['teacher_id'] === $ME['id']) { if (array_key_exists('leaderboard_visible', $p)) $r['leaderboard_visible'] = !empty($p['leaderboard_visible']); if (array_key_exists('meet_url', $p)) { $u = trim((string)$p['meet_url']); $r['meet_url'] = ($u === '' || (preg_match('#^https://[^\s<>"]{4,300}$#', $u))) ? $u : $r['meet_url'] ?? ''; } }
+  if ($t === 'classes' && $r['teacher_id'] === $ME['id']) { if (array_key_exists('leaderboard_visible', $p)) $r['leaderboard_visible'] = !empty($p['leaderboard_visible']); if (array_key_exists('meet_url', $p)) { $u = trim((string)$p['meet_url']); $r['meet_url'] = ($u === '' || (preg_match('#^https://[^\s<>"]{4,300}$#', $u) && preg_match('/(^|\.)(zoom\.us|zoom\.com|meet\.google\.com|teams\.microsoft\.com|teams\.live\.com|meet\.jit\.si|8x8\.vc|saurbheduverse\.in)$/i', (string)parse_url($u, PHP_URL_HOST)))) ? $u : ($r['meet_url'] ?? ''); } }
   elseif ($t === 'members' && isTeacherOf($r['class_id'])) { if (array_key_exists('removed', $p)) $r['removed'] = !empty($p['removed']); }
   elseif ($t === 'members' && $r['student_id'] === $ME['id'] && empty($r['removed'])) { if (isset($p['last_active'])) $r['last_active'] = now(); }
   elseif ($t === 'activity' && $r['student_id'] === $ME['id']) { if (isset($p['minutes'])) $r['minutes'] = min(600, max($r['minutes'], (float)$p['minutes'])); $r['at'] = now(); }
@@ -180,9 +183,9 @@ function rpcRun($name, $a) {
       dbPut('quiz_keys', ['id' => uid(), 'quiz_id' => $qz['id'], 'answers' => $ans]); return $qz;
     case 'join_class':
       if ($ME['role'] !== 'student') fail('Only students can join', 403);
-      if (throttled('jn' . $ME['id'], 15, 3600)) fail('Too many tries. Please ask your teacher and try again later.', 429);
+      if (throttled('jn' . $ME['id'], 15, 3600) || throttled('jnip' . ip(), 40, 3600) || throttled('jnall', 600, 3600)) fail('Too many tries. Please ask your teacher and try again later.', 429);
       $key = s($a['p_key'] ?? '', 4); $c = null; foreach (dbRows('classes') as $x) if (!empty($x['active']) && $x['key'] === $key) $c = $x;
-      if (!$c) { fails('jn' . $ME['id']); fail('Wrong class key'); }
+      if (!$c) { fails('jn' . $ME['id']); fails('jnip' . ip()); fails('jnall'); fail('Wrong class key'); }
       $m = null; foreach (dbRows('members', ['class_id' => $c['id'], 'student_id' => $ME['id']]) as $x) $m = $x;
       if ($m && !empty($m['removed'])) fail('You were removed from this class', 403);
       $f = ['name' => s($a['p_name'] ?? '', 60), 'cls' => s($a['p_cls'] ?? '', 20), 'section' => s($a['p_section'] ?? '', 10)];
@@ -191,11 +194,11 @@ function rpcRun($name, $a) {
       return dbPut('members', array_merge(['id' => uid(), 'class_id' => $c['id'], 'student_id' => $ME['id'], 'removed' => false, 'joined_at' => now(), 'last_active' => now(), 'created_at' => now(), 'parent_code' => strtoupper(substr(bin2hex(random_bytes(4)), 0, 6))], $f));
     case 'link_child':
       if ($ME['role'] !== 'parent') fail('Only parents can link a child', 403);
-      if (throttled('lk' . $ME['id'], 15, 3600)) fail('Too many tries. Please try again later.', 429);
+      if (throttled('lk' . $ME['id'], 15, 3600) || throttled('lkip' . ip(), 40, 3600) || throttled('jnall', 600, 3600)) fail('Too many tries. Please try again later.', 429);
       $code = strtoupper(s($a['p_code'] ?? '', 10)); $nm = strtolower(s($a['p_name'] ?? '', 60)); $key = s($a['p_key'] ?? '', 4); $found = null;
       foreach (dbRows('members') as $m) { if (!empty($m['removed'])) continue; $c = classRow($m['class_id']); if (!$c || empty($c['active'])) continue;
         if (($code && strtoupper($m['parent_code']) === $code) || ($key !== '' && $c['key'] === $key && $nm !== '' && strtolower(trim($m['name'])) === $nm)) { $found = $m; break; } }
-      if (!$found) { fails('lk' . $ME['id']); fail('No matching child found. Check the name and class key, or use the parent code.'); }
+      if (!$found) { fails('lk' . $ME['id']); fails('lkip' . ip()); fails('jnall'); fail('No matching child found. Check the name and class key, or use the parent code.'); }
       $has = false; foreach (dbRows('parent_links', ['parent_id' => $ME['id']]) as $l) if ($l['member_id'] === $found['id']) $has = true;
       if (!$has) dbPut('parent_links', ['id' => uid(), 'parent_id' => $ME['id'], 'member_id' => $found['id'], 'created_at' => now()]);
       unset($found['parent_code']); return $found;
@@ -253,6 +256,8 @@ if ($op === 'room_set') {
 if ($op === 'board_push') {
   $cid = $in['class_id'] ?? ''; $role = roomRole($cid); if (!$role) fail('Not in this class', 403);
   $st = roomState($cid); if ($role === 'student' && empty($st['allow_draw'])) fail('The teacher has not allowed drawing', 403);
+  if (throttled('bp' . $ME['id'], 240, 60)) fail('Slow down a little.', 429); fails('bp' . $ME['id']);
+  $cnt = (int)$pdo->query('SELECT COUNT(*) FROM board WHERE class_id=' . $pdo->quote($cid))->fetchColumn(); if ($cnt > 20000) fail('The board is full. Ask the teacher to clear it.', 400);
   $items = is_array($in['items'] ?? null) ? array_slice($in['items'], 0, 100) : [];
   foreach ($items as $it) {
     $k = preg_replace('/[^A-Za-z0-9:_-]/', '', (string)($it['k'] ?? '')); if ($k === '' || strlen($k) > 60) continue;
@@ -260,11 +265,13 @@ if ($op === 'board_push') {
     if ($t === 'stroke') {
       $pts = []; foreach (array_slice(is_array($it['pts'] ?? null) ? $it['pts'] : [], 0, 3000) as $pt) if (is_array($pt) && count($pt) >= 2) $pts[] = [round(max(0, min(1, (float)$pt[0])), 4), round(max(0, min(1, (float)$pt[1])), 4)];
       if (!$pts) continue;
-      $d = ['type' => 'stroke', 'k' => $k, 'sid' => preg_replace('/[^A-Za-z0-9_-]/', '', (string)($it['sid'] ?? uid())), 'c' => preg_match('/^#[0-9a-fA-F]{6}$/', $it['c'] ?? '') ? $it['c'] : '#16325c', 'w' => max(0.3, min(40, (float)($it['w'] ?? 3))), 'e' => !empty($it['e']), 'by' => $role === 'teacher' ? 'T' : 'S', 'pts' => $pts];
+      $d = ['type' => 'stroke', 'k' => $k, 'sid' => preg_replace('/[^A-Za-z0-9_-]/', '', (string)($it['sid'] ?? uid())), 'c' => preg_match('/^#[0-9a-fA-F]{6}$/', $it['c'] ?? '') ? $it['c'] : '#16325c', 'w' => max(0.3, min(40, (float)($it['w'] ?? 3))), 'e' => !empty($it['e']), 'by' => $role === 'teacher' ? 'T' : 'S', 'u' => $ME['id'], 'pts' => $pts];
     } elseif ($t === 'clear') {
       if ($role !== 'teacher') continue; $pdo->prepare('DELETE FROM board WHERE class_id=?')->execute([$cid]); $d = ['type' => 'clear', 'k' => $k];
     } elseif ($t === 'undo') {
-      $d = ['type' => 'undo', 'k' => $k, 'sid' => preg_replace('/[^A-Za-z0-9_-]/', '', (string)($it['sid'] ?? ''))];
+      $sid = preg_replace('/[^A-Za-z0-9_-]/', '', (string)($it['sid'] ?? ''));
+      if ($role !== 'teacher') { $o = $pdo->prepare('SELECT data FROM board WHERE class_id=? AND k=?'); $o->execute([$cid, $sid]); $own = false; foreach ($o->fetchAll(PDO::FETCH_COLUMN) as $dj) { $x = json_decode($dj, true); if (($x['u'] ?? '') === $ME['id'] && ($x['type'] ?? '') === 'stroke') $own = true; } if (!$own) continue; }
+      $d = ['type' => 'undo', 'k' => $k, 'sid' => $sid];
     } else continue;
     $pdo->prepare('INSERT INTO board(class_id,k,data) VALUES(?,?,?)')->execute([$cid, $k, json_encode($d)]);
   }
@@ -276,14 +283,15 @@ if ($op === 'pdf_upload') {
   $f = $_FILES['file']; if ($f['size'] > 12 * 1024 * 1024) fail('PDF is larger than 12 MB.');
   $head = file_get_contents($f['tmp_name'], false, null, 0, 5); if ($head !== '%PDF-') fail('That file is not a PDF.');
   if (count(dbRows('pdfs', ['class_id' => $cid])) >= 30) fail('Limit of 30 PDFs per class reached. Delete one first.');
-  @mkdir($dir . '/pdfs', 0750, true); $id = uid(); if (!move_uploaded_file($f['tmp_name'], $dir . '/pdfs/' . $id . '.pdf')) fail('Could not save the PDF on the server.', 500);
+  @mkdir($dir . '/pdfs', 0750, true); $tot = 0; foreach ((array)glob($dir . '/pdfs/*.pdf') as $pf) $tot += (int)@filesize($pf); if ($tot + (int)$f['size'] > 1024 * 1024 * 1024) fail('Server PDF storage is full. Please contact the site owner.', 507);
+  $id = uid(); if (!move_uploaded_file($f['tmp_name'], $dir . '/pdfs/' . $id . '.pdf')) fail('Could not save the PDF on the server.', 500);
   $name = preg_replace('/[^\p{L}\p{N} ._()-]/u', '', basename((string)$f['name'])); if ($name === '') $name = 'document.pdf';
   out(dbPut('pdfs', ['id' => $id, 'class_id' => $cid, 'name' => mb_substr($name, 0, 100), 'size' => (int)$f['size'], 'created_at' => now()]));
 }
 if ($op === 'pdf_get') {
   $cid = $in['class_id'] ?? ''; if (!roomRole($cid)) fail('Not in this class', 403);
   $f = dbGet('pdfs', $in['pdf_id'] ?? ''); if (!$f || $f['class_id'] !== $cid || !is_file($dir . '/pdfs/' . $f['id'] . '.pdf')) fail('File not found', 404);
-  header('Content-Type: application/pdf'); header('Content-Disposition: inline; filename="document.pdf"'); header('Content-Length: ' . filesize($dir . '/pdfs/' . $f['id'] . '.pdf'));
+  header('Content-Type: application/pdf'); header('Content-Disposition: inline; filename="document.pdf"'); header("Content-Security-Policy: sandbox; default-src 'none'"); header('Content-Length: ' . filesize($dir . '/pdfs/' . $f['id'] . '.pdf'));
   readfile($dir . '/pdfs/' . $f['id'] . '.pdf'); exit;
 }
 if ($op === 'pdf_delete') {
