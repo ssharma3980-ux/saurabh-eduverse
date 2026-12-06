@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual Class · Saurabh Eduverse</title>
+<style>
+:root{--navy:#16325c;--sky:#e8f4ff;--blue:#2f80ed;--line:#d6e6f7;--ok:#16a34a;--warn:#b45309}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:15px/1.4 system-ui,-apple-system,"Noto Sans","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;color:var(--navy);background:var(--sky);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header b{font-size:16px}header .sp{flex:1}.pill{padding:2px 9px;border-radius:99px;font-size:12px;background:var(--sky);border:1px solid var(--line)}
+button,.btn{font:inherit;border:1px solid var(--line);background:#fff;color:var(--navy);padding:7px 11px;border-radius:10px;cursor:pointer;min-height:38px}
+button:hover{background:var(--sky)}button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button.on{background:var(--navy);color:#fff;border-color:var(--navy)}button:disabled{opacity:.45;cursor:default}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:10px;padding:10px}
+.stage,.video{background:#fff;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.bar{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar .sw{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0;min-height:0}.bar .sw.on{box-shadow:0 0 0 2px var(--navy)}
+.body{flex:1;min-height:0;display:flex;align-items:safe center;justify-content:center;background:#f6fafe;padding:8px;overflow:auto}
+.sheet{position:relative;width:100%;max-width:calc((100vh - 190px)*16/9);aspect-ratio:16/9;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px #16325c14}
+.sheet canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#pdfwrap{display:none;width:100%;text-align:center}#pdfc{max-width:100%;height:auto;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px #16325c14}
+#jitsi{flex:1;min-height:260px;background:#0b1b33;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px}
+#jitsi iframe{width:100%;height:100%;border:0}
+.note{font-size:12.5px;color:#4b628a;padding:8px 10px;border-top:1px solid var(--line)}.warn{color:var(--warn)}
+select{font:inherit;padding:7px;border-radius:10px;border:1px solid var(--line);max-width:200px;min-height:38px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:9px 14px;border-radius:10px;z-index:9}
+@media(max-width:900px){main{grid-template-columns:1fr;overflow:auto;display:flex;flex-direction:column}.video{min-height:420px;flex:none}.sheet{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<header><b>🎥 Virtual Class</b><span id="cn" class="pill">Loading…</span><span id="rl" class="pill"></span><span class="sp"></span>
+<span id="meetbox"></span><button id="draw" hidden>✏️ Students can draw: off</button><a href="./" class="btn" style="text-decoration:none">← E-Class</a></header>
+<main>
+<section class="stage">
+ <div class="bar">
+  <button id="tb" class="on">🧑‍🏫 Smartboard</button><button id="tp">📄 PDF</button>
+  <span id="boardtools" style="display:contents">
+   <span style="width:1px;height:24px;background:var(--line)"></span>
+   <button id="pen" class="on" title="Pen">🖊️</button><button id="era" title="Eraser">🧽</button>
+   <button class="sw" data-c="#16325c" style="background:#16325c"></button><button class="sw" data-c="#e11d48" style="background:#e11d48"></button><button class="sw" data-c="#2f80ed" style="background:#2f80ed"></button><button class="sw" data-c="#16a34a" style="background:#16a34a"></button><button class="sw" data-c="#f59e0b" style="background:#f59e0b"></button>
+   <select id="wd"><option value="2">Thin</option><option value="4" selected>Medium</option><option value="8">Thick</option></select>
+   <button id="und">↩ Undo</button><button id="clr" hidden>🗑 Clear</button>
+  </span>
+  <span id="pdftools" style="display:none;gap:6px;align-items:center">
+   <select id="pdfsel"></select><button id="prev">◀</button><span id="pg" class="pill">–</span><button id="next">▶</button>
+   <span id="tup"><label class="btn" style="display:inline-block">⬆ Upload PDF<input id="up" type="file" accept="application/pdf" hidden></label><button id="pdel">🗑</button></span>
+  </span>
+ </div>
+ <div class="body">
+  <div class="sheet" id="sheet"><canvas id="bd"></canvas></div>
+  <div id="pdfwrap"><canvas id="pdfc"></canvas><div id="pdfmsg" class="note"></div></div>
+ </div>
+ <div class="note" id="stnote"></div>
+</section>
+<aside class="video">
+ <div id="jitsi"><div><b>Video room</b><p style="opacity:.8">Camera, microphone, screen sharing and chat open here.</p><button class="pri" id="jbtn">▶ Join video</button></div></div>
+ <div class="note" id="vnote"></div>
+</aside>
+</main>
+<script src="config.js"></script>
+<script src="../vendor/pdfjs/pdf.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),CFG=window.ECLASS_CONFIG||{},API=CFG.API_URL||'../api/eclass.php',CID=new URLSearchParams(location.search).get('c')||'';
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)};
+const tok=()=>localStorage.getItem('ec_tok')||'';
+async function call(op,body){const r=await fetch(API+'?op='+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({tok:tok()},body||{}))});let j;try{j=await r.json()}catch(e){throw new Error('Server error')}if(!r.ok||j.error)throw Object.assign(new Error(j.error||'Server error'),{status:r.status});return j.data}
+let ROLE='',ST={mode:'board',pdf_id:null,page:1,allow_draw:false,rev:0},LAST=0,ME='',PDFS=[];
+const K=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+// ---------- whiteboard ----------
+const cv=$('#bd'),cx=cv.getContext('2d');let items=[],known=new Set(),hidden=new Set(),mine=[],tool='pen',color='#16325c';
+function size(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(2,r.width*d);cv.height=Math.max(2,r.height*d);redraw()}
+function seg(it){const w=cv.width,h=cv.height,p=it.pts;if(!p.length)return;cx.save();cx.lineCap=cx.lineJoin='round';cx.globalCompositeOperation=it.e?'destination-out':'source-over';cx.strokeStyle=it.c;cx.fillStyle=it.c;cx.lineWidth=it.w*(w/960)*(it.e?4:1);
+ cx.beginPath();cx.moveTo(p[0][0]*w,p[0][1]*h);if(p.length===1){cx.arc(p[0][0]*w,p[0][1]*h,cx.lineWidth/2,0,7);cx.fill()}else{for(let i=1;i<p.length;i++)cx.lineTo(p[i][0]*w,p[i][1]*h);cx.stroke()}cx.restore()}
+function redraw(){cx.clearRect(0,0,cv.width,cv.height);for(const it of items)if(!hidden.has(it.sid))seg(it)}
+function apply(it){if(it.type==='clear'){items=[];hidden.clear();mine=[];known=new Set([it.k]);redraw();return}
+ if(known.has(it.k))return;known.add(it.k);if(it.type==='undo'){hidden.add(it.sid);redraw()}else if(it.type==='stroke'){items.push(it);if(!hidden.has(it.sid))seg(it)}}
+let cur=null,outq=[],sending=false;
+function pt(e){const r=cv.getBoundingClientRect();return[Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))]}
+function canDraw(){return ST.mode==='board'&&(ROLE==='teacher'||ST.allow_draw)}
+cv.addEventListener('pointerdown',e=>{if(!canDraw()){if(ST.mode==='board')toast('Drawing is off. Ask your teacher to allow it.');return}cv.setPointerCapture(e.pointerId);const k=K();cur={type:'stroke',k,sid:k,c:tool==='era'?'#000000':color,w:+$('#wd').value,e:tool==='era',pts:[pt(e)]};seg(cur);e.preventDefault()});
+cv.addEventListener('pointermove',e=>{if(!cur)return;const p=pt(e),l=cur.pts[cur.pts.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])<0.0015)return;const prev=cur.pts.slice(-1);cur.pts.push(p);seg({...cur,pts:[prev[0],p]});e.preventDefault()});
+const endS=()=>{if(!cur)return;const s=cur;cur=null;known.add(s.k);items.push(s);mine.push(s.k);push([s])};
+cv.addEventListener('pointerup',endS);cv.addEventListener('pointercancel',endS);
+async function push(arr){outq.push(...arr);if(sending)return;sending=true;try{while(outq.length){const b=outq.splice(0,20);try{await call('board_push',{class_id:CID,items:b})}catch(e){toast(e.message);if(e.status===403){}}}}finally{sending=false}}
+$('#und').onclick=()=>{const k=mine.pop();if(!k)return toast('Nothing of yours to undo');hidden.add(k);known.add('u'+k);redraw();push([{type:'undo',k:'u'+k,sid:k}])};
+$('#clr').onclick=()=>{if(!confirm('Clear the whole board for everyone?'))return;const k='c'+K();apply({type:'clear',k});push([{type:'clear',k}])};
+$('#pen').onclick=()=>{tool='pen';$('#pen').classList.add('on');$('#era').classList.remove('on')};$('#era').onclick=()=>{tool='era';$('#era').classList.add('on');$('#pen').classList.remove('on')};
+document.querySelectorAll('.sw').forEach(b=>{b.onclick=()=>{color=b.dataset.c;document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('on',x===b));$('#pen').click()}});
+// ---------- PDF ----------
+let pdfDoc=null,pdfId=null,rendering=false,wantPage=0,shown='';
+async function ensurePdf(id){if(pdfId===id&&pdfDoc)return;pdfId=id;pdfDoc=null;$('#pdfmsg').textContent='Loading PDF…';
+ const r=await fetch(API+'?op=pdf_get',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tok:tok(),class_id:CID,pdf_id:id})});if(!r.ok){let m='Could not load the PDF';try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}
+ const buf=await r.arrayBuffer();pdfjsLib.GlobalWorkerOptions.workerSrc='../vendor/pdfjs/pdf.worker.min.js';pdfDoc=await pdfjsLib.getDocument({data:buf}).promise}
+async function showPdf(){const key=ST.pdf_id+':'+ST.page;if(!ST.pdf_id){$('#pdfmsg').textContent=ROLE==='teacher'?'Upload a PDF to show it to the class.':'The teacher has not shared a PDF yet.';const c=$('#pdfc');c.width=c.height=0;shown='';$('#pg').textContent='–';return}
+ if(key===shown||rendering){wantPage=1;return}rendering=true;
+ try{await ensurePdf(ST.pdf_id);const n=pdfDoc.numPages,pn=Math.min(Math.max(1,ST.page),n),page=await pdfDoc.getPage(pn),w=Math.min($('.body').clientWidth-24,1100),vp0=page.getViewport({scale:1}),sc=Math.min(w/vp0.width,Math.max(200,$('.body').clientHeight-24)/vp0.height),vp=page.getViewport({scale:sc*(window.devicePixelRatio||1)}),c=$('#pdfc');
+  c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/(window.devicePixelRatio||1))+'px';await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;shown=key;$('#pg').textContent=pn+' / '+n;$('#pdfmsg').textContent=''}
+ catch(e){$('#pdfmsg').textContent=e.message}finally{rendering=false;if(wantPage){wantPage=0;if(shown!==ST.pdf_id+':'+ST.page)showPdf()}}}
+$('#prev').onclick=()=>setRoom({page:Math.max(1,ST.page-1)});$('#next').onclick=()=>setRoom({page:ST.page+1});
+$('#pdfsel').onchange=e=>setRoom({pdf_id:e.target.value||null,page:1,mode:'pdf'});
+$('#up').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>12*1024*1024)return toast('PDF is larger than 12 MB');const fd=new FormData();fd.append('tok',tok());fd.append('class_id',CID);fd.append('file',f);toast('Uploading…');
+ try{const r=await fetch(API+'?op=pdf_upload',{method:'POST',body:fd});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||'Upload failed');await setRoom({pdf_id:j.data.id,page:1,mode:'pdf'});await poll();toast('PDF shared with the class')}catch(err){toast(err.message)}};
+$('#pdel').onclick=async()=>{if(!ST.pdf_id)return;if(!confirm('Delete this PDF from the class?'))return;try{await call('pdf_delete',{pdf_id:ST.pdf_id});await poll()}catch(e){toast(e.message)}};
+// ---------- room state ----------
+async function setRoom(patch){try{ST=await call('room_set',{class_id:CID,patch});paint()}catch(e){toast(e.message)}}
+$('#tb').onclick=()=>ROLE==='teacher'?setRoom({mode:'board'}):toast('Only the teacher switches views');$('#tp').onclick=()=>ROLE==='teacher'?setRoom({mode:'pdf'}):toast('Only the teacher switches views');
+$('#draw').onclick=()=>setRoom({allow_draw:!ST.allow_draw});
+function paint(){const b=ST.mode==='board';$('#tb').classList.toggle('on',b);$('#tp').classList.toggle('on',!b);$('.sheet').style.display=b?'block':'none';$('#pdfwrap').style.display=b?'none':'block';
+ $('#boardtools').style.display=b?'contents':'none';$('#pdftools').style.display=(!b&&true)?'flex':'none';
+ const t=ROLE==='teacher';$('#tup').style.display=t?'inline-flex':'none';$('#pdfsel').style.display=t?'':'none';$('#prev').style.display=$('#next').style.display=t?'':'none';$('#clr').hidden=!t;$('#draw').hidden=!t;
+ $('#draw').textContent='✏️ Students can draw: '+(ST.allow_draw?'on':'off');$('#draw').classList.toggle('on',!!ST.allow_draw);
+ $('#stnote').textContent=b?(t?'You control this board. Everyone sees what you draw.':(ST.allow_draw?'The teacher allowed you to draw.':'Watching the teacher’s board.')):(t?'Page changes are shown to every student.':'You are following the teacher’s page.');
+ if(!b){showPdf();if(b)size()}else size()}
+const sel=()=>{const s=$('#pdfsel');s.innerHTML='<option value="">— choose a PDF —</option>'+PDFS.map(p=>`<option value="${p.id}">${p.name.replace(/</g,'&lt;')} (${Math.round(p.size/1024)} KB)</option>`).join('');s.value=ST.pdf_id||''};
+let busy=false;async function poll(){if(busy||document.hidden)return;busy=true;try{const d=await call('room_get',{class_id:CID,since:LAST});let ch=false;if(d.state.rev!==ST.rev||ROLE===''){ST=d.state;ch=true}ROLE=d.role;ME=d.me;PDFS=d.pdfs;LAST=d.last;
+  $('#cn').textContent=d.cls.name+(d.cls.subject?' · '+d.cls.subject:'');$('#rl').textContent=ROLE==='teacher'?'Teacher':'Student';meet(d.cls.meet_url);for(const it of d.items)apply(it);sel();if(ch)paint()}
+ catch(e){if(e.status===401){location.href='./'}else if(e.status===403){document.body.innerHTML='<p style="padding:24px">You are not a member of this class.</p>'}}finally{busy=false}}
+// ---------- external Zoom / Google Meet link ----------
+let MEETURL=null;function meet(u){if(u===MEETURL)return;MEETURL=u;const b=$('#meetbox');b.innerHTML='';if(u){const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener noreferrer';a.href=u;a.textContent='🔗 Open Zoom / Meet link';b.appendChild(a)}
+ if(ROLE==='teacher'){const s=document.createElement('button');s.textContent=u?'Change link':'+ Zoom / Meet link';s.onclick=async()=>{const v=prompt('Paste a Zoom or Google Meet link (https://…). Leave empty to remove.',u||'');if(v===null)return;try{await call('update',{t:'classes',id:CID,patch:{meet_url:v.trim()}});MEETURL=null;poll()}catch(e){toast(e.message)}};b.appendChild(s)}}
+// ---------- video (Jitsi Meet IFrame API) ----------
+const JD=CFG.JITSI_DOMAIN||'meet.jit.si';
+$('#vnote').innerHTML='Video uses the open-source <b>Jitsi Meet</b> on <code>'+JD+'</code>'+(JD==='meet.jit.si'?'. <span class="warn">Public test server: Jitsi says it is meant for testing, so it may show a login/time limit. For regular classes set a JaaS or self-hosted domain in <code>config.js</code>.</span>':'.');
+$('#jbtn').onclick=()=>{const b=$('#jbtn');b.disabled=true;b.textContent='Connecting…';const s=document.createElement('script');s.src='https://'+JD+'/external_api.js';
+ s.onerror=()=>{$('#jitsi').innerHTML='<div><p>Could not load the video service.</p><a class="btn" style="color:#16325c" target="_blank" rel="noopener" href="https://'+JD+'/'+room()+'">Open the video room in a new tab</a></div>'};
+ s.onload=()=>{$('#jitsi').innerHTML='';try{new JitsiMeetExternalAPI(JD,{roomName:room(),parentNode:$('#jitsi'),width:'100%',height:'100%',userInfo:{displayName:ME||'Student'},configOverwrite:{prejoinPageEnabled:true,disableDeepLinking:true,startWithAudioMuted:ROLE!=='teacher',startWithVideoMuted:true},interfaceConfigOverwrite:{MOBILE_APP_PROMO:false}})}catch(e){$('#jitsi').textContent='Video could not start: '+e.message}};document.head.appendChild(s)};
+const room=()=>'SaurabhEduverse'+CID.replace(/[^A-Za-z0-9]/g,'');
+// ---------- boot ----------
+if(!CID||!tok()){document.body.innerHTML='<p style="padding:24px">Please open Virtual Class from your E-Class (log in first). <a href="./">Go to E-Class</a></p>'}
+else{addEventListener('resize',()=>{size();if(ST.mode==='pdf'){shown='';showPdf()}});size();poll();setInterval(poll,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}
+</script></body></html>

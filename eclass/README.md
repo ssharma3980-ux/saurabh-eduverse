@@ -48,3 +48,13 @@ Quizzes and practice use the question files in `data/`. At the moment that is ab
 - Students never see other students' names or scores in quizzes. The leaderboard (names and points) is off until the teacher switches it on.
 - Parent code: each student has one, shown in Student → My progress and in the teacher's student list.
 - After editing `config.js`, it is always fetched fresh (see `sw.js`).
+
+## Virtual Class (draft, not published)
+
+`eclass/room.html?c=<class id>` — one room per E-Class, opened from the class page (needs the shared PHP server; teacher and students log in with their E-Class email).
+
+- **Smartboard**: our own canvas whiteboard, synced through `api/eclass.php` by polling every 1.5 s. Teacher always draws; students draw only when the teacher turns on "Students can draw". Undo, eraser, colours, teacher-only Clear.
+- **PDF**: teacher uploads (max 12 MB, 30 per class); everyone sees the same page, and page changes follow the teacher (PDF.js is vendored in `vendor/pdfjs`).
+- **Video, screen share, chat, raise hand**: embedded Jitsi Meet (open source). Default domain `meet.jit.si` is a public test server and Jitsi says it is not meant for production embedding (25 monthly users limit). For real classes set `JITSI_DOMAIN` in `eclass/config.js` to a JaaS (`8x8.vc`, needs account and JWT — **Not configured**) or self-hosted Jitsi domain.
+- **Zoom / Google Meet**: teacher can paste a meeting link which shows as an "Open link" button for students. The Zoom Meeting SDK and Google Meet API need paid/Workspace accounts and keys — **Not configured**.
+- Not included: annotation on top of PDF pages, recording, breakout rooms.

@@ -310,6 +310,7 @@ VIEWS['t-classes']=async()=>{const list=await myClasses();if(!list.length)return
   return `${back('t-home','Dashboard')}<h2>📚 My E-Classes</h2><div class="card">${classPick(list,ST.cid)}
   <h3>${esc(c.name)} — ${esc(c.subject)} <span class="pill">${esc(c.level)}</span></h3><div class="key">${esc(c.key)}</div>${keyButtons(c)}
   <button class="btn sec" onclick="A.regen('${c.id}')">🔄 New key</button>
+  ${MODE==='server'?`<a class="btn" href="room.html?c=${c.id}" style="text-decoration:none">🎥 Start Virtual Class</a>`:`<span class="muted">🎥 Virtual Class needs the shared server.</span>`}
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${c.leaderboard_visible?'checked':''} onchange="A.lb('${c.id}',this.checked)"> Students can see the class leaderboard</label>
   <p class="muted">Chapters: ${c.chapters.map(esc).join(', ')}</p></div>
   <div class="card"><h3>Students (${d.members.length})</h3><div class="scroll"><table><tr><th>Name</th><th>Class</th><th>Section</th><th>Joined</th><th>Parent code</th><th></th></tr>
@@ -411,7 +412,7 @@ A.join=async e=>{e.preventDefault();try{const m=await DB.rpc('join_class',{p_key
 A.openClass=(mid,cid)=>{ST.mid=mid;ST.cid=cid;ST.tab='quizzes';go('s-class')};
 const TABS=[['quizzes','📝 Quizzes'],['notices','📢 Notices'],['study','📖 Study'],['progress','⭐ My progress'],['board','🏅 Leaderboard']];
 VIEWS['s-class']=async()=>{const mem=(await DB.list('members',{id:ST.mid}))[0];if(!mem||mem.removed){return `<div class="card err">You are no longer in this class.</div>${back('s-home','Home')}`}
-  const c=(await DB.list('classes',{id:mem.class_id}))[0];const tabs=`<div class="tabs">${TABS.map(t=>`<button class="${ST.tab===t[0]?'on':''}" onclick="ST.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>`;
+  const c=(await DB.list('classes',{id:mem.class_id}))[0];const vc=MODE==='server'?`<a class="btn" href="room.html?c=${c.id}" style="text-decoration:none;display:inline-block;margin:6px 0">🎥 Join Virtual Class</a>`:'';const tabs=`<div class="tabs">${TABS.map(t=>`<button class="${ST.tab===t[0]?'on':''}" onclick="ST.tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>`;
   let body='';
   if(ST.tab==='quizzes'){const qz=(await DB.list('quizzes',{class_id:c.id})).sort((a,b)=>a.deadline>b.deadline?1:-1);const my=await DB.rpc('my_attempts',{});
     body=qz.map(q=>{const a=my.find(x=>x.quiz_id===q.id);const late=Date.now()>new Date(q.deadline).getTime();
@@ -431,7 +432,7 @@ VIEWS['s-class']=async()=>{const mem=(await DB.list('members',{id:ST.mid}))[0];i
     ${wk.length?`<h4>Needs more practice</h4>${wk.map(w=>`<span class="pill bad">${esc(w)}</span> `).join('')}`:''}</div>`}
   if(ST.tab==='board'){if(!c.leaderboard_visible)body='<p class="muted">Your teacher has not turned on the leaderboard.</p>';else{const lb=await DB.rpc('class_leaderboard',{p_class:c.id});
     body=`<div class="card">${lb.map((x,i)=>`<p>${['🥇','🥈','🥉'][i]||i+1+'.'} ${esc(x.name)} — ${x.points} pts</p>`).join('')}</div>`}}
-  return `${back('s-home','My classes')}<h2>🎒 ${esc(c.name)} — ${esc(c.subject)}</h2>${tabs}${body}`};
+  return `${back('s-home','My classes')}<h2>🎒 ${esc(c.name)} — ${esc(c.subject)}</h2>${vc}${tabs}${body}`};
 
 /* ---- study time tracking ---- */
 let STUDY=null;

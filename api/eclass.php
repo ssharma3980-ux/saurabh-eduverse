@@ -31,11 +31,12 @@ try {
    CREATE TABLE IF NOT EXISTS rows(tbl TEXT,id TEXT,class_id TEXT,member_id TEXT,student_id TEXT,teacher_id TEXT,quiz_id TEXT,parent_id TEXT,data TEXT,PRIMARY KEY(tbl,id));
    CREATE INDEX IF NOT EXISTS r_class ON rows(tbl,class_id);CREATE INDEX IF NOT EXISTS r_stu ON rows(tbl,student_id);
    CREATE INDEX IF NOT EXISTS r_tea ON rows(tbl,teacher_id);CREATE INDEX IF NOT EXISTS r_mem ON rows(tbl,member_id);
-   CREATE INDEX IF NOT EXISTS r_quiz ON rows(tbl,quiz_id);CREATE INDEX IF NOT EXISTS r_par ON rows(tbl,parent_id);");
+   CREATE INDEX IF NOT EXISTS r_quiz ON rows(tbl,quiz_id);CREATE INDEX IF NOT EXISTS r_par ON rows(tbl,parent_id);
+   CREATE TABLE IF NOT EXISTS board(seq INTEGER PRIMARY KEY AUTOINCREMENT,class_id TEXT,k TEXT,data TEXT);CREATE INDEX IF NOT EXISTS b_c ON board(class_id,seq);");
 } catch (Exception $e) { fail('Server storage is not available', 500); }
 
 $in = json_decode(file_get_contents('php://input'), true);
-if (!is_array($in)) $in = [];
+if (!is_array($in) || !$in) $in = !empty($_POST) ? $_POST : [];
 $op = preg_replace('/[^a-z_]/', '', $_GET['op'] ?? '');
 if ($op === 'ping') out(['ok' => true, 'service' => 'eclass']);
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') fail('POST only', 405);
@@ -145,7 +146,7 @@ if ($op === 'insert') {
 }
 if ($op === 'update') {
   $t = $in['t'] ?? ''; $id = $in['id'] ?? ''; $p = is_array($in['patch'] ?? null) ? $in['patch'] : []; $r = dbGet($t, $id); if (!$r) fail('Not found', 404);
-  if ($t === 'classes' && $r['teacher_id'] === $ME['id']) { if (array_key_exists('leaderboard_visible', $p)) $r['leaderboard_visible'] = !empty($p['leaderboard_visible']); }
+  if ($t === 'classes' && $r['teacher_id'] === $ME['id']) { if (array_key_exists('leaderboard_visible', $p)) $r['leaderboard_visible'] = !empty($p['leaderboard_visible']); if (array_key_exists('meet_url', $p)) { $u = trim((string)$p['meet_url']); $r['meet_url'] = ($u === '' || (preg_match('#^https://[^\s<>"]{4,300}$#', $u))) ? $u : $r['meet_url'] ?? ''; } }
   elseif ($t === 'members' && isTeacherOf($r['class_id'])) { if (array_key_exists('removed', $p)) $r['removed'] = !empty($p['removed']); }
   elseif ($t === 'members' && $r['student_id'] === $ME['id'] && empty($r['removed'])) { if (isset($p['last_active'])) $r['last_active'] = now(); }
   elseif ($t === 'activity' && $r['student_id'] === $ME['id']) { if (isset($p['minutes'])) $r['minutes'] = min(600, max($r['minutes'], (float)$p['minutes'])); $r['at'] = now(); }
@@ -227,6 +228,68 @@ function rpcRun($name, $a) {
   fail('Unknown function');
 }
 if ($op === 'rpc') out(rpcRun($in['name'] ?? '', is_array($in['a'] ?? null) ? $in['a'] : []));
+
+
+// ---------- Virtual class: room state, smartboard strokes, PDF files ----------
+function roomRole($cid) { return isTeacherOf($cid) ? 'teacher' : (isMemberOf($cid) ? 'student' : null); }
+function roomState($cid) { $r = dbGet('room', $cid); return $r ?: ['id' => $cid, 'class_id' => $cid, 'mode' => 'board', 'pdf_id' => null, 'page' => 1, 'allow_draw' => false, 'live' => false, 'rev' => 0]; }
+if ($op === 'room_get') {
+  $cid = $in['class_id'] ?? ''; $role = roomRole($cid); if (!$role) fail('Not in this class', 403);
+  $since = (int)($in['since'] ?? 0); $q = $pdo->prepare('SELECT seq,data FROM board WHERE class_id=? AND seq>? ORDER BY seq LIMIT 500'); $q->execute([$cid, $since]);
+  $items = []; $last = $since; foreach ($q->fetchAll(PDO::FETCH_ASSOC) as $r) { $d = json_decode($r['data'], true); $d['seq'] = (int)$r['seq']; $items[] = $d; $last = (int)$r['seq']; }
+  $c = classRow($cid); $pdfs = array_map(function ($x) { return ['id' => $x['id'], 'name' => $x['name'], 'size' => $x['size']]; }, dbRows('pdfs', ['class_id' => $cid]));
+  out(['role' => $role, 'state' => roomState($cid), 'items' => $items, 'last' => $last, 'more' => count($items) >= 500, 'pdfs' => $pdfs, 'cls' => ['name' => $c['name'], 'subject' => $c['subject'], 'meet_url' => $c['meet_url'] ?? ''], 'me' => $ME['name'], 'email' => $ME['email']]);
+}
+if ($op === 'room_set') {
+  $cid = $in['class_id'] ?? ''; if (!isTeacherOf($cid)) fail('Only the teacher can do this', 403);
+  $p = is_array($in['patch'] ?? null) ? $in['patch'] : []; $st = roomState($cid);
+  if (isset($p['mode']) && in_array($p['mode'], ['board', 'pdf'], true)) $st['mode'] = $p['mode'];
+  if (array_key_exists('pdf_id', $p)) { $f = $p['pdf_id'] ? dbGet('pdfs', $p['pdf_id']) : null; if ($f && $f['class_id'] === $cid) $st['pdf_id'] = $f['id']; elseif (!$p['pdf_id']) $st['pdf_id'] = null; }
+  if (isset($p['page'])) $st['page'] = max(1, min(1000, (int)$p['page']));
+  if (array_key_exists('allow_draw', $p)) $st['allow_draw'] = !empty($p['allow_draw']);
+  if (array_key_exists('live', $p)) $st['live'] = !empty($p['live']);
+  $st['rev'] = ($st['rev'] ?? 0) + 1; out(dbPut('room', $st));
+}
+if ($op === 'board_push') {
+  $cid = $in['class_id'] ?? ''; $role = roomRole($cid); if (!$role) fail('Not in this class', 403);
+  $st = roomState($cid); if ($role === 'student' && empty($st['allow_draw'])) fail('The teacher has not allowed drawing', 403);
+  $items = is_array($in['items'] ?? null) ? array_slice($in['items'], 0, 100) : [];
+  foreach ($items as $it) {
+    $k = preg_replace('/[^A-Za-z0-9:_-]/', '', (string)($it['k'] ?? '')); if ($k === '' || strlen($k) > 60) continue;
+    $t = $it['type'] ?? '';
+    if ($t === 'stroke') {
+      $pts = []; foreach (array_slice(is_array($it['pts'] ?? null) ? $it['pts'] : [], 0, 3000) as $pt) if (is_array($pt) && count($pt) >= 2) $pts[] = [round(max(0, min(1, (float)$pt[0])), 4), round(max(0, min(1, (float)$pt[1])), 4)];
+      if (!$pts) continue;
+      $d = ['type' => 'stroke', 'k' => $k, 'sid' => preg_replace('/[^A-Za-z0-9_-]/', '', (string)($it['sid'] ?? uid())), 'c' => preg_match('/^#[0-9a-fA-F]{6}$/', $it['c'] ?? '') ? $it['c'] : '#16325c', 'w' => max(0.3, min(40, (float)($it['w'] ?? 3))), 'e' => !empty($it['e']), 'by' => $role === 'teacher' ? 'T' : 'S', 'pts' => $pts];
+    } elseif ($t === 'clear') {
+      if ($role !== 'teacher') continue; $pdo->prepare('DELETE FROM board WHERE class_id=?')->execute([$cid]); $d = ['type' => 'clear', 'k' => $k];
+    } elseif ($t === 'undo') {
+      $d = ['type' => 'undo', 'k' => $k, 'sid' => preg_replace('/[^A-Za-z0-9_-]/', '', (string)($it['sid'] ?? ''))];
+    } else continue;
+    $pdo->prepare('INSERT INTO board(class_id,k,data) VALUES(?,?,?)')->execute([$cid, $k, json_encode($d)]);
+  }
+  $last = (int)$pdo->query('SELECT COALESCE(MAX(seq),0) FROM board')->fetchColumn(); out(['ok' => true, 'last' => $last]);
+}
+if ($op === 'pdf_upload') {
+  $cid = $in['class_id'] ?? ''; if (!isTeacherOf($cid)) fail('Only the teacher can upload', 403);
+  if (empty($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) fail('Upload failed. The file may be too large for the server.');
+  $f = $_FILES['file']; if ($f['size'] > 12 * 1024 * 1024) fail('PDF is larger than 12 MB.');
+  $head = file_get_contents($f['tmp_name'], false, null, 0, 5); if ($head !== '%PDF-') fail('That file is not a PDF.');
+  if (count(dbRows('pdfs', ['class_id' => $cid])) >= 30) fail('Limit of 30 PDFs per class reached. Delete one first.');
+  @mkdir($dir . '/pdfs', 0750, true); $id = uid(); if (!move_uploaded_file($f['tmp_name'], $dir . '/pdfs/' . $id . '.pdf')) fail('Could not save the PDF on the server.', 500);
+  $name = preg_replace('/[^\p{L}\p{N} ._()-]/u', '', basename((string)$f['name'])); if ($name === '') $name = 'document.pdf';
+  out(dbPut('pdfs', ['id' => $id, 'class_id' => $cid, 'name' => mb_substr($name, 0, 100), 'size' => (int)$f['size'], 'created_at' => now()]));
+}
+if ($op === 'pdf_get') {
+  $cid = $in['class_id'] ?? ''; if (!roomRole($cid)) fail('Not in this class', 403);
+  $f = dbGet('pdfs', $in['pdf_id'] ?? ''); if (!$f || $f['class_id'] !== $cid || !is_file($dir . '/pdfs/' . $f['id'] . '.pdf')) fail('File not found', 404);
+  header('Content-Type: application/pdf'); header('Content-Disposition: inline; filename="document.pdf"'); header('Content-Length: ' . filesize($dir . '/pdfs/' . $f['id'] . '.pdf'));
+  readfile($dir . '/pdfs/' . $f['id'] . '.pdf'); exit;
+}
+if ($op === 'pdf_delete') {
+  $f = dbGet('pdfs', $in['pdf_id'] ?? ''); if (!$f || !isTeacherOf($f['class_id'])) fail('Not allowed', 403);
+  @unlink($dir . '/pdfs/' . $f['id'] . '.pdf'); dbDel('pdfs', $f['id']); $st = roomState($f['class_id']); if (($st['pdf_id'] ?? null) === $f['id']) { $st['pdf_id'] = null; $st['mode'] = 'board'; $st['rev']++; dbPut('room', $st); } out(true);
+}
 
 // ---------- AI tutor (Google Gemini). Key stays on the server. ----------
 if ($op === 'tutor') {
