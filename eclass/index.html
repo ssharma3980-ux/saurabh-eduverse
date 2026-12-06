@@ -237,8 +237,9 @@ const ZONES={teacher:{i:'👩‍🏫',t:'Teacher Zone',d:'Create E-Classes, quiz
 const VIEWS={};const POST={};
 VIEWS.login=async()=>{
   if(!ST.role)return `<div style="text-align:center;margin:10px 0 18px"><h1>Saurabh Eduverse E-Class</h1><p class="muted">Practice Smarter. Learn Better. Achieve More.</p></div>
-  <div class="grid">${Object.keys(ZONES).map(r=>`<button class="tile" onclick="A.zone('${r}')"><span class="i">${ZONES[r].i}</span><b>${ZONES[r].t}</b><small>${ZONES[r].d}</small></button>`).join('')}</div>
+  <div class="grid">${Object.keys(ZONES).map(r=>`<button class="tile" onclick="A.zone('${r}')"><span class="i">${ZONES[r].i}</span><b>${ZONES[r].t}</b><small>${ZONES[r].d}</small></button>`).join('')}<button class="tile" onclick="A.vc()"><span class="i">🎥</span><b>Virtual Class</b><small>Live video, smartboard and PDF</small></button></div>
   <p class="muted" style="text-align:center;margin-top:20px"><a href="../">← Back to Saurabh Eduverse</a></p>`;
+  if(ST.role==='vc')return `<button class="back" onclick="A.zone('')">← All zones</button><div class="card" style="max-width:440px;margin:auto"><h2>🎥 Virtual Class</h2><p class="muted">Log in to join your live class.</p><button class="btn" style="width:100%;margin:6px 0" onclick="A.vcAs('teacher')">👩‍🏫 I am a teacher</button><button class="btn grn" style="width:100%;margin:6px 0" onclick="A.vcAs('student')">🧑‍🎓 I am a student</button></div>`;
   const z=ZONES[ST.role],su=ST.auth==='signup';
   return `<button class="back" onclick="A.zone('')">← All zones</button>
   <div class="card" style="max-width:440px;margin:auto"><h2>${z.i} ${z.t}</h2>
@@ -250,13 +251,15 @@ VIEWS.login=async()=>{
   ${ST.role==='student'&&MODE!=='supabase'?`<div class="card" style="max-width:440px;margin:12px auto"><h3>🔑 Join without an account</h3><p class="muted">Just your name and your teacher's 4-digit class key. Your progress is saved on this device only.</p>
   <form onsubmit="return A.quick(event)"><label>Your name</label><input id="q_n" required maxlength="60"><div class="row"><div><label>Class</label><input id="q_c" required maxlength="20" placeholder="e.g. 8"></div><div><label>Section</label><input id="q_s" required maxlength="10" placeholder="e.g. A"></div></div>
   <label>4-digit class key</label><input id="q_k" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4"><p id="q_m" class="err"></p><button class="btn grn" style="width:100%">Join class</button></form></div>`:''}`};
-A.zone=r=>{ST.role=r;ST.auth='login';render()};
+A.zone=r=>{ST.role=r;ST.auth='login';if(r==='')ST.next='';render()};
+A.vc=()=>{if(ME&&(ME.role==='teacher'||ME.role==='student'))return go('vc');ST.role='vc';render()};
+A.vcAs=r=>{ST.next='vc';A.zone(r)};
 A.authTab=t=>{ST.auth=t;render()};
 A.auth=async e=>{e.preventDefault();const m=$('#am');m.textContent='Please wait…';
   try{const em=$('#ae').value,pw=$('#ap').value;let u;
     if(ST.auth==='signup')u=await DB.signUp(em,pw,ST.role,$('#an').value.trim());else u=await DB.signIn(em,pw);
     if(u.role!==ST.role){await DB.signOut();throw new Error(`This is a ${u.role} account. Please use the ${ZONES[u.role].t}.`)}
-    ME=u;go(u.role==='teacher'?'t-home':u.role==='student'?'s-home':'p-home')}
+    ME=u;const nx=ST.next;ST.next='';go(nx==='vc'&&u.role!=='parent'?'vc':u.role==='teacher'?'t-home':u.role==='student'?'s-home':'p-home')}
   catch(err){m.textContent=err.message==='CHECK_EMAIL'?'Account created. Please open the email we sent, confirm it, then log in.':(err.message||'Failed')}
   return false};
 A.quick=async e=>{e.preventDefault();const m=$('#q_m');m.textContent='Please wait…';
@@ -402,6 +405,10 @@ A.postNotice=async e=>{e.preventDefault();await DB.insert('notices',{class_id:ST
 A.delNotice=async id=>{if(confirm('Delete this post?')){await DB.remove('notices',id);render()}};
 
 /* ================= STUDENT ================= */
+VIEWS.vc=async()=>{const bk=back(ME.role==='teacher'?'t-home':'s-home','Home');
+  if(MODE!=='server')return `${bk}<div class="card">Virtual Class needs the shared server, which is not connected right now.</div>`;
+  let cls;if(ME.role==='teacher')cls=await myClasses();else{const mem=(await DB.list('members',{student_id:ME.id})).filter(m=>!m.removed);cls=(await Promise.all(mem.map(async m=>(await DB.list('classes',{id:m.class_id}))[0]))).filter(Boolean)}
+  return `${bk}<h2>🎥 Virtual Class</h2>${cls.length?cls.map(c=>`<div class="card"><b>${esc(c.name)} — ${esc(c.subject)}</b><br><a class="btn" href="room.html?c=${c.id}" style="text-decoration:none;display:inline-block;margin-top:8px">${ME.role==='teacher'?'▶ Start / open class':'▶ Join class'}</a></div>`).join(''):`<div class="card">${ME.role==='teacher'?'Create an E-Class first, then start its Virtual Class here.':'Join a class with your teacher’s key first.'}</div>`}<p class="muted">Video, smartboard, PDF and screen sharing open inside the class room.</p>`};
 VIEWS['s-home']=async()=>{const mem=(await DB.list('members',{student_id:ME.id})).filter(m=>!m.removed);const cls=await Promise.all(mem.map(async m=>(await DB.list('classes',{id:m.class_id}))[0]));
   return `<h2>Hi ${esc(ME.name)} 👋</h2>${mem.length?`<div class="grid">${mem.map((m,i)=>cls[i]?`<button class="tile" onclick="A.openClass('${m.id}','${m.class_id}')"><span class="i">🎒</span><b>${esc(cls[i].name)}</b><small>${esc(cls[i].subject)}</small></button>`:'').join('')}</div>`:'<p class="muted">You have not joined an E-Class yet.</p>'}
   <div class="card" style="max-width:480px"><h3>Join an E-Class</h3><form onsubmit="return A.join(event)"><label>Your name</label><input id="j_n" required maxlength="60" value="${esc(ME.name)}">
