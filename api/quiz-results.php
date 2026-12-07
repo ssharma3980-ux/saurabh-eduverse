@@ -14,6 +14,30 @@ if (!is_writable($dir)) { $dir = __DIR__ . '/data'; if (!is_dir($dir)) { @mkdir(
 $file = $dir . '/quiz-results.jsonl';
 $PIN_HASH = 'af7b703f4db6a0aba5c8bfd78f267e9f94fa4b6f2a1c1ab8ec8ca8215769cc8d';
 function pin_ok($p){ global $PIN_HASH; return is_string($p) && hash_equals($PIN_HASH, hash('sha256', $p)); }
+// Email each finished quiz to the teacher (one email per submission; a Live Quiz game = one email with all players).
+function notify_email($rows) {
+  global $dir; if (!$rows) return;
+  $to = 'ssharma3980@gmail.com';
+  $cap = $dir . '/mail-count.json'; $day = gmdate('Y-m-d');
+  $c = is_file($cap) ? (json_decode((string)@file_get_contents($cap), true) ?: []) : [];
+  $n = ($c['d'] ?? '') === $day ? intval($c['n'] ?? 0) : 0;
+  if ($n >= 150) return;                       // daily safety cap against spam
+  @file_put_contents($cap, json_encode(['d'=>$day, 'n'=>$n + 1]), LOCK_EX);
+  $h = function($v){ return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
+  $quiz = $rows[0]['quiz'] ?: 'Quiz';
+  usort($rows, function($a, $b){ return ($b['score'] <=> $a['score']) ?: (($b['pts'] ?? 0) <=> ($a['pts'] ?? 0)); });
+  $ist = (new DateTime('now', new DateTimeZone('Asia/Kolkata')))->format('d M Y, h:i A');
+  $subj = count($rows) > 1 ? "$quiz - ".count($rows)." results" : "$quiz - ".$rows[0]['name']." scored ".$rows[0]['score']."/".$rows[0]['total'];
+  $tr = '';
+  foreach ($rows as $i => $r) {
+    $tr .= '<tr><td>'.($i+1).'</td><td>'.$h($r['name']).'</td><td>'.$h($r['cls']).' '.$h($r['sec']).'</td><td><b>'.intval($r['score']).'/'.intval($r['total']).'</b></td><td>'.intval($r['wrong']).'</td><td>'.intval($r['skipped']).'</td><td>'.($r['pts'] ? intval($r['pts']) : '').'</td><td>'.($r['used'] ? intval($r['used']).'s' : '').'</td><td>'.intval($r['tabs']).'</td></tr>';
+  }
+  $body = '<div style="font-family:Arial,sans-serif"><h2 style="color:#1e3a8a">'.$h($quiz).'</h2><p>'.$h($ist).' (IST)</p>'
+    .'<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-size:14px"><tr style="background:#e0ecff"><th>#</th><th>Name</th><th>Class</th><th>Score</th><th>Wrong</th><th>Skipped</th><th>Points</th><th>Time</th><th>Tab switch</th></tr>'.$tr.'</table>'
+    .'<p style="color:#666;font-size:12px">Saurabh Eduverse - saurbheduverse.in (Admin &gt; Live Competition Quiz Results for all results and CSV)</p></div>';
+  $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: Saurabh Eduverse <noreply@saurbheduverse.in>\r\n";
+  @mail($to, '=?UTF-8?B?'.base64_encode($subj).'?=', $body, $headers, '-fnoreply@saurbheduverse.in');
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $raw = file_get_contents('php://input', false, null, 0, 60000);
   $d = json_decode($raw, true);
@@ -21,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $clean = function($v,$n){ return mb_substr(trim(strip_tags((string)$v)),0,$n); };
   // One result, or a batch {rows:[...]} sent by the Live Quiz host at the end of a game.
   $list = (isset($d['rows']) && is_array($d['rows'])) ? array_slice($d['rows'], 0, 200) : [$d];
-  $out = '';
+  $out = ''; $saved = [];
   foreach ($list as $x) {
     if (!is_array($x)) continue;
     $row = [
@@ -30,11 +54,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       'used'=>intval($x['used']??0),'tabs'=>intval($x['tabs']??0),'pts'=>intval($x['pts']??0),'date'=>$clean($x['date']??'',40),'at'=>gmdate('c')
     ];
     if ($row['name']==='' || $row['total']<=0 || $row['total']>500) continue;
-    $out .= json_encode($row, JSON_UNESCAPED_UNICODE)."\n";
+    $out .= json_encode($row, JSON_UNESCAPED_UNICODE)."\n"; $saved[] = $row;
   }
   if ($out === '') { http_response_code(400); echo '{"ok":false}'; exit; }
   if (file_exists($file) && filesize($file) > 20*1024*1024) { http_response_code(507); echo '{"ok":false}'; exit; }
   file_put_contents($file, $out, FILE_APPEND|LOCK_EX);
+  notify_email($saved);
   echo '{"ok":true}'; exit;
 }
 $pin = $_SERVER['HTTP_X_ADMIN_PIN'] ?? '';
