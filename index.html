@@ -4163,6 +4163,10 @@ function pvGeneric(){pf={...pf,mode:'exam',cat:'',state:'',exam:'',subj:'',sec:'
  else if(ex){const drop=new Set(PV_FOCUS.map(f=>f.exam));
   h=h.replace(/(<select[^>]*id="dd_exam"[\s\S]*?<\/select>)/,m=>m.replace(/<option value="([^"]*)"[^>]*>[^<]*<\/option>/g,(o,v)=>drop.has(v.replace(/&amp;/g,'&'))?'':o))}
  return h}}
+/* Practice: Basic Mathematics / Basic Science tiles (separate lazy-loaded page, nothing added to the main bundle) */
+{const _bm=V.practice;V.practice=function(){const h=_bm.apply(this,arguments);if(pf.mode==='exam')return h;const hi=store.get('lang','en')==='hi';
+ const tiles=`<div class="grid" style="margin-bottom:16px"><a class="card tile" style="--c:#2F8FE8;text-decoration:none;color:inherit" href="practice/basic-maths/"><div class="ico">🧮</div><div><p class="eye" style="color:#2F8FE8">${hi?'कक्षा 1 – 8':'Class 1 – 8'}</p><h3>${hi?'बेसिक गणित':'Basic Mathematics'}</h3></div><p class="dim small">${hi?'1500 MCQ · चित्रों सहित':'1500 MCQs · with figures'}</p></a><div class="card tile" style="--c:#14B8A6;cursor:default;opacity:.8"><div class="ico">🔬</div><div><p class="eye" style="color:#14B8A6">${hi?'जल्द आ रहा है':'Coming soon'}</p><h3>${hi?'बेसिक विज्ञान':'Basic Science'}</h3></div><p class="dim small">${hi?'जल्द ही उपलब्ध':'Practice questions on the way'}</p></div></div>`;
+ return tiles+h}}
 </script>
 
 </body>
