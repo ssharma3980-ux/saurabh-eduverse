@@ -1,6 +1,13 @@
 <?php
 // Live competition quiz results store. Data kept outside the public web folder.
 header('Content-Type: application/json'); header('Cache-Control: no-store');
+// Allow the GitHub Pages copy of the site to send results here too.
+$__o = $_SERVER['HTTP_ORIGIN'] ?? '';
+if (in_array($__o, ['https://ssharma3980-ux.github.io','https://saurbheduverse.in','https://www.saurbheduverse.in'], true)) {
+  header('Access-Control-Allow-Origin: ' . $__o); header('Vary: Origin');
+  header('Access-Control-Allow-Methods: GET, POST, OPTIONS'); header('Access-Control-Allow-Headers: Content-Type, X-Admin-PIN, X-Confirm'); header('Access-Control-Max-Age: 86400');
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
 $dir = dirname(__DIR__, 2) . '/eduverse-data';
 if (!is_dir($dir)) @mkdir($dir, 0700, true);
 if (!is_writable($dir)) { $dir = __DIR__ . '/data'; if (!is_dir($dir)) { @mkdir($dir, 0700, true); file_put_contents($dir.'/.htaccess', "Require all denied\nDeny from all\n"); } }
