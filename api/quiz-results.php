@@ -15,18 +15,26 @@ $file = $dir . '/quiz-results.jsonl';
 $PIN_HASH = 'af7b703f4db6a0aba5c8bfd78f267e9f94fa4b6f2a1c1ab8ec8ca8215769cc8d';
 function pin_ok($p){ global $PIN_HASH; return is_string($p) && hash_equals($PIN_HASH, hash('sha256', $p)); }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $raw = file_get_contents('php://input', false, null, 0, 4000);
+  $raw = file_get_contents('php://input', false, null, 0, 60000);
   $d = json_decode($raw, true);
   if (!is_array($d)) { http_response_code(400); echo '{"ok":false}'; exit; }
   $clean = function($v,$n){ return mb_substr(trim(strip_tags((string)$v)),0,$n); };
-  $row = [
-    'quiz'=>$clean($d['quiz']??'',60),'name'=>$clean($d['name']??'',40),'cls'=>$clean($d['cls']??'',10),'sec'=>$clean($d['sec']??'',5),
-    'score'=>intval($d['score']??0),'total'=>intval($d['total']??0),'wrong'=>intval($d['wrong']??0),'skipped'=>intval($d['skipped']??0),
-    'used'=>intval($d['used']??0),'tabs'=>intval($d['tabs']??0),'date'=>$clean($d['date']??'',40),'at'=>gmdate('c')
-  ];
-  if ($row['name']==='' || $row['total']<=0 || $row['total']>500) { http_response_code(400); echo '{"ok":false}'; exit; }
+  // One result, or a batch {rows:[...]} sent by the Live Quiz host at the end of a game.
+  $list = (isset($d['rows']) && is_array($d['rows'])) ? array_slice($d['rows'], 0, 200) : [$d];
+  $out = '';
+  foreach ($list as $x) {
+    if (!is_array($x)) continue;
+    $row = [
+      'quiz'=>$clean($x['quiz']??'',80),'name'=>$clean($x['name']??'',40),'cls'=>$clean($x['cls']??'',10),'sec'=>$clean($x['sec']??'',5),
+      'score'=>intval($x['score']??0),'total'=>intval($x['total']??0),'wrong'=>intval($x['wrong']??0),'skipped'=>intval($x['skipped']??0),
+      'used'=>intval($x['used']??0),'tabs'=>intval($x['tabs']??0),'pts'=>intval($x['pts']??0),'date'=>$clean($x['date']??'',40),'at'=>gmdate('c')
+    ];
+    if ($row['name']==='' || $row['total']<=0 || $row['total']>500) continue;
+    $out .= json_encode($row, JSON_UNESCAPED_UNICODE)."\n";
+  }
+  if ($out === '') { http_response_code(400); echo '{"ok":false}'; exit; }
   if (file_exists($file) && filesize($file) > 20*1024*1024) { http_response_code(507); echo '{"ok":false}'; exit; }
-  file_put_contents($file, json_encode($row, JSON_UNESCAPED_UNICODE)."\n", FILE_APPEND|LOCK_EX);
+  file_put_contents($file, $out, FILE_APPEND|LOCK_EX);
   echo '{"ok":true}'; exit;
 }
 $pin = $_SERVER['HTTP_X_ADMIN_PIN'] ?? '';

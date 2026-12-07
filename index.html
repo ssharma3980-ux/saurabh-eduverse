@@ -2629,7 +2629,7 @@ function lqExit(){lqStop();if(LQ.pg)LQ.pg.leave().catch(()=>{});LQ={v:'home',set
 /* host */
 async function lqHost(){const s=LQ.set;const {pool}=lqSrc();if(!pool.length){alert(t('noQ'));return}
  const items=s.src==='gk'?(s.lv?lqGkLevel(s.gk&&s.gk.length?s.gk:GK.map(t=>t.id),{easy:0,std:1,adv:2}[s.lv],s.n):gkOrdered(s.gk&&s.gk.length?s.gk:GK.map(t=>t.id),s.n)).map(it=>({q:lqClean(it.q),o:it.o.map(lqClean),a:it.a,ex:lqClean(it.ex)+' 📚 '+esc(it.ref)})):shuffle(pool).slice(0,s.n).map(q=>({q:lqClean(q.q).slice(0,600),o:q.o.map(o=>lqClean(o).slice(0,160)),a:q.a,ex:lqClean(q.ex||'').slice(0,300)}));
- Object.assign(LQ,{v:'host',pin:String(Math.floor(100000+Math.random()*900000)),qs:items,qi:-1,phase:'lobby',T:s.T,mode:s.mode,players:{},sc:{},streak:{},teams:LQTEAMS.slice(0,4).map(([n,e])=>({n,e,sc:0,on:true,hit:false})),dist:[0,0,0,0],gain:{}});
+ Object.assign(LQ,{saved:0,v:'host',pin:String(Math.floor(100000+Math.random()*900000)),qs:items,qi:-1,phase:'lobby',T:s.T,mode:s.mode,players:{},sc:{},ok:{},streak:{},teams:LQTEAMS.slice(0,4).map(([n,e])=>({n,e,sc:0,on:true,hit:false})),dist:[0,0,0,0],gain:{}});
  if(s.mode==='room'){if(!LQR){alert('Live join is not available on this page. Use Team mode instead.');LQ.v='setup';return render()}
   try{LQ.g=await LQR.join('lq-'+LQ.pin);LQ.g.presence({role:'host'});LQ.g.onPeers(ch=>{lqPeers(ch.peers);if(ch.joined.length)lqBroadcast()});LQ.beat=setInterval(lqBroadcast,2500)}
   catch(e){alert('Could not open a live room ('+(e&&e.code||'error')+'). Use Team mode instead.');LQ.v='setup';return render()}}
@@ -2645,12 +2645,15 @@ function lqNext(){LQ.qi++;if(LQ.qi>=LQ.qs.length)return lqEnd();LQ.phase='q';LQ.
  clearInterval(LQ.tick);LQ.tick=setInterval(()=>{const left=LQ.endAt-Date.now();const el=document.getElementById('lqT');if(el){el.textContent=Math.max(0,Math.ceil(left/1000));el.parentNode.style.setProperty('--p',Math.max(0,left/(LQ.T*1000)))}
   if(left<=3000&&left>0&&Math.ceil(left/1000)!==LQ._lb){LQ._lb=Math.ceil(left/1000);lqBeep(880,90)}if(left<=0)lqReveal()},200);lqBroadcast();render()}
 function lqReveal(){if(LQ.phase!=='q')return;clearInterval(LQ.tick);LQ.phase='reveal';const q=LQ.qs[LQ.qi];
- Object.entries(LQ.players).forEach(([id,p])=>{const a=p.a;if(!a||a.qi!==LQ.qi||!(a.k>=0&&a.k<4))return;LQ.dist[a.k]++;if(a.k===q.a){const ms=Math.max(0,Math.min(LQ.T*1000,+a.ms||0));LQ.streak[id]=(LQ.streak[id]||0)+1;
+ Object.entries(LQ.players).forEach(([id,p])=>{const a=p.a;if(!a||a.qi!==LQ.qi||!(a.k>=0&&a.k<4))return;LQ.dist[a.k]++;if(a.k===q.a){const ms=Math.max(0,Math.min(LQ.T*1000,+a.ms||0));LQ.streak[id]=(LQ.streak[id]||0)+1;LQ.ok=LQ.ok||{};LQ.ok[id]=(LQ.ok[id]||0)+1;
   const g=Math.round(500+500*ms/(LQ.T*1000))+Math.min(300,(LQ.streak[id]-1)*100);LQ.gain[id]=g;LQ.sc[id]=(LQ.sc[id]||0)+g}else LQ.streak[id]=0});
  Object.keys(LQ.sc).forEach(id=>{if(!(id in LQ.gain))LQ.gain[id]=0});lqChime(true);lqBroadcast();render()}
 function lqTeamHit(i){LQ.teams[i].hit=!LQ.teams[i].hit;render()}
 function lqToBoard(){if(LQ.mode==='team')LQ.teams.forEach(t=>{if(t.on&&t.hit)t.sc+=1000});LQ.phase='board';lqBroadcast();render()}
-function lqEnd(){clearInterval(LQ.tick);LQ.phase='end';lqBroadcast();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>lqBeep(f,220),i*140));gAward(5,{live:1});render()}
+function lqSave(){try{if(LQ.saved)return;LQ.saved=1;const st=LQ.set||{},tot=(LQ.qs||[]).length;if(!tot)return;const when=new Date().toISOString();const quiz=('Live Quiz'+(st.cls?' · '+st.cls:'')+(st.subj?' · '+st.subj:'')).slice(0,80);
+ const rows=LQ.mode==='team'?LQ.teams.filter(t=>t.on).map(t=>({quiz,name:'Team '+t.n,cls:String(st.cls||''),sec:'',score:Math.round(t.sc/1000),total:tot,pts:t.sc,date:when})):lqBoard().map(p=>{const ok=(LQ.ok||{})[p.id]||0;return {quiz,name:String(p.name||'Player'),cls:String(st.cls||''),sec:'',score:ok,total:tot,wrong:tot-ok,skipped:0,pts:p.sc,date:when}});
+ if(!rows.length)return;fetch((window.EV_API||'')+'api/quiz-results.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rows}),keepalive:true}).catch(()=>{})}catch(e){}}
+function lqEnd(){clearInterval(LQ.tick);LQ.phase='end';lqBroadcast();lqSave();[523,659,784,1047].forEach((f,i)=>setTimeout(()=>lqBeep(f,220),i*140));gAward(5,{live:1});render()}
 function lqTeamName(i,v){LQ.teams[i].n=String(v).slice(0,20)}
 /* player */
 async function lqJoin(){const pin=(document.getElementById('lqPin').value||'').replace(/\D/g,'');const name=(document.getElementById('lqName').value||'').trim().slice(0,16);
