@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Times Mela! · How Many Times? · Saurabh's Eduverse</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:"Baloo 2","Comic Sans MS","Chalkboard SE","Trebuchet MS",system-ui,sans-serif;color:#3a1f5c;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+background:linear-gradient(160deg,#ffe8f3 0%,#fff6d9 45%,#dff7ff 100%)}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+#bunting{position:fixed;top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;z-index:1;pointer-events:none}
+#bunting i{width:26px;height:30px;clip-path:polygon(0 0,100% 0,50% 100%);animation:flap 2s ease-in-out infinite;transform-origin:top}
+@keyframes flap{50%{transform:rotate(6deg) scaleY(.9)}}
+.balloon{position:fixed;bottom:-90px;font-size:44px;z-index:0;pointer-events:none;animation:rise linear infinite;opacity:.75}
+@keyframes rise{to{transform:translateY(-120vh) rotate(12deg)}}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;overflow-y:auto;padding:44px 14px 24px;z-index:2}
+.scr.on{display:flex;animation:fin .45s ease}
+@keyframes fin{from{opacity:0;transform:scale(.97)}}
+.btn{background:linear-gradient(#ff7eb6,#e83e8c);color:#fff;border-radius:999px;padding:12px 26px;font-size:1.15rem;font-weight:800;box-shadow:0 5px 0 #a3195a;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a3195a}
+.btn.y{background:linear-gradient(#ffd84d,#ffb000);color:#5a3200;box-shadow:0 5px 0 #b97a00}
+.btn.g{background:#fff;color:#7a3fb0;box-shadow:0 5px 0 #cdb8ea}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+#snd{position:fixed;top:40px;right:10px;z-index:9;width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 3px 0 #d8c8f0}
+/* loading + start */
+#load{justify-content:center;gap:16px;font-size:1.3rem;font-weight:800}
+.wheel{width:150px;height:150px;border-radius:50%;border:8px solid #e83e8c;position:relative;animation:spin 6s linear infinite;background:repeating-conic-gradient(#ffd84d 0 30deg,#7fdbff 30deg 60deg)}
+.wheel b{position:absolute;font-size:26px;left:50%;top:50%;margin:-15px;animation:spin 6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+#start{justify-content:center;text-align:center;gap:10px}
+#start h1{font-size:clamp(2.3rem,9vw,4rem);line-height:1;color:#e83e8c;text-shadow:3px 3px 0 #ffd84d,6px 6px 0 #7a3fb0;animation:bob 2.4s ease-in-out infinite}
+#start .sub{font-size:1.15rem;font-weight:700;color:#7a3fb0}
+.brand{font-size:.9rem;opacity:.75;margin-top:6px}
+.mascot{font-size:64px;display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.bigwheel{width:min(62vw,240px);height:min(62vw,240px)}
+.bigwheel b{font-size:30px;margin:-18px}
+/* map */
+#map h2{font-size:1.6rem;color:#e83e8c;text-align:center}
+.mtop{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin:6px 0 12px;font-weight:800}
+.pill{background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 #e6d6f5}
+#tents{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;width:100%;max-width:820px}
+@media(min-width:700px){#tents{grid-template-columns:repeat(4,1fr)}}
+.tent{position:relative;background:#fff;border-radius:18px 18px 20px 20px;padding:44px 8px 12px;text-align:center;box-shadow:0 6px 0 #e0cdf2;transition:transform .15s}
+.tent::before{content:"";position:absolute;left:0;right:0;top:0;height:36px;border-radius:18px 18px 0 0;background:repeating-linear-gradient(90deg,var(--c) 0 18px,#fff 18px 36px)}
+.tent:active{transform:scale(.96)}
+.tent .ti{font-size:44px;display:block;animation:bob 2s ease-in-out infinite}
+.tent .tn{font-weight:800;font-size:1rem;display:block;line-height:1.15}
+.tent .ts{color:#ffb000;font-size:1.1rem;letter-spacing:2px}
+.tent .num{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#fff;border-radius:50%;width:26px;height:26px;font-weight:800;line-height:26px;font-size:.9rem;z-index:1}
+.tent.lock{filter:grayscale(1);opacity:.6}
+.tent.lock .ti{animation:none}
+.tent.next{box-shadow:0 6px 0 #e0cdf2,0 0 0 4px #ffd84d;animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 6px 0 #e0cdf2,0 0 0 8px #ffe98a}}
+.tent.boss{grid-column:1/-1}
+#teach{margin-top:18px;font-size:.95rem;padding:10px 18px}
+#reset{background:none;text-decoration:underline;opacity:.6;margin-top:10px;font-size:.85rem}
+/* play */
+.ptop{position:sticky;top:-30px;background:#ffffffcc;border-radius:999px;padding:4px 56px 4px 4px;width:100%;max-width:760px;display:flex;align-items:center;gap:8px;z-index:3;margin-bottom:6px}
+.ptop .back,.ptop .rep{width:42px;height:42px;border-radius:50%;background:#fff;font-size:20px;box-shadow:0 3px 0 #ddc9f1;flex:none}
+#lvT{font-weight:800;font-size:1.05rem;flex:1;text-align:center}
+#hearts{font-size:1.1rem;flex:none}
+.barw{width:100%;max-width:760px;height:12px;background:#fff;border-radius:9px;overflow:hidden;box-shadow:inset 0 2px 3px #0001}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#ff7eb6,#ffd84d,#7fdbff);transition:width .5s}
+#stage{width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 0 120px}
+#stage.in{animation:fin .4s}
+.q{font-size:clamp(1.2rem,4.6vw,1.6rem);text-align:center;font-weight:800;line-height:1.25}
+.card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 8px 0 #ead9f7;width:100%;text-align:center}
+.tx{font-size:clamp(1.1rem,4.2vw,1.4rem);font-weight:700;margin:10px 0;line-height:1.35}
+.art{font-size:clamp(3rem,15vw,5rem);line-height:1.1}
+.bubble{display:inline-block;background:#fff6c9;border:3px dashed #ffb000;border-radius:22px;padding:10px 16px;font-weight:700;font-size:1.1rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;width:100%}
+.opt{background:#fff;border-radius:20px;padding:14px 8px;font-size:clamp(1.3rem,5vw,1.8rem);font-weight:800;box-shadow:0 5px 0 #dccbef;border:3px solid transparent;transition:transform .1s}
+.opt:active{transform:translateY(3px)}
+.opt.ok{border-color:#22c55e;background:#e8fff0;animation:pop .45s}
+.opt.no{border-color:#ff6b6b;opacity:.5;animation:shake .4s}
+@keyframes pop{50%{transform:scale(1.12)}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shake{animation:shake .4s}
+/* groups */
+.groups{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.grp{min-width:92px;background:#fff;border-radius:18px;padding:8px;box-shadow:0 5px 0 #dccbef;border:3px dashed #c9a8ec;position:relative;transition:transform .15s}
+.grp .gh{font-size:2rem;display:block}
+.grp .gi{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:30px;font-size:1.5rem;max-width:120px}
+.grp .gi span{animation:drop .35s ease backwards}
+@keyframes drop{from{transform:translateY(-24px) scale(.3);opacity:0}}
+.grp.done{border-style:solid;border-color:#22c55e;background:#f2fff6}
+.grp:not(.done){animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(-2deg) scale(1.03)}}
+.grp .badge{position:absolute;top:-10px;right:-8px;background:#e83e8c;color:#fff;border-radius:50%;width:26px;height:26px;font-weight:800;line-height:26px;font-size:.9rem}
+.sum{font-size:clamp(1.2rem,5vw,1.7rem);font-weight:800;background:#fff;border-radius:16px;padding:8px 16px;min-height:48px;box-shadow:0 4px 0 #ead9f7;text-align:center}
+.sum b{color:#e83e8c}
+.train .grp{border-radius:10px;background:#dff1ff}
+.train .grp::after{content:"● ●";position:absolute;bottom:-14px;left:0;right:0;text-align:center;color:#333;font-size:.8rem}
+.ferris{animation:spin 14s linear infinite;display:inline-block}
+/* build */
+.stp{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;background:#fff;border-radius:999px;padding:6px 10px;box-shadow:0 4px 0 #ead9f7}
+.stp button{width:42px;height:42px;border-radius:50%;background:#ffd84d;font-size:1.4rem;font-weight:800}
+.stp b{min-width:28px;text-align:center;font-size:1.5rem;color:#e83e8c}
+/* match */
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.mcols div{display:flex;flex-direction:column;gap:10px}
+.mi{background:#fff;border-radius:16px;padding:12px 6px;font-weight:800;font-size:clamp(1rem,4vw,1.3rem);box-shadow:0 4px 0 #dccbef;border:3px solid transparent}
+.mi.sel{border-color:#ffb000;background:#fff6d1}
+.mi.ok{border-color:#22c55e;background:#e8fff0;opacity:.75;pointer-events:none}
+/* tip */
+#tip{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(94vw,620px);background:#fff;border-radius:20px;padding:10px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 20px #7a3fb033;z-index:5;font-weight:700;font-size:1.05rem}
+#tip .m{font-size:38px;animation:bob 1.4s infinite}
+/* win */
+#win{justify-content:center;text-align:center}
+#win .big{font-size:90px;animation:pop 1s ease infinite}
+#win h1{color:#e83e8c;font-size:clamp(1.8rem,7vw,2.6rem)}
+.stars span{font-size:52px;display:inline-block;filter:grayscale(1);opacity:.35}
+.stars span.on{filter:none;opacity:1;animation:starIn .6s ease backwards}
+@keyframes starIn{from{transform:scale(0) rotate(-180deg)}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.cf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.spark{position:fixed;font-size:22px;animation:spk .8s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.er{display:inline-block;width:24px;height:14px;margin:4px 1px;background:linear-gradient(90deg,#ff9ec4 60%,#6fb3ff 60%);border-radius:4px;box-shadow:0 1px 0 #0003}
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#3a1f5c;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:90vw}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="bunting"></div>
+<button id="snd" aria-label="Sound on or off">🔊</button>
+<section id="load" class="scr on"><div class="wheel"><b>🎟️</b></div><div>Opening the Mela gates…</div></section>
+<section id="start" class="scr">
+  <div class="wheel bigwheel"><b>🐒</b></div>
+  <h1>Times Mela!</h1>
+  <div class="sub">How Many Times? · Fun with Repeated Addition 🎠</div>
+  <div class="bubble">🐒 Hi! I am <b>Chunmun</b>, the ticket monkey. Let's count the fun at the Mela!</div>
+  <div class="row"><button class="btn y" id="go" style="font-size:1.5rem;padding:16px 40px">🎟️ Enter the Mela</button></div>
+  <div class="brand">Saurabh's Eduverse · Chapter 11</div>
+</section>
+<section id="map" class="scr">
+  <h2>🎪 Mela Map</h2>
+  <div class="mtop"><span class="pill" id="tot">⭐ 0</span><span class="pill" id="tix">🎟️ Tickets: 0</span></div>
+  <div id="tents"></div>
+  <button class="btn g" id="teach"></button>
+  <button id="reset">Reset progress</button>
+</section>
+<section id="play" class="scr">
+  <div class="ptop"><button class="back" id="back" aria-label="Back to map">🏠</button><span id="lvT"></span><span id="hearts"></span><button class="rep" id="rep" aria-label="Read aloud">🗣️</button></div>
+  <div class="barw"><div id="bar"></div></div>
+  <div id="stage"></div>
+  <div id="tip"><span class="m">🐒</span><span id="tipT"></span></div>
+</section>
+<section id="win" class="scr"><div id="winBox"></div></section>
+<div id="fx"></div><div id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const rnd=(a,b)=>a+(Math.random()*(b-a+1)|0);
+
+/* ---------- state ---------- */
+const KEY="timesMela_v1";
+let S={stars:{},teacher:false,sound:true};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object")S=Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- sound + voice ---------- */
+let AC;
+function tone(f,d,t="sine",v=.14,dl=0){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+dl;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
+const SFX={tap:()=>tone(700,.07,"triangle"),ok:()=>[523,659,784].forEach((f,i)=>tone(f,.16,"triangle",.14,i*.07)),no:()=>tone(170,.25,"sawtooth",.07),
+pop:()=>tone(900,.06,"square",.05),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.22,"triangle",.14,i*.12)),
+choo:()=>{tone(300,.25,"sawtooth",.05);tone(360,.25,"sawtooth",.05,.3)}};
+let voice=null;
+function pickV(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]IN/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if("speechSynthesis"in window){pickV();speechSynthesis.onvoiceschanged=pickV}
+let last="";
+function say(t){last=t;if(!S.sound||!("speechSynthesis"in window))return;try{speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]+>/g," ").replace(/×/g," times ").replace(/[\u{1F000}-\u{1FFFF}☀-➿️‍]/gu,""));
+if(voice)u.voice=voice;u.lang=voice?voice.lang:"en-IN";u.rate=.88;u.pitch=1.1;speechSynthesis.speak(u)}catch(e){}}
+const hush=()=>{if("speechSynthesis"in window)speechSynthesis.cancel()};
+
+/* ---------- fx ---------- */
+function confetti(){for(let i=0;i<70;i++){const s=document.createElement("i");s.className="cf";s.style.left=Math.random()*100+"vw";s.style.background=`hsl(${Math.random()*360|0},90%,60%)`;s.style.animationDuration=1.8+Math.random()*1.6+"s";s.style.animationDelay=Math.random()*.4+"s";$("fx").append(s);setTimeout(()=>s.remove(),4200)}}
+function burst(el){const r=el.getBoundingClientRect();for(let i=0;i<8;i++){const s=document.createElement("i");s.className="spark";s.textContent="⭐";s.style.left=r.left+r.width/2-10+"px";s.style.top=r.top+r.height/2-10+"px";s.style.setProperty("--dx",Math.cos(i*.785)*70+"px");s.style.setProperty("--dy",Math.sin(i*.785)*70+"px");$("fx").append(s);setTimeout(()=>s.remove(),850)}}
+let tt;function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2200)}
+const tip=t=>{$("tipT").innerHTML=t};
+const PRAISE=["Super! 🌟","Well done! 👏","You got it! 🎉","Wow, clever! 🐒","Yay! ⭐","Fantastic! 🎈"];
+let tok=0;const later=(fn,ms)=>{const t=tok;setTimeout(()=>{if(t===tok)fn()},ms)};
+
+/* ---------- helpers ---------- */
+const rep=(s,n)=>Array(n).fill(s).join("");
+const addStr=(k,n)=>Array(n).fill(k).join(" + ");
+function nOpts(T,step){const c=[T,T+step,T-step>0?T-step:T+2*step,T+1,T+2];const o=[];c.forEach(x=>{if(o.length<3&&!o.includes(x))o.push(x)});return sh(o)}
+const ER='<i class="er"></i>';
+function packs(n,k,it,c){return `<div style="font-size:clamp(1.4rem,6vw,2rem);line-height:1.4">${Array(n).fill(`<span style="display:inline-block;background:#fff;border-radius:12px;padding:0 6px;margin:3px 6px;box-shadow:0 3px 0 #ead9f7">${c||""}${rep(it,k)}</span>`).join(" ")}</div>`}
+
+/* ---------- levels (all from the chapter) ---------- */
+const L=[
+{id:"horse",ic:"🎠",nm:"Horse Swing",c:"#ff7eb6",steps:[
+ {t:"learn",cards:[{art:"🎪🎠",tx:"A group of children visited an amusement park!"},{art:"🐴🧒🧒",tx:"“Wow! 2 of us can sit on the horse. I will sit with my friend.”"}]},
+ {t:"grp",p:"There are 4 horses. 2 children sit on each horse. Tap each horse!",c:"🐴",it:"🧒",n:4,k:2,w:"children"},
+ {t:"mcq",qs:[{art:packs(3,2,"🧒","🐴"),q:"Now only 3 horses are full. 2 + 2 + 2 = ?",o:[6,5,8],a:0}]}]},
+{id:"train",ic:"🚂",nm:"Toy Train",c:"#7fdbff",steps:[
+ {t:"learn",cards:[{art:"🚂🚃🚃🚃",tx:"“3 of us can sit in a toy train bogie. We all will sit together.” There are 3 bogies."}]},
+ {t:"grp",p:"3 children sit in each bogie. Tap each bogie!",c:"🚃",it:"🧒",n:3,k:3,w:"children",cls:"train"},
+ {t:"build",n:4,k:2,c:"🚃",it:"🧒",p:"Make your own train! Show 4 bogies with 2 children in each."}]},
+{id:"wheel",ic:"🎡",nm:"Giant Wheel",c:"#ffd84d",steps:[
+ {t:"learn",cards:[{art:'<span class="ferris">🎡</span>',tx:"“Here we are! This is such a big wheel! 4 of us can sit together. There are 5 compartments.”"}]},
+ {t:"mcq",qs:[{art:'<span class="ferris">🎡</span>',q:"How many compartments does the big wheel have?",o:[5,4,3],a:0},{art:"🚡🧒🧒🧒🧒",q:"How many children sit in each compartment?",o:[4,2,5],a:0}]},
+ {t:"grp",p:"Fill all 5 compartments with 4 children each. Tap them!",c:"🚡",it:"🧒",n:5,k:4,w:"children"}]},
+{id:"jalebi",ic:"🍥",nm:"Jalebi Party",c:"#ffb347",steps:[
+ {t:"learn",cards:[{art:"🍽️🍥🍥🍥",tx:"After riding on the swings, the children planned to eat jalebis. Each plate of jalebi has 3 pieces. They ordered 6 plates."}]},
+ {t:"grp",p:"Put 3 jalebis on each of the 6 plates. Tap each plate!",c:"🍽️",it:"🍥",n:6,k:3,w:"jalebis"},
+ {t:"build",n:5,k:2,c:"🍽️",it:"🍥",p:"Your order now! Show 5 plates with 2 jalebis on each."}]},
+{id:"bus",ic:"🚌",nm:"Bus Ride",c:"#9be36b",steps:[
+ {t:"learn",cards:[{art:"🚌💨",tx:"Travelling in the bus! 2 people sit on each seat. There are 9 seats."}]},
+ {t:"grp",p:"Tap each seat to seat 2 people!",c:"💺",it:"🧒",n:9,k:2,w:"people"},
+ {t:"grp",p:"Some crates of water bottles are kept in the bus. 5 bottles in each crate. Tap each crate!",c:"🧺",it:"🧴",n:4,k:5,w:"bottles"}]},
+{id:"shop",ic:"🛍️",nm:"Cheenu's Shop",c:"#c49bff",steps:[
+ {t:"learn",cards:[{art:"🛍️✏️🍎",tx:"Cheenu bought some packs of erasers, pencils and apples from the shop. Let us find the total of each item!"}]},
+ {t:"grp",p:"4 packs of erasers. 2 erasers in each pack. Tap each pack!",c:"📦",it:ER,n:4,k:2,w:"erasers"},
+ {t:"grp",p:"5 packs of pencils. 3 pencils in each pack. Tap each pack!",c:"📦",it:"✏️",n:5,k:3,w:"pencils"},
+ {t:"grp",p:"3 baskets of apples. 3 apples in each basket. Tap each basket!",c:"🧺",it:"🍎",n:3,k:3,w:"apples"},
+ {t:"match",p:"Match the adding with the same “times”!",pairs:[["2 + 2 + 2 + 2","4 times 2"],["3 + 3 + 3 + 3 + 3","5 times 3"],["3 + 3 + 3","3 times 3"],["5 + 5 + 5 + 5","4 times 5"]]}]},
+{id:"tables",ic:"✖️",nm:"Table Tower",c:"#ff6b6b",steps:[
+ {t:"learn",cards:[
+  {art:"🍎🍎🍎 + 🍎🍎🍎",tx:"3 + 3 = 6. So 2 times 3 is 6. We write it as 2 × 3 = 6. The sign × is read as “times”."},
+  {art:"2 × 3 = <b style='color:#e83e8c'>6</b>",tx:"The answer in multiplication is called the PRODUCT. 6 is the product."},
+  {art:"4 × 0 = 0",tx:"The product of zero and a number is always zero. 4 × 0 = 0."}]},
+ {t:"mcq",qs:()=>{const q=[];const seen=new Set();while(q.length<6){const a=rnd(1,5),b=rnd(2,10);if(seen.has(a+"x"+b))continue;seen.add(a+"x"+b);const T=a*b;const o=nOpts(T,a);q.push({q:`${a} × ${b} = ?`,art:`<span style="font-size:.6em">Table of ${a}</span>`,o,a:o.indexOf(T)})}
+  q.push({q:"5 × 0 = ?",o:[0,5,50],a:0});
+  q.push({q:"The answer in multiplication is called the…",o:["Product","Sum","Table"],a:0});
+  q.push({art:"🚲🚲🚲",q:"A cycle has 2 wheels. How many wheels do 3 cycles have?",o:[6,5,3],a:0});
+  return q}}]},
+{id:"boss",ic:"🏆",nm:"Mela Champion",c:"#e83e8c",boss:1,steps:[
+ {t:"mcq",boss:1,qs:()=>sh([
+  {q:"2 + 2 + 2 + 2 = ?",o:[8,6,10],a:0},
+  {q:"3 + 3 + 3 = ?",o:[9,6,12],a:0},
+  {q:"4 + 4 + 4 + 4 + 4 = ?",o:[20,16,24],a:0},
+  {art:packs(6,3,"🍥"),q:"6 times 3 is…",o:[18,15,21],a:0},
+  {art:"🚌",q:"9 times 2 = ?",o:[18,11,16],a:0},
+  {art:packs(4,5,"🧴"),q:"4 times 5 = ?",o:[20,9,25],a:0},
+  {art:packs(3,3,"🍎","🧺"),q:"3 baskets with 3 apples each. How many apples?",o:[9,6,33],a:0},
+  {art:packs(5,3,"✏️"),q:"5 packs with 3 pencils each. How many pencils?",o:[15,8,12],a:0},
+  {q:"Which is the same as 3 + 3 + 3 + 3?",o:["4 times 3","3 times 3","4 times 4"],a:0},
+  {q:"3 × 0 = ?",o:[0,3,30],a:0},
+  {q:"The answer in multiplication is called the…",o:["Product","Sum","Wheel"],a:0},
+  {art:"🚲🚲",q:"2 cycles with 2 wheels each. How many wheels?",o:[4,2,6],a:0}]).slice(0,10)}]}
+];
+const unlocked=i=>S.teacher||i===0||(S.stars[L[i-1].id]||0)>0;
+
+/* ---------- engines ---------- */
+// ask(): number/word options; cb on right; returns nothing
+function ask(host,o,a,cb,onWrong){const w=document.createElement("div");w.className="opts";const ord=sh(o.map((_,j)=>j));let busy=0;
+ ord.forEach(j=>{const b=document.createElement("button");b.className="opt";b.innerHTML=o[j];b.onclick=()=>{if(busy||b.disabled)return;
+  if(j===a){busy=1;b.classList.add("ok");SFX.ok();burst(b);tip(pick(PRAISE));later(()=>cb(),950)}
+  else{b.classList.add("no");b.disabled=true;SFX.no();onWrong()}};w.append(b)});host.append(w);return w}
+
+const E={
+learn(st,box,done){let i=0;const c=document.createElement("div");c.className="card";box.append(c);
+ const r=()=>{const k=st.cards[i],lastC=i===st.cards.length-1;
+  c.innerHTML=`<div class="art">${k.art}</div><p class="tx">${k.tx}</p><div class="row"><button class="btn g s">🔊 Listen</button><button class="btn y n">${lastC?"Let's play! 🎮":"Next ➜"}</button></div>`;
+  c.classList.remove("shake");say(k.tx);tip("Listen and look! 👀");
+  c.querySelector(".s").onclick=()=>say(k.tx);
+  c.querySelector(".n").onclick=()=>{SFX.tap();if(lastC)done(0);else{i++;box.classList.remove("in");void box.offsetWidth;box.classList.add("in");r()}}};r()},
+
+mcq(st,box,done){const qs=typeof st.qs==="function"?st.qs():st.qs;let i=0,m=0;
+ const r=()=>{const q=qs[i];box.innerHTML=`<div class="pill">${st.boss?"⚡ ":""}Question ${i+1} of ${qs.length}</div>${q.art?`<div class="art">${q.art}</div>`:""}<h2 class="q">${q.q}</h2>`;
+  say(q.q);tip(st.boss?"Careful! You have 3 hearts ❤️":"Tap the right answer!");
+  ask(box,q.o,q.a,()=>{if(++i<qs.length){box.classList.remove("in");void box.offsetWidth;box.classList.add("in");r()}else done(m)},()=>{m++;tip("Oops! Count again 🤔");if(st.boss)loseLife()})};r()},
+
+grp(st,box,done){let m=0,f=0;const T=st.n*st.k;
+ box.innerHTML=`<h2 class="q">${st.p}</h2><div class="groups ${st.cls||""}"></div><div class="sum">Tap to fill! 👆</div><div class="ans" style="width:100%"></div>`;
+ say(st.p);tip(`Count in ${st.k}s! 🐒`);
+ const g=box.querySelector(".groups"),sum=box.querySelector(".sum"),ans=box.querySelector(".ans");
+ for(let j=0;j<st.n;j++){const d=document.createElement("button");d.className="grp";d.innerHTML=`<span class="gh">${st.c}</span><span class="gi"></span>`;
+  d.onclick=()=>{if(d.classList.contains("done"))return;d.classList.add("done");f++;SFX.pop();
+   d.querySelector(".gi").innerHTML=Array(st.k).fill(0).map((_,x)=>`<span style="animation-delay:${x*.08}s">${st.it}</span>`).join("");
+   d.insertAdjacentHTML("beforeend",`<span class="badge">${f*st.k}</span>`);
+   sum.innerHTML=addStr(st.k,f)+` = <b>${f*st.k}</b>`;say(String(f*st.k));
+   if(f===st.n){g.querySelectorAll(".grp").forEach(x=>x.disabled=true);later(step1,700)}};g.append(d)}
+ const wrong=()=>{m++;tip(`Hint: count in ${st.k}s, ${st.k}, ${st.k*2}, ${st.k*3}… 🐒`)};
+ function step1(){sum.innerHTML=addStr(st.k,st.n)+" = <b>?</b>";ans.innerHTML="";say(`How many ${st.w} in all?`);tip(`How many ${st.w} in all?`);
+  const o=nOpts(T,st.k);ask(ans,o,o.indexOf(T),()=>{sum.innerHTML=addStr(st.k,st.n)+` = <b>${T}</b>`;step2()},wrong)}
+ function step2(){ans.innerHTML=`<h2 class="q">${st.n} times ${st.k} = ?</h2>`;say(`${st.n} times ${st.k} is?`);tip(`Same answer, new way to say it! ✖️`);
+  const o=nOpts(T,st.k);ask(ans,o,o.indexOf(T),()=>{ans.innerHTML=`<div class="bubble">🎉 Total ${st.w} = ${T}. ${st.n} times ${st.k} = ${T}</div>`;say(`Total ${st.w}, ${T}. ${st.n} times ${st.k} is ${T}`);later(()=>done(m),2300)},wrong)}},
+
+build(st,box,done){let m=0,n=1,k=1;
+ box.innerHTML=`<h2 class="q">${st.p}</h2><div class="row" style="margin:0"><div class="stp"><button data-v="n-">−</button>${st.c} <b class="vn">1</b><button data-v="n+">+</button></div><div class="stp"><button data-v="k-">−</button>${st.it} each <b class="vk">1</b><button data-v="k+">+</button></div></div><div class="groups"></div><div class="sum"></div><button class="btn y chk">Check ✅</button>`;
+ say(st.p);tip("Use + and − to build it! 🛠️");
+ const g=box.querySelector(".groups"),sum=box.querySelector(".sum");
+ const draw=()=>{box.querySelector(".vn").textContent=n;box.querySelector(".vk").textContent=k;
+  g.innerHTML=Array(n).fill(`<div class="grp done"><span class="gh">${st.c}</span><span class="gi">${rep(st.it,k)}</span></div>`).join("");
+  sum.innerHTML=`${n} times ${k} = ${addStr(k,n)} = <b>${n*k}</b>`};
+ box.querySelectorAll(".stp button").forEach(b=>b.onclick=()=>{SFX.tap();const v=b.dataset.v;if(v==="n+")n=Math.min(9,n+1);if(v==="n-")n=Math.max(1,n-1);if(v==="k+")k=Math.min(6,k+1);if(v==="k-")k=Math.max(1,k-1);draw()});
+ const chk=box.querySelector(".chk");
+ chk.onclick=()=>{if(n===st.n&&k===st.k){chk.disabled=true;SFX.ok();burst(chk);confetti();tip(`Perfect! ${n} times ${k} = ${n*k} 🎉`);say(`Perfect! ${n} times ${k} is ${n*k}`);later(()=>done(m),1800)}
+  else{m++;SFX.no();chk.classList.add("shake");setTimeout(()=>chk.classList.remove("shake"),400);
+   const t=n!==st.n?`We need ${st.n} ${st.c}, you have ${n}.`:`We need ${st.k} in each, you have ${k}.`;tip("Almost! "+t);say(t)}};draw()},
+
+match(st,box,done){let m=0,sel=null,left=st.pairs.length;
+ box.innerHTML=`<h2 class="q">${st.p}</h2><div class="mcols"><div class="L"></div><div class="R"></div></div>`;say(st.p);tip("Tap one on the left, then its partner on the right!");
+ const mk=(col,side)=>sh(st.pairs.map((p,j)=>j)).forEach(j=>{const b=document.createElement("button");b.className="mi";b.textContent=st.pairs[j][side];b.dataset.j=j;b.dataset.s=side;
+  b.onclick=()=>{if(b.classList.contains("ok"))return;SFX.tap();
+   if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel");say(b.textContent);return}
+   if(sel.dataset.j===b.dataset.j){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("ok")});SFX.ok();burst(b);tip(pick(PRAISE));sel=null;if(--left===0)later(()=>done(m),900)}
+   else{m++;SFX.no();b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);tip("Not a pair. Count the adding again! 🤔")}};
+  box.querySelector(col).append(b)});
+ mk(".L",0);mk(".R",1)}
+};
+
+/* ---------- flow ---------- */
+let cur=0,stepI=0,miss=0,lives=3;
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));document.getElementById(id).scrollTop=0}
+function hearts(){$("hearts").textContent=L[cur].boss?"❤️".repeat(lives)+"🤍".repeat(3-lives):""}
+function loseLife(){lives--;hearts();if(lives<=0){document.querySelectorAll("#stage .opt").forEach(b=>b.disabled=true);tok++;const t=tok;setTimeout(()=>{if(t===tok)fail()},800)}}
+function startLevel(i){tok++;hush();cur=i;stepI=0;miss=0;lives=3;const lv=L[i];$("lvT").textContent=lv.ic+" "+lv.nm;hearts();show("play");runStep()}
+function runStep(){const lv=L[cur];$("bar").style.width=stepI/lv.steps.length*100+"%";if(stepI>=lv.steps.length)return win();
+ const st=lv.steps[stepI],box=$("stage");box.innerHTML="";box.classList.remove("in");void box.offsetWidth;box.classList.add("in");$("play").scrollTop=0;
+ E[st.t](st,box,m=>{miss+=m;stepI++;later(runStep,400)})}
+function win(){tok++;const lv=L[cur],st=miss===0?3:miss<=2?2:1;S.stars[lv.id]=Math.max(S.stars[lv.id]||0,st);save();SFX.win();confetti();
+ const nx=cur<L.length-1;
+ $("winBox").innerHTML=`<div class="big">${lv.boss?"🏆":lv.ic}</div><h1>${lv.boss?"Mela Champion!":"Ride complete!"}</h1>
+ <div class="stars">${[1,2,3].map(n=>`<span class="${n<=st?"on":""}" style="animation-delay:${n*.25}s">⭐</span>`).join("")}</div>
+ <p class="tx">${lv.boss?"You know your “times” so well! 🎉":st===3?"Perfect! Not a single mistake! 🎟️ Ticket won!":"Great job! 🎟️ Ticket won! Play again for 3 stars."}</p>
+ <div class="row"><button class="btn g" id="wm">🎪 Map</button><button class="btn g" id="wa">🔁 Again</button>${nx?'<button class="btn y" id="wn">Next ride ➜</button>':""}</div>`;
+ show("win");say(lv.boss?"You are the Mela Champion!":"Ride complete! You won a ticket!");
+ $("wm").onclick=goMap;$("wa").onclick=()=>startLevel(cur);if(nx)$("wn").onclick=()=>startLevel(cur+1)}
+function fail(){tok++;SFX.no();$("winBox").innerHTML=`<div class="big">💔</div><h1>Out of hearts!</h1><p class="tx">Chunmun says: practise the rides and try again. You can do it! 💪</p><div class="row"><button class="btn g" id="wm">🎪 Map</button><button class="btn y" id="wa">🔁 Try again</button></div>`;
+ show("win");say("Out of hearts! Try again, you can do it!");$("wm").onclick=goMap;$("wa").onclick=()=>startLevel(cur)}
+function goMap(){tok++;hush();show("map");const t=$("tents");t.innerHTML="";let tot=0,done=0;
+ const nextI=L.findIndex((l,i)=>!S.stars[l.id]&&unlocked(i));
+ L.forEach((l,i)=>{const s=S.stars[l.id]||0;tot+=s;if(s)done++;const u=unlocked(i);const b=document.createElement("button");
+  b.className="tent"+(u?"":" lock")+(i===nextI?" next":"")+(l.boss?" boss":"");b.style.setProperty("--c",l.c);
+  b.innerHTML=`<span class="num">${i+1}</span><span class="ti" style="animation-delay:${i*.2}s">${u?l.ic:"🔒"}</span><span class="tn">${l.nm}</span><span class="ts">${"★".repeat(s)}${"☆".repeat(3-s)}</span>`;
+  b.onclick=()=>{if(!u){SFX.no();toast(`🔒 Finish “${L[i-1].nm}” first!`);say(`Finish ${L[i-1].nm} first!`);return}SFX.tap();startLevel(i)};t.append(b)});
+ $("tot").textContent="⭐ "+tot+" / "+L.length*3;$("tix").textContent="🎟️ Tickets: "+done+" / "+L.length;
+ $("teach").textContent=S.teacher?"👩‍🏫 Teacher mode ON (all rides open) · tap to turn off":"👩‍🏫 Teacher mode: open all rides"}
+
+/* ---------- wiring ---------- */
+$("bunting").innerHTML=Array(16).fill(0).map((_,i)=>`<i style="background:${["#ff7eb6","#ffd84d","#7fdbff","#9be36b","#c49bff"][i%5]};animation-delay:${i*.12}s"></i>`).join("");
+["🎈","🎈","🎈","🎈","🎈"].forEach((b,i)=>{const e=document.createElement("div");e.className="balloon";e.textContent=b;e.style.left=8+i*20+"vw";e.style.animationDuration=14+i*3+"s";e.style.animationDelay=-i*4+"s";e.style.filter=`hue-rotate(${i*70}deg)`;document.body.prepend(e)});
+$("snd").textContent=S.sound?"🔊":"🔇";
+$("snd").onclick=()=>{S.sound=!S.sound;save();$("snd").textContent=S.sound?"🔊":"🔇";if(!S.sound)hush();SFX.tap()};
+$("go").onclick=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}SFX.win();say("Welcome to the Times Mela! Let's count the fun!");goMap()};
+$("back").onclick=()=>{SFX.tap();goMap()};
+$("rep").onclick=()=>say(last);
+$("teach").onclick=()=>{S.teacher=!S.teacher;save();SFX.pop();goMap()};
+let rz=0;$("reset").onclick=()=>{if(!rz){rz=1;$("reset").textContent="Tap again to reset all stars";setTimeout(()=>{rz=0;$("reset").textContent="Reset progress"},3000);return}rz=0;$("reset").textContent="Reset progress";S.stars={};save();goMap()};
+setTimeout(()=>show("start"),1300);
+
+</script>
+</body>
+</html>
