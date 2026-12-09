@@ -50,6 +50,53 @@ function notify_email($rows) {
   $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: Saurabh Eduverse <noreply@saurbheduverse.in>\r\n";
   @mail($to, '=?UTF-8?B?'.base64_encode($subj).'?=', $body, $headers, '-fnoreply@saurbheduverse.in');
 }
+// Admin alert: every admin PIN try emails the teacher the IP, approximate location, time and device.
+// Recipient is read from <data folder>/admin-alert-to.txt (kept out of the public repo). No file = no alert.
+function alert_to() {
+  global $dir; $f = $dir . '/admin-alert-to.txt';
+  $e = is_file($f) ? trim((string)@file_get_contents($f)) : '';
+  return filter_var($e, FILTER_VALIDATE_EMAIL) ? $e : '';
+}
+// Location from a free IP lookup (ipapi.co, 3 s timeout). If it fails or the IP is private, the email says so.
+function admin_location($ip) {
+  $none = 'Location not available';
+  if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) return $none;
+  $ctx = stream_context_create(['http' => ['timeout' => 3, 'header' => "User-Agent: SaurabhEduverse/1.0\r\n"]]);
+  $j = @file_get_contents('https://ipapi.co/' . rawurlencode($ip) . '/json/', false, $ctx);
+  $d = $j ? json_decode($j, true) : null;
+  if (!is_array($d) || !empty($d['error'])) return $none;
+  $parts = array_values(array_filter([$d['city'] ?? '', $d['region'] ?? '', $d['country_name'] ?? ''], function ($v) { return (string)$v !== ''; }));
+  $loc = $parts ? implode(', ', $parts) : $none;
+  if (isset($d['latitude'], $d['longitude'])) $loc .= ' (' . floatval($d['latitude']) . ', ' . floatval($d['longitude']) . ')';
+  if (!empty($d['org'])) $loc .= ' - ' . mb_substr((string)$d['org'], 0, 80);
+  return $loc;
+}
+function notify_admin($ok) {
+  global $dir;
+  $to = alert_to(); if ($to === '') return;
+  $cap = $dir . '/admin-alert-count.json'; $day = gmdate('Y-m-d');
+  $c = is_file($cap) ? (json_decode((string)@file_get_contents($cap), true) ?: []) : [];
+  $n = ($c['d'] ?? '') === $day ? intval($c['n'] ?? 0) : 0;
+  if ($n >= 100) return;                       // own daily cap, so wrong-PIN floods cannot use up the quiz emails
+  @file_put_contents($cap, json_encode(['d'=>$day, 'n'=>$n + 1]), LOCK_EX);
+  $h = function($v){ return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
+  $ip = (string)($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+  $ua = mb_substr((string)($_SERVER['HTTP_USER_AGENT'] ?? 'unknown'), 0, 200);
+  $loc = admin_location($ip);
+  $ist = (new DateTime('now', new DateTimeZone('Asia/Kolkata')))->format('d M Y, h:i:s A');
+  $status = $ok ? 'Admin panel opened (correct PIN)' : 'WRONG admin PIN entered';
+  $subj = ($ok ? 'Admin opened' : 'Wrong admin PIN') . ' - ' . $ip . ' - ' . $ist;
+  $body = '<div style="font-family:Arial,sans-serif"><h2 style="color:#1e3a8a">Saurabh Eduverse admin alert</h2>'
+    .'<table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-size:14px">'
+    .'<tr><td><b>Status</b></td><td>'.$h($status).'</td></tr>'
+    .'<tr><td><b>Time</b></td><td>'.$h($ist).' (IST)</td></tr>'
+    .'<tr><td><b>IP address</b></td><td>'.$h($ip).'</td></tr>'
+    .'<tr><td><b>Location</b></td><td>'.$h($loc).'</td></tr>'
+    .'<tr><td><b>Device / browser</b></td><td>'.$h($ua).'</td></tr>'
+    .'</table><p style="color:#666;font-size:12px">Location is approximate, worked out from the IP address. If this was not you, change the admin PIN.</p></div>';
+  $headers = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: Saurabh Eduverse <noreply@saurbheduverse.in>\r\n";
+  @mail($to, '=?UTF-8?B?'.base64_encode($subj).'?=', $body, $headers, '-fnoreply@saurbheduverse.in');
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if (rate('post', 300, 3600, true)) { http_response_code(429); echo '{"ok":false}'; exit; }
   $raw = file_get_contents('php://input', false, null, 0, 60000);
@@ -77,7 +124,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $pin = $_SERVER['HTTP_X_ADMIN_PIN'] ?? '';
 if (rate('pin', 8, 900, false)) { http_response_code(429); echo '{"ok":false,"error":"locked"}'; exit; }
-if (!pin_ok($pin)) { rate('pin', 8, 900, true); http_response_code(403); echo '{"ok":false,"error":"pin"}'; exit; }
+if (!pin_ok($pin)) { rate('pin', 8, 900, true); notify_admin(false); http_response_code(403); echo '{"ok":false,"error":"pin"}'; exit; }
+notify_admin(true);
 if (($_GET['action'] ?? '') === 'clear' && ($_SERVER['HTTP_X_CONFIRM'] ?? '') === 'yes') { @unlink($file); echo '{"ok":true}'; exit; }
 $rows = [];
 if (file_exists($file)) foreach (file($file, FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if ($r) $rows[] = $r; }
