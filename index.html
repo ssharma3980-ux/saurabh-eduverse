@@ -3524,49 +3524,61 @@ Object.assign(T.en,{more:'More',live:'Quiz'});if(T.hi)Object.assign(T.hi,{more:'
 
 window.COMPETE=[{t:'Saurabh Eduverse Mega Quiz',d:'MIQ Practice Challenge',u:'competition/mega-quiz.html',e:'🏆'}];
 V.compete=()=>`<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>Competition <em>Quiz Live</em></span></h2><div class="cq">${COMPETE.map(q=>`<a class="cqc" href="${q.u}"><span>${q.e}</span><b>${q.t}</b><small>${q.d}</small><i>● LIVE</i></a>`).join('')}</div></div>`;
-V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>${h?'सभी <em>sections</em>':'All <em>sections</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img])=>`<button class="ux-tile w" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}<button class="ux-tile w" onclick="go('physics')"><span class="ux-emo" aria-hidden="true">🌌</span><b>${h?'फ़िज़िक्स वर्ल्ड':'Physics World'}</b></button><button class="ux-tile w" onclick="go('library')"><span class="ux-emo" aria-hidden="true">📚</span><b>${h?'लाइब्रेरी':'Library'}</b></button><button class="ux-tile w" onclick="location.href='apps/xray-mirror/'"><span class="ux-emo" aria-hidden="true">🩻</span><b>X-Ray Mirror</b></button></div></div>`};
+V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>${h?'सभी <em>sections</em>':'All <em>sections</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img])=>`<button class="ux-tile w" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}<button class="ux-tile w" onclick="go('physics')"><span class="ux-emo" aria-hidden="true">🌌</span><b>${h?'फ़िज़िक्स वर्ल्ड':'Physics World'}</b></button><button class="ux-tile w" onclick="go('biology')"><span class="ux-emo" aria-hidden="true">🧬</span><b>${h?'बायोलॉजी वर्ल्ड':'Biology World'}</b></button><button class="ux-tile w" onclick="go('library')"><span class="ux-emo" aria-hidden="true">📚</span><b>${h?'लाइब्रेरी':'Library'}</b></button><button class="ux-tile w" onclick="location.href='apps/xray-mirror/'"><span class="ux-emo" aria-hidden="true">🩻</span><b>X-Ray Mirror</b></button></div></div>`};
 /* ================= PHYSICS WORLD (More → Physics World) ================= */
-const PW_VER='pw3';
-const PWL={1:['Basic','Class 6–8','🌱'],2:['Standard','Class 9–10','📘'],3:['Advanced','Class 11–12','🚀'],4:['Achiever','JEE Main','🏆']};
+const PW_VER='pw4';
+const PW_SUBS={phy:{dir:'data/physics-world/',art:'pw-art.js',view:'physics',name:'Physics',title:'Physics World',emo:'🌌',atom:'⚛️',
+ L:{1:['Basic','Class 6–8','🌱'],2:['Standard','Class 9–10','📘'],3:['Advanced','Class 11–12','🚀'],4:['Achiever','JEE Main','🏆']},
+ hero:'Every physics concept from your first ruler to JEE — start with the basics and climb step by step. Short concept notes, key formulas and practice at four levels.',
+ foot:'Levels: 🌱 Basic (Class 6–8) · 📘 Standard (Class 9–10) · 🚀 Advanced (Class 11–12) · 🏆 Achiever (JEE Main). All questions are original Saurabh Eduverse practice questions written to the NCERT and JEE Main syllabus; numerical answers are calculated, not copied. They are marked “Draft – needs teacher review” until checked.'},
+ bio:{dir:'data/biology-world/',art:'bw-art.js',view:'biology',name:'Biology',title:'Biology World',emo:'🧬',atom:'🧬',
+ L:{1:['NEET Basic','NCERT line-by-line','🌱'],2:['NEET Standard','Concept & application','📘'],3:['NEET Achiever','PYQ-level: statements, A–R, match','🏆']},
+ hero:'Every NEET biology chapter of the NMC 2026 syllabus and NCERT Class 11–12 — from NCERT lines to the toughest statement, Assertion–Reason and Match-the-column questions, each with a full answer analysis.',
+ foot:'Levels: 🌱 NEET Basic (NCERT recall) · 📘 NEET Standard (concepts and pairs) · 🏆 NEET Achiever (multi-statement, Statement I/II, Assertion–Reason, Match List-I/List-II). Original Saurabh Eduverse questions written in the current NEET pattern on the NMC NEET UG 2026 syllabus and NCERT books — not copied from past papers. Marked “Draft – needs teacher review” until checked.'}};
+let pwSub='phy',PWL=PW_SUBS.phy.L;
+const PWS=()=>PW_SUBS[pwSub],LV=()=>Object.keys(PWL).map(Number);
+function pwUse(x){if(pwSub!==x){pwSub=x;PWL=PW_SUBS[x].L;pwS.dom='';pwS.lvl=0}window.PW_MAP=window.PW_MAPS&&PW_MAPS[x]||null}
 window.PWQ=window.PWQ||{};
-let pwS={ch:null,tab:0,lvl:0,n:20,timed:false,dom:''};
+var pwS={ch:null,tab:0,lvl:0,n:20,timed:false,dom:''};
+
 function pwJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-function pwMap(){return window.PW_MAP?Promise.resolve(PW_MAP):pwJS('data/physics-world/pw-map.js?v='+PW_VER).then(()=>PW_MAP)}
-function pwQ(id){return PWQ[id]?Promise.resolve(PWQ[id]):pwJS('data/physics-world/q-'+id+'.js?v='+PW_VER).then(()=>PWQ[id])}
-function pwNeed(){if(window.PW_MAP)return false;pwMap().then(()=>{if(view==='physics'||view==='physicsCh')render()}).catch(()=>{app.innerHTML='<div class="card">Could not load Physics World. Please check your internet connection and try again.</div>'});return true}
-const pwTot=c=>c.n[1]+c.n[2]+c.n[3]+c.n[4];
-function pwItems(c,raw){return raw.map((x,i)=>({id:'pw_'+c.id+'_'+i,cls:PWL[x[0]][1],subj:'Physics',chap:c.title,sec:PWL[x[0]][0],diff:['','easy','std','adv','adv'][x[0]],type:x[5]==='n'?'Numerical':'Concept',lang:'en',q:x[1],o:x[2],a:x[3],ex:x[4],status:'Draft – needs teacher review',src:'Physics World · '+PWL[x[0]][0],lvl:x[0],cid:c.id,ref:x[6]}))}
+function pwMap(){const x=pwSub;if(window.PW_MAPS&&PW_MAPS[x]){window.PW_MAP=PW_MAPS[x];return Promise.resolve(PW_MAP)}return pwJS(PW_SUBS[x].dir+'pw-map.js?v='+PW_VER).then(()=>{if(pwSub===x)window.PW_MAP=PW_MAPS[x];return PW_MAPS[x]})}
+function pwQ(id){return PWQ[id]?Promise.resolve(PWQ[id]):pwJS((id.startsWith('b-')?PW_SUBS.bio:PW_SUBS.phy).dir+'q-'+id+'.js?v='+PW_VER).then(()=>PWQ[id])}
+function pwNeed(){if(window.PW_MAPS&&PW_MAPS[pwSub]){window.PW_MAP=PW_MAPS[pwSub];return false}pwMap().then(()=>{if(/^(physics|biology|physicsCh|pwq)$/.test(view))render()}).catch(()=>{app.innerHTML='<div class="card">Could not load Physics World. Please check your internet connection and try again.</div>'});return true}
+const pwTot=c=>Object.values(c.n).reduce((a,b)=>a+b,0);
+function pwItems(c,raw){return raw.map((x,i)=>({id:'pw_'+c.id+'_'+i,cls:PWL[x[0]][1],subj:PWS().name,chap:c.title,sec:PWL[x[0]][0],diff:['','easy','std','adv','adv'][x[0]],type:{n:'Numerical',m:'Match the column',s:'Statement-based',a:'Assertion–Reason'}[x[5]]||'Concept',lang:'en',q:x[1],o:x[2],a:x[3],ex:x[4],status:'Draft – needs teacher review',src:PWS().title+' · '+PWL[x[0]][0],lvl:x[0],cid:c.id,ref:x[6]}))}
 function pwStart(){const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return;
- pwQ(c.id).then(raw=>{let it=pwItems(c,raw);if(pwS.lvl)it=it.filter(q=>q.lvl===pwS.lvl);pwGo(pwS.n,'Physics World · '+c.title+(pwS.lvl?' · '+PWL[pwS.lvl][0]:''),it)})
+ pwQ(c.id).then(raw=>{let it=pwItems(c,raw);if(pwS.lvl)it=it.filter(q=>q.lvl===pwS.lvl);pwGo(pwS.n,PWS().title+' · '+c.title+(pwS.lvl?' · '+PWL[pwS.lvl][0]:''),it)})
  .catch(()=>alert('Could not load questions. Please check your internet connection.'))}
 function pwMixed(l){const chs=PW_MAP.chapters.filter(c=>c.n[l]>0);
- Promise.all(chs.map(c=>pwQ(c.id).then(raw=>pwItems(c,raw).filter(q=>q.lvl===l)))).then(a=>pwGo(pwS.n,'Physics World · '+PWL[l][0]+' mixed challenge',a.flat()))
+ Promise.all(chs.map(c=>pwQ(c.id).then(raw=>pwItems(c,raw).filter(q=>q.lvl===l)))).then(a=>pwGo(pwS.n,PWS().title+' · '+PWL[l][0]+' mixed challenge',a.flat()))
  .catch(()=>alert('Could not load questions. Please check your internet connection.'))}
-function pwOpen(id){pwS.ch=id;const c=PW_MAP.chapters.find(x=>x.id===id);const ls=[1,2,3,4].filter(l=>c.notes[l]);pwS.tab=ls[0]||1;pwS.lvl=0;go('physicsCh')}
+function pwOpen(id){pwS.ch=id;const c=PW_MAP.chapters.find(x=>x.id===id);const ls=LV().filter(l=>c.notes[l]);pwS.tab=ls[0]||1;pwS.lvl=0;go('physicsCh')}
 function pwSet(k,v){pwS[k]=v;render()}
-const pwDots=c=>[1,2,3,4].map(l=>`<i class="pw-dot l${l}${c.n[l]?'':' off'}" title="${PWL[l][0]}: ${c.n[l]} questions"></i>`).join('');
-V.physics=()=>{if(pwNeed())return '<div class="card pw-load">Loading Physics World… 🌌</div>';
+const pwDots=c=>LV().map(l=>`<i class="pw-dot l${l}${c.n[l]?'':' off'}" title="${PWL[l][0]}: ${c.n[l]} questions"></i>`).join('');
+V.physics=()=>{pwUse('phy');return pwHub()};V.biology=()=>{pwUse('bio');return pwHub()};
+function pwHub(){const X=PWS();if(pwNeed())return `<div class="card pw-load">Loading ${X.title}… ${X.emo}</div>`;
  const M=PW_MAP,f=pwS.dom;const doms=M.domains.filter(d=>!f||d.id===f);
  return `<div class="pw">
  <button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('more')">← All sections</button>
- <section class="pw-hero"><div><p class="eye">New · Physics World</p><h1>Physics World 🌌</h1><p>Every physics concept from your first ruler to JEE — start with the basics and climb step by step. Short concept notes, key formulas and practice at four levels.</p>
- <div class="pw-stats"><span><b>${M.chapters.length}</b> chapters</span><span><b>${M.total.toLocaleString('en-IN')}</b> practice questions</span><span><b>4</b> levels</span></div></div>
- <div class="pw-orb" aria-hidden="true"><span>⚛️</span><i></i><i></i><i></i></div></section>
+ <section class="pw-hero ${pwSub}"><div><p class="eye">New · ${X.title}</p><h1>${X.title} ${X.emo}</h1><p>${X.hero}</p>
+ <div class="pw-stats"><span><b>${M.chapters.length}</b> chapters</span><span><b>${M.total.toLocaleString('en-IN')}</b> practice questions</span><span><b>${LV().length}</b> levels</span></div></div>
+ <div class="pw-orb" aria-hidden="true"><span>${X.atom}</span><i></i><i></i><i></i></div></section>
  <h2 class="pw-h2">Your learning path</h2>
- <div class="pw-path">${[1,2,3,4].map(l=>{const n=M.chapters.reduce((s,c)=>s+c.n[l],0);return `<div class="pw-lv l${l}"><span class="pw-lvi">${PWL[l][2]}</span><b>${l}. ${PWL[l][0]}</b><small>${PWL[l][1]} · ${n.toLocaleString('en-IN')} Q</small><button class="btn sm" onclick="pwMixed(${l})">Mixed challenge ▶</button></div>`}).join('<span class="pw-arr" aria-hidden="true">→</span>')}</div>
+ <div class="pw-path">${LV().map(l=>{const n=M.chapters.reduce((s,c)=>s+c.n[l],0);return `<div class="pw-lv l${l}"><span class="pw-lvi">${PWL[l][2]}</span><b>${l}. ${PWL[l][0]}</b><small>${PWL[l][1]} · ${n.toLocaleString('en-IN')} Q</small><button class="btn sm" onclick="pwMixed(${l})">Mixed challenge ▶</button></div>`}).join('<span class="pw-arr" aria-hidden="true">→</span>')}</div>
  <div class="pw-opts"><span class="dim small">Questions per practice:</span>${[10,20,30,50].map(n=>`<button class="chip${pwS.n===n?' on':''}" onclick="pwSet('n',${n})">${n}</button>`).join('')}<button class="chip${pwS.timed?' on':''}" onclick="pwSet('timed',${!pwS.timed})">⏱ ${pwS.timed?'Timed':'Untimed'}</button></div>
  <div class="pw-filter"><button class="chip${!f?' on':''}" onclick="pwSet('dom','')">All topics</button>${M.domains.map(d=>`<button class="chip${f===d.id?' on':''}" onclick="pwSet('dom','${d.id}')">${d.icon} ${esc(d.name)}</button>`).join('')}</div>
  ${doms.map(d=>`<h2 class="pw-h2">${d.icon} ${esc(d.name)}</h2><div class="pw-grid">${M.chapters.filter(c=>c.dom===d.id).map(c=>`<button class="pw-card" onclick="pwOpen('${c.id}')"><span class="pw-ci">${c.icon}</span><b>${esc(c.title)}</b><small>${esc(c.cls)}</small><span class="pw-dots">${pwDots(c)}</span><em>${pwTot(c)} questions</em></button>`).join('')}</div>`).join('')}
- <p class="small dim" style="margin-top:18px">Levels: 🌱 Basic (Class 6–8) · 📘 Standard (Class 9–10) · 🚀 Advanced (Class 11–12) · 🏆 Achiever (JEE Main). All questions are original Saurabh Eduverse practice questions written to the NCERT and JEE Main syllabus; numerical answers are calculated, not copied. They are marked “Draft – needs teacher review” until checked.</p></div>`};
+ <p class="small dim" style="margin-top:18px">${X.foot}</p></div>`}
 V.physicsCh=()=>{if(pwNeed())return '<div class="card pw-load">Loading… 🌌</div>';
- const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return V.physics();
- const ls=[1,2,3,4].filter(l=>c.notes[l]);const tab=c.notes[pwS.tab]?pwS.tab:ls[0];const qls=[1,2,3,4].filter(l=>c.n[l]);
+ const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return pwHub();
+ const ls=LV().filter(l=>c.notes[l]);const tab=c.notes[pwS.tab]?pwS.tab:ls[0];const qls=LV().filter(l=>c.n[l]);
  return `<div class="pw">
- <button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('physics')">← Physics World</button>
+ <button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go(PWS().view)">← ${PWS().title}</button>
  <section class="pw-chead"><span class="pw-ci big">${c.icon}</span><div><p class="eye">${esc(c.cls)}</p><h1>${esc(c.title)}</h1><span class="pw-dots">${pwDots(c)}</span> <span class="small dim">${pwTot(c)} practice questions</span></div></section>
  <h2 class="pw-h2">📖 Learn the concepts</h2>
  <div class="pw-tabs">${ls.map(l=>`<button class="pw-tab l${l}${l===tab?' on':''}" onclick="pwSet('tab',${l})">${PWL[l][2]} ${PWL[l][0]}<small>${PWL[l][1]}</small></button>`).join('')}</div>
- <div class="pw-notes">${c.notes[tab].map(([t,b,fs,dg,deep,tip])=>`<article class="pw-note l${tab}"><h3>${t}</h3>${b?`<p>${b}</p>`:''}${deep?`<p class="pw-deep">💡 ${deep}</p>`:''}${fs.length?`<div class="pw-f">${fs.map(x=>`<code>${x}</code>`).join('')}</div>`:''}</article>`).join('')}</div>
+ <div class="pw-notes">${c.notes[tab].map(([t,b,fs,dg,deep,tip])=>`<article class="pw-note l${tab}"><h3>${t}</h3>${b?`<p>${b}</p>`:''}${deep?`<p class="pw-deep">💡 ${deep}</p>`:''}${fs.length?`<div class="pw-f">${fs.map(x=>x.length>48?`<p class="pw-fl">• ${x}</p>`:`<code>${x}</code>`).join('')}</div>`:''}</article>`).join('')}</div>
  ${ls.length>1&&ls.indexOf(tab)<ls.length-1?`<button class="btn ghost sm" style="margin-top:10px" onclick="pwSet('tab',${ls[ls.indexOf(tab)+1]})">Next level: ${PWL[ls[ls.indexOf(tab)+1]][0]} →</button>`:''}
  <h2 class="pw-h2">✍️ Practise</h2>
  <div class="card pw-prac">
@@ -3605,15 +3617,15 @@ V.physicsCh=()=>{if(pwNeed())return '<div class="card pw-load">Loading… 🌌</
 .pw-note{padding:16px;border-radius:18px;background:var(--sf);border:1px solid var(--line);border-left:5px solid var(--pwc);box-shadow:var(--sh)}
 .pw-note h3{font-size:1.05rem;margin-bottom:6px}.pw-note p{line-height:1.55}
 .pw-f{display:flex;flex-direction:column;gap:6px;margin-top:10px}.pw-f code{font-family:inherit;background:rgba(79,70,229,.08);border:1px dashed rgba(79,70,229,.35);border-radius:10px;padding:6px 10px;font-weight:600}
-.pw-prac .small{margin-top:6px}.pw-deep{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(251,191,36,.12);font-size:.93rem;line-height:1.5}`;document.head.appendChild(st)}
+.pw-prac .small{margin-top:6px}.pw-fl{margin:0;line-height:1.5;font-size:.93rem}.pw-hero.bio{background:radial-gradient(circle at 85% 20%,rgba(253,230,138,.35),transparent 40%),linear-gradient(135deg,#065F46,#0E7490 55%,#7C3AED)}.pw-deep{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(251,191,36,.12);font-size:.93rem;line-height:1.5}`;document.head.appendChild(st)}
 /* ===== Physics World · learn-mode player (answer analysis + performance dashboard) ===== */
 let pwZ=null;
-function pwArt(){return window.PW_ART?Promise.resolve():pwJS('data/physics-world/pw-art.js?v='+PW_VER).catch(()=>{})}
+function pwArt(){const x=pwSub;window.PW_ARTL=window.PW_ARTL||{};if(PW_ARTL[x])return Promise.resolve();return pwJS(PW_SUBS[x].dir+PW_SUBS[x].art+'?v='+PW_VER).then(()=>{PW_ARTL[x]=1}).catch(()=>{})}
 function pwCard(q){const c=PW_MAP.chapters.find(x=>x.id===q.cid);if(!c||!q.ref)return null;const [l,i]=q.ref.split(':');const k=c.notes[l]&&c.notes[l][+i];return k?{t:k[0],b:k[1],fs:k[2],diag:k[3],deep:k[4],tip:k[5],lvl:+l}:null}
 function pwBegin(items,label,src){pwArt().then(()=>{pwZ={items,label,src:src||pwZ&&pwZ.src,i:0,ans:{},score:0,streak:0,best:0,t0:Date.now(),end:pwS.timed?Date.now()+Math.ceil(items.length*1.2)*60000:0,done:false,review:false,fx:0};
  clearInterval(window.pwTick);if(pwZ.end)window.pwTick=setInterval(pwTimer,1000);go('pwq');scrollTo(0,0)})}
 function pwGo(n,lab,items){if(!items.length){alert('No questions for this choice yet.');return}pwBegin(shuffle(items).slice(0,n),lab,{pool:items,n})}
-function pwAgain(){const s=pwZ.src;if(s)pwBegin(shuffle(s.pool).slice(0,s.n),pwZ.label.replace(/ · retry$/,''),s);else go('physics')}
+function pwAgain(){const s=pwZ.src;if(s)pwBegin(shuffle(s.pool).slice(0,s.n),pwZ.label.replace(/ · retry$/,''),s);else go(PWS().view)}
 function pwTimer(){if(!pwZ||pwZ.done||view!=='pwq'){clearInterval(window.pwTick);return}const s=Math.max(0,Math.round((pwZ.end-Date.now())/1000));const el=document.getElementById('pwClock');if(el)el.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){pwZ.done=true;pwZ.t1=Date.now();clearInterval(window.pwTick);render()}}
 function pwPick(k){const q=pwZ.items[pwZ.i];if(pwZ.review||q.id in pwZ.ans)return;pwZ.ans[q.id]=k;
  if(k===q.a){pwZ.streak++;pwZ.best=Math.max(pwZ.best,pwZ.streak);pwZ.score+=10+Math.min(pwZ.streak-1,5)*2;pwZ.fx=1}else{pwZ.streak=0;pwZ.fx=2}
@@ -3628,38 +3640,38 @@ document.addEventListener('keydown',e=>{if(view!=='pwq'||!pwZ||pwZ.done||/INPUT|
  const m={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];if(m!==undefined&&!pwZ.review&&!(q.id in pwZ.ans)&&m<q.o.length){pwPick(m);e.preventDefault()}else if(e.key==='Enter'&&(pwZ.review||q.id in pwZ.ans)){pwNext();e.preventDefault()}});
 const pwConf=()=>`<div class="pwz-conf" aria-hidden="true">${[...Array(26)].map((_,i)=>`<i style="--x:${(Math.random()*260-130).toFixed(0)}px;--y:${(-60-Math.random()*140).toFixed(0)}px;--r:${(Math.random()*720).toFixed(0)}deg;--c:${['#F59E0B','#3B82F6','#8B5CF6','#EC4899','#22C55E'][i%5]};--d:${(i*18)}ms"></i>`).join('')}</div>`;
 /* step-by-step from the worked explanation */
-function pwSteps(q){const parts=q.ex.split(/;\s+|(?<=[a-z0-9²³)\]%])\.\s+(?=[A-Z])/).map(s=>s.trim().replace(/\.$/,'')).filter(Boolean);const st=[];
+function pwSteps(q){if(q.ex.includes('\n'))return q.ex.split('\n').filter(Boolean).slice(0,8).map(t=>['',t,0]);const parts=q.ex.split(/;\s+|(?<=[a-z0-9²³)\]%])\.\s+(?=[A-Z])/).map(s=>s.trim().replace(/\.$/,'')).filter(Boolean);const st=[];
  for(const s of parts){const eq=s.split(' = ');
   if(eq.length>=3&&eq[0].length<60){const lhs=eq[0].replace(/^.*(⇒|:)\s*/,'');st.push(['Use the formula',eq[0]+' = '+eq[1]]);if(eq.length>3)st.push(['Substitute the given values',lhs+' = '+eq.slice(2,-1).join(' = ')]);st.push(['Calculate',lhs+' = '+eq[eq.length-1],1])}
   else st.push([eq.length>=2?'Apply':'Key reason',s,eq.length>=2])}
  return st.slice(0,5)}
 /* labelled values from the question, for the visual panel */
 const PWU={'kg':'Mass','g':'Mass','m/s²':'Acceleration','m/s':'Velocity','km/h':'Speed','N':'Force','J':'Energy','W':'Power','V':'Voltage','A':'Current','Ω':'Resistance','Hz':'Frequency','s':'Time','min':'Time','h':'Time','m':'Distance','km':'Distance','cm':'Length','mm':'Length','°C':'Temperature','K':'Temperature','eV':'Energy','nm':'Wavelength','Pa':'Pressure','μF':'Capacitance','D':'Power','T':'Magnetic field','μC':'Charge','rad/s':'Angular speed'};
-function pwVals(q){const t=q.q.replace(/<sup>([^<]*)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'');const out=[];const seen=new Set();
+function pwVals(q){if(pwSub!=='phy')return [];const t=q.q.replace(/<sup>([^<]*)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'');const out=[];const seen=new Set();
  const re=/(?<![\w^.])(\d+(?:\.\d+)?)\s?(rad\/s|m\/s²|m\/s|km\/h|kg|km|cm|mm|nm|μF|μC|eV|Hz|Pa|°C|min|Ω|kg|J|W|V|A|N|s|m|K|g|h|T|D)(?![\w/²^])/g;let m;
  while((m=re.exec(t))&&out.length<3){const lab=PWU[m[2]];if(!lab||seen.has(lab))continue;seen.add(lab);out.push([lab,m[1]+' '+m[2]])}return out}
 V.pwq=()=>{if(!pwZ||!window.PW_MAP)return V.physics();if(pwZ.done)return V.pwres();
  const q=pwZ.items[pwZ.i],N=pwZ.items.length,pick=pwZ.ans[q.id],done=pwZ.review||q.id in pwZ.ans,ok=pick===q.a,card=done?pwCard(q):null,fx=pwZ.fx;pwZ.fx=0;
  const L='ABCD',art=card&&window.PW_ART&&PW_ART[card.diag],steps=done?pwSteps(q):[],vals=done?pwVals(q):[];
  const badge=!done?'':pick===undefined?'<div class="pwa-badge sk">⏭ Skipped</div>':ok?'<div class="pwa-badge ok"><i>✓</i> Correct!</div>':'<div class="pwa-badge no"><i>✕</i> Not quite</div>';
- const unitBox=done&&/\bunit\b/i.test(q.q)&&q.cid!=='units'?(()=>{const u=PW_MAP.chapters.find(x=>x.id==='units'),a=u.notes[1][0],b=u.notes[2][0];return `<section class="pwa-card wide pwa-in d4"><h3><span class="pwa-ic">📏</span> Units · fundamental vs derived</h3><div class="pwa-two"><div><p><b>What is a unit?</b> ${a[4]}</p><p>${b[4]}</p><div class="pwa-pills">${b[2].map(f=>`<code>${f}</code>`).join('')}</div></div>${PW_ART.siunits?`<div class="pwa-mini">${PW_ART.siunits}</div>`:''}</div></section>`})():'';
+ const unitBox=pwSub==='phy'&&done&&/\bunit\b/i.test(q.q)&&q.cid!=='units'?(()=>{const u=PW_MAP.chapters.find(x=>x.id==='units'),a=u.notes[1][0],b=u.notes[2][0];return `<section class="pwa-card wide pwa-in d4"><h3><span class="pwa-ic">📏</span> Units · fundamental vs derived</h3><div class="pwa-two"><div><p><b>What is a unit?</b> ${a[4]}</p><p>${b[4]}</p><div class="pwa-pills">${b[2].map(f=>`<code>${f}</code>`).join('')}</div></div>${PW_ART.siunits?`<div class="pwa-mini">${PW_ART.siunits}</div>`:''}</div></section>`})():'';
  return `<div class="pwa"><div class="pwa-blob b1"></div><div class="pwa-blob b2"></div>
- <div class="pwa-top"><div class="pwa-crumbs"><button class="pwa-chip" onclick="if(confirm('Leave this practice?')){clearInterval(window.pwTick);go('physics')}">⚛️ Physics</button><span class="pwa-sep">›</span><span class="pwa-chip lite">${esc(q.chap)}${card?' › '+esc(card.t):''}</span>${done?'<span class="pwa-chip lite">📊 Answer Analysis</span>':''}</div>
+ <div class="pwa-top"><div class="pwa-crumbs"><button class="pwa-chip" onclick="if(confirm('Leave this practice?')){clearInterval(window.pwTick);go(PWS().view)}">${PWS().atom} ${PWS().name}</button><span class="pwa-sep">›</span><span class="pwa-chip lite">${esc(q.chap)}${card?' › '+esc(card.t):''}</span>${done?'<span class="pwa-chip lite">📊 Answer Analysis</span>':''}</div>
   <div class="pwa-prog"><span>Question ${pwZ.i+1} of ${N}</span><div class="pwa-bar"><i style="width:${((pwZ.i+(done?1:0))/N*100).toFixed(1)}%"></i></div>${pwZ.review?'':`<span class="pwa-mini-chip">⭐ ${pwZ.score}</span><span class="pwa-mini-chip ${pwZ.streak>1?'hot':''}">🔥 ${pwZ.streak}</span>`}${pwZ.end&&!pwZ.review?'<span class="pwa-mini-chip" id="pwClock">⏱</span>':''}</div></div>
- <section class="pwa-qcard ${fx===2?'shake':''}"><div class="pwa-qhead"><span class="pwa-qn">Q${pwZ.i+1}</span><h2 class="pwa-q">${q.q}</h2>${badge}</div>
+ <section class="pwa-qcard ${fx===2?'shake':''}"><div class="pwa-qhead"><span class="pwa-qn">Q${pwZ.i+1}</span><div class="pwa-q" role="heading" aria-level="2">${q.q}</div>${badge}</div>
   <div class="pwa-tags"><span class="l${q.lvl}">${PWL[q.lvl][2]} ${PWL[q.lvl][0]} · ${PWL[q.lvl][1]}</span><span>${q.type}</span></div>
-  <div class="pwa-opts">${q.o.map((o,k)=>{let c='';if(done){c=k===q.a?'right':k===pick?'wrong':'dim'}return `<button class="pwa-o ${c}" ${done?'disabled':''} onclick="pwPick(${k})"><span class="pwa-k">${L[k]}</span><span class="pwa-ot">${o}</span>${done&&k===q.a?'<span class="pwa-tick">✓</span>':done&&k===pick?'<span class="pwa-tick no">✕</span>':''}</button>`}).join('')}</div>
+  <div class="pwa-opts${q.o.some(o=>o.length>42)?' long':''}">${q.o.map((o,k)=>{let c='';if(done){c=k===q.a?'right':k===pick?'wrong':'dim'}return `<button class="pwa-o ${c}" ${done?'disabled':''} onclick="pwPick(${k})"><span class="pwa-k">${L[k]}</span><span class="pwa-ot">${o}</span>${done&&k===q.a?'<span class="pwa-tick">✓</span>':done&&k===pick?'<span class="pwa-tick no">✕</span>':''}</button>`}).join('')}</div>
   ${fx===1?pwConf():''}${!done?'<p class="pwa-hint">Choose an answer (or press 1–4) — the full answer analysis opens straight after.</p>':''}</section>
  ${done?`<div id="pwAna" class="pwa-ana">
   ${!ok&&pick!==undefined?`<div class="pwa-note no pwa-in">You chose <b>${L[pick]}. ${q.o[pick]}</b> — the correct answer is <b>${L[q.a]}. ${q.o[q.a]}</b>. Follow the steps below.</div>`:''}
   <div class="pwa-row">
    <section class="pwa-card pwa-in d1"><h3 class="pwa-ribbon"><span class="pwa-ic">📖</span> Step-by-step explanation</h3>
-    <ol class="pwa-steps">${steps.map(([lab,tx,hl],k)=>`<li><span class="pwa-sn">${k+1}</span><div>${lab?`<b>${lab}:</b> `:''}${/=/.test(tx)?`<code class="${hl===1||k===steps.length-1?'gold':''}">${tx}</code>`:`<span>${tx}</span>`}</div></li>`).join('')}</ol></section>
+    <ol class="pwa-steps">${steps.map(([lab,tx,hl],k)=>`<li><span class="pwa-sn">${k+1}</span><div>${lab?`<b>${lab}:</b> `:''}${pwSub==='phy'&&/=/.test(tx)?`<code class="${hl===1||k===steps.length-1?'gold':''}">${tx}</code>`:`<span class="${/^✓/.test(tx)?'pwa-ok':/^✗/.test(tx)?'pwa-no':''}">${tx}</span>`}</div></li>`).join('')}</ol></section>
    <section class="pwa-visual pwa-in d2">${vals.map((v,k)=>`<span class="pwa-val v${k}"><small>${v[0]}</small><b>${v[1]}</b></span>`).join('')}${art?`<div class="pwa-art">${art}</div>`:`<div class="pwa-art pwa-noart">⚛️</div>`}<span class="pwa-ansch">Answer: ${q.o[q.a]}</span></section>
   </div>
   ${card?`<div class="pwa-row three">
-   <section class="pwa-card c-blue pwa-in d3"><h3><span class="pwa-ic">💡</span> Understand the concept</h3><p class="pwa-ct">${card.t}</p><p>${card.deep}</p>${card.fs[0]?`<code class="gold">${card.fs[0]}</code>`:''}</section>
-   <section class="pwa-card c-violet pwa-in d4"><h3><span class="pwa-ic">🎯</span> Remember</h3><ul class="pwa-rem">${card.b?`<li>${card.b}</li>`:''}${card.fs.slice(card.fs[0]?1:0,5).map(f=>`<li><code>${f}</code></li>`).join('')}</ul></section>
+   <section class="pwa-card c-blue pwa-in d3"><h3><span class="pwa-ic">💡</span> Understand the concept</h3><p class="pwa-ct">${card.t}</p><p>${card.deep}</p>${card.fs[0]&&card.fs[0].length<=48?`<code class="gold">${card.fs[0]}</code>`:''}</section>
+   <section class="pwa-card c-violet pwa-in d4"><h3><span class="pwa-ic">🎯</span> Remember</h3><ul class="pwa-rem">${card.b?`<li>${card.b}</li>`:''}${card.fs.slice(card.fs[0]&&card.fs[0].length<=48?1:0,5).map(f=>`<li>${f.length>48?f:`<code>${f}</code>`}</li>`).join('')}</ul></section>
    <section class="pwa-card c-amber pwa-in d5"><h3><span class="pwa-ic">⚠️</span> Common mistake</h3><p>${card.tip}</p></section>
   </div>`:''}
   ${unitBox}
@@ -3668,16 +3680,17 @@ V.pwq=()=>{if(!pwZ||!window.PW_MAP)return V.physics();if(pwZ.done)return V.pwres
  </div>`};
 /* ===== Performance dashboard ===== */
 const PW_CRADLE=`<svg viewBox="0 0 260 150" class="pwr-cradle" aria-hidden="true"><defs><linearGradient id="pwm" x1="0" x2="1"><stop offset="0" stop-color="#cbd5f5"/><stop offset="1" stop-color="#64748b"/></linearGradient><radialGradient id="pwb" cx=".35" cy=".35"><stop offset="0" stop-color="#e0e7ff"/><stop offset=".5" stop-color="#3b4a7a"/><stop offset="1" stop-color="#0f172a"/></radialGradient><radialGradient id="pwg" cx=".35" cy=".35"><stop offset="0" stop-color="#fff7cc"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#78350f"/></radialGradient></defs><path d="M30 140 L45 20 L215 20 L230 140" fill="none" stroke="url(#pwm)" stroke-width="5" stroke-linecap="round"/><path d="M20 140 H240" stroke="url(#pwm)" stroke-width="6" stroke-linecap="round"/>${[80,105,130,155].map(x=>`<line x1="${x}" y1="20" x2="${x}" y2="105" stroke="#cbd5f5" stroke-width="1.2"/><circle cx="${x}" cy="112" r="12" fill="url(#pwb)"/>`).join('')}<g class="pwr-swing"><line x1="180" y1="20" x2="180" y2="105" stroke="#fde68a" stroke-width="1.2"/><circle cx="180" cy="112" r="12" fill="url(#pwg)"/></g></svg>`;
+const PW_HELIX=`<svg viewBox="0 0 220 150" class="pwr-cradle" aria-hidden="true">${[...Array(12)].map((_,i)=>{const x=20+i*16,a=Math.sin(i*.6)*45;return `<line x1="${x}" y1="${75+a}" x2="${x}" y2="${75-a}" stroke="${i%2?'#38BDF8':'#FBBF24'}" stroke-width="3" opacity=".85"/><circle cx="${x}" cy="${75+a}" r="5" fill="#F472B6"/><circle cx="${x}" cy="${75-a}" r="5" fill="#A78BFA"/>`}).join('')}</svg>`;
 const PW_ATOM=`<svg viewBox="0 0 120 120" class="pwr-atom" aria-hidden="true">${[0,60,120].map(r=>`<ellipse cx="60" cy="60" rx="52" ry="18" fill="none" stroke="#38bdf8" stroke-width="2" transform="rotate(${r} 60 60)" opacity=".85"/>`).join('')}<circle cx="60" cy="60" r="11" fill="#a78bfa"/><circle cx="60" cy="60" r="18" fill="#a78bfa" opacity=".25"/></svg>`;
 V.pwres=()=>{const r=pwRes(),it=pwZ.items,N=it.length;const pct=x=>N?Math.round(x*100/N):0;
- const msg=r.pct>=90?['Physics champion!','Excellent work on']:r.pct>=70?['Great work!','Strong performance on']:r.pct>=40?['Good effort!','Keep building on']:['Keep going!','Revise and retry'];
+ const msg=r.pct>=90?[PWS().name+' champion!','Excellent work on']:r.pct>=70?['Great work!','Strong performance on']:r.pct>=40?['Good effort!','Keep building on']:['Keep going!','Revise and retry'];
  const chap=[...new Set(it.map(q=>q.chap))];const sub=chap.length===1?chap[0]:'Mixed topics';
  const k=Math.min(5,N),sz=Math.ceil(N/k),seg=[];for(let s=0;s<N;s+=sz){const g=it.slice(s,s+sz);seg.push({lab:g.length>1?`Q${s+1}–${s+g.length}`:`Q${s+1}`,v:Math.round(g.filter(q=>pwZ.ans[q.id]===q.a).length*100/g.length)})}
  const cs={};it.forEach(q=>{const c=pwCard(q);if(!c)return;const o=cs[c.t]||(cs[c.t]={c,ok:0,no:0});pwZ.ans[q.id]===q.a?o.ok++:o.no++});const all=Object.values(cs);
  const strong=all.filter(x=>!x.no).sort((a,b)=>b.ok-a.ok).slice(0,3),weak=all.filter(x=>x.no).sort((a,b)=>b.no-a.no).slice(0,2);
  const key=(weak[0]||all.sort((a,b)=>(b.ok+b.no)-(a.ok+a.no))[0]||{}).c;const kart=key&&window.PW_ART&&PW_ART[key.diag];
  return `<div class="pwz pwr"><div class="pwz-stars" aria-hidden="true"></div>
- <div class="pwr-head"><div class="pwr-ttl"><span class="pwr-trophy">🏆</span><div><h1>Your Physics <em>Performance</em></h1><p>${esc(sub)}${PWL[it[0].lvl]&&it.every(q=>q.lvl===it[0].lvl)?' · '+PWL[it[0].lvl][0]:''}</p></div></div><div class="pwr-deco">${PW_CRADLE}${PW_ATOM}</div></div>
+ <div class="pwr-head"><div class="pwr-ttl"><span class="pwr-trophy">🏆</span><div><h1>Your ${PWS().name} <em>Performance</em></h1><p>${esc(sub)}${PWL[it[0].lvl]&&it.every(q=>q.lvl===it[0].lvl)?' · '+PWL[it[0].lvl][0]:''}</p></div></div><div class="pwr-deco">${pwSub==='bio'?PW_HELIX:PW_CRADLE}${PW_ATOM}</div></div>
  <div class="pwr-grid">
   <section class="pwr-c pwr-score"><div class="pwz-ring" style="--p:${r.pct}"><div><b>${r.pct}%</b><small>${r.ok} / ${N}</small></div></div>
    <div class="pwr-badge"><b>🏆 ${msg[0]}</b><span>${msg[1]} ${esc(sub)}!</span></div>
@@ -3690,14 +3703,14 @@ V.pwres=()=>{const r=pwRes(),it=pwZ.items,N=it.length;const pct=x=>N?Math.round(
    <section class="pwr-c"><h3><span class="pwr-ic">📈</span> Performance Trend</h3><div class="pwr-chart"><div class="pwr-yax">${[100,80,60,40,20,0].map(v=>`<span>${v}%</span>`).join('')}</div><div class="pwr-bars">${seg.map((s,i)=>`<div class="pwr-bw"><div class="pwr-b ${i===seg.length-1?'last':''}" style="--h:${Math.max(s.v,3)}%;--d:${i*120}ms">${i===seg.length-1?`<em>${s.v}%</em>`:''}</div><small>${s.lab}</small></div>`).join('')}</div></div></section>
    <div class="pwr-two">
     <section class="pwr-c ok"><h3><span class="pwr-ic">💪</span> Your Strengths</h3><ul class="pwr-list">${strong.length?strong.map(x=>`<li><i>✓</i>${x.c.t}</li>`).join(''):'<li class="dim">Answer a few more correctly to see your strengths here.</li>'}</ul></section>
-    <section class="pwr-c imp"><h3><span class="pwr-ic">🎯</span> Area to Improve</h3>${weak.length?weak.map(x=>`<p><b>→ ${x.c.t}</b><span>${x.c.tip}</span></p>`).join(''):'<p><b>No weak areas this time 🎉</b><span>Try the next level to stretch yourself.</span></p>'}</section>
+    <section class="pwr-c imp"><h3><span class="pwr-ic">🎯</span> Area to Improve</h3>${weak.length?weak.map((x,i)=>`<p><b>→ ${x.c.t}</b><span>${(i===0?x.c.tip:(x.c.b||x.c.tip)).slice(0,170)}${(i===0?x.c.tip:(x.c.b||x.c.tip)).length>170?'…':''}</span></p>`).join(''):'<p><b>No weak areas this time 🎉</b><span>Try the next level to stretch yourself.</span></p>'}</section>
    </div></div>
   <div class="pwr-right">
-   ${key?`<section class="pwr-c pwr-key"><div class="pwr-kh"><h3><span class="pwr-ic">📖</span> Key Concept: <em>${key.t}</em></h3><span class="pwr-boost">Concept Booster</span></div><div class="pwr-kb"><div><p>${key.deep}</p>${key.fs[0]?`<code>${key.fs[0]}</code>`:''}${key.fs.length>1?`<ul>${key.fs.slice(1,4).map(f=>`<li>${f}</li>`).join('')}</ul>`:''}</div>${kart?`<div class="pwr-kart">${kart}</div>`:''}</div></section>`:''}
+   ${key?`<section class="pwr-c pwr-key"><div class="pwr-kh"><h3><span class="pwr-ic">📖</span> Key Concept: <em>${key.t}</em></h3><span class="pwr-boost">Concept Booster</span></div><div class="pwr-kb"><div><p>${key.deep}</p>${key.fs[0]&&key.fs[0].length<=48?`<code>${key.fs[0]}</code>`:''}${key.fs.length>1?`<ul>${key.fs.slice(key.fs[0]&&key.fs[0].length<=48?1:0,4).map(f=>`<li>${f}</li>`).join('')}</ul>`:''}</div>${kart?`<div class="pwr-kart">${kart}</div>`:''}</div></section>`:''}
    <section class="pwr-c"><div class="pwr-kh"><h3><span class="pwr-ic">☑️</span> Question Review</h3><button class="pwr-boost" onclick="document.querySelectorAll('.pwr-rev .more').forEach(e=>e.classList.toggle('more'));this.remove()">View all (${N}) →</button></div>
-    <div class="pwr-rev">${it.map((q,i)=>{const p=pwZ.ans[q.id],g=p===q.a;return `<button class="${i>4?'more':''}" onclick="pwReview(${i})"><i class="${g?'g':p===undefined?'s':'r'}">${g?'✓':p===undefined?'–':'✕'}</i><span>${i+1}. ${q.q.replace(/<sup>([^<]*)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').slice(0,80)}${q.q.length>80?' …':''}</span><b>›</b></button>`}).join('')}</div></section>
+    <div class="pwr-rev">${it.map((q,i)=>{const p=pwZ.ans[q.id],g=p===q.a;return `<button class="${i>4?'more':''}" onclick="pwReview(${i})"><i class="${g?'g':p===undefined?'s':'r'}">${g?'✓':p===undefined?'–':'✕'}</i><span>${i+1}. ${q.q.replace(/<sup>([^<]*)<\/sup>/g,'^$1').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,80)}${q.q.length>80?' …':''}</span><b>›</b></button>`}).join('')}</div></section>
    <div class="pwr-acts"><button class="pwr-btn gold" onclick="pwReview(0)">📖 Review answers</button><button class="pwr-btn violet" onclick="pwAgain()">🔄 Practice again</button></div>
-   ${r.att-r.ok>0?`<button class="pwr-link" onclick="pwRetry()">Retry only the ${r.att-r.ok} I got wrong →</button>`:''}<button class="pwr-link" onclick="go('physics')">← Back to Physics World</button>
+   ${r.att-r.ok>0?`<button class="pwr-link" onclick="pwRetry()">Retry only the ${r.att-r.ok} I got wrong →</button>`:''}<button class="pwr-link" onclick="go(PWS().view)">← Back to ${PWS().title}</button>
   </div></div></div>`};
 {const st=document.createElement('style');st.textContent=`
 .pwa{position:relative;isolation:isolate;overflow:hidden;padding:18px clamp(12px,3vw,30px) 26px;border-radius:28px;color:#1E1B4B;background:linear-gradient(160deg,#F7F5FF,#EEF2FF 45%,#FDF6EC);box-shadow:0 24px 60px rgba(76,64,160,.16);border:1px solid #fff}
@@ -3730,6 +3743,12 @@ V.pwres=()=>{const r=pwRes(),it=pwZ.items,N=it.length;const pct=x=>N?Math.round(
 @keyframes pwapop2{40%{transform:scale(1.04)}}
 .pwa .shake{animation:pwzshake .5s}@keyframes pwzshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .pwa-hint{text-align:center;color:#6B7280;font-size:.9rem;margin-top:12px}
+.pwa-q .bw-match{width:100%;border-collapse:separate;border-spacing:0;margin-top:12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:.95rem;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(30,40,90,.08)}.pwa-q .bw-match th{background:linear-gradient(180deg,#EEF2FF,#E0E7FF);color:#312E81;text-align:left;padding:8px 12px}.pwa-q .bw-match td{background:#fff;padding:8px 12px;border-top:1px solid #EEF2FF;vertical-align:top;font-weight:500;line-height:1.4}
+.pwa-q .bw-st{margin:10px 0 0;padding-left:28px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:1rem;font-weight:500;line-height:1.5;display:grid;gap:6px}.pwa-q .bw-st li::marker{font-weight:800;color:#4338CA}
+.pwa-q .bw-s{margin-top:8px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:1rem;font-weight:500;line-height:1.5;padding:8px 12px;border-radius:12px;background:#F8FAFF;border:1px solid #E0E7FF}
+.pwa-opts.long{grid-template-columns:1fr}.pwa-opts.long .pwa-o{border-radius:18px}.pwa-ok{color:#166534}.pwa-no{color:#9F1239}
+.pw-art .gr{stroke:#4ADE80;fill:none;stroke-width:2.2}.pw-art .fgr,.pw-art .fgr2{fill:rgba(74,222,128,.28);stroke:#4ADE80;stroke-width:1.6}.pw-art .tgr{fill:#86EFAC;font-size:12px;font-weight:700}.pw-art .tx{fill:#CBD5F5;font-size:8.5px}
+.pw-art .an-slide{animation:pwslide 1.6s ease-in-out infinite alternate}@keyframes pwslide{to{transform:scaleX(.8)}}.pw-art .an-fall2{animation:pwfall2 1.6s ease-in-out infinite alternate}@keyframes pwfall2{to{transform:translateY(18px)}}.pw-art .an-jump2{animation:pwhop 1.6s steps(4) infinite}@keyframes pwhop{to{transform:translateX(80px)}}
 .pwa-ana{display:grid;gap:16px;margin-top:16px;scroll-margin-top:84px}
 .pwa-note{padding:12px 16px;border-radius:16px}.pwa-note.no{background:linear-gradient(90deg,#FFF1F2,#fff);border-color:#FECDD3;color:#881337}
 .pwa-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}.pwa-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
