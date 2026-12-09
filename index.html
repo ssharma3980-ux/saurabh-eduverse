@@ -3524,7 +3524,317 @@ Object.assign(T.en,{more:'More',live:'Quiz'});if(T.hi)Object.assign(T.hi,{more:'
 
 window.COMPETE=[{t:'Saurabh Eduverse Mega Quiz',d:'MIQ Practice Challenge',u:'competition/mega-quiz.html',e:'🏆'}];
 V.compete=()=>`<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>Competition <em>Quiz Live</em></span></h2><div class="cq">${COMPETE.map(q=>`<a class="cqc" href="${q.u}"><span>${q.e}</span><b>${q.t}</b><small>${q.d}</small><i>● LIVE</i></a>`).join('')}</div></div>`;
-V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>${h?'सभी <em>sections</em>':'All <em>sections</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img])=>`<button class="ux-tile w" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}<button class="ux-tile w" onclick="go('library')"><span class="ux-emo" aria-hidden="true">📚</span><b>${h?'लाइब्रेरी':'Library'}</b></button><button class="ux-tile w" onclick="location.href='apps/xray-mirror/'"><span class="ux-emo" aria-hidden="true">🩻</span><b>X-Ray Mirror</b></button></div></div>`};
+V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>${h?'सभी <em>sections</em>':'All <em>sections</em>'}</span></h2><div class="ux-tiles">${UXT.map(([id,en,hi,img])=>`<button class="ux-tile w" onclick="go('${id}')"><img src="home/${img}.webp" alt=""><b>${h?hi:en}</b></button>`).join('')}<button class="ux-tile w" onclick="go('physics')"><span class="ux-emo" aria-hidden="true">🌌</span><b>${h?'फ़िज़िक्स वर्ल्ड':'Physics World'}</b></button><button class="ux-tile w" onclick="go('library')"><span class="ux-emo" aria-hidden="true">📚</span><b>${h?'लाइब्रेरी':'Library'}</b></button><button class="ux-tile w" onclick="location.href='apps/xray-mirror/'"><span class="ux-emo" aria-hidden="true">🩻</span><b>X-Ray Mirror</b></button></div></div>`};
+/* ================= PHYSICS WORLD (More → Physics World) ================= */
+const PW_VER='pw3';
+const PWL={1:['Basic','Class 6–8','🌱'],2:['Standard','Class 9–10','📘'],3:['Advanced','Class 11–12','🚀'],4:['Achiever','JEE Main','🏆']};
+window.PWQ=window.PWQ||{};
+let pwS={ch:null,tab:0,lvl:0,n:20,timed:false,dom:''};
+function pwJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+function pwMap(){return window.PW_MAP?Promise.resolve(PW_MAP):pwJS('data/physics-world/pw-map.js?v='+PW_VER).then(()=>PW_MAP)}
+function pwQ(id){return PWQ[id]?Promise.resolve(PWQ[id]):pwJS('data/physics-world/q-'+id+'.js?v='+PW_VER).then(()=>PWQ[id])}
+function pwNeed(){if(window.PW_MAP)return false;pwMap().then(()=>{if(view==='physics'||view==='physicsCh')render()}).catch(()=>{app.innerHTML='<div class="card">Could not load Physics World. Please check your internet connection and try again.</div>'});return true}
+const pwTot=c=>c.n[1]+c.n[2]+c.n[3]+c.n[4];
+function pwItems(c,raw){return raw.map((x,i)=>({id:'pw_'+c.id+'_'+i,cls:PWL[x[0]][1],subj:'Physics',chap:c.title,sec:PWL[x[0]][0],diff:['','easy','std','adv','adv'][x[0]],type:x[5]==='n'?'Numerical':'Concept',lang:'en',q:x[1],o:x[2],a:x[3],ex:x[4],status:'Draft – needs teacher review',src:'Physics World · '+PWL[x[0]][0],lvl:x[0],cid:c.id,ref:x[6]}))}
+function pwStart(){const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return;
+ pwQ(c.id).then(raw=>{let it=pwItems(c,raw);if(pwS.lvl)it=it.filter(q=>q.lvl===pwS.lvl);pwGo(pwS.n,'Physics World · '+c.title+(pwS.lvl?' · '+PWL[pwS.lvl][0]:''),it)})
+ .catch(()=>alert('Could not load questions. Please check your internet connection.'))}
+function pwMixed(l){const chs=PW_MAP.chapters.filter(c=>c.n[l]>0);
+ Promise.all(chs.map(c=>pwQ(c.id).then(raw=>pwItems(c,raw).filter(q=>q.lvl===l)))).then(a=>pwGo(pwS.n,'Physics World · '+PWL[l][0]+' mixed challenge',a.flat()))
+ .catch(()=>alert('Could not load questions. Please check your internet connection.'))}
+function pwOpen(id){pwS.ch=id;const c=PW_MAP.chapters.find(x=>x.id===id);const ls=[1,2,3,4].filter(l=>c.notes[l]);pwS.tab=ls[0]||1;pwS.lvl=0;go('physicsCh')}
+function pwSet(k,v){pwS[k]=v;render()}
+const pwDots=c=>[1,2,3,4].map(l=>`<i class="pw-dot l${l}${c.n[l]?'':' off'}" title="${PWL[l][0]}: ${c.n[l]} questions"></i>`).join('');
+V.physics=()=>{if(pwNeed())return '<div class="card pw-load">Loading Physics World… 🌌</div>';
+ const M=PW_MAP,f=pwS.dom;const doms=M.domains.filter(d=>!f||d.id===f);
+ return `<div class="pw">
+ <button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('more')">← All sections</button>
+ <section class="pw-hero"><div><p class="eye">New · Physics World</p><h1>Physics World 🌌</h1><p>Every physics concept from your first ruler to JEE — start with the basics and climb step by step. Short concept notes, key formulas and practice at four levels.</p>
+ <div class="pw-stats"><span><b>${M.chapters.length}</b> chapters</span><span><b>${M.total.toLocaleString('en-IN')}</b> practice questions</span><span><b>4</b> levels</span></div></div>
+ <div class="pw-orb" aria-hidden="true"><span>⚛️</span><i></i><i></i><i></i></div></section>
+ <h2 class="pw-h2">Your learning path</h2>
+ <div class="pw-path">${[1,2,3,4].map(l=>{const n=M.chapters.reduce((s,c)=>s+c.n[l],0);return `<div class="pw-lv l${l}"><span class="pw-lvi">${PWL[l][2]}</span><b>${l}. ${PWL[l][0]}</b><small>${PWL[l][1]} · ${n.toLocaleString('en-IN')} Q</small><button class="btn sm" onclick="pwMixed(${l})">Mixed challenge ▶</button></div>`}).join('<span class="pw-arr" aria-hidden="true">→</span>')}</div>
+ <div class="pw-opts"><span class="dim small">Questions per practice:</span>${[10,20,30,50].map(n=>`<button class="chip${pwS.n===n?' on':''}" onclick="pwSet('n',${n})">${n}</button>`).join('')}<button class="chip${pwS.timed?' on':''}" onclick="pwSet('timed',${!pwS.timed})">⏱ ${pwS.timed?'Timed':'Untimed'}</button></div>
+ <div class="pw-filter"><button class="chip${!f?' on':''}" onclick="pwSet('dom','')">All topics</button>${M.domains.map(d=>`<button class="chip${f===d.id?' on':''}" onclick="pwSet('dom','${d.id}')">${d.icon} ${esc(d.name)}</button>`).join('')}</div>
+ ${doms.map(d=>`<h2 class="pw-h2">${d.icon} ${esc(d.name)}</h2><div class="pw-grid">${M.chapters.filter(c=>c.dom===d.id).map(c=>`<button class="pw-card" onclick="pwOpen('${c.id}')"><span class="pw-ci">${c.icon}</span><b>${esc(c.title)}</b><small>${esc(c.cls)}</small><span class="pw-dots">${pwDots(c)}</span><em>${pwTot(c)} questions</em></button>`).join('')}</div>`).join('')}
+ <p class="small dim" style="margin-top:18px">Levels: 🌱 Basic (Class 6–8) · 📘 Standard (Class 9–10) · 🚀 Advanced (Class 11–12) · 🏆 Achiever (JEE Main). All questions are original Saurabh Eduverse practice questions written to the NCERT and JEE Main syllabus; numerical answers are calculated, not copied. They are marked “Draft – needs teacher review” until checked.</p></div>`};
+V.physicsCh=()=>{if(pwNeed())return '<div class="card pw-load">Loading… 🌌</div>';
+ const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return V.physics();
+ const ls=[1,2,3,4].filter(l=>c.notes[l]);const tab=c.notes[pwS.tab]?pwS.tab:ls[0];const qls=[1,2,3,4].filter(l=>c.n[l]);
+ return `<div class="pw">
+ <button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('physics')">← Physics World</button>
+ <section class="pw-chead"><span class="pw-ci big">${c.icon}</span><div><p class="eye">${esc(c.cls)}</p><h1>${esc(c.title)}</h1><span class="pw-dots">${pwDots(c)}</span> <span class="small dim">${pwTot(c)} practice questions</span></div></section>
+ <h2 class="pw-h2">📖 Learn the concepts</h2>
+ <div class="pw-tabs">${ls.map(l=>`<button class="pw-tab l${l}${l===tab?' on':''}" onclick="pwSet('tab',${l})">${PWL[l][2]} ${PWL[l][0]}<small>${PWL[l][1]}</small></button>`).join('')}</div>
+ <div class="pw-notes">${c.notes[tab].map(([t,b,fs,dg,deep,tip])=>`<article class="pw-note l${tab}"><h3>${t}</h3>${b?`<p>${b}</p>`:''}${deep?`<p class="pw-deep">💡 ${deep}</p>`:''}${fs.length?`<div class="pw-f">${fs.map(x=>`<code>${x}</code>`).join('')}</div>`:''}</article>`).join('')}</div>
+ ${ls.length>1&&ls.indexOf(tab)<ls.length-1?`<button class="btn ghost sm" style="margin-top:10px" onclick="pwSet('tab',${ls[ls.indexOf(tab)+1]})">Next level: ${PWL[ls[ls.indexOf(tab)+1]][0]} →</button>`:''}
+ <h2 class="pw-h2">✍️ Practise</h2>
+ <div class="card pw-prac">
+  <p class="small dim">Level</p><div class="pw-opts"><button class="chip${!pwS.lvl?' on':''}" onclick="pwSet('lvl',0)">All levels (${pwTot(c)})</button>${qls.map(l=>`<button class="chip${pwS.lvl===l?' on':''}" onclick="pwSet('lvl',${l})">${PWL[l][2]} ${PWL[l][0]} (${c.n[l]})</button>`).join('')}</div>
+  <p class="small dim">Number of questions</p><div class="pw-opts">${[10,20,30,50].map(n=>`<button class="chip${pwS.n===n?' on':''}" onclick="pwSet('n',${n})">${n}</button>`).join('')}<button class="chip${pwS.timed?' on':''}" onclick="pwSet('timed',${!pwS.timed})">⏱ ${pwS.timed?'Timed (72 s per question)':'Untimed'}</button></div>
+  <button class="btn p" style="margin-top:12px" onclick="pwStart()">Start practice ▶</button>
+ </div></div>`};
+{const st=document.createElement('style');st.textContent=`
+.pw h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15}.pw-load{text-align:center;padding:40px}
+.pw-hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:24px;border-radius:26px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(255,216,107,.35),transparent 40%),linear-gradient(135deg,#1E3A8A,#4F46E5 55%,#0EA5E9);box-shadow:0 18px 40px rgba(30,58,138,.3)}
+.pw-hero .eye{color:#FFE7A3}.pw-hero p{color:rgba(255,255,255,.92);max-width:640px;margin-top:6px}
+.pw-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pw-stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:.9rem}
+.pw-orb{position:relative;width:120px;height:120px;display:grid;place-items:center;font-size:3rem}
+.pw-orb i{position:absolute;inset:0;border:2px solid rgba(255,255,255,.55);border-radius:50%;transform:rotateX(70deg) rotateZ(0deg);animation:pwspin 6s linear infinite}
+.pw-orb i:nth-child(3){animation-duration:8s;transform:rotateX(70deg) rotateY(60deg)}.pw-orb i:nth-child(4){animation-duration:10s;transform:rotateX(70deg) rotateY(-60deg)}
+@keyframes pwspin{to{rotate:360deg}}@media (prefers-reduced-motion:reduce){.pw-orb i{animation:none}}
+@media (max-width:620px){.pw-hero{grid-template-columns:1fr}.pw-orb{display:none}}
+.pw-h2{font-size:1.2rem;margin:22px 0 10px}
+.pw-path{display:flex;gap:8px;align-items:stretch;overflow-x:auto;padding-bottom:4px}.pw-arr{align-self:center;color:var(--dim);font-size:1.3rem}
+.pw-lv{flex:1 0 150px;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh);border-top:5px solid var(--pwc)}
+.pw-lv small{color:var(--dim)}.pw-lv .btn{margin-top:auto}.pw-lvi{font-size:1.6rem}
+.l1{--pwc:#22C55E}.l2{--pwc:#0EA5E9}.l3{--pwc:#8B5CF6}.l4{--pwc:#F59E0B}
+.pw-opts,.pw-filter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.pw .chip{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer;color:inherit}
+.pw .chip.on{background:#1E3A8A;color:#fff;border-color:#1E3A8A}
+.pw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.pw-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(170deg,var(--sf),rgba(14,165,233,.06));box-shadow:var(--sh);cursor:pointer;color:inherit;font:inherit;transition:transform .15s}
+.pw-card:hover{transform:translateY(-3px)}.pw-card small{color:var(--dim)}.pw-card em{font-style:normal;font-size:.85rem;color:#4F46E5;margin-top:auto}
+.pw-ci{font-size:1.8rem}.pw-ci.big{font-size:3rem}
+.pw-dots{display:inline-flex;gap:4px}.pw-dot{width:10px;height:10px;border-radius:50%;background:var(--pwc)}.pw-dot.off{opacity:.18}
+.pw-chead{display:flex;gap:14px;align-items:center;padding:18px;border-radius:22px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh)}
+.pw-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.pw-tab{display:flex;flex-direction:column;align-items:flex-start;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sf);cursor:pointer;font:inherit;color:inherit;border-bottom:4px solid transparent}
+.pw-tab small{color:var(--dim);font-size:.75rem}.pw-tab.on{border-bottom-color:var(--pwc);box-shadow:var(--sh);font-weight:700}
+.pw-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
+.pw-note{padding:16px;border-radius:18px;background:var(--sf);border:1px solid var(--line);border-left:5px solid var(--pwc);box-shadow:var(--sh)}
+.pw-note h3{font-size:1.05rem;margin-bottom:6px}.pw-note p{line-height:1.55}
+.pw-f{display:flex;flex-direction:column;gap:6px;margin-top:10px}.pw-f code{font-family:inherit;background:rgba(79,70,229,.08);border:1px dashed rgba(79,70,229,.35);border-radius:10px;padding:6px 10px;font-weight:600}
+.pw-prac .small{margin-top:6px}.pw-deep{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(251,191,36,.12);font-size:.93rem;line-height:1.5}`;document.head.appendChild(st)}
+/* ===== Physics World · learn-mode player (answer analysis + performance dashboard) ===== */
+let pwZ=null;
+function pwArt(){return window.PW_ART?Promise.resolve():pwJS('data/physics-world/pw-art.js?v='+PW_VER).catch(()=>{})}
+function pwCard(q){const c=PW_MAP.chapters.find(x=>x.id===q.cid);if(!c||!q.ref)return null;const [l,i]=q.ref.split(':');const k=c.notes[l]&&c.notes[l][+i];return k?{t:k[0],b:k[1],fs:k[2],diag:k[3],deep:k[4],tip:k[5],lvl:+l}:null}
+function pwBegin(items,label,src){pwArt().then(()=>{pwZ={items,label,src:src||pwZ&&pwZ.src,i:0,ans:{},score:0,streak:0,best:0,t0:Date.now(),end:pwS.timed?Date.now()+Math.ceil(items.length*1.2)*60000:0,done:false,review:false,fx:0};
+ clearInterval(window.pwTick);if(pwZ.end)window.pwTick=setInterval(pwTimer,1000);go('pwq');scrollTo(0,0)})}
+function pwGo(n,lab,items){if(!items.length){alert('No questions for this choice yet.');return}pwBegin(shuffle(items).slice(0,n),lab,{pool:items,n})}
+function pwAgain(){const s=pwZ.src;if(s)pwBegin(shuffle(s.pool).slice(0,s.n),pwZ.label.replace(/ · retry$/,''),s);else go('physics')}
+function pwTimer(){if(!pwZ||pwZ.done||view!=='pwq'){clearInterval(window.pwTick);return}const s=Math.max(0,Math.round((pwZ.end-Date.now())/1000));const el=document.getElementById('pwClock');if(el)el.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){pwZ.done=true;pwZ.t1=Date.now();clearInterval(window.pwTick);render()}}
+function pwPick(k){const q=pwZ.items[pwZ.i];if(pwZ.review||q.id in pwZ.ans)return;pwZ.ans[q.id]=k;
+ if(k===q.a){pwZ.streak++;pwZ.best=Math.max(pwZ.best,pwZ.streak);pwZ.score+=10+Math.min(pwZ.streak-1,5)*2;pwZ.fx=1}else{pwZ.streak=0;pwZ.fx=2}
+ render();setTimeout(()=>{const a=document.getElementById('pwAna');if(a)a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},500)}
+function pwNext(){pwZ.fx=0;if(pwZ.i<pwZ.items.length-1){pwZ.i++}else{pwZ.done=true;pwZ.review=false;if(!pwZ.t1)pwZ.t1=Date.now();clearInterval(window.pwTick);pwSave()}render();scrollTo(0,0)}
+function pwPrev(){if(pwZ.i>0){pwZ.i--;pwZ.fx=0;render();scrollTo(0,0)}}
+function pwReview(i){pwZ.review=true;pwZ.done=false;pwZ.i=i||0;render();scrollTo(0,0)}
+function pwSave(){try{const r=pwRes();const b=JSON.parse(localStorage.getItem('pw_best')||'{}');if(!b[pwZ.label]||r.pct>b[pwZ.label])b[pwZ.label]=r.pct;localStorage.setItem('pw_best',JSON.stringify(b))}catch(e){}}
+function pwRes(){const it=pwZ.items,ok=it.filter(q=>pwZ.ans[q.id]===q.a).length,att=it.filter(q=>q.id in pwZ.ans).length;return {ok,att,n:it.length,pct:Math.round(ok*100/it.length),secs:Math.round(((pwZ.t1||Date.now())-pwZ.t0)/1000)}}
+function pwRetry(){const w=pwZ.items.filter(q=>pwZ.ans[q.id]!==q.a);if(w.length)pwBegin(shuffle(w),pwZ.label.replace(/ · retry$/,'')+' · retry',pwZ.src)}
+document.addEventListener('keydown',e=>{if(view!=='pwq'||!pwZ||pwZ.done||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const q=pwZ.items[pwZ.i];
+ const m={'1':0,'2':1,'3':2,'4':3,a:0,b:1,c:2,d:3}[e.key.toLowerCase()];if(m!==undefined&&!pwZ.review&&!(q.id in pwZ.ans)&&m<q.o.length){pwPick(m);e.preventDefault()}else if(e.key==='Enter'&&(pwZ.review||q.id in pwZ.ans)){pwNext();e.preventDefault()}});
+const pwConf=()=>`<div class="pwz-conf" aria-hidden="true">${[...Array(26)].map((_,i)=>`<i style="--x:${(Math.random()*260-130).toFixed(0)}px;--y:${(-60-Math.random()*140).toFixed(0)}px;--r:${(Math.random()*720).toFixed(0)}deg;--c:${['#F59E0B','#3B82F6','#8B5CF6','#EC4899','#22C55E'][i%5]};--d:${(i*18)}ms"></i>`).join('')}</div>`;
+/* step-by-step from the worked explanation */
+function pwSteps(q){const parts=q.ex.split(/;\s+|(?<=[a-z0-9²³)\]%])\.\s+(?=[A-Z])/).map(s=>s.trim().replace(/\.$/,'')).filter(Boolean);const st=[];
+ for(const s of parts){const eq=s.split(' = ');
+  if(eq.length>=3&&eq[0].length<60){const lhs=eq[0].replace(/^.*(⇒|:)\s*/,'');st.push(['Use the formula',eq[0]+' = '+eq[1]]);if(eq.length>3)st.push(['Substitute the given values',lhs+' = '+eq.slice(2,-1).join(' = ')]);st.push(['Calculate',lhs+' = '+eq[eq.length-1],1])}
+  else st.push([eq.length>=2?'Apply':'Key reason',s,eq.length>=2])}
+ return st.slice(0,5)}
+/* labelled values from the question, for the visual panel */
+const PWU={'kg':'Mass','g':'Mass','m/s²':'Acceleration','m/s':'Velocity','km/h':'Speed','N':'Force','J':'Energy','W':'Power','V':'Voltage','A':'Current','Ω':'Resistance','Hz':'Frequency','s':'Time','min':'Time','h':'Time','m':'Distance','km':'Distance','cm':'Length','mm':'Length','°C':'Temperature','K':'Temperature','eV':'Energy','nm':'Wavelength','Pa':'Pressure','μF':'Capacitance','D':'Power','T':'Magnetic field','μC':'Charge','rad/s':'Angular speed'};
+function pwVals(q){const t=q.q.replace(/<sup>([^<]*)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'');const out=[];const seen=new Set();
+ const re=/(?<![\w^.])(\d+(?:\.\d+)?)\s?(rad\/s|m\/s²|m\/s|km\/h|kg|km|cm|mm|nm|μF|μC|eV|Hz|Pa|°C|min|Ω|kg|J|W|V|A|N|s|m|K|g|h|T|D)(?![\w/²^])/g;let m;
+ while((m=re.exec(t))&&out.length<3){const lab=PWU[m[2]];if(!lab||seen.has(lab))continue;seen.add(lab);out.push([lab,m[1]+' '+m[2]])}return out}
+V.pwq=()=>{if(!pwZ||!window.PW_MAP)return V.physics();if(pwZ.done)return V.pwres();
+ const q=pwZ.items[pwZ.i],N=pwZ.items.length,pick=pwZ.ans[q.id],done=pwZ.review||q.id in pwZ.ans,ok=pick===q.a,card=done?pwCard(q):null,fx=pwZ.fx;pwZ.fx=0;
+ const L='ABCD',art=card&&window.PW_ART&&PW_ART[card.diag],steps=done?pwSteps(q):[],vals=done?pwVals(q):[];
+ const badge=!done?'':pick===undefined?'<div class="pwa-badge sk">⏭ Skipped</div>':ok?'<div class="pwa-badge ok"><i>✓</i> Correct!</div>':'<div class="pwa-badge no"><i>✕</i> Not quite</div>';
+ const unitBox=done&&/\bunit\b/i.test(q.q)&&q.cid!=='units'?(()=>{const u=PW_MAP.chapters.find(x=>x.id==='units'),a=u.notes[1][0],b=u.notes[2][0];return `<section class="pwa-card wide pwa-in d4"><h3><span class="pwa-ic">📏</span> Units · fundamental vs derived</h3><div class="pwa-two"><div><p><b>What is a unit?</b> ${a[4]}</p><p>${b[4]}</p><div class="pwa-pills">${b[2].map(f=>`<code>${f}</code>`).join('')}</div></div>${PW_ART.siunits?`<div class="pwa-mini">${PW_ART.siunits}</div>`:''}</div></section>`})():'';
+ return `<div class="pwa"><div class="pwa-blob b1"></div><div class="pwa-blob b2"></div>
+ <div class="pwa-top"><div class="pwa-crumbs"><button class="pwa-chip" onclick="if(confirm('Leave this practice?')){clearInterval(window.pwTick);go('physics')}">⚛️ Physics</button><span class="pwa-sep">›</span><span class="pwa-chip lite">${esc(q.chap)}${card?' › '+esc(card.t):''}</span>${done?'<span class="pwa-chip lite">📊 Answer Analysis</span>':''}</div>
+  <div class="pwa-prog"><span>Question ${pwZ.i+1} of ${N}</span><div class="pwa-bar"><i style="width:${((pwZ.i+(done?1:0))/N*100).toFixed(1)}%"></i></div>${pwZ.review?'':`<span class="pwa-mini-chip">⭐ ${pwZ.score}</span><span class="pwa-mini-chip ${pwZ.streak>1?'hot':''}">🔥 ${pwZ.streak}</span>`}${pwZ.end&&!pwZ.review?'<span class="pwa-mini-chip" id="pwClock">⏱</span>':''}</div></div>
+ <section class="pwa-qcard ${fx===2?'shake':''}"><div class="pwa-qhead"><span class="pwa-qn">Q${pwZ.i+1}</span><h2 class="pwa-q">${q.q}</h2>${badge}</div>
+  <div class="pwa-tags"><span class="l${q.lvl}">${PWL[q.lvl][2]} ${PWL[q.lvl][0]} · ${PWL[q.lvl][1]}</span><span>${q.type}</span></div>
+  <div class="pwa-opts">${q.o.map((o,k)=>{let c='';if(done){c=k===q.a?'right':k===pick?'wrong':'dim'}return `<button class="pwa-o ${c}" ${done?'disabled':''} onclick="pwPick(${k})"><span class="pwa-k">${L[k]}</span><span class="pwa-ot">${o}</span>${done&&k===q.a?'<span class="pwa-tick">✓</span>':done&&k===pick?'<span class="pwa-tick no">✕</span>':''}</button>`}).join('')}</div>
+  ${fx===1?pwConf():''}${!done?'<p class="pwa-hint">Choose an answer (or press 1–4) — the full answer analysis opens straight after.</p>':''}</section>
+ ${done?`<div id="pwAna" class="pwa-ana">
+  ${!ok&&pick!==undefined?`<div class="pwa-note no pwa-in">You chose <b>${L[pick]}. ${q.o[pick]}</b> — the correct answer is <b>${L[q.a]}. ${q.o[q.a]}</b>. Follow the steps below.</div>`:''}
+  <div class="pwa-row">
+   <section class="pwa-card pwa-in d1"><h3 class="pwa-ribbon"><span class="pwa-ic">📖</span> Step-by-step explanation</h3>
+    <ol class="pwa-steps">${steps.map(([lab,tx,hl],k)=>`<li><span class="pwa-sn">${k+1}</span><div>${lab?`<b>${lab}:</b> `:''}${/=/.test(tx)?`<code class="${hl===1||k===steps.length-1?'gold':''}">${tx}</code>`:`<span>${tx}</span>`}</div></li>`).join('')}</ol></section>
+   <section class="pwa-visual pwa-in d2">${vals.map((v,k)=>`<span class="pwa-val v${k}"><small>${v[0]}</small><b>${v[1]}</b></span>`).join('')}${art?`<div class="pwa-art">${art}</div>`:`<div class="pwa-art pwa-noart">⚛️</div>`}<span class="pwa-ansch">Answer: ${q.o[q.a]}</span></section>
+  </div>
+  ${card?`<div class="pwa-row three">
+   <section class="pwa-card c-blue pwa-in d3"><h3><span class="pwa-ic">💡</span> Understand the concept</h3><p class="pwa-ct">${card.t}</p><p>${card.deep}</p>${card.fs[0]?`<code class="gold">${card.fs[0]}</code>`:''}</section>
+   <section class="pwa-card c-violet pwa-in d4"><h3><span class="pwa-ic">🎯</span> Remember</h3><ul class="pwa-rem">${card.b?`<li>${card.b}</li>`:''}${card.fs.slice(card.fs[0]?1:0,5).map(f=>`<li><code>${f}</code></li>`).join('')}</ul></section>
+   <section class="pwa-card c-amber pwa-in d5"><h3><span class="pwa-ic">⚠️</span> Common mistake</h3><p>${card.tip}</p></section>
+  </div>`:''}
+  ${unitBox}
+ </div>`:''}
+ <div class="pwa-nav">${pwZ.i>0&&done?`<button class="pwa-btn ghost" onclick="pwPrev()">← Previous question</button>`:'<span></span>'}${done?`<button class="pwa-btn main" onclick="pwNext()">${pwZ.i<N-1?'Next question →':pwZ.review?'Back to results →':'See my performance 🏁'}</button>`:''}</div>
+ </div>`};
+/* ===== Performance dashboard ===== */
+const PW_CRADLE=`<svg viewBox="0 0 260 150" class="pwr-cradle" aria-hidden="true"><defs><linearGradient id="pwm" x1="0" x2="1"><stop offset="0" stop-color="#cbd5f5"/><stop offset="1" stop-color="#64748b"/></linearGradient><radialGradient id="pwb" cx=".35" cy=".35"><stop offset="0" stop-color="#e0e7ff"/><stop offset=".5" stop-color="#3b4a7a"/><stop offset="1" stop-color="#0f172a"/></radialGradient><radialGradient id="pwg" cx=".35" cy=".35"><stop offset="0" stop-color="#fff7cc"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#78350f"/></radialGradient></defs><path d="M30 140 L45 20 L215 20 L230 140" fill="none" stroke="url(#pwm)" stroke-width="5" stroke-linecap="round"/><path d="M20 140 H240" stroke="url(#pwm)" stroke-width="6" stroke-linecap="round"/>${[80,105,130,155].map(x=>`<line x1="${x}" y1="20" x2="${x}" y2="105" stroke="#cbd5f5" stroke-width="1.2"/><circle cx="${x}" cy="112" r="12" fill="url(#pwb)"/>`).join('')}<g class="pwr-swing"><line x1="180" y1="20" x2="180" y2="105" stroke="#fde68a" stroke-width="1.2"/><circle cx="180" cy="112" r="12" fill="url(#pwg)"/></g></svg>`;
+const PW_ATOM=`<svg viewBox="0 0 120 120" class="pwr-atom" aria-hidden="true">${[0,60,120].map(r=>`<ellipse cx="60" cy="60" rx="52" ry="18" fill="none" stroke="#38bdf8" stroke-width="2" transform="rotate(${r} 60 60)" opacity=".85"/>`).join('')}<circle cx="60" cy="60" r="11" fill="#a78bfa"/><circle cx="60" cy="60" r="18" fill="#a78bfa" opacity=".25"/></svg>`;
+V.pwres=()=>{const r=pwRes(),it=pwZ.items,N=it.length;const pct=x=>N?Math.round(x*100/N):0;
+ const msg=r.pct>=90?['Physics champion!','Excellent work on']:r.pct>=70?['Great work!','Strong performance on']:r.pct>=40?['Good effort!','Keep building on']:['Keep going!','Revise and retry'];
+ const chap=[...new Set(it.map(q=>q.chap))];const sub=chap.length===1?chap[0]:'Mixed topics';
+ const k=Math.min(5,N),sz=Math.ceil(N/k),seg=[];for(let s=0;s<N;s+=sz){const g=it.slice(s,s+sz);seg.push({lab:g.length>1?`Q${s+1}–${s+g.length}`:`Q${s+1}`,v:Math.round(g.filter(q=>pwZ.ans[q.id]===q.a).length*100/g.length)})}
+ const cs={};it.forEach(q=>{const c=pwCard(q);if(!c)return;const o=cs[c.t]||(cs[c.t]={c,ok:0,no:0});pwZ.ans[q.id]===q.a?o.ok++:o.no++});const all=Object.values(cs);
+ const strong=all.filter(x=>!x.no).sort((a,b)=>b.ok-a.ok).slice(0,3),weak=all.filter(x=>x.no).sort((a,b)=>b.no-a.no).slice(0,2);
+ const key=(weak[0]||all.sort((a,b)=>(b.ok+b.no)-(a.ok+a.no))[0]||{}).c;const kart=key&&window.PW_ART&&PW_ART[key.diag];
+ return `<div class="pwz pwr"><div class="pwz-stars" aria-hidden="true"></div>
+ <div class="pwr-head"><div class="pwr-ttl"><span class="pwr-trophy">🏆</span><div><h1>Your Physics <em>Performance</em></h1><p>${esc(sub)}${PWL[it[0].lvl]&&it.every(q=>q.lvl===it[0].lvl)?' · '+PWL[it[0].lvl][0]:''}</p></div></div><div class="pwr-deco">${PW_CRADLE}${PW_ATOM}</div></div>
+ <div class="pwr-grid">
+  <section class="pwr-c pwr-score"><div class="pwz-ring" style="--p:${r.pct}"><div><b>${r.pct}%</b><small>${r.ok} / ${N}</small></div></div>
+   <div class="pwr-badge"><b>🏆 ${msg[0]}</b><span>${msg[1]} ${esc(sub)}!</span></div>
+   <div class="pwr-t3"><div><i class="g">✓</i><b>${r.ok}</b><small>Correct</small></div><div class="bad"><i class="r">✕</i><b>${r.att-r.ok}</b><small>Wrong</small></div><div><i class="s">⏸</i><b>${N-r.att}</b><small>Skipped</small></div></div>
+   <div class="pwr-t2"><div><i>⭐</i><b>${pwZ.score}</b><small>Score</small></div><div><i>🔥</i><b>${pwZ.best}</b><small>Best streak</small></div></div>
+   <p class="pwr-time">⏱ ${Math.floor(r.secs/60)} min ${r.secs%60} s</p></section>
+  <div class="pwr-mid">
+   <section class="pwr-c"><h3><span class="pwr-ic">🎯</span> Accuracy Breakdown</h3><div class="pwr-stack"><i class="g" style="width:${pct(r.ok)}%"></i><i class="r" style="width:${pct(r.att-r.ok)}%"></i><i class="s" style="width:${pct(N-r.att)}%"></i></div>
+    <ul class="pwr-leg"><li><i class="g"></i>Correct Answers<b>${r.ok} (${pct(r.ok)}%)</b></li><li><i class="r"></i>Wrong Answers<b>${r.att-r.ok} (${pct(r.att-r.ok)}%)</b></li><li><i class="s"></i>Skipped<b>${N-r.att} (${pct(N-r.att)}%)</b></li></ul></section>
+   <section class="pwr-c"><h3><span class="pwr-ic">📈</span> Performance Trend</h3><div class="pwr-chart"><div class="pwr-yax">${[100,80,60,40,20,0].map(v=>`<span>${v}%</span>`).join('')}</div><div class="pwr-bars">${seg.map((s,i)=>`<div class="pwr-bw"><div class="pwr-b ${i===seg.length-1?'last':''}" style="--h:${Math.max(s.v,3)}%;--d:${i*120}ms">${i===seg.length-1?`<em>${s.v}%</em>`:''}</div><small>${s.lab}</small></div>`).join('')}</div></div></section>
+   <div class="pwr-two">
+    <section class="pwr-c ok"><h3><span class="pwr-ic">💪</span> Your Strengths</h3><ul class="pwr-list">${strong.length?strong.map(x=>`<li><i>✓</i>${x.c.t}</li>`).join(''):'<li class="dim">Answer a few more correctly to see your strengths here.</li>'}</ul></section>
+    <section class="pwr-c imp"><h3><span class="pwr-ic">🎯</span> Area to Improve</h3>${weak.length?weak.map(x=>`<p><b>→ ${x.c.t}</b><span>${x.c.tip}</span></p>`).join(''):'<p><b>No weak areas this time 🎉</b><span>Try the next level to stretch yourself.</span></p>'}</section>
+   </div></div>
+  <div class="pwr-right">
+   ${key?`<section class="pwr-c pwr-key"><div class="pwr-kh"><h3><span class="pwr-ic">📖</span> Key Concept: <em>${key.t}</em></h3><span class="pwr-boost">Concept Booster</span></div><div class="pwr-kb"><div><p>${key.deep}</p>${key.fs[0]?`<code>${key.fs[0]}</code>`:''}${key.fs.length>1?`<ul>${key.fs.slice(1,4).map(f=>`<li>${f}</li>`).join('')}</ul>`:''}</div>${kart?`<div class="pwr-kart">${kart}</div>`:''}</div></section>`:''}
+   <section class="pwr-c"><div class="pwr-kh"><h3><span class="pwr-ic">☑️</span> Question Review</h3><button class="pwr-boost" onclick="document.querySelectorAll('.pwr-rev .more').forEach(e=>e.classList.toggle('more'));this.remove()">View all (${N}) →</button></div>
+    <div class="pwr-rev">${it.map((q,i)=>{const p=pwZ.ans[q.id],g=p===q.a;return `<button class="${i>4?'more':''}" onclick="pwReview(${i})"><i class="${g?'g':p===undefined?'s':'r'}">${g?'✓':p===undefined?'–':'✕'}</i><span>${i+1}. ${q.q.replace(/<sup>([^<]*)<\/sup>/g,'^$1').replace(/<[^>]+>/g,'').slice(0,80)}${q.q.length>80?' …':''}</span><b>›</b></button>`}).join('')}</div></section>
+   <div class="pwr-acts"><button class="pwr-btn gold" onclick="pwReview(0)">📖 Review answers</button><button class="pwr-btn violet" onclick="pwAgain()">🔄 Practice again</button></div>
+   ${r.att-r.ok>0?`<button class="pwr-link" onclick="pwRetry()">Retry only the ${r.att-r.ok} I got wrong →</button>`:''}<button class="pwr-link" onclick="go('physics')">← Back to Physics World</button>
+  </div></div></div>`};
+{const st=document.createElement('style');st.textContent=`
+.pwa{position:relative;isolation:isolate;overflow:hidden;padding:18px clamp(12px,3vw,30px) 26px;border-radius:28px;color:#1E1B4B;background:linear-gradient(160deg,#F7F5FF,#EEF2FF 45%,#FDF6EC);box-shadow:0 24px 60px rgba(76,64,160,.16);border:1px solid #fff}
+.pwa-blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55}.pwa-blob.b1{width:340px;height:340px;background:#C7D2FE;top:-120px;left:-80px}.pwa-blob.b2{width:300px;height:300px;background:#FDE68A;bottom:-120px;right:-60px;opacity:.4}
+.pwa-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pwa-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.pwa-sep{color:#7C83B5}
+.pwa-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid #fff;background:linear-gradient(180deg,#E9FBF5,#D7F3EA);color:#134E4A;font:inherit;font-weight:700;font-size:.9rem;box-shadow:0 4px 12px rgba(30,40,90,.08);cursor:pointer}
+.pwa-chip.lite{background:rgba(255,255,255,.75);color:#312E81;font-weight:600;cursor:default}
+.pwa-prog{display:flex;align-items:center;gap:10px;font-weight:700;color:#1E1B4B}.pwa-bar{width:clamp(110px,22vw,260px);height:8px;border-radius:99px;background:#E0E7FF;overflow:hidden}.pwa-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2563EB,#7C3AED);transition:width .6s}
+.pwa-mini-chip{padding:4px 10px;border-radius:99px;background:#fff;font-size:.82rem;box-shadow:0 2px 8px rgba(30,40,90,.08)}.pwa-mini-chip.hot{background:linear-gradient(90deg,#FB923C,#F43F5E);color:#fff}
+.pwa-qcard,.pwa-card,.pwa-note{position:relative;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border:1px solid #fff;border-radius:24px;box-shadow:0 10px 30px rgba(60,60,140,.10),inset 0 1px 0 #fff}
+.pwa-qcard{padding:18px 20px 20px;animation:pwain .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pwain{from{opacity:0;transform:translateY(16px)}}
+.pwa-qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.pwa-qn{flex:0 0 auto;padding:6px 14px;border-radius:14px;background:linear-gradient(180deg,#FEF3C7,#FDE68A);color:#78350F;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:1.15rem;box-shadow:0 4px 10px rgba(245,158,11,.25)}
+.pwa-q{flex:1 1 300px;font-family:'Libre Baskerville',Georgia,serif;font-size:clamp(1.1rem,2.4vw,1.55rem);line-height:1.35;color:#1E1B4B}.pwa-q img{max-width:100%;border-radius:10px}
+.pwa-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(1.1rem,2.4vw,1.5rem);animation:pwapop .6s cubic-bezier(.2,1.6,.4,1)}
+.pwa-badge i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-style:normal;font-size:1.1rem}
+.pwa-badge.ok{background:linear-gradient(180deg,#F0FDF4,#DCFCE7);color:#14532D;border:2px solid #86EFAC;box-shadow:0 8px 24px rgba(34,197,94,.3)}.pwa-badge.ok i{background:#16A34A}
+.pwa-badge.no{background:linear-gradient(180deg,#FFF1F2,#FFE4E6);color:#881337;border:2px solid #FDA4AF;box-shadow:0 8px 24px rgba(244,63,94,.25)}.pwa-badge.no i{background:#E11D48}
+.pwa-badge.sk{background:#F1F5F9;color:#334155;border:2px solid #CBD5E1}
+@keyframes pwapop{from{opacity:0;transform:scale(.6)}}
+.pwa-tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}.pwa-tags span{font-size:.76rem;padding:3px 10px;border-radius:99px;background:#EEF2FF;color:#3730A3;font-weight:600}.pwa-tags span[class^=l]{background:var(--pwc);color:#fff}
+.pwa-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.pwa-o{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:999px;border:1px solid #E0E7FF;background:linear-gradient(180deg,#fff,#F8FAFF);color:#1E1B4B;font:inherit;font-weight:600;font-size:1rem;text-align:left;cursor:pointer;box-shadow:0 4px 12px rgba(40,50,120,.08);transition:transform .2s,box-shadow .2s,border-color .2s}
+.pwa-o:not([disabled]):hover{transform:translateY(-2px);border-color:#A5B4FC;box-shadow:0 10px 22px rgba(79,70,229,.18)}
+.pwa-k{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EEF2FF;color:#4338CA;font-weight:800}.pwa-ot{flex:1}
+.pwa-tick{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#16A34A;color:#fff;font-weight:900}.pwa-tick.no{background:#E11D48}
+.pwa-o.right{background:linear-gradient(180deg,#F0FDF4,#DCFCE7);border-color:#4ADE80;box-shadow:0 0 0 2px rgba(74,222,128,.35),0 10px 24px rgba(34,197,94,.22);animation:pwapop2 .5s}.pwa-o.right .pwa-k{background:#fff;color:#15803D}
+.pwa-o.wrong{background:linear-gradient(180deg,#FFF1F2,#FFE4E6);border-color:#FDA4AF}.pwa-o.dim{opacity:.6}.pwa-o[disabled]{cursor:default}
+@keyframes pwapop2{40%{transform:scale(1.04)}}
+.pwa .shake{animation:pwzshake .5s}@keyframes pwzshake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pwa-hint{text-align:center;color:#6B7280;font-size:.9rem;margin-top:12px}
+.pwa-ana{display:grid;gap:16px;margin-top:16px;scroll-margin-top:84px}
+.pwa-note{padding:12px 16px;border-radius:16px}.pwa-note.no{background:linear-gradient(90deg,#FFF1F2,#fff);border-color:#FECDD3;color:#881337}
+.pwa-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;align-items:start}.pwa-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.pwa-row,.pwa-row.three{grid-template-columns:1fr}}
+.pwa-card{padding:16px 18px}.pwa-card h3{display:flex;align-items:center;gap:8px;font-family:'Libre Baskerville',Georgia,serif;font-size:1.08rem;color:#1E1B4B;margin-bottom:10px}
+.pwa-ic{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#fff;box-shadow:0 3px 8px rgba(30,40,90,.1)}
+.pwa-ribbon{display:inline-flex!important;padding:6px 16px 6px 8px;border-radius:14px;background:linear-gradient(180deg,#FEF9C3,#FDE68A)}
+.pwa-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;position:relative}
+.pwa-steps li{display:flex;gap:12px;align-items:flex-start;line-height:1.5}.pwa-steps li>div{padding-top:3px}
+.pwa-sn{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#4338CA;background:linear-gradient(180deg,#EEF2FF,#E0E7FF);box-shadow:0 2px 6px rgba(67,56,202,.2)}
+.pwa code,.pwr code{font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:700;display:inline-block;padding:6px 12px;border-radius:12px;background:#EEF2FF;border:1px solid #C7D2FE;color:#1E1B4B;margin:2px 0}
+.pwa code.gold{background:linear-gradient(180deg,#FFFBEB,#FDE68A);border-color:#FCD34D;font-size:1.08em;box-shadow:0 4px 12px rgba(245,158,11,.25)}
+.pwa-visual{position:relative;min-height:240px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,rgba(56,189,248,.35),transparent 60%),linear-gradient(170deg,#1E3A8A,#0F172A 70%);border:3px solid #fff;box-shadow:0 14px 34px rgba(30,40,110,.25);display:flex;align-items:center;justify-content:center;padding:52px 14px 56px}
+.pwa-art{width:100%;display:flex;justify-content:center}.pwa-noart{font-size:5rem}
+.pwa-val{position:absolute;top:12px;display:flex;flex-direction:column;align-items:center;padding:6px 14px;border-radius:14px;background:rgba(255,255,255,.92);color:#1E1B4B;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:pwapop .6s backwards}.pwa-val small{font-size:.75rem;font-weight:700;color:#4B5563}.pwa-val b{font-family:'Libre Baskerville',Georgia,serif;font-size:1.15rem}
+.pwa-val.v0{left:14px}.pwa-val.v1{left:50%;transform:translateX(-50%);animation-delay:.1s}.pwa-val.v2{right:14px;animation-delay:.2s;background:rgba(220,252,231,.95)}
+.pwa-ansch{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;padding:8px 18px;border-radius:999px;background:linear-gradient(180deg,#FFFBEB,#FDE68A);color:#1E1B4B;font-weight:800;font-family:'Libre Baskerville',Georgia,serif;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.pwa-card.c-blue{background:linear-gradient(170deg,rgba(236,254,255,.9),rgba(255,255,255,.8))}.pwa-card.c-violet{background:linear-gradient(170deg,rgba(245,243,255,.92),rgba(255,255,255,.8))}.pwa-card.c-amber{background:linear-gradient(170deg,rgba(255,251,235,.95),rgba(255,255,255,.8))}
+.pwa-card p{line-height:1.6;color:#312E81}.pwa-card p+p{margin-top:6px}.pwa-ct{font-weight:800;color:#4338CA!important}
+.pwa-rem{margin:0;padding-left:18px;display:grid;gap:6px;color:#312E81;line-height:1.5}.pwa-rem li::marker{color:#8B5CF6}
+.pwa-card.wide .pwa-two{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:center}@media (max-width:700px){.pwa-card.wide .pwa-two{grid-template-columns:1fr}}
+.pwa-mini{border-radius:18px;background:linear-gradient(170deg,#1E3A8A,#0F172A);padding:10px}.pwa-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pwa-in{animation:pwain .6s backwards}.d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}.d5{animation-delay:.45s}
+.pwa-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pwa-btn{padding:13px 26px;border-radius:999px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;transition:transform .2s}.pwa-btn:hover{transform:translateY(-2px)}
+.pwa-btn.ghost{background:#fff;color:#1E1B4B;border:1px solid #E0E7FF;box-shadow:0 6px 16px rgba(30,40,90,.1)}
+.pwa-btn.main{margin-left:auto;color:#fff;border:2px solid #FCD34D;background:linear-gradient(180deg,#7C6CF2,#5B4BD8);box-shadow:0 10px 26px rgba(91,75,216,.45);font-family:'Libre Baskerville',Georgia,serif}
+.pwz-conf{position:absolute;left:50%;top:45%;pointer-events:none}.pwz-conf i{position:absolute;width:9px;height:14px;border-radius:2px;background:var(--c);animation:pwzconf 1.3s cubic-bezier(.2,.7,.3,1) var(--d) forwards;opacity:0}
+@keyframes pwzconf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 220px)) rotate(var(--r))}}
+.pwz{position:relative;overflow:hidden;padding:20px clamp(12px,3vw,28px) 28px;border-radius:28px;color:#E7ECFF;background:radial-gradient(1200px 500px at 85% -10%,rgba(124,58,237,.45),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(14,165,233,.35),transparent 60%),linear-gradient(160deg,#070B1F,#0E1438 45%,#151041);box-shadow:0 30px 80px rgba(7,11,31,.55);isolation:isolate}
+.pwz-stars{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 120px 80px,#cfe,transparent),radial-gradient(1.5px 1.5px at 220px 160px,#fff,transparent),radial-gradient(1px 1px at 320px 40px,#ffe,transparent),radial-gradient(1px 1px at 400px 220px,#fff,transparent);background-size:440px 260px;opacity:.35;animation:pwzdrift 60s linear infinite}
+@keyframes pwzdrift{to{background-position:440px 260px}}
+.pwr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}.pwr-ttl{display:flex;align-items:center;gap:16px}
+.pwr-trophy{font-size:clamp(2.6rem,6vw,4rem);filter:drop-shadow(0 6px 18px rgba(251,191,36,.55))}
+.pwr-ttl h1{font-size:clamp(1.6rem,4.2vw,2.8rem);line-height:1.1;color:#fff}.pwr-ttl h1 em{font-style:normal;color:#FBBF24}.pwr-ttl p{color:#C7D0F5;font-size:clamp(1rem,2.2vw,1.4rem);margin-top:4px}
+.pwr-deco{display:flex;align-items:center;gap:10px}.pwr-cradle{width:clamp(140px,20vw,230px)}.pwr-atom{width:clamp(70px,9vw,110px);animation:pwspin2 14s linear infinite;filter:drop-shadow(0 0 12px rgba(56,189,248,.6))}
+@keyframes pwspin2{to{transform:rotate(360deg)}}
+.pwr-swing{transform-origin:180px 20px;animation:pwrsw 1.4s ease-in-out infinite alternate}@keyframes pwrsw{from{transform:rotate(0)}to{transform:rotate(28deg)}}
+@media (max-width:640px){.pwr-deco{display:none}}
+.pwr-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,1.3fr);gap:16px}@media (max-width:1000px){.pwr-grid{grid-template-columns:1fr 1fr}.pwr-right{grid-column:1/-1}}@media (max-width:680px){.pwr-grid{grid-template-columns:1fr}}
+.pwr-mid,.pwr-right{display:grid;gap:16px;align-content:start}
+.pwr-c{padding:16px 18px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(148,163,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.3);animation:pwain .6s backwards}
+.pwr-c h3{display:flex;align-items:center;gap:8px;font-size:1.1rem;color:#fff;margin-bottom:12px}.pwr-c h3 em{font-style:normal;color:#fff}.pwr-ic{font-size:1.1rem}
+.pwr-score{display:flex;flex-direction:column;align-items:center;gap:12px;border-color:rgba(167,139,250,.45)}
+.pwz-ring{--p:0;width:clamp(170px,22vw,220px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(from 0deg,#FDE68A,#FBBF24 calc(var(--p)*.5%),#F59E0B calc(var(--p)*1%),rgba(255,255,255,.08) 0);box-shadow:0 0 70px -6px rgba(251,191,36,.65);animation:pwapop .9s}
+.pwz-ring>div{width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1B2250,#0A0F2C);display:grid;place-items:center;align-content:center}.pwz-ring b{font-size:clamp(2.4rem,5vw,3.4rem);color:#fff;line-height:1}.pwz-ring small{color:#C7D0F5;font-size:1.2rem;margin-top:6px}
+.pwr-badge{text-align:center;padding:12px 22px;border-radius:22px;background:radial-gradient(ellipse at 50% 0,rgba(251,191,36,.25),rgba(255,255,255,.05));border:1px solid rgba(251,191,36,.35)}.pwr-badge b{display:block;font-size:1.35rem;color:#fff}.pwr-badge span{color:#E0E7FF}
+.pwr-t3,.pwr-t2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.pwr-t2{grid-template-columns:repeat(2,1fr)}
+.pwr-t3 div,.pwr-t2 div{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(148,163,255,.2)}.pwr-t3 div.bad{background:rgba(244,63,94,.1)}
+.pwr-t3 i,.pwr-t2 i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:.9rem}.pwr-t3 i.g{background:#22C55E;color:#fff}.pwr-t3 i.r{background:#F43F5E;color:#fff}.pwr-t3 i.s{background:#64748B;color:#fff}.pwr-t2 i{font-size:1.4rem}
+.pwr-t3 b,.pwr-t2 b{font-size:1.7rem;color:#fff}.pwr-t3 small,.pwr-t2 small{color:#C7D0F5}.pwr-time{color:#9AA6D9;font-size:.9rem}
+.pwr-stack{display:flex;height:22px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.08)}.pwr-stack i{height:100%;animation:pwgrowx 1s ease backwards;transform-origin:left}.pwr-stack .g{background:linear-gradient(90deg,#22C55E,#4ADE80)}.pwr-stack .r{background:#F43F5E}.pwr-stack .s{background:#64748B}
+@keyframes pwgrowx{from{transform:scaleX(0)}}
+.pwr-leg{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}.pwr-leg li{display:flex;align-items:center;gap:10px;color:#E0E7FF}.pwr-leg li b{margin-left:auto;color:#fff}.pwr-leg i{width:14px;height:14px;border-radius:4px}.pwr-leg .g{background:#22C55E}.pwr-leg .r{background:#F43F5E}.pwr-leg .s{background:#64748B}
+.pwr-chart{display:flex;gap:8px;height:180px}.pwr-yax{display:flex;flex-direction:column;justify-content:space-between;font-size:.72rem;color:#9AA6D9;padding-bottom:20px}
+.pwr-bars{flex:1;display:flex;align-items:stretch;gap:10px;border-left:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15);padding:0 6px}
+.pwr-bw{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}.pwr-bw small{font-size:.72rem;color:#C7D0F5;margin-top:4px;white-space:nowrap;transform:translateY(20px)}
+.pwr-b{position:relative;width:100%;max-width:46px;height:var(--h);border-radius:8px 8px 2px 2px;background:linear-gradient(180deg,#60A5FA,#6366F1);animation:pwgrowy .9s var(--d) cubic-bezier(.2,.8,.2,1) backwards;transform-origin:bottom}.pwr-b.last{background:linear-gradient(180deg,#34D399,#10B981);box-shadow:0 0 24px rgba(52,211,153,.5)}
+.pwr-b em{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:.85rem;padding:2px 8px;border-radius:99px;background:rgba(16,185,129,.2);border:1px solid #34D399;color:#fff}
+@keyframes pwgrowy{from{transform:scaleY(0)}}
+.pwr-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media (max-width:440px){.pwr-two{grid-template-columns:1fr}}
+.pwr-c.ok{border-color:rgba(74,222,128,.4)}.pwr-c.imp{border-color:rgba(167,139,250,.5)}.pwr-c.imp h3{color:#E9D5FF}
+.pwr-list{list-style:none;padding:0;margin:0;display:grid;gap:8px;color:#E0E7FF;font-size:.92rem}.pwr-list li{display:flex;gap:8px}.pwr-list i{color:#4ADE80;font-style:normal;font-weight:900}.pwr-list .dim{color:#9AA6D9}
+.pwr-c.imp p{display:grid;gap:2px;font-size:.9rem;color:#C7D0F5;margin-top:6px}.pwr-c.imp b{color:#fff}
+.pwr-kh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pwr-key h3{color:#FBBF24}
+.pwr-boost{padding:5px 12px;border-radius:99px;border:1px solid rgba(96,165,250,.6);background:rgba(37,99,235,.15);color:#BFDBFE;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.pwr-kb{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:center}@media (max-width:520px){.pwr-kb{grid-template-columns:1fr}}.pwr-kb p{color:#E0E7FF;line-height:1.55;font-size:.93rem}
+.pwr-kb code{margin-top:10px;background:rgba(251,191,36,.08);border:2px solid #FBBF24;color:#fff;font-size:1.25rem;padding:6px 18px}.pwr-kb ul{margin:8px 0 0;padding-left:18px;color:#C7D0F5;font-size:.88rem}.pwr-kb li::marker{color:#FBBF24}
+.pwr-kart{border-radius:16px;background:radial-gradient(circle at 50% 50%,rgba(56,189,248,.18),transparent 70%)}
+.pwr-rev{display:grid;gap:8px}.pwr-rev button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,255,.18);color:#E7ECFF;font:inherit;font-size:.9rem;cursor:pointer;transition:background .2s}.pwr-rev button:hover{background:rgba(255,255,255,.1)}.pwr-rev button.more{display:none}
+.pwr-rev i{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;color:#fff}.pwr-rev i.g{background:#22C55E}.pwr-rev i.r{background:#F43F5E}.pwr-rev i.s{background:#64748B}.pwr-rev span{flex:1}.pwr-rev b{color:#9AA6D9}
+.pwr-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pwr-btn{padding:15px 18px;border-radius:999px;border:0;font:inherit;font-weight:800;font-size:1.08rem;cursor:pointer;transition:transform .2s}.pwr-btn:hover{transform:translateY(-2px)}
+.pwr-btn.gold{color:#1E1B4B;background:linear-gradient(180deg,#FDE68A,#FBBF24 60%,#F59E0B);box-shadow:0 12px 30px -8px rgba(251,191,36,.7)}.pwr-btn.violet{color:#fff;background:linear-gradient(180deg,#8B5CF6,#6D28D9);box-shadow:0 12px 30px -8px rgba(139,92,246,.8)}
+.pwr-link{background:none;border:0;color:#BFDBFE;font:inherit;cursor:pointer;justify-self:center;text-decoration:underline}
+.pw-art{width:100%;max-width:560px;height:auto;overflow:visible}
+.pw-art .s,.pw-art .c,.pw-art .g,.pw-art .p,.pw-art .d,.pw-art .gd,.pw-art .bs,.pw-art .bp,.pw-art .bc,.pw-art .bg{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pw-art .s{stroke:#CBD5F5}.pw-art .c{stroke:#38BDF8}.pw-art .g{stroke:#FBBF24}.pw-art .p{stroke:#F472B6}.pw-art .d{stroke:#64748B;stroke-dasharray:5 5}.pw-art .gd{stroke:#FBBF24;stroke-dasharray:4 4}
+.pw-art .bs{stroke:#CBD5F5;stroke-width:5}.pw-art .bp{stroke:#F472B6;stroke-width:6}.pw-art .bc{stroke:#38BDF8;stroke-width:6}.pw-art .bg{stroke:#0E1438;stroke-width:7}
+.pw-art .fs{fill:#CBD5F5}.pw-art .fc{fill:#38BDF8}.pw-art .fg{fill:#FBBF24}.pw-art .fp{fill:#F472B6}
+.pw-art .fs2{fill:rgba(203,213,245,.12);stroke:#CBD5F5;stroke-width:1.5}.pw-art .fs3{fill:rgba(15,23,42,.7);stroke:#64748B;stroke-width:1.2}
+.pw-art .fc2{fill:rgba(56,189,248,.22);stroke:#38BDF8;stroke-width:2}.pw-art .fc3{fill:rgba(56,189,248,.12);stroke:rgba(56,189,248,.5);stroke-width:1.5}
+.pw-art .fg2{fill:rgba(251,191,36,.3);stroke:#FBBF24;stroke-width:2}.pw-art .fp2{fill:rgba(244,114,182,.3);stroke:#F472B6;stroke-width:2}
+.pw-art text{font-family:inherit}.pw-art .t,.pw-art .ts{fill:#C7D0F5;font-size:11px}.pw-art .tb{fill:#fff;font-size:15px;font-weight:800}.pw-art .tb2{fill:#fff;font-size:9px;font-weight:700}.pw-art .tc{fill:#7DD3FC;font-size:12px;font-weight:700}.pw-art .tg{fill:#FDE68A;font-size:12.5px;font-weight:700}.pw-art .tp{fill:#F9A8D4;font-size:12px;font-weight:700}
+.pw-art *{transform-box:fill-box;transform-origin:center}
+.pw-art .an-draw{stroke-dasharray:600;stroke-dashoffset:600;animation:pwdraw 1.6s .3s ease forwards}@keyframes pwdraw{to{stroke-dashoffset:0}}
+.pw-art .an-fade{animation:pwfade 1.2s .8s backwards}@keyframes pwfade{from{opacity:0}}
+.pw-art .an-pulse,.pw-art .an-glow{animation:pwpls 1.6s ease-in-out infinite}@keyframes pwpls{50%{opacity:.45;transform:scale(1.12)}}
+.pw-art .an-fall{animation:pwfall 1.8s ease-in infinite}@keyframes pwfall{to{transform:translateY(110px)}}
+.pw-art .an-flame{animation:pwflame .25s ease-in-out infinite alternate}@keyframes pwflame{to{transform:scaleY(1.3)}}
+.pw-art .an-l{animation:pwl 2s ease-in-out infinite alternate}@keyframes pwl{to{transform:translateX(50px)}}.pw-art .an-r{animation:pwr 2s ease-in-out infinite alternate}@keyframes pwr{to{transform:translateX(30px)}}
+.pw-art .an-spring{animation:pwspr 1.4s ease-in-out infinite alternate}@keyframes pwspr{to{transform:scaleX(.82)}}
+.pw-art .an-orbit{transform-origin:-60px 0;animation:pworb 4s linear infinite}@keyframes pworb{to{transform:rotate(360deg)}}
+.pw-art .an-orbit2{animation:pwpls 2s ease-in-out infinite}.pw-art .an-spin{animation:pwspin2 6s linear infinite}
+.pw-art .an-pop{animation:pwfade .6s backwards}.pw-art .an-rise{transform-origin:bottom;animation:pwrise 2s ease-in-out infinite alternate}@keyframes pwrise{from{transform:scaleY(.4)}}
+.pw-art .an-grow{transform-origin:left;animation:pwgrow 2s ease-in-out infinite alternate}@keyframes pwgrow{from{transform:scaleX(.82)}}
+.pw-art .an-jig0{animation:pwjig .5s ease-in-out infinite alternate}.pw-art .an-jig1{animation:pwjig .4s .1s ease-in-out infinite alternate-reverse}.pw-art .an-jig2{animation:pwjig .6s .2s ease-in-out infinite alternate}@keyframes pwjig{to{transform:translate(4px,-3px)}}
+.pw-art .an-swing{transform-origin:160px 15px;transform-box:view-box;animation:pwswing 2s ease-in-out infinite alternate}@keyframes pwswing{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.pw-art .an-wave{animation:pwwave 2s linear infinite}@keyframes pwwave{50%{transform:translateX(-12px)}}
+.pw-art .an-stand{animation:pwstand 1s ease-in-out infinite alternate}.pw-art .an-stand2{animation:pwstand 1s ease-in-out infinite alternate-reverse}@keyframes pwstand{to{transform:scaleY(.1)}}
+.pw-art .an-dot0,.pw-art .an-dot1,.pw-art .an-dot2{animation:pwpls 1.2s infinite}.pw-art .an-dot1{animation-delay:.4s}.pw-art .an-dot2{animation-delay:.8s}
+.pw-art .an-push{animation:pwl 1.6s ease-in-out infinite alternate}.pw-art .an-eject{animation:pweject 1.6s ease-out infinite}@keyframes pweject{to{transform:translate(40px,-35px);opacity:0}}
+.pw-art .an-jump{animation:pwjump 2s steps(1) infinite}@keyframes pwjump{50%{transform:translateX(-25px)}}
+@media (prefers-reduced-motion:reduce){.pwa *,.pwz *,.pw-art *{animation:none!important;transition:none!important}.pw-art .an-draw{stroke-dashoffset:0}}
+@media (max-width:560px){.pwa,.pwz{border-radius:20px;margin:-8px -6px 0}.pwa-prog{width:100%}.pwa-bar{flex:1}.pwa-btn{padding:12px 18px;font-size:.98rem}.pwr-acts{grid-template-columns:1fr}}`;document.head.appendChild(st)}
 {const st=document.createElement('style');st.textContent=`@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@1,700&display=swap');
 .ux-hero{position:relative;overflow:hidden;border-radius:26px;aspect-ratio:1/1.02;max-height:640px;background:#0B1A3A url(media/poster_tall.jpg) center 30%/cover;color:#fff;border:2px solid #F2C46B;box-shadow:0 0 0 4px rgba(242,196,107,.18),0 18px 40px rgba(10,30,90,.35)}
 @media (min-width:821px){.ux-hero{aspect-ratio:16/8;background-image:url(media/poster_wide.jpg)}}
