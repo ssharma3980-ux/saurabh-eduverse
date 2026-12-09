@@ -3538,18 +3538,38 @@ const PW_SUBS={phy:{dir:'data/physics-world/',art:'pw-art.js',view:'physics',nam
 let pwSub='phy',PWL=PW_SUBS.phy.L;
 const PWS=()=>PW_SUBS[pwSub],LV=()=>Object.keys(PWL).map(Number);
 function pwUse(x){if(pwSub!==x){pwSub=x;PWL=PW_SUBS[x].L;pwS.dom='';pwS.lvl=0}window.PW_MAP=window.PW_MAPS&&PW_MAPS[x]||null}
+/* hand-written Hindi/Gujarati labels and concept text for Physics & Biology World, applied to the rendered page */
+const PW_VIEWS=/^(physics|biology|physicsCh|pwq|pwres)$/,pwUiP={};let pwTrBusy=0;
+function pwUiLoad(L,f){const u=f||('data/pw-ui-'+L+'.js');return pwUiP[u]||(pwUiP[u]=pwJS(u+'?v='+PW_VER).then(()=>pwTrDom()).catch(()=>{}))}
+function pwTrOne(D,s){let v=D[s];if(v!=null)return v;const nums=s.match(/-?\d+(?:\.\d+)?/g);if(nums){v=D[s.replace(/-?\d+(?:\.\d+)?/g,'#')];if(v!=null){let k=0;return v.replace(/#(\d)?/g,(m,d)=>d?nums[+d-1]:nums[k++])}}
+ if(s.includes(' › ')){const p=s.split(' › ').map(x=>pwTrOne(D,x));if(p.every(x=>x!=null))return p.join(' › ')}
+ const m=s.match(/^([^:]{2,30}:)\s+(.+)$/);if(m&&D[m[1]]!=null)return D[m[1]]+' '+(pwTrOne(D,m[2])??m[2]);
+ const e=s.match(/^([^A-Za-z0-9"'(\[\]|.,–-]+\s*)(.+)$/);if(e){const r=pwTrOne(D,e[2]);if(r!=null)return e[1]+r}
+ if(!D.__p)D.__p=Object.keys(D).filter(k=>k.includes('{T}')).map(k=>[new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace('\\{T\\}','(.+)').replace('{T}','(.+)')+'$'),D[k]]);
+ for(const [re,v] of D.__p){const x=s.match(re);if(x){const t=pwTrOne(D,x[1]);if(t!=null)return v.replace('{T}',t)}}
+ return null}
+function pwTrText(D,t){const s=t.trim();if(!s||!/[A-Za-z]{2}/.test(s))return null;const v=pwTrOne(D,s);return v==null?null:t.replace(s,()=>v)}
+function pwTrText_old(D,t){const s=t.trim();if(!s||!/[A-Za-z]{2}/.test(s))return null;let v=D[s];
+ if(v==null){const nums=s.match(/-?\d+(?:\.\d+)?/g);if(!nums)return null;v=D[s.replace(/-?\d+(?:\.\d+)?/g,'#')];if(v==null)return null;let k=0;v=v.replace(/#(\d)?/g,(m,d)=>d?nums[+d-1]:nums[k++])}
+ return t.replace(s,()=>v)}
+function pwTrDom(){const L=store.get('lang','en'),D=window.PWUI&&PWUI[L];if(L==='en'||!D||!PW_VIEWS.test(view))return;
+ const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT),ch=[];let n;
+ while(n=w.nextNode()){const p=n.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))continue;const r=pwTrText(D,n.nodeValue);if(r!=null&&r!==n.nodeValue)ch.push([n,r])}
+ ch.forEach(([n,r])=>n.nodeValue=r)}
+function pwTrInit(){const L=store.get('lang','en');if(L!=='en'&&PW_TRN[L])pwUiLoad(L)}
+if(window.MutationObserver)new MutationObserver(()=>{if(pwTrBusy)return;pwTrBusy=1;requestAnimationFrame(()=>{try{pwTrDom()}finally{pwTrBusy=0}})}).observe(document.getElementById('app'),{childList:true,subtree:true,characterData:true});
 window.PWQ=window.PWQ||{};
 var pwS={ch:null,tab:0,lvl:0,n:20,timed:false,dom:''};
 
 function pwJS(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 function pwMap(){const x=pwSub;if(window.PW_MAPS&&PW_MAPS[x]){window.PW_MAP=PW_MAPS[x];return Promise.resolve(PW_MAP)}return pwJS(PW_SUBS[x].dir+'pw-map.js?v='+PW_VER).then(()=>{if(pwSub===x)window.PW_MAP=PW_MAPS[x];return PW_MAPS[x]})}
 /* translated question banks (hand-written by Saurabh Eduverse); chapter ids listed per language */
-const PW_TR={hi:['units'],gu:['units']};const pwTrOk=id=>(PW_TR[store.get('lang','en')]||[]).includes(id);
+const PW_TR={hi:['units','motion1d'],gu:['units','motion1d']};const pwTrOk=id=>(PW_TR[store.get('lang','en')]||[]).includes(id);
 const PW_TRN={hi:['हिन्दी','✅ ये प्रश्न हिन्दी में उपलब्ध हैं।','यह अध्याय अभी केवल अंग्रेज़ी में है — हिन्दी अनुवाद जल्द आ रहा है।'],gu:['ગુજરાતી','✅ આ પ્રશ્નો ગુજરાતીમાં ઉપલબ્ધ છે.','આ પ્રકરણ હાલ ફક્ત અંગ્રેજીમાં છે — ગુજરાતી અનુવાદ જલદી આવશે.']};
 function pwTrNote(id){const L=store.get('lang','en');if(L==='en')return '';const n=PW_TRN[L];if(!n)return `<p class="small dim">${esc(LANGS[L]||L)}: English only for now — translation coming soon.</p>`;return `<p class="small ${pwTrOk(id)?'':'dim'}" style="margin:6px 0 0">${pwTrOk(id)?n[1]:n[2]}</p>`}
 function pwQ(id){const L=store.get('lang','en'),base=(id.startsWith('b-')?PW_SUBS.bio:PW_SUBS.phy).dir;
  const en=PWQ[id]?Promise.resolve(PWQ[id]):pwJS(base+'q-'+id+'.js?v='+PW_VER).then(()=>PWQ[id]);
- if(!pwTrOk(id))return en;const k=L+':'+id;
+ if(!pwTrOk(id))return en;const k=L+':'+id;pwUiLoad(L,base+L+'/n-'+id+'.js');
  const tp=window.PWQL&&PWQL[k]?Promise.resolve():pwJS(base+L+'/q-'+id+'.js?v='+PW_VER).catch(()=>{});
  return Promise.all([en,tp]).then(([raw])=>{const T=window.PWQL&&PWQL[k];return T?raw.map((x,i)=>T[i]?[x[0],T[i][0],T[i][1],x[3],T[i][2],x[5],x[6],L]:x):raw})}
 function pwNeed(){if(window.PW_MAPS&&PW_MAPS[pwSub]){window.PW_MAP=PW_MAPS[pwSub];return false}pwMap().then(()=>{if(/^(physics|biology|physicsCh|pwq)$/.test(view))render()}).catch(()=>{app.innerHTML='<div class="card">Could not load Physics World. Please check your internet connection and try again.</div>'});return true}
@@ -3564,7 +3584,7 @@ function pwMixed(l){const chs=PW_MAP.chapters.filter(c=>c.n[l]>0);
 function pwOpen(id){pwS.ch=id;const c=PW_MAP.chapters.find(x=>x.id===id);const ls=LV().filter(l=>c.notes[l]);pwS.tab=ls[0]||1;pwS.lvl=0;go('physicsCh')}
 function pwSet(k,v){pwS[k]=v;render()}
 const pwDots=c=>LV().map(l=>`<i class="pw-dot l${l}${c.n[l]?'':' off'}" title="${PWL[l][0]}: ${c.n[l]} questions"></i>`).join('');
-V.physics=()=>{pwUse('phy');return pwHub()};V.biology=()=>{pwUse('bio');return pwHub()};
+V.physics=()=>{pwUse('phy');pwTrInit();return pwHub()};V.biology=()=>{pwUse('bio');pwTrInit();return pwHub()};
 function pwHub(){const X=PWS();if(pwNeed())return `<div class="card pw-load">Loading ${X.title}… ${X.emo}</div>`;
  const M=PW_MAP,f=pwS.dom;const doms=M.domains.filter(d=>!f||d.id===f);
  return `<div class="pw">
@@ -3579,7 +3599,7 @@ function pwHub(){const X=PWS();if(pwNeed())return `<div class="card pw-load">Loa
  ${doms.map(d=>`<h2 class="pw-h2">${d.icon} ${esc(d.name)}</h2><div class="pw-grid">${M.chapters.filter(c=>c.dom===d.id).map(c=>`<button class="pw-card" onclick="pwOpen('${c.id}')"><span class="pw-ci">${c.icon}</span><b>${esc(c.title)}</b><small>${esc(c.cls)}</small><span class="pw-dots">${pwDots(c)}</span><em>${pwTot(c)} questions</em></button>`).join('')}</div>`).join('')}
  <p class="small dim" style="margin-top:18px">${X.foot}</p></div>`}
 V.physicsCh=()=>{if(pwNeed())return '<div class="card pw-load">Loading… 🌌</div>';
- const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return pwHub();
+ const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return pwHub();pwTrInit();if(pwTrOk(c.id)){const L=store.get('lang','en');pwUiLoad(L,PWS().dir+L+'/n-'+c.id+'.js')}
  const ls=LV().filter(l=>c.notes[l]);const tab=c.notes[pwS.tab]?pwS.tab:ls[0];const qls=LV().filter(l=>c.n[l]);
  return `<div class="pw">
  <button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go(PWS().view)">← ${PWS().title}</button>
