@@ -3530,11 +3530,11 @@ const PW_VER='pw4';
 const PW_SUBS={phy:{dir:'data/physics-world/',art:'pw-art.js',view:'physics',name:'Physics',title:'Physics World',emo:'🌌',atom:'⚛️',
  L:{1:['Basic','Class 6–8','🌱'],2:['Standard','Class 9–10','📘'],3:['Advanced','Class 11–12','🚀'],4:['Achiever','JEE Main','🏆']},
  hero:'Every physics concept from your first ruler to JEE — start with the basics and climb step by step. Short concept notes, key formulas and practice at four levels.',
- foot:'Levels: 🌱 Basic (Class 6–8) · 📘 Standard (Class 9–10) · 🚀 Advanced (Class 11–12) · 🏆 Achiever (JEE Main). All questions are original Saurabh Eduverse practice questions written to the NCERT and JEE Main syllabus; numerical answers are calculated, not copied. They are marked “Draft – needs teacher review” until checked.'},
+ foot:'Levels: 🌱 Basic (Class 6–8) · 📘 Standard (Class 9–10) · 🚀 Advanced (Class 11–12) · 🏆 Achiever (JEE Main). All questions are original Saurabh Eduverse practice questions written to the NCERT and JEE Main syllabus; numerical answers are calculated, not copied. Checked by Saurabh Sir.'},
  bio:{dir:'data/biology-world/',art:'bw-art.js',view:'biology',name:'Biology',title:'Biology World',emo:'🧬',atom:'🧬',
  L:{1:['NEET Basic','NCERT line-by-line','🌱'],2:['NEET Standard','Concept & application','📘'],3:['NEET Achiever','PYQ-level: statements, A–R, match','🏆']},
  hero:'Every NEET biology chapter of the NMC 2026 syllabus and NCERT Class 11–12 — from NCERT lines to the toughest statement, Assertion–Reason and Match-the-column questions, each with a full answer analysis.',
- foot:'Levels: 🌱 NEET Basic (NCERT recall) · 📘 NEET Standard (concepts and pairs) · 🏆 NEET Achiever (multi-statement, Statement I/II, Assertion–Reason, Match List-I/List-II). Original Saurabh Eduverse questions written in the current NEET pattern on the NMC NEET UG 2026 syllabus and NCERT books — not copied from past papers. Marked “Draft – needs teacher review” until checked.'}};
+ foot:'Levels: 🌱 NEET Basic (NCERT recall) · 📘 NEET Standard (concepts and pairs) · 🏆 NEET Achiever (multi-statement, Statement I/II, Assertion–Reason, Match List-I/List-II). Original Saurabh Eduverse questions written in the current NEET pattern on the NMC NEET UG 2026 syllabus and NCERT books — not copied from past papers. Checked by Saurabh Sir.'}};
 let pwSub='phy',PWL=PW_SUBS.phy.L;
 const PWS=()=>PW_SUBS[pwSub],LV=()=>Object.keys(PWL).map(Number);
 function pwUse(x){if(pwSub!==x){pwSub=x;PWL=PW_SUBS[x].L;pwS.dom='';pwS.lvl=0}window.PW_MAP=window.PW_MAPS&&PW_MAPS[x]||null}
@@ -3546,7 +3546,7 @@ function pwMap(){const x=pwSub;if(window.PW_MAPS&&PW_MAPS[x]){window.PW_MAP=PW_M
 function pwQ(id){return PWQ[id]?Promise.resolve(PWQ[id]):pwJS((id.startsWith('b-')?PW_SUBS.bio:PW_SUBS.phy).dir+'q-'+id+'.js?v='+PW_VER).then(()=>PWQ[id])}
 function pwNeed(){if(window.PW_MAPS&&PW_MAPS[pwSub]){window.PW_MAP=PW_MAPS[pwSub];return false}pwMap().then(()=>{if(/^(physics|biology|physicsCh|pwq)$/.test(view))render()}).catch(()=>{app.innerHTML='<div class="card">Could not load Physics World. Please check your internet connection and try again.</div>'});return true}
 const pwTot=c=>Object.values(c.n).reduce((a,b)=>a+b,0);
-function pwItems(c,raw){return raw.map((x,i)=>({id:'pw_'+c.id+'_'+i,cls:PWL[x[0]][1],subj:PWS().name,chap:c.title,sec:PWL[x[0]][0],diff:['','easy','std','adv','adv'][x[0]],type:{n:'Numerical',m:'Match the column',s:'Statement-based',a:'Assertion–Reason'}[x[5]]||'Concept',lang:'en',q:x[1],o:x[2],a:x[3],ex:x[4],status:'Draft – needs teacher review',src:PWS().title+' · '+PWL[x[0]][0],lvl:x[0],cid:c.id,ref:x[6]}))}
+function pwItems(c,raw){return raw.map((x,i)=>({id:'pw_'+c.id+'_'+i,cls:PWL[x[0]][1],subj:PWS().name,chap:c.title,sec:PWL[x[0]][0],diff:['','easy','std','adv','adv'][x[0]],type:{n:'Numerical',m:'Match the column',s:'Statement-based',a:'Assertion–Reason'}[x[5]]||'Concept',lang:'en',q:x[1],o:x[2],a:x[3],ex:x[4],status:'Teacher reviewed',src:PWS().title+' · '+PWL[x[0]][0],lvl:x[0],cid:c.id,ref:x[6]}))}
 function pwStart(){const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return;
  pwQ(c.id).then(raw=>{let it=pwItems(c,raw);if(pwS.lvl)it=it.filter(q=>q.lvl===pwS.lvl);pwGo(pwS.n,PWS().title+' · '+c.title+(pwS.lvl?' · '+PWL[pwS.lvl][0]:''),it)})
  .catch(()=>alert('Could not load questions. Please check your internet connection.'))}
