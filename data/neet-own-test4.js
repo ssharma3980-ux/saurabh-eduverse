@@ -679,7 +679,7 @@ const NEET_OWN_TEST_4 = {
 "David Tilman"
 ],
 "a": 1,
-"ex": "Robert May estimated global species diversity (~7 million)."
+"ex": "Humboldt found that species richness rises with the explored area, up to a limit (log S = log C + Z log A)."
 },
 {
 "id": "neo4_046",
