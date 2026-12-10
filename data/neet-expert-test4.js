@@ -1359,320 +1359,35 @@ const NEET_EXP_TEST_4 = {
 {
 "id": "nex4_091",
 "section": "Chemistry",
-"topic": "Redox Reactions",
+"topic": "Solutions",
 "type": "MCQ",
-"q": "Which compounds can act as both oxidant and reductant?<br>A. H₂O₂<br>B. SO₂<br>C. HNO₂<br>D. HNO₃<br>Choose the correct answer.",
+"q": "Ideal solutions have:",
 "o": [
-"A, B and C only",
-"A and D only",
-"A, B, C and D",
-"B and D only"
+"ΔH_mix = 0 and ΔV_mix = 0",
+"ΔV_mix < 0",
+"ΔH_mix > 0",
+"Strong deviations"
 ],
 "a": 0,
-"ex": "N in HNO₃ is at its highest state (+5)."
+"ex": "Benzene–toluene is nearly ideal."
 },
 {
 "id": "nex4_092",
 "section": "Chemistry",
-"topic": "Electrochemistry",
+"topic": "The p-Block Elements",
 "type": "MCQ",
-"q": "In the electrolysis of aqueous NaCl, the product at the cathode is:",
+"q": "Given below are two statements:<br><b>Statement I:</b> NO₂ is paramagnetic.<br><b>Statement II:</b> NO₂ dimerises to N₂O₄ on cooling.<br>Choose the correct answer.",
 "o": [
-"Na",
-"Cl₂",
-"H₂",
-"O₂"
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
 ],
-"a": 2,
-"ex": "Water is reduced more easily than Na⁺."
+"a": 0,
+"ex": "The odd electron pairs up."
 },
 {
 "id": "nex4_093",
-"section": "Chemistry",
-"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Reimer–Tiemann reaction converts phenol to salicylaldehyde.<br><b>Statement II:</b> Kolbe's reaction converts phenol to salicylic acid.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 0,
-"ex": "These are named reactions of phenol."
-},
-{
-"id": "nex4_094",
-"section": "Chemistry",
-"topic": "Structure of Atom",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> Chromium has the configuration [Ar] 3d⁵ 4s¹.<br><b>Reason (R):</b> Half-filled d subshells have extra stability due to exchange energy and symmetry.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Copper is 3d¹⁰ 4s¹ for the same reason."
-},
-{
-"id": "nex4_095",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Dipole moment of NH₃ is greater than that of NF₃.<br><b>Statement II:</b> In NF₃, the lone-pair moment opposes the bond moments.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 0,
-"ex": "In NH₃ they add up."
-},
-{
-"id": "nex4_096",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "Match List I with List II:<br>A. SF₆ &nbsp;—&nbsp; I. Linear<br>B. PCl₅ &nbsp;—&nbsp; II. Octahedral<br>C. NH₃ &nbsp;—&nbsp; III. Pyramidal<br>D. BeCl₂ &nbsp;—&nbsp; IV. Trigonal bipyramidal<br>Choose the correct answer.",
-"o": [
-"A-IV, B-II, C-III, D-I",
-"A-II, B-IV, C-III, D-I",
-"A-I, B-IV, C-III, D-II",
-"A-II, B-III, C-IV, D-I"
-],
-"a": 1,
-"ex": "From VSEPR theory."
-},
-{
-"id": "nex4_097",
-"section": "Chemistry",
-"topic": "Amines",
-"type": "MCQ",
-"q": "The order of basicity in aqueous solution is:",
-"o": [
-"(CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃",
-"NH₃ > CH₃NH₂ > (CH₃)₂NH",
-"(CH₃)₃N > (CH₃)₂NH > CH₃NH₂ > NH₃",
-"All equal"
-],
-"a": 0,
-"ex": "Inductive effect, solvation and steric effects together."
-},
-{
-"id": "nex4_098",
-"section": "Chemistry",
-"topic": "Amines",
-"type": "MCQ",
-"q": "Gabriel phthalimide synthesis gives:",
-"o": [
-"Secondary amines",
-"Aromatic amines",
-"Tertiary amines",
-"Pure primary amines"
-],
-"a": 3,
-"ex": "Aryl halides do not react."
-},
-{
-"id": "nex4_099",
-"section": "Chemistry",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "Using bond enthalpies H–H 436, Cl–Cl 242, H–Cl 431 kJ/mol, ΔH for H₂ + Cl₂ → 2HCl is:",
-"o": [
-"+184 kJ",
-"−184 kJ",
-"−247 kJ",
-"−431 kJ"
-],
-"a": 1,
-"ex": "(436 + 242) − 2×431."
-},
-{
-"id": "nex4_100",
-"section": "Chemistry",
-"topic": "Electrochemistry",
-"type": "MCQ",
-"q": "Rusting of iron is prevented by coating with zinc because:",
-"o": [
-"Zn does not react with air",
-"Zn has a more negative reduction potential (sacrificial)",
-"Zn is a noble metal",
-"Zn is heavier"
-],
-"a": 1,
-"ex": "This is galvanisation."
-},
-{
-"id": "nex4_101",
-"section": "Chemistry",
-"topic": "Coordination Compounds",
-"type": "MCQ",
-"q": "The spectrochemical series order is:",
-"o": [
-"I⁻ < Cl⁻ < H₂O < NH₃ < CN⁻",
-"All equal",
-"CN⁻ < NH₃ < H₂O < Cl⁻ < I⁻",
-"Cl⁻ < I⁻ < NH₃ < H₂O < CN⁻"
-],
-"a": 0,
-"ex": "CN⁻ and CO are strongest."
-},
-{
-"id": "nex4_102",
-"section": "Chemistry",
-"topic": "Organic Chemistry – Some Basic Principles and Techniques",
-"type": "MCQ",
-"q": "The most stable carbocation is:",
-"o": [
-"CH₃⁺",
-"CH₃CH₂⁺",
-"(CH₃)₂CH⁺",
-"(CH₃)₃C⁺"
-],
-"a": 3,
-"ex": "Hyperconjugation and +I effect."
-},
-{
-"id": "nex4_103",
-"section": "Chemistry",
-"topic": "Equilibrium",
-"type": "MCQ",
-"q": "The pH of 0.01 M NaOH at 25 °C is:",
-"o": [
-"12",
-"2",
-"11",
-"10"
-],
-"a": 0,
-"ex": "pOH = 2."
-},
-{
-"id": "nex4_104",
-"section": "Chemistry",
-"topic": "Some Basic Concepts of Chemistry",
-"type": "MCQ",
-"q": "A compound has C 40%, H 6.67%, O 53.33%. Its empirical formula is:",
-"o": [
-"CH₂O",
-"CH₂O₂",
-"C₂H₄O",
-"CHO"
-],
-"a": 0,
-"ex": "Ratio C : H : O = 3.33 : 6.67 : 3.33 = 1 : 2 : 1."
-},
-{
-"id": "nex4_105",
-"section": "Chemistry",
-"topic": "Chemical Kinetics",
-"type": "MCQ",
-"q": "Hydrolysis of an ester in large excess of water is:",
-"o": [
-"Third order",
-"Pseudo-first order",
-"Zero order",
-"Second order"
-],
-"a": 1,
-"ex": "Water concentration hardly changes."
-},
-{
-"id": "nex4_106",
-"section": "Chemistry",
-"topic": "Structure of Atom",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> The Aufbau principle orders subshells by increasing (n + l).<br><b>Statement II:</b> For equal (n + l), the subshell with higher n fills first.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 2,
-"ex": "Lower n fills first."
-},
-{
-"id": "nex4_107",
-"section": "Chemistry",
-"topic": "Classification of Elements and Periodicity in Properties",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> Ga has a smaller atomic radius than Al.<br><b>Reason (R):</b> Poor shielding by 3d electrons increases effective nuclear charge in Ga.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Al 143 pm, Ga 135 pm."
-},
-{
-"id": "nex4_108",
-"section": "Chemistry",
-"topic": "Coordination Compounds",
-"type": "MCQ",
-"q": "The number of geometrical isomers of [Pt(NH₃)₂Cl₂] is:",
-"o": [
-"1",
-"4",
-"3",
-"2"
-],
-"a": 3,
-"ex": "cis and trans (square planar)."
-},
-{
-"id": "nex4_109",
-"section": "Chemistry",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "For N₂(g) + 3H₂(g) → 2NH₃(g), ΔH − ΔU equals:",
-"o": [
-"−4RT",
-"−2RT",
-"RT",
-"2RT"
-],
-"a": 1,
-"ex": "Δn_g = 2 − 4 = −2."
-},
-{
-"id": "nex4_110",
-"section": "Chemistry",
-"topic": "Aldehydes, Ketones and Carboxylic Acids",
-"type": "MCQ",
-"q": "Which does NOT give the iodoform test?",
-"o": [
-"Ethanal",
-"Acetone",
-"Ethanol",
-"Propanal"
-],
-"a": 3,
-"ex": "Needs CH₃CO– or CH₃CH(OH)– group."
-},
-{
-"id": "nex4_111",
-"section": "Chemistry",
-"topic": "The d- and f-Block Elements",
-"type": "MCQ",
-"q": "The spin-only magnetic moment of Mn²⁺ (3d⁵) is:",
-"o": [
-"1.73 BM",
-"3.87 BM",
-"5.92 BM",
-"4.90 BM"
-],
-"a": 2,
-"ex": "√(n(n+2)) with n = 5."
-},
-{
-"id": "nex4_112",
 "section": "Chemistry",
 "topic": "Aldehydes, Ketones and Carboxylic Acids",
 "type": "MCQ",
@@ -1687,41 +1402,101 @@ const NEET_EXP_TEST_4 = {
 "ex": "Uses X₂ and red phosphorus."
 },
 {
-"id": "nex4_113",
+"id": "nex4_094",
 "section": "Chemistry",
-"topic": "Solutions",
+"topic": "Electrochemistry",
 "type": "MCQ",
-"q": "The van 't Hoff factor of K₄[Fe(CN)₆], assuming full dissociation, is:",
+"q": "A fuel cell using H₂ and O₂ produces:",
 "o": [
-"2",
-"5",
-"4",
-"10"
+"Water as the product",
+"SO₂",
+"Ozone",
+"CO₂"
 ],
-"a": 1,
-"ex": "4K⁺ + [Fe(CN)₆]⁴⁻."
+"a": 0,
+"ex": "It was used in the Apollo programme."
 },
 {
-"id": "nex4_114",
+"id": "nex4_095",
 "section": "Chemistry",
-"topic": "Chemical Kinetics",
+"topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "The unit of k for a second-order reaction is:",
+"q": "The correct order of bond angle is:",
 "o": [
-"s⁻¹",
-"mol L⁻¹ s⁻¹",
-"L mol⁻¹ s⁻¹",
-"L² mol⁻² s⁻¹"
+"NH₃ > NH₄⁺ > H₂O",
+"All equal",
+"NH₄⁺ > NH₃ > H₂O",
+"H₂O > NH₃ > NH₄⁺"
 ],
 "a": 2,
-"ex": "(mol/L)^(1−n) s⁻¹."
+"ex": "Lone pairs compress bond angles."
 },
 {
-"id": "nex4_115",
+"id": "nex4_096",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "The spectrochemical series order is:",
+"o": [
+"I⁻ < Cl⁻ < H₂O < NH₃ < CN⁻",
+"All equal",
+"CN⁻ < NH₃ < H₂O < Cl⁻ < I⁻",
+"Cl⁻ < I⁻ < NH₃ < H₂O < CN⁻"
+],
+"a": 0,
+"ex": "CN⁻ and CO are strongest."
+},
+{
+"id": "nex4_097",
+"section": "Chemistry",
+"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Ethanol reacts with sodium to give:",
+"o": [
+"Ethanal",
+"Ethene",
+"Sodium ethoxide and H₂",
+"Ether only"
+],
+"a": 2,
+"ex": "Alcohols are weakly acidic."
+},
+{
+"id": "nex4_098",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "The species with sp³d² hybridisation is:",
+"o": [
+"SF₆",
+"CH₄",
+"BF₃",
+"PCl₅"
+],
+"a": 0,
+"ex": "Octahedral."
+},
+{
+"id": "nex4_099",
 "section": "Chemistry",
 "topic": "Equilibrium",
 "type": "MCQ",
-"q": "<b>Assertion (A):</b> Adding NH₄Cl to NH₄OH solution lowers its pH.<br><b>Reason (R):</b> The common ion NH₄⁺ suppresses the ionisation of NH₄OH.<br>Choose the correct answer.",
+"q": "The pH of pure water at 25 °C is 7. At 60 °C it is:",
+"o": [
+"Acidic in nature",
+"More than 7",
+"Less than 7, but water is still neutral",
+"Exactly 7"
+],
+"a": 2,
+"ex": "Kw increases with temperature."
+},
+{
+"id": "nex4_100",
+"section": "Chemistry",
+"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Haloarenes are less reactive than haloalkanes towards nucleophilic substitution.<br><b>Reason (R):</b> The C–X bond in haloarenes has partial double bond character due to resonance.<br>Choose the correct answer.",
 "o": [
 "Both A and R are true and R is the correct explanation of A",
 "Both A and R are true but R is NOT the correct explanation of A",
@@ -1729,40 +1504,445 @@ const NEET_EXP_TEST_4 = {
 "A is false but R is true"
 ],
 "a": 0,
-"ex": "This is the common ion effect."
+"ex": "sp² carbon also holds the halogen more tightly."
+},
+{
+"id": "nex4_101",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "Conductivity of a solution decreases on dilution because:",
+"o": [
+"Water is a conductor",
+"Number of ions per unit volume decreases",
+"Charge increases",
+"Ions get bigger"
+],
+"a": 1,
+"ex": "Molar conductivity, however, increases."
+},
+{
+"id": "nex4_102",
+"section": "Chemistry",
+"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Dehydration of butan-2-ol gives mainly:",
+"o": [
+"Butane",
+"But-1-ene",
+"Butanal",
+"But-2-ene"
+],
+"a": 3,
+"ex": "Saytzeff (Zaitsev) rule."
+},
+{
+"id": "nex4_103",
+"section": "Chemistry",
+"topic": "Amines",
+"type": "MCQ",
+"q": "Diazotisation of aniline is done at:",
+"o": [
+"−50 °C",
+"Room temperature with NaOH",
+"0–5 °C with NaNO₂ and HCl",
+"100 °C"
+],
+"a": 2,
+"ex": "Diazonium salts decompose on warming."
+},
+{
+"id": "nex4_104",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "A Brønsted acid is a:",
+"o": [
+"Hydroxide donor",
+"Proton acceptor",
+"Proton donor",
+"Electron pair donor"
+],
+"a": 2,
+"ex": "Lewis acids accept electron pairs."
+},
+{
+"id": "nex4_105",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "The major product of nitration of toluene is:",
+"o": [
+"m-nitrotoluene",
+"o- and p-nitrotoluene",
+"Benzoic acid",
+"Nitrobenzene"
+],
+"a": 1,
+"ex": "–CH₃ is ortho/para directing."
+},
+{
+"id": "nex4_106",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "The coordination number of Co in [Co(en)₂Cl₂]⁺ is:",
+"o": [
+"8",
+"4",
+"3",
+"6"
+],
+"a": 3,
+"ex": "Each en is bidentate."
+},
+{
+"id": "nex4_107",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "Gattermann–Koch reaction converts benzene to:",
+"o": [
+"Benzoic acid",
+"Acetophenone",
+"Benzaldehyde",
+"Phenol"
+],
+"a": 2,
+"ex": "CO and HCl with AlCl₃/CuCl."
+},
+{
+"id": "nex4_108",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "Baeyer's reagent (cold dilute alkaline KMnO₄) with ethene gives:",
+"o": [
+"Ethanal",
+"Ethanol",
+"CO₂",
+"Ethane-1,2-diol"
+],
+"a": 3,
+"ex": "Pink colour disappears – test for unsaturation."
+},
+{
+"id": "nex4_109",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Toluene undergoes nitration faster than benzene.<br><b>Reason (R):</b> –CH₃ is electron-donating and activates the ring.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Hyperconjugation and +I effect."
+},
+{
+"id": "nex4_110",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Buffer solutions resist change in pH on adding small amounts of acid or base.<br><b>Statement II:</b> Blood is buffered mainly by H₂CO₃/HCO₃⁻.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 0,
+"ex": "Blood pH is about 7.4."
+},
+{
+"id": "nex4_111",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "The product of HBr addition to propene (no peroxide) is:",
+"o": [
+"1-Bromopropane",
+"2-Bromopropane",
+"Allyl bromide",
+"Propane"
+],
+"a": 1,
+"ex": "Markovnikov's rule."
+},
+{
+"id": "nex4_112",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "The volume of O₂ at STP (22.4 L/mol) needed to burn 1 mol of CH₄ completely is:",
+"o": [
+"22.4 L",
+"11.2 L",
+"67.2 L",
+"44.8 L"
+],
+"a": 3,
+"ex": "CH₄ + 2O₂ → CO₂ + 2H₂O."
+},
+{
+"id": "nex4_113",
+"section": "Chemistry",
+"topic": "Biomolecules",
+"type": "MCQ",
+"q": "Invert sugar is an equimolar mixture of:",
+"o": [
+"Glucose and fructose",
+"Maltose and glucose",
+"Sucrose and glucose",
+"Glucose and galactose"
+],
+"a": 0,
+"ex": "Sign of rotation inverts on hydrolysis of sucrose."
+},
+{
+"id": "nex4_114",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "The mole fraction of solute in a 1 molal aqueous solution is about:",
+"o": [
+"0.5",
+"0.0018",
+"0.018",
+"0.1"
+],
+"a": 2,
+"ex": "1/(1 + 55.5)."
+},
+{
+"id": "nex4_115",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "Ni(CO)₄ has geometry:",
+"o": [
+"Square planar",
+"Linear",
+"Tetrahedral",
+"Octahedral"
+],
+"a": 2,
+"ex": "Ni(0), sp³."
 },
 {
 "id": "nex4_116",
 "section": "Chemistry",
-"topic": "Coordination Compounds",
+"topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "[NiCl₄]²⁻ is paramagnetic while [Ni(CN)₄]²⁻ is diamagnetic. Their geometries are:",
+"q": "Intramolecular hydrogen bonding is present in:",
 "o": [
-"Tetrahedral and square planar",
-"Both square planar",
-"Both tetrahedral",
-"Square planar and tetrahedral"
+"Water",
+"HF",
+"p-Nitrophenol",
+"o-Nitrophenol"
 ],
-"a": 0,
-"ex": "Cl⁻ is weak field (sp³); CN⁻ is strong field (dsp²)."
+"a": 3,
+"ex": "So o-nitrophenol is steam volatile."
 },
 {
 "id": "nex4_117",
 "section": "Chemistry",
-"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
+"topic": "Some Basic Concepts of Chemistry",
 "type": "MCQ",
-"q": "Phenol is more acidic than ethanol because:",
+"q": "In 2H₂ + O₂ → 2H₂O, 4 g H₂ reacts with 64 g O₂. The limiting reagent and water formed are:",
 "o": [
-"Ethanol is aromatic",
-"Phenol is a gas",
-"Phenol has more H atoms",
-"Phenoxide ion is resonance-stabilised"
+"H₂; 36 g",
+"O₂; 36 g",
+"O₂; 72 g",
+"H₂; 72 g"
 ],
-"a": 3,
-"ex": "Negative charge is delocalised over the ring."
+"a": 0,
+"ex": "2 mol H₂ needs 1 mol O₂; 2 mol O₂ is present. 2 mol H₂O = 36 g."
 },
 {
 "id": "nex4_118",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "Wurtz reaction of CH₃Br and C₂H₅Br mixture gives:",
+"o": [
+"Only propane",
+"Methane",
+"Only butane",
+"Ethane, propane and butane"
+],
+"a": 3,
+"ex": "All combinations form."
+},
+{
+"id": "nex4_119",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> O₂ is paramagnetic.<br><b>Reason (R):</b> It has two unpaired electrons in π* orbitals.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Lewis structure cannot explain this; MO theory does."
+},
+{
+"id": "nex4_120",
+"section": "Chemistry",
+"topic": "Biomolecules",
+"type": "MCQ",
+"q": "Peptide linkage is a:",
+"o": [
+"–O– bond",
+"–COO– bond",
+"–S–S– bond",
+"–CO–NH– bond"
+],
+"a": 3,
+"ex": "An amide bond."
+},
+{
+"id": "nex4_121",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "How many atoms are present in 0.1 mol of NH₃?",
+"o": [
+"2.4×10²³",
+"6×10²²",
+"1.2×10²³",
+"6×10²³"
+],
+"a": 0,
+"ex": "4 atoms per molecule × 0.1 × 6.022×10²³."
+},
+{
+"id": "nex4_122",
+"section": "Chemistry",
+"topic": "The d- and f-Block Elements",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Lanthanoid contraction makes Zr and Hf nearly the same size.<br><b>Reason (R):</b> Poor shielding by 4f electrons increases effective nuclear charge.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "So their chemistry is very similar."
+},
+{
+"id": "nex4_123",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "The hybridisation of N in NO₃⁻ is:",
+"o": [
+"sp²",
+"sp",
+"sp³",
+"sp³d"
+],
+"a": 0,
+"ex": "Trigonal planar."
+},
+{
+"id": "nex4_124",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "Solubility of AgCl is s mol/L. Its Ksp is:",
+"o": [
+"s",
+"4s³",
+"27s⁴",
+"s²"
+],
+"a": 3,
+"ex": "AgCl ⇌ Ag⁺ + Cl⁻."
+},
+{
+"id": "nex4_125",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "In the reaction Zn + Cu²⁺ → Zn²⁺ + Cu, the reducing agent is:",
+"o": [
+"Zn",
+"Cu",
+"Cu²⁺",
+"Zn²⁺"
+],
+"a": 0,
+"ex": "Zn loses electrons."
+},
+{
+"id": "nex4_126",
+"section": "Chemistry",
+"topic": "The d- and f-Block Elements",
+"type": "MCQ",
+"q": "The general electronic configuration of lanthanoids is:",
+"o": [
+"[Kr] 4d¹⁻¹⁰ 5s²",
+"[Rn] 5f¹⁻¹⁴ 6d⁰⁻¹ 7s²",
+"[Ar] 3d¹⁻¹⁰ 4s²",
+"[Xe] 4f¹⁻¹⁴ 5d⁰⁻¹ 6s²"
+],
+"a": 3,
+"ex": "Actinoids use 5f and 6d."
+},
+{
+"id": "nex4_127",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Some Basic Principles and Techniques",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Carboxylate ion has two equal C–O bond lengths.<br><b>Reason (R):</b> The negative charge is delocalised by resonance over both oxygens.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Each C–O bond has partial double bond character."
+},
+{
+"id": "nex4_128",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> [Fe(CN)₆]³⁻ is an inner orbital complex.<br><b>Reason (R):</b> CN⁻ is a strong field ligand that pairs up 3d electrons, using d²sp³.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "It has one unpaired electron."
+},
+{
+"id": "nex4_129",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "Hydrate isomers of CrCl₃·6H₂O differ in:",
+"o": [
+"Water inside versus outside the coordination sphere",
+"Charge on Cl only",
+"Geometry only",
+"Metal"
+],
+"a": 0,
+"ex": "[Cr(H₂O)₆]Cl₃ is violet; others are green."
+},
+{
+"id": "nex4_130",
 "section": "Chemistry",
 "topic": "Structure of Atom",
 "type": "MCQ",
@@ -1777,259 +1957,79 @@ const NEET_EXP_TEST_4 = {
 "ex": "n = 3 → 2, red line."
 },
 {
-"id": "nex4_119",
-"section": "Chemistry",
-"topic": "Amines",
-"type": "MCQ",
-"q": "Aniline is less basic than methylamine because:",
-"o": [
-"It has more hydrogens",
-"It is a gas",
-"Its nitrogen is sp³ and free",
-"Its lone pair is delocalised into the ring"
-],
-"a": 3,
-"ex": "Lone pair is less available."
-},
-{
-"id": "nex4_120",
-"section": "Chemistry",
-"topic": "Hydrocarbons",
-"type": "MCQ",
-"q": "Ozonolysis of 2-butene gives:",
-"o": [
-"Acetone",
-"Ethanol",
-"Two molecules of ethanal",
-"Propanal and methanal"
-],
-"a": 2,
-"ex": "The C=C is cleaved in the middle."
-},
-{
-"id": "nex4_121",
-"section": "Chemistry",
-"topic": "Coordination Compounds",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> EDTA⁴⁻ is a hexadentate ligand.<br><b>Statement II:</b> [Co(en)₃]³⁺ shows optical isomerism.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 0,
-"ex": "It has non-superimposable mirror images."
-},
-{
-"id": "nex4_122",
-"section": "Chemistry",
-"topic": "The p-Block Elements",
-"type": "MCQ",
-"q": "Which is the strongest acid?",
-"o": [
-"HClO₃",
-"HClO",
-"HClO₂",
-"HClO₄"
-],
-"a": 3,
-"ex": "More oxygen stabilises the conjugate base."
-},
-{
-"id": "nex4_123",
-"section": "Chemistry",
-"topic": "Aldehydes, Ketones and Carboxylic Acids",
-"type": "MCQ",
-"q": "Cannizzaro reaction is shown by:",
-"o": [
-"HCHO",
-"CH₃COCH₃",
-"CH₃CHO",
-"CH₃CH₂CHO"
-],
-"a": 0,
-"ex": "Aldehydes without α-H."
-},
-{
-"id": "nex4_124",
-"section": "Chemistry",
-"topic": "Hydrocarbons",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Terminal alkynes are acidic.<br><b>Statement II:</b> sp-hybridised carbon has more s-character and holds electrons closer.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 0,
-"ex": "They form acetylides with NaNH₂."
-},
-{
-"id": "nex4_125",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "Which molecule has zero dipole moment?",
-"o": [
-"H₂O",
-"NH₃",
-"NF₃",
-"BF₃"
-],
-"a": 3,
-"ex": "Symmetric trigonal planar shape."
-},
-{
-"id": "nex4_126",
-"section": "Chemistry",
-"topic": "Organic Chemistry – Some Basic Principles and Techniques",
-"type": "MCQ",
-"q": "The IUPAC name of CH₃–CH(CH₃)–CH₂–CH₃ is:",
-"o": [
-"Isopentane only",
-"3-Methylbutane",
-"2-Methylbutane",
-"Pentane"
-],
-"a": 2,
-"ex": "Lowest locant rule."
-},
-{
-"id": "nex4_127",
-"section": "Chemistry",
-"topic": "Equilibrium",
-"type": "MCQ",
-"q": "A salt of a strong acid and a weak base, like NH₄Cl, gives a solution that is:",
-"o": [
-"Amphoteric",
-"Neutral",
-"Basic",
-"Acidic"
-],
-"a": 3,
-"ex": "NH₄⁺ hydrolyses to give H⁺."
-},
-{
-"id": "nex4_128",
-"section": "Chemistry",
-"topic": "The d- and f-Block Elements",
-"type": "MCQ",
-"q": "In acidic medium, K₂Cr₂O₇ oxidises Fe²⁺ to Fe³⁺. Moles of Fe²⁺ oxidised by 1 mol dichromate:",
-"o": [
-"5",
-"6",
-"2",
-"3"
-],
-"a": 1,
-"ex": "Cr₂O₇²⁻ gains 6 electrons."
-},
-{
-"id": "nex4_129",
-"section": "Chemistry",
-"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
-"type": "MCQ",
-"q": "The most acidic among these is:",
-"o": [
-"Ethanol",
-"p-Cresol",
-"Phenol",
-"p-Nitrophenol"
-],
-"a": 3,
-"ex": "–NO₂ withdraws electrons."
-},
-{
-"id": "nex4_130",
-"section": "Chemistry",
-"topic": "Amines",
-"type": "MCQ",
-"q": "Diazonium salt with CuCl/HCl gives chlorobenzene. This is:",
-"o": [
-"Gattermann reaction",
-"Hoffmann reaction",
-"Sandmeyer reaction",
-"Coupling reaction"
-],
-"a": 2,
-"ex": "Gattermann uses Cu powder and HCl."
-},
-{
 "id": "nex4_131",
 "section": "Chemistry",
-"topic": "Organic Chemistry – Some Basic Principles and Techniques",
+"topic": "Biomolecules",
 "type": "MCQ",
-"q": "In Kjeldahl's method, nitrogen is converted into:",
+"q": "α-D-glucose and β-D-glucose are:",
 "o": [
-"N₂ gas",
-"NaCN",
-"Nitric acid",
-"Ammonium sulphate"
+"Anomers",
+"Epimers at C-4",
+"Structural isomers",
+"Enantiomers"
 ],
-"a": 3,
-"ex": "Not used for nitro, azo compounds or pyridine."
+"a": 0,
+"ex": "They differ at C-1."
 },
 {
 "id": "nex4_132",
 "section": "Chemistry",
-"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"topic": "Equilibrium",
 "type": "MCQ",
-"q": "The strongest acid among these is:",
+"q": "Hydrolysis constant of a salt of weak acid and strong base is:",
 "o": [
-"ClCH₂COOH",
-"HCOOH",
-"CCl₃COOH",
-"CH₃COOH"
+"Kb/Kw",
+"Kw·Ka",
+"Kw/Ka",
+"Ka/Kw"
 ],
 "a": 2,
-"ex": "Three –I groups."
+"ex": "Kh = Kw/Ka."
 },
 {
 "id": "nex4_133",
 "section": "Chemistry",
-"topic": "Thermodynamics",
+"topic": "Redox Reactions",
 "type": "MCQ",
-"q": "Which is an extensive property?",
+"q": "The oxidation number of carbon in CH₂O is:",
 "o": [
-"Density",
-"Enthalpy",
-"Pressure",
-"Temperature"
+"−2",
+"+2",
+"0",
+"+4"
 ],
-"a": 1,
-"ex": "It depends on amount."
+"a": 2,
+"ex": "x + 2 − 2 = 0."
 },
 {
 "id": "nex4_134",
 "section": "Chemistry",
-"topic": "Amines",
+"topic": "Electrochemistry",
 "type": "MCQ",
-"q": "Aniline with bromine water gives:",
+"q": "ΔG° for a cell with n = 2 and E° = 1.1 V (F = 96500) is about:",
 "o": [
-"m-Bromoaniline",
-"2,4,6-Tribromoaniline (white precipitate)",
-"No reaction",
-"p-Bromoaniline only"
+"+212 kJ",
+"−21.2 kJ",
+"−106 kJ",
+"−212 kJ"
 ],
-"a": 1,
-"ex": "–NH₂ strongly activates the ring."
+"a": 3,
+"ex": "ΔG° = −nFE°."
 },
 {
 "id": "nex4_135",
 "section": "Chemistry",
-"topic": "Structure of Atom",
+"topic": "Redox Reactions",
 "type": "MCQ",
-"q": "The de Broglie wavelength of a 1 kg ball moving at 1 m/s is about:",
+"q": "The oxidation number of N in NH₄NO₃ (two N atoms) is:",
 "o": [
-"Zero",
-"1 m",
-"6.6×10⁻³⁴ m",
-"6.6×10⁻²⁴ m"
+"+1 and +1",
+"−3 and +3",
+"+5 and +5",
+"−3 and +5"
 ],
-"a": 2,
-"ex": "λ = h/mv."
+"a": 3,
+"ex": "NH₄⁺ and NO₃⁻."
 },
 {
 "id": "nex4_136",

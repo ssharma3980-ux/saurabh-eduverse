@@ -1,7 +1,7 @@
-/* NEET Expert Biology test 3 */
+/* NEET Expert Biology test 1 */
 const NEET_EXP_TEST_7 = {
 "status": "NEET Expert – original questions",
-"title": "NEET Expert Biology test 3",
+"title": "NEET Expert Biology test 1",
 "exam": "NEET UG",
 "structure": "Biology 61 questions. +4 / −1.",
 "note": "Original expert-level questions in current NEET formats. Not an official NTA paper.",

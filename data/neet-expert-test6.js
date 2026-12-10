@@ -1,9 +1,9 @@
-/* NEET Expert Biology test 2 */
+/* NEET Expert full mock 6 */
 const NEET_EXP_TEST_6 = {
 "status": "NEET Expert – original questions",
-"title": "NEET Expert Biology test 2",
+"title": "NEET Expert full mock 6",
 "exam": "NEET UG",
-"structure": "Biology 90 questions. +4 / −1.",
+"structure": "Biology 90, Chemistry 45, Physics 45. +4 / −1. 180 minutes.",
 "note": "Original expert-level questions in current NEET formats. Not an official NTA paper.",
 "questions": [
 {
@@ -1355,6 +1355,1356 @@ const NEET_EXP_TEST_6 = {
 ],
 "a": 0,
 "ex": "Isolated reactions can be done in a test tube, but they are not living."
+},
+{
+"id": "nex6_091",
+"section": "Chemistry",
+"topic": "The p-Block Elements",
+"type": "MCQ",
+"q": "The basicity of H₃PO₃ is:",
+"o": [
+"0",
+"2",
+"1",
+"3"
+],
+"a": 1,
+"ex": "Only two P–OH groups; one H is on P."
+},
+{
+"id": "nex6_092",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Some Basic Principles and Techniques",
+"type": "MCQ",
+"q": "The −I effect is shown strongest by:",
+"o": [
+"−OH",
+"−Cl",
+"−NO₂",
+"−Br"
+],
+"a": 2,
+"ex": "Nitro is strongly electron-withdrawing."
+},
+{
+"id": "nex6_093",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "The standard hydrogen electrode has potential:",
+"o": [
+"0.34 V",
+"−0.76 V",
+"1 V",
+"0 V at all temperatures (by convention)"
+],
+"a": 3,
+"ex": "It is the reference."
+},
+{
+"id": "nex6_094",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "In a dry cell (Leclanché), the anode is:",
+"o": [
+"MnO₂",
+"Zinc container",
+"NH₄Cl",
+"Carbon rod"
+],
+"a": 1,
+"ex": "Zinc is oxidised."
+},
+{
+"id": "nex6_095",
+"section": "Chemistry",
+"topic": "The p-Block Elements",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> HF is a weaker acid than HCl in water.<br><b>Reason (R):</b> The H–F bond is very strong.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Strong hydrogen bonding also lowers ionisation."
+},
+{
+"id": "nex6_096",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "In the reaction 3Br₂ + 6OH⁻ → 5Br⁻ + BrO₃⁻ + 3H₂O, bromine undergoes:",
+"o": [
+"Disproportionation",
+"No redox",
+"Only oxidation",
+"Only reduction"
+],
+"a": 0,
+"ex": "0 → −1 and +5."
+},
+{
+"id": "nex6_097",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "He₂ does not exist because its bond order is:",
+"o": [
+"0.5",
+"2",
+"0",
+"1"
+],
+"a": 2,
+"ex": "Equal bonding and antibonding electrons."
+},
+{
+"id": "nex6_098",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "The effective atomic number (EAN) of Fe in [Fe(CN)₆]⁴⁻ is:",
+"o": [
+"24",
+"36",
+"26",
+"35"
+],
+"a": 1,
+"ex": "24 (Fe²⁺) + 12."
+},
+{
+"id": "nex6_099",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Some Basic Principles and Techniques",
+"type": "MCQ",
+"q": "Homolytic fission of a bond gives:",
+"o": [
+"Carbanions",
+"Free radicals",
+"Carbocations",
+"Ions"
+],
+"a": 1,
+"ex": "Each atom keeps one electron."
+},
+{
+"id": "nex6_100",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "ppm is used to express:",
+"o": [
+"High concentrations",
+"Temperature",
+"Volume",
+"Very low concentrations"
+],
+"a": 3,
+"ex": "E.g. fluoride in water."
+},
+{
+"id": "nex6_101",
+"section": "Chemistry",
+"topic": "Biomolecules",
+"type": "MCQ",
+"q": "Fructose is a:",
+"o": [
+"Ketohexose",
+"Ketopentose",
+"Aldohexose",
+"Aldopentose"
+],
+"a": 0,
+"ex": "It has a C=O at C-2."
+},
+{
+"id": "nex6_102",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "Oxidation number of O in OF₂ is:",
+"o": [
+"0",
+"+2",
+"−1",
+"−2"
+],
+"a": 1,
+"ex": "F is always −1."
+},
+{
+"id": "nex6_103",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity in Properties",
+"type": "MCQ",
+"q": "The most basic oxide among these is:",
+"o": [
+"SiO₂",
+"Al₂O₃",
+"MgO",
+"Na₂O"
+],
+"a": 3,
+"ex": "Basic character decreases across a period."
+},
+{
+"id": "nex6_104",
+"section": "Chemistry",
+"topic": "Structure of Atom",
+"type": "MCQ",
+"q": "Match List I with List II:<br>A. Pauli principle &nbsp;—&nbsp; I. Orbitals filled in increasing energy<br>B. Hund's rule &nbsp;—&nbsp; II. No two electrons have all four quantum numbers same<br>C. Heisenberg principle &nbsp;—&nbsp; III. Δx·Δp ≥ h/4π<br>D. Aufbau principle &nbsp;—&nbsp; IV. Pairing starts after each degenerate orbital has one electron<br>Choose the correct answer.",
+"o": [
+"A-II, B-IV, C-III, D-I",
+"A-I, B-IV, C-III, D-II",
+"A-II, B-III, C-IV, D-I",
+"A-IV, B-II, C-III, D-I"
+],
+"a": 0,
+"ex": "These rules decide configurations."
+},
+{
+"id": "nex6_105",
+"section": "Chemistry",
+"topic": "The d- and f-Block Elements",
+"type": "MCQ",
+"q": "The spin-only magnetic moment of Mn²⁺ (3d⁵) is:",
+"o": [
+"1.73 BM",
+"3.87 BM",
+"5.92 BM",
+"4.90 BM"
+],
+"a": 2,
+"ex": "√(n(n+2)) with n = 5."
+},
+{
+"id": "nex6_106",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "The conjugate base of H₂PO₄⁻ is:",
+"o": [
+"H₂PO₄⁻",
+"H₃PO₄",
+"PO₄³⁻",
+"HPO₄²⁻"
+],
+"a": 3,
+"ex": "Remove one H⁺."
+},
+{
+"id": "nex6_107",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "The van 't Hoff factor of K₄[Fe(CN)₆], assuming full dissociation, is:",
+"o": [
+"2",
+"5",
+"4",
+"10"
+],
+"a": 1,
+"ex": "4K⁺ + [Fe(CN)₆]⁴⁻."
+},
+{
+"id": "nex6_108",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "For an exothermic reaction at equilibrium, raising the temperature:",
+"o": [
+"Shifts it forward",
+"Shifts it backward and lowers K",
+"Raises K",
+"Has no effect"
+],
+"a": 1,
+"ex": "Le Chatelier's principle."
+},
+{
+"id": "nex6_109",
+"section": "Chemistry",
+"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Products of chlorination of methane in light include:<br>A. CH₃Cl<br>B. CH₂Cl₂<br>C. CHCl₃<br>D. Only CH₃Cl ever<br>Choose the correct answer.",
+"o": [
+"A, B and C only",
+"A and D only",
+"B and D only",
+"A, B, C and D"
+],
+"a": 0,
+"ex": "CCl₄ also forms."
+},
+{
+"id": "nex6_110",
+"section": "Chemistry",
+"topic": "Amines",
+"type": "MCQ",
+"q": "Aniline is acetylated before nitration in order to:",
+"o": [
+"Remove nitrogen",
+"Reduce activation and prevent oxidation",
+"Increase basicity",
+"Make it meta-directing"
+],
+"a": 1,
+"ex": "Acetanilide gives p-nitro product mainly."
+},
+{
+"id": "nex6_111",
+"section": "Chemistry",
+"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Ethanol and dimethyl ether are:",
+"o": [
+"Position isomers",
+"Functional isomers",
+"Metamers",
+"Chain isomers"
+],
+"a": 1,
+"ex": "Same formula C₂H₆O."
+},
+{
+"id": "nex6_112",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "For a process with ΔH > 0 and ΔS > 0, it is spontaneous:",
+"o": [
+"At high temperature",
+"At all temperatures",
+"At low temperature",
+"Never"
+],
+"a": 0,
+"ex": "TΔS must exceed ΔH."
+},
+{
+"id": "nex6_113",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "Decarboxylation of sodium ethanoate with soda lime gives:",
+"o": [
+"Methane",
+"Propane",
+"Ethanol",
+"Ethane"
+],
+"a": 0,
+"ex": "One carbon fewer."
+},
+{
+"id": "nex6_114",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Ionic compounds have high melting points.<br><b>Reason (R):</b> Strong electrostatic forces hold the ions in a lattice.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Much energy is needed to break the lattice."
+},
+{
+"id": "nex6_115",
+"section": "Chemistry",
+"topic": "The p-Block Elements",
+"type": "MCQ",
+"q": "Silicones have the repeating unit:",
+"o": [
+"–(R₂SiO)–",
+"–(SiO₂)–",
+"–(SiC)–",
+"–(SiH₂)–"
+],
+"a": 0,
+"ex": "They are water-repellent polymers."
+},
+{
+"id": "nex6_116",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "Relative lowering of vapour pressure equals the:",
+"o": [
+"Mole fraction of solvent",
+"Mole fraction of solute",
+"Molality",
+"Molarity"
+],
+"a": 1,
+"ex": "Raoult's law."
+},
+{
+"id": "nex6_117",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "Entropy change for melting of ice at 273 K (ΔH = 6.0 kJ/mol) is about:",
+"o": [
+"6 J/K mol",
+"0.022 J/K mol",
+"22 J/K mol",
+"273 J/K mol"
+],
+"a": 2,
+"ex": "ΔS = ΔH/T."
+},
+{
+"id": "nex6_118",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "For isothermal free expansion of an ideal gas:",
+"o": [
+"ΔU > 0",
+"q > 0",
+"q = 0, w = 0, ΔU = 0",
+"w < 0"
+],
+"a": 2,
+"ex": "No external pressure."
+},
+{
+"id": "nex6_119",
+"section": "Chemistry",
+"topic": "Biomolecules",
+"type": "MCQ",
+"q": "Which vitamin is water-soluble?",
+"o": [
+"Vitamin D",
+"Vitamin C",
+"Vitamin A",
+"Vitamin K"
+],
+"a": 1,
+"ex": "A, D, E, K are fat-soluble."
+},
+{
+"id": "nex6_120",
+"section": "Chemistry",
+"topic": "The d- and f-Block Elements",
+"type": "MCQ",
+"q": "Transition metals:<br>A. Form coloured ions<br>B. Show variable oxidation states<br>C. Act as catalysts<br>D. Have low melting points<br>Choose the correct answer.",
+"o": [
+"A, B, C and D",
+"A, B and C only",
+"B and D only",
+"A and D only"
+],
+"a": 1,
+"ex": "They usually have high melting points."
+},
+{
+"id": "nex6_121",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "Hess's law is based on:",
+"o": [
+"Enthalpy being a state function",
+"Gibbs energy",
+"Entropy",
+"Second law"
+],
+"a": 0,
+"ex": "Path-independent."
+},
+{
+"id": "nex6_122",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "For PCl₅ ⇌ PCl₃ + Cl₂, increasing pressure:",
+"o": [
+"Shifts equilibrium backward",
+"Has no effect",
+"Shifts it forward",
+"Increases K"
+],
+"a": 0,
+"ex": "Fewer moles on the left."
+},
+{
+"id": "nex6_123",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Some Basic Principles and Techniques",
+"type": "MCQ",
+"q": "The IUPAC name of CH₃–CH(CH₃)–CH₂–CH₃ is:",
+"o": [
+"Isopentane only",
+"3-Methylbutane",
+"2-Methylbutane",
+"Pentane"
+],
+"a": 2,
+"ex": "Lowest locant rule."
+},
+{
+"id": "nex6_124",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Some Basic Principles and Techniques",
+"type": "MCQ",
+"q": "Which compound shows tautomerism?",
+"o": [
+"Methane",
+"Acetone (keto–enol)",
+"Ethene",
+"Benzene"
+],
+"a": 1,
+"ex": "It has an α-hydrogen."
+},
+{
+"id": "nex6_125",
+"section": "Chemistry",
+"topic": "Haloalkanes, Haloarenes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Lucas reagent reacts fastest with:",
+"o": [
+"Primary alcohols",
+"Tertiary alcohols",
+"Secondary alcohols",
+"Methanol"
+],
+"a": 1,
+"ex": "Turbidity appears immediately."
+},
+{
+"id": "nex6_126",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "A 0.1 m NaCl solution (fully dissociated) freezes at (Kf = 1.86):",
+"o": [
+"−0.372 °C",
+"0 °C",
+"−0.186 °C",
+"−1.86 °C"
+],
+"a": 0,
+"ex": "i = 2."
+},
+{
+"id": "nex6_127",
+"section": "Chemistry",
+"topic": "The d- and f-Block Elements",
+"type": "MCQ",
+"q": "In acidic medium, K₂Cr₂O₇ oxidises Fe²⁺ to Fe³⁺. Moles of Fe²⁺ oxidised by 1 mol dichromate:",
+"o": [
+"5",
+"6",
+"2",
+"3"
+],
+"a": 1,
+"ex": "Cr₂O₇²⁻ gains 6 electrons."
+},
+{
+"id": "nex6_128",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "Standard enthalpy of formation is zero for:",
+"o": [
+"O₃(g)",
+"C (diamond)",
+"H₂O(l)",
+"O₂(g)"
+],
+"a": 3,
+"ex": "Elements in their standard states have zero ΔfH°."
+},
+{
+"id": "nex6_129",
+"section": "Chemistry",
+"topic": "Amines",
+"type": "MCQ",
+"q": "Aniline with bromine water gives:",
+"o": [
+"m-Bromoaniline",
+"2,4,6-Tribromoaniline (white precipitate)",
+"No reaction",
+"p-Bromoaniline only"
+],
+"a": 1,
+"ex": "–NH₂ strongly activates the ring."
+},
+{
+"id": "nex6_130",
+"section": "Chemistry",
+"topic": "Amines",
+"type": "MCQ",
+"q": "Primary aliphatic amines with HNO₂ give:",
+"o": [
+"Stable diazonium salts",
+"No reaction",
+"Nitro compounds",
+"Alcohols with N₂ gas"
+],
+"a": 3,
+"ex": "Aliphatic diazonium salts are unstable."
+},
+{
+"id": "nex6_131",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "Number of moles of Cl⁻ ions in 1 L of 0.2 M CaCl₂ is:",
+"o": [
+"0.2",
+"0.4",
+"0.6",
+"0.1"
+],
+"a": 1,
+"ex": "Two Cl⁻ per formula unit."
+},
+{
+"id": "nex6_132",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "Number of unpaired electrons in [CoF₆]³⁻ (high spin d⁶) is:",
+"o": [
+"2",
+"6",
+"0",
+"4"
+],
+"a": 3,
+"ex": "F⁻ is weak field."
+},
+{
+"id": "nex6_133",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "Units of conductivity κ are:",
+"o": [
+"S cm² mol⁻¹",
+"Ω",
+"S",
+"S cm⁻¹"
+],
+"a": 3,
+"ex": "Reciprocal of resistivity."
+},
+{
+"id": "nex6_134",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "The number of moles of electrons in 1.6 g of CH₄ is:",
+"o": [
+"10",
+"0.1",
+"1.6",
+"1"
+],
+"a": 3,
+"ex": "0.1 mol CH₄ × 10 electrons."
+},
+{
+"id": "nex6_135",
+"section": "Chemistry",
+"topic": "The d- and f-Block Elements",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Zn, Cd and Hg are not regarded as typical transition elements.<br><b>Statement II:</b> Their atoms and common ions have completely filled d orbitals.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 0,
+"ex": "d¹⁰ in ground and common ionic state."
+},
+{
+"id": "nex6_136",
+"section": "Physics",
+"topic": "Sound & Waves",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Sound waves in air are longitudinal.<br><b>Statement II:</b> Sound can travel through vacuum.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "Sound needs a medium."
+},
+{
+"id": "nex6_137",
+"section": "Physics",
+"topic": "Electric Charges & Fields",
+"type": "MCQ",
+"q": "The field just outside a charged conductor with surface charge density σ is:",
+"o": [
+"σ/2ε₀",
+"2σ/ε₀",
+"σ/ε₀",
+"Zero"
+],
+"a": 2,
+"ex": "For an infinite sheet (non-conductor), it is σ/2ε₀."
+},
+{
+"id": "nex6_138",
+"section": "Physics",
+"topic": "Nuclei & Radioactivity",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Nuclear forces are short-range and charge-independent.<br><b>Statement II:</b> Nuclear force is weaker than Coulomb force inside the nucleus.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "It is the strongest force at nuclear distances."
+},
+{
+"id": "nex6_139",
+"section": "Physics",
+"topic": "Mechanical Properties of Solids",
+"type": "MCQ",
+"q": "Poisson's ratio for a material lies theoretically between:",
+"o": [
+"−1 and 0.5",
+"1 and 2",
+"0 and 1",
+"−2 and 2"
+],
+"a": 0,
+"ex": "Practically between 0 and 0.5."
+},
+{
+"id": "nex6_140",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "In an adiabatic process:",
+"o": [
+"ΔP = 0",
+"ΔV = 0",
+"ΔT = 0",
+"Q = 0, so ΔU = −W"
+],
+"a": 3,
+"ex": "No heat exchange."
+},
+{
+"id": "nex6_141",
+"section": "Physics",
+"topic": "Wave Optics",
+"type": "MCQ",
+"q": "Two waves of intensities I and 4I interfere. The ratio of maximum to minimum intensity is:",
+"o": [
+"5 : 3",
+"25 : 9",
+"9 : 1",
+"4 : 1"
+],
+"a": 2,
+"ex": "(√4 + 1)² : (√4 − 1)² = 9 : 1."
+},
+{
+"id": "nex6_142",
+"section": "Physics",
+"topic": "Vectors & Motion in a Plane",
+"type": "MCQ",
+"q": "For a projectile launched from ground level:<br>A. Range is maximum at 45°<br>B. Kinetic energy is minimum at the top<br>C. Horizontal velocity is constant<br>D. Vertical acceleration changes with height<br>Choose the correct answer.",
+"o": [
+"A, B, C and D",
+"A and D only",
+"B, C and D only",
+"A, B and C only"
+],
+"a": 3,
+"ex": "Acceleration g stays constant near Earth."
+},
+{
+"id": "nex6_143",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Kinetic friction is usually less than limiting static friction.<br><b>Statement II:</b> Friction depends on the area of contact.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "Friction is nearly independent of the area of contact."
+},
+{
+"id": "nex6_144",
+"section": "Physics",
+"topic": "Alternating Current",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Average power in a pure inductor over a cycle is zero.<br><b>Reason (R):</b> The phase difference between voltage and current is 90°, so the power factor is zero.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "P = V I cos φ."
+},
+{
+"id": "nex6_145",
+"section": "Physics",
+"topic": "Electromagnetic Waves",
+"type": "MCQ",
+"q": "The ozone layer protects us from:",
+"o": [
+"Ultraviolet",
+"Infrared",
+"Microwaves",
+"Radio waves"
+],
+"a": 0,
+"ex": "It absorbs most UV."
+},
+{
+"id": "nex6_146",
+"section": "Physics",
+"topic": "Electromagnetic Waves",
+"type": "MCQ",
+"q": "The ratio of amplitudes E₀/B₀ for an EM wave in vacuum is:",
+"o": [
+"c²",
+"c",
+"1",
+"1/c"
+],
+"a": 1,
+"ex": "E₀ = cB₀."
+},
+{
+"id": "nex6_147",
+"section": "Physics",
+"topic": "Electric Charges & Fields",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Electric field inside a charged conducting shell is zero.<br><b>Reason (R):</b> Charges reside on the outer surface of a conductor in equilibrium.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "This is the basis of electrostatic shielding."
+},
+{
+"id": "nex6_148",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "Water flows through a pipe of area 4 cm² at 2 m/s into a narrower section of 1 cm². Speed there is:",
+"o": [
+"8 m/s",
+"0.5 m/s",
+"4 m/s",
+"2 m/s"
+],
+"a": 0,
+"ex": "A₁v₁ = A₂v₂."
+},
+{
+"id": "nex6_149",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "A coil of 100 turns has flux changing from 0.02 Wb to 0.01 Wb per turn in 0.1 s. The induced emf is:",
+"o": [
+"1 V",
+"100 V",
+"10 V",
+"0.1 V"
+],
+"a": 2,
+"ex": "e = NΔΦ/Δt = 100×0.01/0.1."
+},
+{
+"id": "nex6_150",
+"section": "Physics",
+"topic": "Motion in a Straight Line",
+"type": "MCQ",
+"q": "A particle starts from rest with a = 2 m/s². The distance covered in the 5th second is:",
+"o": [
+"9 m",
+"16 m",
+"25 m",
+"10 m"
+],
+"a": 0,
+"ex": "s = u + a(2n−1)/2 = 0 + 2×9/2 = 9 m."
+},
+{
+"id": "nex6_151",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Work done in moving a charge along an equipotential surface is zero.<br><b>Reason (R):</b> The field is always perpendicular to an equipotential surface.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "W = qΔV = 0."
+},
+{
+"id": "nex6_152",
+"section": "Physics",
+"topic": "Dual Nature of Radiation & Matter",
+"type": "MCQ",
+"q": "The de Broglie wavelength of an electron accelerated through 100 V is about:",
+"o": [
+"0.123 nm",
+"12.3 nm",
+"1.23 nm",
+"0.0123 nm"
+],
+"a": 0,
+"ex": "λ = 1.227/√V nm."
+},
+{
+"id": "nex6_153",
+"section": "Physics",
+"topic": "Measurement, Units & Errors",
+"type": "MCQ",
+"q": "The dimensions of (1/2)ε₀E² (E = electric field) are those of:",
+"o": [
+"Force",
+"Charge",
+"Power",
+"Energy density (pressure)"
+],
+"a": 3,
+"ex": "Energy per unit volume: [ML⁻¹T⁻²]."
+},
+{
+"id": "nex6_154",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "A gun of 5 kg fires a 50 g bullet at 200 m/s. The recoil speed of the gun is:",
+"o": [
+"0.2 m/s",
+"2 m/s",
+"20 m/s",
+"4 m/s"
+],
+"a": 1,
+"ex": "Momentum conservation: 0.05×200 = 5v."
+},
+{
+"id": "nex6_155",
+"section": "Physics",
+"topic": "Wave Optics",
+"type": "MCQ",
+"q": "Huygens' principle:<br>A. Every point on a wavefront acts as a source of secondary wavelets<br>B. Explains reflection and refraction<br>C. The new wavefront is the envelope of secondary wavelets<br>D. Explains the photoelectric effect<br>Choose the correct answer.",
+"o": [
+"A and D only",
+"B and D only",
+"A, B, C and D",
+"A, B and C only"
+],
+"a": 3,
+"ex": "Photoelectric effect needs the photon picture."
+},
+{
+"id": "nex6_156",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "A block of mass m is held against a vertical wall by a horizontal force F. With friction coefficient μ, the minimum F to hold it is:",
+"o": [
+"μmg",
+"mg",
+"μ/mg",
+"mg/μ"
+],
+"a": 3,
+"ex": "μF = mg."
+},
+{
+"id": "nex6_157",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> It is easier to pull a lawn roller than to push it.<br><b>Reason (R):</b> Pulling at an angle reduces the normal reaction and hence friction.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Pushing increases the normal reaction."
+},
+{
+"id": "nex6_158",
+"section": "Physics",
+"topic": "Nuclei & Radioactivity",
+"type": "MCQ",
+"q": "In a nuclear reactor:<br>A. Moderators slow down neutrons<br>B. Control rods absorb neutrons<br>C. Coolant removes heat<br>D. Fusion is the main process<br>Choose the correct answer.",
+"o": [
+"A and D only",
+"A, B and C only",
+"B and D only",
+"A, B, C and D"
+],
+"a": 1,
+"ex": "Reactors use fission."
+},
+{
+"id": "nex6_159",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "Reynolds number for flow is:",
+"o": [
+"η/ρvd",
+"ρη/vd",
+"ρvd/η",
+"vd/ρ"
+],
+"a": 2,
+"ex": "Above about 2000, flow tends to be turbulent."
+},
+{
+"id": "nex6_160",
+"section": "Physics",
+"topic": "Heat, Temperature & Heat Transfer",
+"type": "MCQ",
+"q": "The relation between α, β and γ (linear, area, volume expansion) for isotropic solids is:",
+"o": [
+"1 : 1 : 1",
+"α : β : γ = 1 : 2 : 3",
+"3 : 2 : 1",
+"1 : 3 : 2"
+],
+"a": 1,
+"ex": "β = 2α, γ = 3α."
+},
+{
+"id": "nex6_161",
+"section": "Physics",
+"topic": "Atoms",
+"type": "MCQ",
+"q": "The Lyman series lies in the:",
+"o": [
+"Visible region",
+"Microwave region",
+"Infrared region",
+"Ultraviolet region"
+],
+"a": 3,
+"ex": "Balmer is visible; Paschen is infrared."
+},
+{
+"id": "nex6_162",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "Angular momentum of a system is conserved when:<br>A. Net external torque is zero<br>B. A planet moves around the Sun<br>C. A skater pulls her arms in<br>D. A constant external torque acts<br>Choose the correct answer.",
+"o": [
+"A and D only",
+"A, B, C and D",
+"B, C and D only",
+"A, B and C only"
+],
+"a": 3,
+"ex": "Gravity on a planet gives no torque about the Sun."
+},
+{
+"id": "nex6_163",
+"section": "Physics",
+"topic": "Wave Optics",
+"type": "MCQ",
+"q": "Polarised light of intensity I₀ passes a polaroid at 60° to its axis. The transmitted intensity is:",
+"o": [
+"3I₀/4",
+"I₀/4",
+"I₀",
+"I₀/2"
+],
+"a": 1,
+"ex": "Malus' law: I₀cos²60°."
+},
+{
+"id": "nex6_164",
+"section": "Physics",
+"topic": "Dual Nature of Radiation & Matter",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Photoelectric emission is instantaneous.<br><b>Reason (R):</b> Energy is absorbed by electrons in discrete photon packets.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "No time lag is observed."
+},
+{
+"id": "nex6_165",
+"section": "Physics",
+"topic": "Dual Nature of Radiation & Matter",
+"type": "MCQ",
+"q": "If the intensity of light is doubled (frequency fixed above threshold), the photocurrent:",
+"o": [
+"Stays the same",
+"Becomes zero",
+"Halves",
+"Doubles"
+],
+"a": 3,
+"ex": "More photons eject more electrons."
+},
+{
+"id": "nex6_166",
+"section": "Physics",
+"topic": "Alternating Current",
+"type": "MCQ",
+"q": "The rms value of an AC of peak 10 A is:",
+"o": [
+"10√2 A",
+"20 A",
+"5√2 A",
+"5 A"
+],
+"a": 2,
+"ex": "I_rms = I₀/√2."
+},
+{
+"id": "nex6_167",
+"section": "Physics",
+"topic": "Alternating Current",
+"type": "MCQ",
+"q": "Energy losses in a transformer include:<br>A. Eddy currents<br>B. Hysteresis<br>C. Copper (I²R) losses<br>D. Losses due to DC only<br>Choose the correct answer.",
+"o": [
+"A, B and C only",
+"B and D only",
+"A, B, C and D",
+"A and D only"
+],
+"a": 0,
+"ex": "Flux leakage is another loss."
+},
+{
+"id": "nex6_168",
+"section": "Physics",
+"topic": "Circular Motion",
+"type": "MCQ",
+"q": "A body moving in a circle at constant speed has:",
+"o": [
+"Constant velocity",
+"Zero acceleration",
+"Acceleration towards the centre",
+"Tangential acceleration only"
+],
+"a": 2,
+"ex": "a = v²/r."
+},
+{
+"id": "nex6_169",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "A dielectric of constant K fills a parallel plate capacitor. Its capacitance becomes:",
+"o": [
+"1/K times",
+"Same",
+"K² times",
+"K times"
+],
+"a": 3,
+"ex": "C = Kε₀A/d."
+},
+{
+"id": "nex6_170",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "A force–time graph is a triangle with base 4 s and height 10 N. The impulse is:",
+"o": [
+"40 N s",
+"14 N s",
+"20 N s",
+"10 N s"
+],
+"a": 2,
+"ex": "Area = ½ × 4 × 10."
+},
+{
+"id": "nex6_171",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "A gas is compressed adiabatically. Its temperature:",
+"o": [
+"Stays the same",
+"Falls",
+"Rises",
+"Becomes zero"
+],
+"a": 2,
+"ex": "Work done on it raises internal energy."
+},
+{
+"id": "nex6_172",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "Potential energy of two charges +2 μC and −3 μC kept 0.3 m apart is (k = 9×10⁹):",
+"o": [
+"−0.18 J",
+"0.18 J",
+"0.6 J",
+"−0.6 J"
+],
+"a": 0,
+"ex": "U = kq₁q₂/r = 9×10⁹×(−6×10⁻¹²)/0.3."
+},
+{
+"id": "nex6_173",
+"section": "Physics",
+"topic": "Dual Nature of Radiation & Matter",
+"type": "MCQ",
+"q": "A proton and an alpha particle have the same kinetic energy. The ratio of their de Broglie wavelengths (p : α) is:",
+"o": [
+"2 : 1",
+"1 : 2",
+"1 : 1",
+"4 : 1"
+],
+"a": 0,
+"ex": "λ ∝ 1/√(mK); mass ratio 1 : 4."
+},
+{
+"id": "nex6_174",
+"section": "Physics",
+"topic": "Circular Motion",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> In a conical pendulum, tan θ = v²/(rg).<br><b>Statement II:</b> The time period of a conical pendulum is 2π√(l cos θ/g).<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 0,
+"ex": "Here l is the string length and θ its angle with the vertical."
+},
+{
+"id": "nex6_175",
+"section": "Physics",
+"topic": "Wave Optics",
+"type": "MCQ",
+"q": "Brewster's angle for glass of μ = √3 is:",
+"o": [
+"30°",
+"60°",
+"90°",
+"45°"
+],
+"a": 1,
+"ex": "tan θ_B = μ."
+},
+{
+"id": "nex6_176",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Action and reaction act on the same body.<br><b>Statement II:</b> Action and reaction are equal in magnitude and opposite in direction.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 3,
+"ex": "They act on different bodies."
+},
+{
+"id": "nex6_177",
+"section": "Physics",
+"topic": "Work, Energy & Power",
+"type": "MCQ",
+"q": "A body of mass m moving at v collides elastically head-on with an identical body at rest. After collision:",
+"o": [
+"First stops, second moves with v",
+"Both stop",
+"Both move with v/2",
+"First rebounds with v"
+],
+"a": 0,
+"ex": "Velocities are exchanged."
+},
+{
+"id": "nex6_178",
+"section": "Physics",
+"topic": "Gravitation",
+"type": "MCQ",
+"q": "Gravitational force:<br>A. Is always attractive<br>B. Is a central force<br>C. Obeys inverse square law<br>D. Depends on the medium between bodies<br>Choose the correct answer.",
+"o": [
+"B, C and D only",
+"A, B and C only",
+"A and D only",
+"A, B, C and D"
+],
+"a": 1,
+"ex": "It does not depend on the medium."
+},
+{
+"id": "nex6_179",
+"section": "Physics",
+"topic": "Magnetism & Magnetic Effects of Current",
+"type": "MCQ",
+"q": "A current loop of area A with current I has magnetic moment:",
+"o": [
+"A/I",
+"IA",
+"IA²",
+"I/A"
+],
+"a": 1,
+"ex": "Direction by the right-hand rule."
+},
+{
+"id": "nex6_180",
+"section": "Physics",
+"topic": "Kinetic Theory of Gases",
+"type": "MCQ",
+"q": "The rms speed of gas molecules is proportional to:",
+"o": [
+"T²",
+"T/M",
+"√(M/T)",
+"√(T/M)"
+],
+"a": 3,
+"ex": "v_rms = √(3RT/M)."
 }
 ]
 };
