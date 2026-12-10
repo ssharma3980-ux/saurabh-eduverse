@@ -147,7 +147,7 @@ const css = `
 /* dash */
 .ga-dcard{position:absolute;z-index:10;left:50%;top:50%;width:min(86%,460px);transform:translate(-50%,-50%);background:#fff;color:#0B1F4D;border-radius:28px;padding:26px 22px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.3,1.2,.5,1),opacity .35s}
 .ga-dcard .w{font:800 clamp(1.8rem,5vw,2.6rem) var(--d);color:#7C3AED}.ga-dcard .eq{font-size:.8rem;letter-spacing:3px;font-weight:900;color:#94A3B8;margin:8px 0}.ga-dcard .mm{font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:800}
-.ga-dcard.L{transform:translate(-160%,-40%) rotate(-25deg);opacity:0}.ga-dcard.R{transform:translate(60%,-40%) rotate(25deg);opacity:0}.ga-dcard.in{animation:gaPop .35s cubic-bezier(.2,1.6,.4,1)}
+.ga-dcard.L{transform:translate(-160%,-40%) rotate(-25deg);opacity:0}.ga-dcard.R{transform:translate(60%,-40%) rotate(25deg);opacity:0}.ga-dcard.in{animation:gaCardIn .4s cubic-bezier(.2,1.6,.4,1)}@keyframes gaCardIn{from{transform:translate(-50%,-50%) scale(.4);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .ga-tf{position:absolute;z-index:12;bottom:24px;left:0;right:0;display:flex;justify-content:center;gap:26px}
 .ga-tf button{border:0;width:84px;height:84px;border-radius:50%;font-size:2.2rem;color:#fff;box-shadow:0 10px 25px rgba(0,0,0,.3);transition:transform .12s}
 .ga-tf button:active{transform:scale(.9)}.ga-tf .no{background:linear-gradient(180deg,#FB7185,#E11D48)}.ga-tf .yes{background:linear-gradient(180deg,#4ADE80,#16A34A)}
@@ -306,6 +306,8 @@ function FX(cv, opt = {}) {
 }
 function star(x, s) {x.beginPath(); for (let i = 0; i < 10; i++) {const r = i % 2 ? s * .45 : s, a = i * Math.PI / 5 - Math.PI / 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r)} x.closePath(); x.fill()}
 function flash(me) {if (RM) return; const f = document.createElement('div'); f.className = 'ga-flash'; me.stage.appendChild(f); setTimeout(() => f.remove(), 350)}
+function on(me, t, type, fn, o) {t.addEventListener(type, fn, o); (me.offs = me.offs || []).push(() => t.removeEventListener(type, fn, o))}
+function cleanup(me) {(me.offs || []).forEach(f => f()); me.offs = []; me.tick = null; ['gbg', 'gfx'].forEach(id => {const c = me.stage.querySelector('#' + id); if (c) {c.width = 0; c.height = 0}})}
 function shake(me, a = 12) {me.shk = Math.max(me.shk || 0, a)}
 function comboFx(me, n) {if (n < 2) return; me.stage.querySelectorAll('.ga-combo').forEach(o => o.remove()); const e = document.createElement('div'); e.className = 'ga-combo'; e.textContent = n >= 5 ? `🔥 ON FIRE x${n}!` : `COMBO x${n}!`; me.stage.appendChild(e); setTimeout(() => e.remove(), 1100)}
 function fly(me, from, toEl, ch, cb) {
@@ -372,14 +374,14 @@ function start() {
   G = {g, pack, stage, bg, fx, score: 0, right: 0, wrong: 0, learnt: [], dead: 0, tick: null, el: document.getElementById('gin')};
   const me = G; let last = performance.now();
   function loop(t) {
-    if (me.dead || !document.body.contains(stage)) {me.dead = 1; return}
+    if (me.dead || !document.body.contains(stage)) {me.dead = 1; cleanup(me); return}
     const dt = Math.min(.05, (t - last) / 1000); last = t;
     bg.step(dt); fx.step(dt); if (me.tick) me.tick(dt, t / 1000);
     if (me.shk > .3 && !RM) {me.shk *= Math.pow(.004, dt); stage.style.transform = `translate(${(Math.random() - .5) * me.shk}px,${(Math.random() - .5) * me.shk}px)`} else if (me.shk) {me.shk = 0; stage.style.transform = ''}
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
-  addEventListener('resize', () => {if (!me.dead) {bg.size(); fx.size(); me.onResize && me.onResize()}});
+  on(me, window, 'resize', () => {if (!me.dead) {bg.size(); fx.size(); me.onResize && me.onResize()}});
   // intro + countdown
   me.el.innerHTML = `<div class="ga-intro"><div><div class="halo"><div class="big">${g.ic}</div></div><h2>${g.t}</h2><p>${g.d}</p><p style="font-size:.9rem;opacity:.8">Words: ${pack.ic} ${esc(pack.t)}</p><button class="btn gold" id="ggo">▶ Play</button></div></div>`;
   document.getElementById('ggo').onclick = () => {
@@ -493,9 +495,9 @@ RUN.wheel = me => {
   const xy = e => {const r = me.stage.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]};
   wh.addEventListener('pointerdown', e => {const [x, y] = xy(e); const i = near(x, y); if (i >= 0) {drag = true; ptr = [x, y]; tryLetter(i)} e.preventDefault()});
   me.stage.addEventListener('pointermove', e => {if (!drag) return; const p = xy(e); ptr = p; const i = near(p[0], p[1]); if (i >= 0) tryLetter(i)});
-  addEventListener('pointerup', () => {drag = false; ptr = null});
+  on(me, window, 'pointerup', () => {drag = false; ptr = null});
   const kd = e => {if (me.dead) {removeEventListener('keydown', kd); return} if (/^[a-z]$/i.test(e.key)) {const i = L.findIndex((c, j) => !used[j] && c === e.key.toLowerCase() && c === L[need]); if (i >= 0) tryLetter(i); else {const j = L.findIndex((c, j2) => !used[j2] && c === e.key.toLowerCase()); if (j >= 0) tryLetter(j); else {mist++; SFX.bad()}}} else if (e.key === 'Backspace') undo(); else if (e.key === ' ') {e.preventDefault(); shuffle()}};
-  addEventListener('keydown', kd);
+  on(me, window, 'keydown', kd);
   me.onResize = () => {if (!it) return; const gp = document.getElementById('gp'); document.getElementById('gsl').style.top = (gp.offsetTop + gp.offsetHeight + 12) + 'px'; geom()};
   me.tick = dt => {
     spd += (.35 - spd) * Math.min(1, dt * 1.6); if (!RM || spd > 1) ang += spd * dt * (RM ? 0 : 1);
@@ -711,7 +713,7 @@ RUN.dash = me => {
     el.onpointerup = e => {if (sx === null) return; const dx = e.clientX - sx; sx = null; el.style.transition = ''; el.style.transform = ''; if (Math.abs(dx) > 70) answer(dx > 0)};
   }
   document.getElementById('gno').onclick = () => answer(false); document.getElementById('gyes').onclick = () => answer(true);
-  const kd = e => {if (me.dead) {removeEventListener('keydown', kd); return} if (e.key === 'ArrowLeft') answer(false); if (e.key === 'ArrowRight') answer(true)}; addEventListener('keydown', kd);
+  const kd = e => {if (me.dead) {removeEventListener('keydown', kd); return} if (e.key === 'ArrowLeft') answer(false); if (e.key === 'ArrowRight') answer(true)}; on(me, window, 'keydown', kd);
   me.tick = dt => {left -= dt; const e = document.getElementById('gtm'); if (e) e.textContent = '⏱ ' + Math.ceil(Math.max(0, left)); prog(1 - left / T);
     if (left <= 0) {me.tick = null; finish(me, me.right >= 25 ? 3 : me.right >= 15 ? 2 : me.right >= 6 ? 1 : 0, "Time's up! ⏰")}};
   deal();
@@ -728,11 +730,11 @@ const QGAMES = [
   {id: 'qtower', ic: '🧱', t: 'Tower Builder', d: 'Each right answer adds a block. Build the tallest tower you can!', c1: '#16A34A', c2: '#0EA5A4'}
 ];
 GAMES.push(...QGAMES.map(g => ({...g, quiz: 1, ok: () => true})));
-let QP = null;
+let QP = null; Object.defineProperty(window, "__qp", {get: () => QP, configurable: true});
 const _startQuiz = startQuiz;
 startQuiz = function (title, qs, onEnd, back) {
   if (title === 'Level Test' || window.__plainQuiz) {window.__plainQuiz = false; return _startQuiz(title, qs, onEnd, back)}
-  QP = {title, qs, onEnd, back}; go('qpick');
+  QP = {title, qs, onEnd, back}; Q = {qs: [{o: [''], a: 0}]}; /* some quizzes read Q right after starting */ go('qpick');
 };
 V.qpick = () => {
   if (!QP) return V.games();
@@ -752,6 +754,7 @@ function qPrompt(me, q, label) {
   gp.innerHTML = `<div class="lab">${label} · ${me.qi + 1} / ${me.Q.length}</div><div class="m">${qtext(q.q)}</div>`;
   gp.classList.remove('ga-pop'); void gp.offsetWidth; gp.classList.add('ga-pop');
   gp.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => e.stopPropagation()));
+  const lb = gp.querySelector('button[onclick*="say("]'); if (lb) setTimeout(() => {if (!me.dead) lb.click()}, 450); /* listening questions: play the sound */
 }
 function qMark(me, q, first) {
   me.log.push({lv: q.lv, ok: first}); if (first) me.firstRight++; else me.review.push(q);
