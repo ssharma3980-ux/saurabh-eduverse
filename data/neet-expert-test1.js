@@ -2034,140 +2034,200 @@ const NEET_EXP_TEST_1 = {
 {
 "id": "nex1_136",
 "section": "Physics",
-"topic": "Nuclei & Radioactivity",
+"topic": "Kinetic Theory of Gases",
 "type": "MCQ",
-"q": "<b>Assertion (A):</b> Energy is released in the fission of heavy nuclei.<br><b>Reason (R):</b> The binding energy per nucleon of the products is greater than that of the parent.<br>Choose the correct answer.",
+"q": "Cp/Cv for a diatomic gas is:",
 "o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
+"7/5",
+"5/3",
+"4/3",
+"9/7"
 ],
 "a": 0,
-"ex": "The mass defect becomes energy."
+"ex": "f = 5."
 },
 {
 "id": "nex1_137",
 "section": "Physics",
-"topic": "Mechanical Properties of Solids",
+"topic": "Dual Nature of Radiation & Matter",
 "type": "MCQ",
-"q": "A rubber cord is stretched; its work done is stored as elastic energy equal to:",
+"q": "Photon momentum for wavelength λ is:",
 "o": [
-"½FΔL",
-"F/ΔL",
-"2FΔL",
-"FΔL"
+"λ/h",
+"hλ",
+"h/λ",
+"hc/λ"
 ],
-"a": 0,
-"ex": "Force rises linearly from zero."
+"a": 2,
+"ex": "p = E/c."
 },
 {
 "id": "nex1_138",
 "section": "Physics",
-"topic": "Force & Laws of Motion",
+"topic": "Friction",
 "type": "MCQ",
-"q": "A 5 kg block on a frictionless floor is pulled by 20 N. Its acceleration is:",
+"q": "A block of 2 kg is placed on a 4 kg block on a smooth floor. μ between blocks is 0.4 (g = 10 m/s²). Maximum force on the lower block so both move together is:",
 "o": [
-"100 m/s²",
-"4 m/s²",
-"0.25 m/s²",
-"15 m/s²"
+"8 N",
+"24 N",
+"16 N",
+"12 N"
 ],
 "a": 1,
-"ex": "a = F/m."
+"ex": "Max common a = μg = 4 m/s²; F = 6 × 4."
 },
 {
 "id": "nex1_139",
 "section": "Physics",
 "topic": "Pressure, Fluids & Buoyancy",
 "type": "MCQ",
-"q": "Work done to blow a soap bubble of radius r (surface tension T) is:",
+"q": "Water rises 6 cm in a capillary tube. In a tube of half the radius, it rises:",
 "o": [
-"2πr²T",
-"8πr²T",
-"16πr²T",
-"4πr²T"
+"3 cm",
+"6 cm",
+"12 cm",
+"24 cm"
 ],
-"a": 1,
-"ex": "Area increase = 2 × 4πr²."
+"a": 2,
+"ex": "h ∝ 1/r."
 },
 {
 "id": "nex1_140",
 "section": "Physics",
-"topic": "Motion in a Straight Line",
+"topic": "Nuclei & Radioactivity",
 "type": "MCQ",
-"q": "<b>Assertion (A):</b> The slope of a velocity–time graph gives acceleration.<br><b>Reason (R):</b> Area under a v–t graph gives displacement.<br>Choose the correct answer.",
+"q": "Number of neutrons in ²³⁵₉₂U is:",
+"o": [
+"92",
+"235",
+"143",
+"327"
+],
+"a": 2,
+"ex": "235 − 92."
+},
+{
+"id": "nex1_141",
+"section": "Physics",
+"topic": "Atoms",
+"type": "MCQ",
+"q": "Ratio of longest wavelengths of Lyman and Balmer series is:",
+"o": [
+"1 : 4",
+"5 : 27",
+"4 : 1",
+"27 : 5"
+],
+"a": 1,
+"ex": "1/λ ∝ (1 − 1/4) and (1/4 − 1/9): 3/4 and 5/36."
+},
+{
+"id": "nex1_142",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Two small mercury drops merge to form a bigger drop, and heat is released.<br><b>Reason (R):</b> Surface area decreases, so surface energy decreases.<br>Choose the correct answer.",
 "o": [
 "Both A and R are true and R is the correct explanation of A",
 "Both A and R are true but R is NOT the correct explanation of A",
 "A is true but R is false",
 "A is false but R is true"
 ],
-"a": 1,
-"ex": "Both are true; the second does not explain the first."
-},
-{
-"id": "nex1_141",
-"section": "Physics",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> In a cyclic process, the change in internal energy is zero.<br><b>Statement II:</b> In a cyclic process, net work equals net heat absorbed.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
 "a": 0,
-"ex": "The system returns to its initial state."
-},
-{
-"id": "nex1_142",
-"section": "Physics",
-"topic": "Magnetism & Magnetic Effects of Current",
-"type": "MCQ",
-"q": "A proton moves at 2×10⁶ m/s perpendicular to a 0.1 T field. The force on it is (e = 1.6×10⁻¹⁹ C):",
-"o": [
-"1.6×10⁻¹³ N",
-"3.2×10⁻¹⁴ N",
-"3.2×10⁻¹³ N",
-"Zero"
-],
-"a": 1,
-"ex": "F = qvB."
+"ex": "The released surface energy becomes heat."
 },
 {
 "id": "nex1_143",
 "section": "Physics",
-"topic": "Vectors & Motion in a Plane",
+"topic": "Electricity & Current",
 "type": "MCQ",
-"q": "A swimmer can swim at 4 km/h in still water across a river flowing at 3 km/h. To cross by the shortest path, he must head at an angle θ upstream from the perpendicular where:",
+"q": "Energy consumed by a 1 kW heater in 2 hours is:",
 "o": [
-"cos θ = 3/4",
-"tan θ = 3/4",
-"sin θ = 4/5",
-"sin θ = 3/4"
+"2000 kWh",
+"1 kWh",
+"0.5 kWh",
+"2 kWh"
 ],
 "a": 3,
-"ex": "His upstream component must cancel the river: 4 sin θ = 3."
+"ex": "P × t."
 },
 {
 "id": "nex1_144",
 "section": "Physics",
-"topic": "Force & Laws of Motion",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "In an Atwood machine with masses 3 kg and 2 kg (g = 10 m/s²), the acceleration is:",
+"q": "If force F, velocity v and time T are fundamental units, the dimensions of mass are:",
 "o": [
-"10 m/s²",
-"2 m/s²",
-"5 m/s²",
-"1 m/s²"
+"[F v⁻¹ T]",
+"[F v T]",
+"[F⁻¹ v T]",
+"[F v T⁻¹]"
 ],
-"a": 1,
-"ex": "a = (m₁ − m₂)g/(m₁ + m₂) = 10/5 = 2 m/s²."
+"a": 0,
+"ex": "F = m·v/T, so m = F T/v."
 },
 {
 "id": "nex1_145",
+"section": "Physics",
+"topic": "Motion in a Straight Line",
+"type": "MCQ",
+"q": "Relative velocity of two cars moving at 60 km/h and 40 km/h in the same direction is:",
+"o": [
+"100 km/h",
+"20 km/h",
+"50 km/h",
+"0"
+],
+"a": 1,
+"ex": "Subtract."
+},
+{
+"id": "nex1_146",
+"section": "Physics",
+"topic": "Alternating Current",
+"type": "MCQ",
+"q": "Average power over a cycle in a pure resistor with V_rms = 220 V and R = 110 Ω is:",
+"o": [
+"220 W",
+"110 W",
+"440 W",
+"880 W"
+],
+"a": 2,
+"ex": "V²/R."
+},
+{
+"id": "nex1_147",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "A wheel accelerates from rest at 2 rad/s². Angle turned in 5 s is:",
+"o": [
+"25 rad",
+"5 rad",
+"50 rad",
+"10 rad"
+],
+"a": 0,
+"ex": "θ = ½αt²."
+},
+{
+"id": "nex1_148",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Work done in moving a charge along an equipotential surface is zero.<br><b>Reason (R):</b> The field is always perpendicular to an equipotential surface.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "W = qΔV = 0."
+},
+{
+"id": "nex1_149",
 "section": "Physics",
 "topic": "Heat, Temperature & Heat Transfer",
 "type": "MCQ",
@@ -2182,26 +2242,176 @@ const NEET_EXP_TEST_1 = {
 "ex": "10/10 = k(55 − 20) → k = 2/70; (50 − T)/10 = (2/70)((50+T)/2 − 20) → T = 42.5 °C."
 },
 {
-"id": "nex1_146",
-"section": "Physics",
-"topic": "Oscillations (SHM)",
-"type": "MCQ",
-"q": "A spring–mass system has period T. If the mass is made 4 times, the period becomes:",
-"o": [
-"T",
-"2T",
-"T/2",
-"4T"
-],
-"a": 1,
-"ex": "T ∝ √m."
-},
-{
-"id": "nex1_147",
+"id": "nex1_150",
 "section": "Physics",
 "topic": "Gravitation",
 "type": "MCQ",
-"q": "<b>Assertion (A):</b> A satellite in orbit is in free fall.<br><b>Reason (R):</b> Astronauts in it feel weightless because both fall with the same acceleration.<br>Choose the correct answer.",
+"q": "The energy needed to move a satellite of mass m from an orbit of radius 2R to 3R around Earth (mass M) is:",
+"o": [
+"GMm/3R",
+"GMm/12R",
+"GMm/6R",
+"GMm/2R"
+],
+"a": 1,
+"ex": "−GMm/6R − (−GMm/4R) = GMm/12R."
+},
+{
+"id": "nex1_151",
+"section": "Physics",
+"topic": "Heat, Temperature & Heat Transfer",
+"type": "MCQ",
+"q": "If the absolute temperature of a black body is doubled, its radiated power becomes:",
+"o": [
+"16 times",
+"8 times",
+"2 times",
+"4 times"
+],
+"a": 0,
+"ex": "Stefan's law: P ∝ T⁴."
+},
+{
+"id": "nex1_152",
+"section": "Physics",
+"topic": "Sound & Waves",
+"type": "MCQ",
+"q": "At 4 times the intensity, the sound level increases by about:",
+"o": [
+"40 dB",
+"10 dB",
+"6 dB",
+"4 dB"
+],
+"a": 2,
+"ex": "10 log 4 ≈ 6 dB."
+},
+{
+"id": "nex1_153",
+"section": "Physics",
+"topic": "Heat, Temperature & Heat Transfer",
+"type": "MCQ",
+"q": "The relation between α, β and γ (linear, area, volume expansion) for isotropic solids is:",
+"o": [
+"1 : 1 : 1",
+"α : β : γ = 1 : 2 : 3",
+"3 : 2 : 1",
+"1 : 3 : 2"
+],
+"a": 1,
+"ex": "β = 2α, γ = 3α."
+},
+{
+"id": "nex1_154",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "Mutual inductance between two coils depends on:",
+"o": [
+"Their geometry, separation and core material",
+"Current in them",
+"Voltage only",
+"Time"
+],
+"a": 0,
+"ex": "Not on current."
+},
+{
+"id": "nex1_155",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "Potential energy of two charges +2 μC and −3 μC kept 0.3 m apart is (k = 9×10⁹):",
+"o": [
+"−0.18 J",
+"0.18 J",
+"0.6 J",
+"−0.6 J"
+],
+"a": 0,
+"ex": "U = kq₁q₂/r = 9×10⁹×(−6×10⁻¹²)/0.3."
+},
+{
+"id": "nex1_156",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "A hydraulic lift has pistons of areas 10 cm² and 1000 cm². A force of 50 N on the small piston can lift a load of:",
+"o": [
+"5000 N",
+"50 N",
+"50000 N",
+"500 N"
+],
+"a": 0,
+"ex": "Pascal's law: F₂ = F₁A₂/A₁."
+},
+{
+"id": "nex1_157",
+"section": "Physics",
+"topic": "Nuclei & Radioactivity",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Nuclear forces are short-range and charge-independent.<br><b>Statement II:</b> Nuclear force is weaker than Coulomb force inside the nucleus.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "It is the strongest force at nuclear distances."
+},
+{
+"id": "nex1_158",
+"section": "Physics",
+"topic": "Oscillations (SHM)",
+"type": "MCQ",
+"q": "A particle in SHM has amplitude 4 cm. At what displacement is its KE equal to its PE?",
+"o": [
+"1 cm",
+"2 cm",
+"2√2 cm",
+"4 cm"
+],
+"a": 2,
+"ex": "x = A/√2."
+},
+{
+"id": "nex1_159",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "Induced emf in a coil can be produced by:<br>A. Changing the magnetic field<br>B. Changing the area of the coil in the field<br>C. Rotating the coil in the field<br>D. Keeping everything constant<br>Choose the correct answer.",
+"o": [
+"A, B and C only",
+"A and D only",
+"A, B, C and D",
+"B and D only"
+],
+"a": 0,
+"ex": "Flux must change."
+},
+{
+"id": "nex1_160",
+"section": "Physics",
+"topic": "Motion in a Straight Line",
+"type": "MCQ",
+"q": "A body covers half a distance at 20 m/s and the other half at 30 m/s. Its average speed is:",
+"o": [
+"26 m/s",
+"24 m/s",
+"25 m/s",
+"50 m/s"
+],
+"a": 1,
+"ex": "2v₁v₂/(v₁+v₂) = 1200/50 = 24 m/s."
+},
+{
+"id": "nex1_161",
+"section": "Physics",
+"topic": "Electromagnetic Waves",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Microwaves are used in ovens.<br><b>Reason (R):</b> Their frequency matches resonance of water molecules, heating food.<br>Choose the correct answer.",
 "o": [
 "Both A and R are true and R is the correct explanation of A",
 "Both A and R are true but R is NOT the correct explanation of A",
@@ -2209,475 +2419,250 @@ const NEET_EXP_TEST_1 = {
 "A is false but R is true"
 ],
 "a": 0,
-"ex": "There is no normal reaction."
-},
-{
-"id": "nex1_148",
-"section": "Physics",
-"topic": "Vectors & Motion in a Plane",
-"type": "MCQ",
-"q": "|A + B| = |A − B| means the angle between A and B is:",
-"o": [
-"0°",
-"45°",
-"180°",
-"90°"
-],
-"a": 3,
-"ex": "A·B = 0."
-},
-{
-"id": "nex1_149",
-"section": "Physics",
-"topic": "Pressure, Fluids & Buoyancy",
-"type": "MCQ",
-"q": "The speed of efflux from a hole 5 m below the water surface in an open tank (g = 10 m/s²) is:",
-"o": [
-"5 m/s",
-"10 m/s",
-"50 m/s",
-"√50 m/s"
-],
-"a": 1,
-"ex": "Torricelli: v = √(2gh)."
-},
-{
-"id": "nex1_150",
-"section": "Physics",
-"topic": "Refraction, Lenses & Optical Instruments",
-"type": "MCQ",
-"q": "A coin at the bottom of a 12 cm deep water tank (μ = 4/3) appears raised by:",
-"o": [
-"3 cm",
-"12 cm",
-"9 cm",
-"4 cm"
-],
-"a": 0,
-"ex": "Apparent depth = 9 cm."
-},
-{
-"id": "nex1_151",
-"section": "Physics",
-"topic": "Nuclei & Radioactivity",
-"type": "MCQ",
-"q": "In α decay, the atomic number and mass number change by:",
-"o": [
-"−2 and −4",
-"−4 and −2",
-"0 and 0",
-"+1 and 0"
-],
-"a": 0,
-"ex": "An He nucleus is emitted."
-},
-{
-"id": "nex1_152",
-"section": "Physics",
-"topic": "Electricity & Current",
-"type": "MCQ",
-"q": "A cell of emf 2 V and internal resistance 0.5 Ω drives current through 3.5 Ω. The terminal voltage is:",
-"o": [
-"2 V",
-"1.75 V",
-"0.25 V",
-"1.5 V"
-],
-"a": 1,
-"ex": "I = 0.5 A; V = E − Ir."
-},
-{
-"id": "nex1_153",
-"section": "Physics",
-"topic": "Centre of Mass & Rotation",
-"type": "MCQ",
-"q": "The moment of inertia of a ring of mass M and radius R about a diameter is:",
-"o": [
-"MR²/4",
-"MR²/2",
-"MR²",
-"2MR²"
-],
-"a": 1,
-"ex": "By perpendicular axis theorem: I_d = MR²/2."
-},
-{
-"id": "nex1_154",
-"section": "Physics",
-"topic": "Gravitation",
-"type": "MCQ",
-"q": "Escape speed from the Earth is about 11.2 km/s. For a planet with twice the radius and same density, it is:",
-"o": [
-"11.2 km/s",
-"44.8 km/s",
-"22.4 km/s",
-"5.6 km/s"
-],
-"a": 2,
-"ex": "vₑ ∝ R√ρ."
-},
-{
-"id": "nex1_155",
-"section": "Physics",
-"topic": "Heat, Temperature & Heat Transfer",
-"type": "MCQ",
-"q": "Two rods of equal length and area, conductivities K and 2K, are joined in series. The equivalent conductivity is:",
-"o": [
-"3K",
-"3K/2",
-"K/3",
-"4K/3"
-],
-"a": 3,
-"ex": "K_eq = 2K₁K₂/(K₁ + K₂) for equal lengths."
-},
-{
-"id": "nex1_156",
-"section": "Physics",
-"topic": "Electricity & Current",
-"type": "MCQ",
-"q": "A carbon resistor has bands brown, black, red. Its value is:",
-"o": [
-"10 kΩ",
-"100 Ω",
-"10 Ω",
-"1 kΩ"
-],
-"a": 3,
-"ex": "1, 0, × 10²."
-},
-{
-"id": "nex1_157",
-"section": "Physics",
-"topic": "Heat, Temperature & Heat Transfer",
-"type": "MCQ",
-"q": "Newton's law of cooling:<br>A. Rate of cooling ∝ temperature difference with surroundings<br>B. Applies for small temperature differences<br>C. Is a special case of radiation loss<br>D. Applies only in vacuum<br>Choose the correct answer.",
-"o": [
-"B and D only",
-"A, B, C and D",
-"A, B and C only",
-"A and D only"
-],
-"a": 2,
-"ex": "It does not need a vacuum."
-},
-{
-"id": "nex1_158",
-"section": "Physics",
-"topic": "Alternating Current",
-"type": "MCQ",
-"q": "A step-up transformer has 100 primary and 1000 secondary turns. With 220 V input, the output is:",
-"o": [
-"220 V",
-"2200 V",
-"22 V",
-"22000 V"
-],
-"a": 1,
-"ex": "Vs/Vp = Ns/Np."
-},
-{
-"id": "nex1_159",
-"section": "Physics",
-"topic": "Electromagnetic Induction",
-"type": "MCQ",
-"q": "A rod of length 1 m moves at 5 m/s perpendicular to a 0.2 T field. The motional emf is:",
-"o": [
-"1 V",
-"0.2 V",
-"10 V",
-"5 V"
-],
-"a": 0,
-"ex": "e = Blv."
-},
-{
-"id": "nex1_160",
-"section": "Physics",
-"topic": "Dual Nature of Radiation & Matter",
-"type": "MCQ",
-"q": "The stopping potential depends on:",
-"o": [
-"Area of the metal",
-"Intensity of light",
-"Time of exposure",
-"Frequency of light"
-],
-"a": 3,
-"ex": "eV₀ = hν − φ."
-},
-{
-"id": "nex1_161",
-"section": "Physics",
-"topic": "Mechanical Properties of Solids",
-"type": "MCQ",
-"q": "A wire stretches by 1 mm under a load. A wire of the same material with twice the length and twice the radius, under the same load, stretches by:",
-"o": [
-"1 mm",
-"4 mm",
-"2 mm",
-"0.5 mm"
-],
-"a": 3,
-"ex": "ΔL ∝ L/r²: 2/4 = 1/2."
+"ex": "Energy goes into water molecules."
 },
 {
 "id": "nex1_162",
 "section": "Physics",
-"topic": "Electric Potential & Capacitance",
+"topic": "Nuclei & Radioactivity",
 "type": "MCQ",
-"q": "The potential at the centre of a charged hollow sphere (radius R, charge Q) is:",
+"q": "Activity of a sample falls to 1/16 in 40 days. Its half-life is:",
 "o": [
-"Zero",
-"kQ/R²",
-"2kQ/R",
-"kQ/R"
+"4 days",
+"20 days",
+"10 days",
+"2.5 days"
 ],
-"a": 3,
-"ex": "Potential is constant inside, equal to the surface value."
+"a": 2,
+"ex": "Four half-lives."
 },
 {
 "id": "nex1_163",
 "section": "Physics",
-"topic": "Gravitation",
+"topic": "Pressure, Fluids & Buoyancy",
 "type": "MCQ",
-"q": "The acceleration due to gravity at a height equal to the Earth's radius R is:",
+"q": "Reynolds number for flow is:",
 "o": [
-"g/2",
-"g/4",
-"g/8",
-"g"
+"η/ρvd",
+"ρη/vd",
+"ρvd/η",
+"vd/ρ"
 ],
-"a": 1,
-"ex": "g' = g/(1 + h/R)²."
+"a": 2,
+"ex": "Above about 2000, flow tends to be turbulent."
 },
 {
 "id": "nex1_164",
 "section": "Physics",
-"topic": "Measurement, Units & Errors",
+"topic": "Semiconductor Electronics",
 "type": "MCQ",
-"q": "The number of significant figures in 0.007020 is:",
+"q": "In a full-wave rectifier with 50 Hz input, the output ripple frequency is:",
 "o": [
-"6",
-"7",
-"4",
-"3"
+"200 Hz",
+"100 Hz",
+"25 Hz",
+"50 Hz"
 ],
-"a": 2,
-"ex": "Leading zeros are not significant; the trailing zero after the decimal is."
+"a": 1,
+"ex": "Both halves are used."
 },
 {
 "id": "nex1_165",
 "section": "Physics",
 "topic": "Sound & Waves",
 "type": "MCQ",
-"q": "y = 0.02 sin(100πt − 2πx) (SI units). The wave speed is:",
+"q": "The tension in a string is increased 4 times. The wave speed becomes:",
 "o": [
-"25 m/s",
-"200 m/s",
-"50 m/s",
-"100 m/s"
+"4 times",
+"2 times",
+"1/2",
+"16 times"
 ],
-"a": 2,
-"ex": "v = ω/k = 100π/2π."
+"a": 1,
+"ex": "v = √(T/μ)."
 },
 {
 "id": "nex1_166",
 "section": "Physics",
-"topic": "Friction",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "A road of radius 100 m is banked for 20 m/s (g = 10 m/s²). The banking angle θ satisfies:",
+"q": "The dimensional formula of Planck's constant is the same as that of:",
 "o": [
-"tan θ = 0.2",
-"sin θ = 0.4",
-"tan θ = 0.4",
-"tan θ = 4"
+"Power",
+"Linear momentum",
+"Angular momentum",
+"Energy"
 ],
 "a": 2,
-"ex": "tan θ = v²/rg = 400/1000."
+"ex": "h = E/ν gives [ML²T⁻¹], same as angular momentum."
 },
 {
 "id": "nex1_167",
 "section": "Physics",
-"topic": "Dual Nature of Radiation & Matter",
+"topic": "Centre of Mass & Rotation",
 "type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> The threshold frequency depends on the metal.<br><b>Statement II:</b> Photoelectrons are emitted below the threshold frequency if the light is very bright.<br>Choose the correct answer.",
+"q": "Moment of inertia of a solid sphere about a tangent is:",
 "o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
+"2MR²/5",
+"MR²",
+"3MR²/5",
+"7MR²/5"
 ],
-"a": 2,
-"ex": "No emission occurs below threshold, whatever the intensity."
+"a": 3,
+"ex": "2/5 + 1."
 },
 {
 "id": "nex1_168",
 "section": "Physics",
-"topic": "Kinetic Theory of Gases",
+"topic": "Electromagnetic Waves",
 "type": "MCQ",
-"q": "The ratio of rms speeds of O₂ and H₂ at the same temperature is:",
+"q": "Infrared waves are also called:",
 "o": [
-"1 : 2",
-"1 : 16",
-"4 : 1",
-"1 : 4"
+"Heat waves",
+"Light waves only",
+"Cosmic rays",
+"Radio waves"
 ],
-"a": 3,
-"ex": "√(2/32) = 1/4."
+"a": 0,
+"ex": "They are absorbed by water molecules and warm things."
 },
 {
 "id": "nex1_169",
 "section": "Physics",
+"topic": "Semiconductor Electronics",
+"type": "MCQ",
+"q": "Doping silicon with phosphorus makes it:",
+"o": [
+"Insulator",
+"Intrinsic",
+"n-type",
+"p-type"
+],
+"a": 2,
+"ex": "Phosphorus is pentavalent."
+},
+{
+"id": "nex1_170",
+"section": "Physics",
+"topic": "Electric Charges & Fields",
+"type": "MCQ",
+"q": "The flux through a closed surface enclosing charge q placed at the centre of a cube, through one face, is:",
+"o": [
+"q/4ε₀",
+"Zero",
+"q/6ε₀",
+"q/ε₀"
+],
+"a": 2,
+"ex": "Six equal faces share the flux."
+},
+{
+"id": "nex1_171",
+"section": "Physics",
 "topic": "Work, Energy & Power",
 "type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Work done by a conservative force over a closed path is zero.<br><b>Statement II:</b> Friction is a conservative force.<br>Choose the correct answer.",
+"q": "A spring is stretched from 2 cm to 4 cm (k = 100 N/m). Work done is:",
+"o": [
+"0.06 J",
+"0.02 J",
+"0.04 J",
+"0.08 J"
+],
+"a": 0,
+"ex": "½k(x₂² − x₁²) = 50(0.0016 − 0.0004)."
+},
+{
+"id": "nex1_172",
+"section": "Physics",
+"topic": "Oscillations (SHM)",
+"type": "MCQ",
+"q": "A pendulum of length 1 m on Earth (g = π² m/s²) has period:",
+"o": [
+"2 s",
+"π s",
+"1 s",
+"4 s"
+],
+"a": 0,
+"ex": "T = 2π√(l/g) = 2π/π."
+},
+{
+"id": "nex1_173",
+"section": "Physics",
+"topic": "Measurement, Units & Errors",
+"type": "MCQ",
+"q": "The dimensions of (1/2)ε₀E² (E = electric field) are those of:",
+"o": [
+"Force",
+"Charge",
+"Power",
+"Energy density (pressure)"
+],
+"a": 3,
+"ex": "Energy per unit volume: [ML⁻¹T⁻²]."
+},
+{
+"id": "nex1_174",
+"section": "Physics",
+"topic": "Heat, Temperature & Heat Transfer",
+"type": "MCQ",
+"q": "A black body at 727 °C radiates power P. At 1727 °C it radiates:",
+"o": [
+"4P",
+"16P",
+"2P",
+"8P"
+],
+"a": 1,
+"ex": "T goes 1000 K → 2000 K."
+},
+{
+"id": "nex1_175",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "Cells of emf E and internal resistance r, n in series, connected to R give current:",
+"o": [
+"nE/(R + r)",
+"E/(R + r)",
+"nE/(R + nr)",
+"E/(R + nr)"
+],
+"a": 2,
+"ex": "emfs and internal resistances add."
+},
+{
+"id": "nex1_176",
+"section": "Physics",
+"topic": "Measurement, Units & Errors",
+"type": "MCQ",
+"q": "A screw gauge has pitch 0.5 mm and 50 circular divisions. Its least count is:",
+"o": [
+"0.1 mm",
+"0.001 mm",
+"0.01 mm",
+"0.05 mm"
+],
+"a": 2,
+"ex": "0.5/50 = 0.01 mm."
+},
+{
+"id": "nex1_177",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> A metre bridge works on the Wheatstone bridge principle.<br><b>Statement II:</b> Its balance point gives R/S = l/(100 − l).<br>Choose the correct answer.",
 "o": [
 "Both Statement I and Statement II are correct",
 "Both Statement I and Statement II are incorrect",
 "Statement I is correct but Statement II is incorrect",
 "Statement I is incorrect but Statement II is correct"
 ],
-"a": 2,
-"ex": "Friction is non-conservative."
-},
-{
-"id": "nex1_170",
-"section": "Physics",
-"topic": "Atoms",
-"type": "MCQ",
-"q": "The number of spectral lines when an electron falls from n = 4 to n = 1 (all transitions) is:",
-"o": [
-"10",
-"6",
-"4",
-"3"
-],
-"a": 1,
-"ex": "n(n − 1)/2."
-},
-{
-"id": "nex1_171",
-"section": "Physics",
-"topic": "Electromagnetic Waves",
-"type": "MCQ",
-"q": "The correct order of increasing wavelength is:",
-"o": [
-"Visible, UV, X-rays, γ-rays",
-"Radio, microwave, IR, visible",
-"γ-rays, X-rays, UV, visible",
-"UV, γ-rays, X-rays, IR"
-],
-"a": 2,
-"ex": "Radio waves have the longest wavelength."
-},
-{
-"id": "nex1_172",
-"section": "Physics",
-"topic": "Centre of Mass & Rotation",
-"type": "MCQ",
-"q": "The torque of F = (2î + 3ĵ) N acting at r = (î + ĵ) m about the origin is:",
-"o": [
-"−k̂ N m",
-"6k̂ N m",
-"5k̂ N m",
-"k̂ N m"
-],
-"a": 3,
-"ex": "r × F = (1×3 − 1×2)k̂."
-},
-{
-"id": "nex1_173",
-"section": "Physics",
-"topic": "Centre of Mass & Rotation",
-"type": "MCQ",
-"q": "The radius of gyration of a disc about its axis (radius R) is:",
-"o": [
-"√2 R",
-"R/√2",
-"R/2",
-"R"
-],
-"a": 1,
-"ex": "I = MR²/2 = Mk²."
-},
-{
-"id": "nex1_174",
-"section": "Physics",
-"topic": "Centre of Mass & Rotation",
-"type": "MCQ",
-"q": "The ratio of rotational to total kinetic energy of a rolling solid sphere is:",
-"o": [
-"2/5",
-"5/7",
-"1/2",
-"2/7"
-],
-"a": 3,
-"ex": "K_rot/K_total = (2/5)/(1 + 2/5)."
-},
-{
-"id": "nex1_175",
-"section": "Physics",
-"topic": "Kinetic Theory of Gases",
-"type": "MCQ",
-"q": "The internal energy of 1 mole of a monatomic ideal gas at temperature T is:",
-"o": [
-"3RT",
-"RT",
-"(3/2)RT",
-"(5/2)RT"
-],
-"a": 2,
-"ex": "Only translational energy."
-},
-{
-"id": "nex1_176",
-"section": "Physics",
-"topic": "Kinetic Theory of Gases",
-"type": "MCQ",
-"q": "The average kinetic energy per molecule of an ideal gas is:",
-"o": [
-"3kT",
-"kT",
-"(3/2)kT",
-"(1/2)kT"
-],
-"a": 2,
-"ex": "Depends only on temperature."
-},
-{
-"id": "nex1_177",
-"section": "Physics",
-"topic": "Light, Shadows & Reflection",
-"type": "MCQ",
-"q": "A concave mirror can form:<br>A. A real, inverted image<br>B. A virtual, erect, magnified image<br>C. An image at infinity<br>D. A virtual, diminished image<br>Choose the correct answer.",
-"o": [
-"B and D only",
-"A and D only",
-"A, B and C only",
-"A, B, C and D"
-],
-"a": 2,
-"ex": "Virtual diminished images come from convex mirrors."
+"a": 0,
+"ex": "Ends of wire have small end corrections."
 },
 {
 "id": "nex1_178",
-"section": "Physics",
-"topic": "Electromagnetic Waves",
-"type": "MCQ",
-"q": "Electromagnetic waves are produced by:",
-"o": [
-"Neutral particles only",
-"Accelerated charges",
-"Charges moving at constant velocity",
-"Charges at rest"
-],
-"a": 1,
-"ex": "Oscillating charges radiate."
-},
-{
-"id": "nex1_179",
 "section": "Physics",
 "topic": "Oscillations (SHM)",
 "type": "MCQ",
@@ -2692,19 +2677,34 @@ const NEET_EXP_TEST_1 = {
 "ex": "v_max = Aω = 5×2π."
 },
 {
+"id": "nex1_179",
+"section": "Physics",
+"topic": "Dual Nature of Radiation & Matter",
+"type": "MCQ",
+"q": "Work function of a metal is 2.5 eV. Threshold wavelength is about:",
+"o": [
+"248 nm",
+"496 nm",
+"1240 nm",
+"620 nm"
+],
+"a": 1,
+"ex": "1240/2.5."
+},
+{
 "id": "nex1_180",
 "section": "Physics",
 "topic": "Refraction, Lenses & Optical Instruments",
 "type": "MCQ",
-"q": "Blue colour of the sky is due to:",
+"q": "A ray passing through the optical centre of a thin lens:",
 "o": [
-"Reflection",
-"Dispersion",
-"Rayleigh scattering (∝ 1/λ⁴)",
-"Refraction"
+"Bends towards the base",
+"Goes undeviated",
+"Passes through focus",
+"Is totally reflected"
 ],
-"a": 2,
-"ex": "Shorter wavelengths scatter more."
+"a": 1,
+"ex": "Lens is like a thin slab there."
 }
 ]
 };

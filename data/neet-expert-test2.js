@@ -2034,50 +2034,35 @@ const NEET_EXP_TEST_2 = {
 {
 "id": "nex2_136",
 "section": "Physics",
-"topic": "Electric Charges & Fields",
+"topic": "Motion in a Straight Line",
 "type": "MCQ",
-"q": "Two charges +q and +4q are 3 m apart. A third charge is in equilibrium at a distance from +q of:",
+"q": "A car moving at 72 km/h stops in 4 s with uniform retardation. The stopping distance is:",
 "o": [
-"1.5 m",
-"1 m",
-"2 m",
-"0.5 m"
+"40 m",
+"60 m",
+"80 m",
+"20 m"
 ],
-"a": 1,
-"ex": "q/x² = 4q/(3 − x)² → x = 1 m."
+"a": 0,
+"ex": "u = 20 m/s, a = −5 m/s², s = u²/2a = 400/10 = 40 m."
 },
 {
 "id": "nex2_137",
 "section": "Physics",
 "topic": "Light, Shadows & Reflection",
 "type": "MCQ",
-"q": "The magnification produced by a plane mirror is:",
+"q": "If a plane mirror moves 2 m/s away from a stationary object, the image moves away from the object at:",
 "o": [
-"0",
-"+1",
-"−1",
-"2"
+"2 m/s",
+"4 m/s",
+"1 m/s",
+"0"
 ],
 "a": 1,
-"ex": "The image is erect and the same size."
+"ex": "Image distance doubles the mirror shift."
 },
 {
 "id": "nex2_138",
-"section": "Physics",
-"topic": "Nuclei & Radioactivity",
-"type": "MCQ",
-"q": "Half-life of a sample is 10 days. The fraction left after 30 days is:",
-"o": [
-"1/16",
-"1/8",
-"1/3",
-"1/4"
-],
-"a": 1,
-"ex": "(1/2)³."
-},
-{
-"id": "nex2_139",
 "section": "Physics",
 "topic": "Kinetic Theory of Gases",
 "type": "MCQ",
@@ -2092,382 +2077,67 @@ const NEET_EXP_TEST_2 = {
 "ex": "3 translational + 2 rotational."
 },
 {
+"id": "nex2_139",
+"section": "Physics",
+"topic": "Semiconductor Electronics",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Solar cells work without external bias.<br><b>Reason (R):</b> Light creates electron–hole pairs separated by the junction field.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "They produce emf."
+},
+{
 "id": "nex2_140",
 "section": "Physics",
-"topic": "Light, Shadows & Reflection",
+"topic": "Thermodynamics",
 "type": "MCQ",
-"q": "An object is 30 cm in front of a concave mirror of focal length 20 cm. The image distance is:",
+"q": "A refrigerator works between −3 °C and 27 °C. Its coefficient of performance (ideal) is:",
 "o": [
-"12 cm behind",
-"60 cm behind",
-"20 cm in front",
-"60 cm in front"
+"9",
+"1/9",
+"10",
+"0.9"
 ],
-"a": 3,
-"ex": "1/v = 1/f − 1/u = −1/20 + 1/30 → v = −60 cm."
+"a": 0,
+"ex": "β = T₂/(T₁ − T₂) = 270/30."
 },
 {
 "id": "nex2_141",
 "section": "Physics",
-"topic": "Electric Charges & Fields",
+"topic": "Heat, Temperature & Heat Transfer",
 "type": "MCQ",
-"q": "The field on the axial line of a short dipole at distance r is:",
+"q": "A brass disc with a hole is heated. The hole:",
 "o": [
-"kp/r³",
-"kp/r²",
-"2kp/r³",
-"2kp/r²"
+"Closes",
+"Contracts",
+"Expands",
+"Stays the same"
 ],
 "a": 2,
-"ex": "On the equatorial line it is kp/r³."
+"ex": "Like a photographic enlargement."
 },
 {
 "id": "nex2_142",
 "section": "Physics",
-"topic": "Sound & Waves",
+"topic": "Thermodynamics",
 "type": "MCQ",
-"q": "A source of 500 Hz moves towards a stationary observer at 30 m/s (speed of sound 330 m/s). The heard frequency is:",
+"q": "2 moles of an ideal gas at 300 K absorb 1000 J at constant volume. For a diatomic gas (Cv = 5R/2, R ≈ 8.3), the rise in temperature is about:",
 "o": [
-"550 Hz",
-"450 Hz",
-"500 Hz",
-"600 Hz"
+"12 K",
+"60 K",
+"48 K",
+"24 K"
 ],
-"a": 0,
-"ex": "f' = f·v/(v − vs) = 500×330/300."
+"a": 3,
+"ex": "ΔT = Q/(nCv) = 1000/(2×20.75) ≈ 24 K."
 },
 {
 "id": "nex2_143",
-"section": "Physics",
-"topic": "Kinetic Theory of Gases",
-"type": "MCQ",
-"q": "Assumptions of kinetic theory of an ideal gas:<br>A. Molecules are point masses<br>B. Collisions are elastic<br>C. No intermolecular forces except during collision<br>D. Molecules attract strongly<br>Choose the correct answer.",
-"o": [
-"B and D only",
-"A, B, C and D",
-"A, B and C only",
-"A and D only"
-],
-"a": 2,
-"ex": "Real gases deviate from these."
-},
-{
-"id": "nex2_144",
-"section": "Physics",
-"topic": "Refraction, Lenses & Optical Instruments",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> A myopic person uses a concave lens.<br><b>Statement II:</b> Hypermetropia is corrected with a concave lens.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 2,
-"ex": "Hypermetropia needs a convex lens."
-},
-{
-"id": "nex2_145",
-"section": "Physics",
-"topic": "Electric Potential & Capacitance",
-"type": "MCQ",
-"q": "A charged capacitor is connected to an identical uncharged one. The fraction of energy lost is:",
-"o": [
-"3/4",
-"0",
-"1/2",
-"1/4"
-],
-"a": 2,
-"ex": "Charge shares; energy becomes half."
-},
-{
-"id": "nex2_146",
-"section": "Physics",
-"topic": "Motion in a Straight Line",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Two trains 100 m and 150 m long move in opposite directions at 10 m/s and 15 m/s. They cross each other in 10 s.<br><b>Statement II:</b> If they moved in the same direction, the time taken would be 50 s.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 0,
-"ex": "Relative speeds 25 m/s and 5 m/s; distance 250 m."
-},
-{
-"id": "nex2_147",
-"section": "Physics",
-"topic": "Electromagnetic Waves",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> EM waves are transverse.<br><b>Statement II:</b> EM waves need a medium to travel.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 2,
-"ex": "They travel through vacuum."
-},
-{
-"id": "nex2_148",
-"section": "Physics",
-"topic": "Refraction, Lenses & Optical Instruments",
-"type": "MCQ",
-"q": "A convex lens (μ = 1.5) of focal length 20 cm in air is placed in water (μ = 4/3). Its focal length becomes:",
-"o": [
-"20 cm",
-"40 cm",
-"80 cm",
-"60 cm"
-],
-"a": 2,
-"ex": "f ∝ 1/(μ_rel − 1): (0.5)/(1.5/(4/3) − 1) = 0.5/0.125 = 4."
-},
-{
-"id": "nex2_149",
-"section": "Physics",
-"topic": "Work, Energy & Power",
-"type": "MCQ",
-"q": "For a body moving under a conservative force:<br>A. Total mechanical energy is constant<br>B. F = −dU/dx<br>C. At a stable equilibrium, U is minimum<br>D. Work done depends on path<br>Choose the correct answer.",
-"o": [
-"B and D only",
-"A, B, C and D",
-"A, B and C only",
-"A and D only"
-],
-"a": 2,
-"ex": "Work by a conservative force is path-independent."
-},
-{
-"id": "nex2_150",
-"section": "Physics",
-"topic": "Pressure, Fluids & Buoyancy",
-"type": "MCQ",
-"q": "The excess pressure inside a soap bubble of radius r and surface tension T is:",
-"o": [
-"T/r",
-"2T/r",
-"8T/r",
-"4T/r"
-],
-"a": 3,
-"ex": "A soap bubble has two surfaces."
-},
-{
-"id": "nex2_151",
-"section": "Physics",
-"topic": "Circular Motion",
-"type": "MCQ",
-"q": "A wheel makes 300 revolutions per minute. Its angular speed is:",
-"o": [
-"10π rad/s",
-"600π rad/s",
-"5π rad/s",
-"π rad/s"
-],
-"a": 0,
-"ex": "300/60 = 5 rev/s; ω = 2π×5."
-},
-{
-"id": "nex2_152",
-"section": "Physics",
-"topic": "Electric Potential & Capacitance",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> When a battery is disconnected and plate separation is increased, the potential difference increases.<br><b>Statement II:</b> When the battery is disconnected and separation increases, energy stored decreases.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 2,
-"ex": "Q fixed, C falls, so U = Q²/2C increases."
-},
-{
-"id": "nex2_153",
-"section": "Physics",
-"topic": "Vectors & Motion in a Plane",
-"type": "MCQ",
-"q": "A body moves in a circle of radius 2 m at 4 m/s. Its centripetal acceleration is:",
-"o": [
-"4 m/s²",
-"16 m/s²",
-"2 m/s²",
-"8 m/s²"
-],
-"a": 3,
-"ex": "v²/r = 16/2 = 8 m/s²."
-},
-{
-"id": "nex2_154",
-"section": "Physics",
-"topic": "Mechanical Properties of Solids",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> The bulk modulus of an ideal incompressible liquid is infinite.<br><b>Statement II:</b> Compressibility is the reciprocal of bulk modulus.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 0,
-"ex": "Gases have the lowest bulk modulus."
-},
-{
-"id": "nex2_155",
-"section": "Physics",
-"topic": "Sound & Waves",
-"type": "MCQ",
-"q": "At 4 times the intensity, the sound level increases by about:",
-"o": [
-"40 dB",
-"10 dB",
-"6 dB",
-"4 dB"
-],
-"a": 2,
-"ex": "10 log 4 ≈ 6 dB."
-},
-{
-"id": "nex2_156",
-"section": "Physics",
-"topic": "Alternating Current",
-"type": "MCQ",
-"q": "In a pure inductor, current lags voltage by:",
-"o": [
-"90°",
-"0°",
-"45°",
-"180°"
-],
-"a": 0,
-"ex": "In a pure capacitor, current leads by 90°."
-},
-{
-"id": "nex2_157",
-"section": "Physics",
-"topic": "Magnetism & Magnetic Effects of Current",
-"type": "MCQ",
-"q": "Magnetic field inside a long solenoid with n turns per metre and current I is:",
-"o": [
-"μ₀nI/2",
-"μ₀I/2",
-"Zero",
-"μ₀nI"
-],
-"a": 3,
-"ex": "At the ends it is about half."
-},
-{
-"id": "nex2_158",
-"section": "Physics",
-"topic": "Refraction, Lenses & Optical Instruments",
-"type": "MCQ",
-"q": "The minimum deviation of an equilateral prism is 30°. Its refractive index is:",
-"o": [
-"√3",
-"1.5",
-"√2",
-"2"
-],
-"a": 2,
-"ex": "μ = sin(45°)/sin(30°)."
-},
-{
-"id": "nex2_159",
-"section": "Physics",
-"topic": "Nuclei & Radioactivity",
-"type": "MCQ",
-"q": "In β⁻ decay, the mass number:",
-"o": [
-"Stays the same, atomic number increases by 1",
-"Increases by 1",
-"Stays same, atomic number decreases by 1",
-"Decreases by 4"
-],
-"a": 0,
-"ex": "A neutron becomes a proton."
-},
-{
-"id": "nex2_160",
-"section": "Physics",
-"topic": "Motion in a Straight Line",
-"type": "MCQ",
-"q": "Velocity varies with displacement as v = α√x. Acceleration is:",
-"o": [
-"α²x",
-"Increasing",
-"α²/2 (constant)",
-"Zero"
-],
-"a": 2,
-"ex": "v² = α²x, so a = (1/2)d(v²)/dx = α²/2."
-},
-{
-"id": "nex2_161",
-"section": "Physics",
-"topic": "Semiconductor Electronics",
-"type": "MCQ",
-"q": "In a full-wave rectifier with 50 Hz input, the output ripple frequency is:",
-"o": [
-"200 Hz",
-"100 Hz",
-"25 Hz",
-"50 Hz"
-],
-"a": 1,
-"ex": "Both halves are used."
-},
-{
-"id": "nex2_162",
-"section": "Physics",
-"topic": "Vectors & Motion in a Plane",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> The trajectory of a projectile is a parabola.<br><b>Statement II:</b> The horizontal component of velocity changes with time.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 2,
-"ex": "Horizontal velocity is constant (no air resistance)."
-},
-{
-"id": "nex2_163",
-"section": "Physics",
-"topic": "Friction",
-"type": "MCQ",
-"q": "The maximum safe speed on an unbanked curve of radius r with friction μ is:",
-"o": [
-"rg/μ",
-"√(rg/μ)",
-"μrg",
-"√(μrg)"
-],
-"a": 3,
-"ex": "μmg = mv²/r."
-},
-{
-"id": "nex2_164",
-"section": "Physics",
-"topic": "Measurement, Units & Errors",
-"type": "MCQ",
-"q": "The sum of 436.32, 227.2 and 0.301 written with correct significant figures is:",
-"o": [
-"663.82",
-"664",
-"663.8",
-"663.821"
-],
-"a": 2,
-"ex": "Keep the least number of decimal places (one)."
-},
-{
-"id": "nex2_165",
 "section": "Physics",
 "topic": "Gravitation",
 "type": "MCQ",
@@ -2482,11 +2152,86 @@ const NEET_EXP_TEST_2 = {
 "ex": "g' = g(1 − d/R)."
 },
 {
-"id": "nex2_166",
+"id": "nex2_144",
 "section": "Physics",
-"topic": "Gravitation",
+"topic": "Heat, Temperature & Heat Transfer",
 "type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Kepler's second law is a result of conservation of angular momentum.<br><b>Statement II:</b> A planet moves fastest when it is farthest from the Sun.<br>Choose the correct answer.",
+"q": "Newton's law of cooling:<br>A. Rate of cooling ∝ temperature difference with surroundings<br>B. Applies for small temperature differences<br>C. Is a special case of radiation loss<br>D. Applies only in vacuum<br>Choose the correct answer.",
+"o": [
+"B and D only",
+"A, B, C and D",
+"A, B and C only",
+"A and D only"
+],
+"a": 2,
+"ex": "It does not need a vacuum."
+},
+{
+"id": "nex2_145",
+"section": "Physics",
+"topic": "Circular Motion",
+"type": "MCQ",
+"q": "In a vertical circle, the difference in tension between the lowest and highest points is:",
+"o": [
+"2mg",
+"4mg",
+"6mg",
+"mg"
+],
+"a": 2,
+"ex": "T_bottom − T_top = 6mg."
+},
+{
+"id": "nex2_146",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "In a balanced Wheatstone bridge with P = 10 Ω, Q = 20 Ω, R = 15 Ω, the fourth resistance S is:",
+"o": [
+"15 Ω",
+"7.5 Ω",
+"30 Ω",
+"45 Ω"
+],
+"a": 2,
+"ex": "P/Q = R/S."
+},
+{
+"id": "nex2_147",
+"section": "Physics",
+"topic": "Measurement, Units & Errors",
+"type": "MCQ",
+"q": "The dimensions of √(L/C) (L = inductance, C = capacitance) are those of:",
+"o": [
+"Frequency",
+"Resistance",
+"Current",
+"Time"
+],
+"a": 1,
+"ex": "√(LC) is time; L/R is time; so √(L/C) is resistance."
+},
+{
+"id": "nex2_148",
+"section": "Physics",
+"topic": "Oscillations (SHM)",
+"type": "MCQ",
+"q": "Phase difference between velocity and acceleration in SHM is:",
+"o": [
+"2π",
+"π",
+"π/2",
+"0"
+],
+"a": 2,
+"ex": "Acceleration leads velocity by π/2."
+},
+{
+"id": "nex2_149",
+"section": "Physics",
+"topic": "Sound & Waves",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Sound waves in air are longitudinal.<br><b>Statement II:</b> Sound can travel through vacuum.<br>Choose the correct answer.",
 "o": [
 "Both Statement I and Statement II are correct",
 "Both Statement I and Statement II are incorrect",
@@ -2494,217 +2239,472 @@ const NEET_EXP_TEST_2 = {
 "Statement I is incorrect but Statement II is correct"
 ],
 "a": 2,
-"ex": "It moves fastest at perihelion (nearest)."
+"ex": "Sound needs a medium."
+},
+{
+"id": "nex2_150",
+"section": "Physics",
+"topic": "Measurement, Units & Errors",
+"type": "MCQ",
+"q": "The sum of 436.32, 227.2 and 0.301 written with correct significant figures is:",
+"o": [
+"663.82",
+"664",
+"663.8",
+"663.821"
+],
+"a": 2,
+"ex": "Keep the least number of decimal places (one)."
+},
+{
+"id": "nex2_151",
+"section": "Physics",
+"topic": "Nuclei & Radioactivity",
+"type": "MCQ",
+"q": "Binding energy per nucleon is maximum for nuclei near:",
+"o": [
+"Fe-56",
+"H-2",
+"U-235",
+"He-3"
+],
+"a": 0,
+"ex": "About 8.8 MeV."
+},
+{
+"id": "nex2_152",
+"section": "Physics",
+"topic": "Nuclei & Radioactivity",
+"type": "MCQ",
+"q": "Nuclear density is of the order of:",
+"o": [
+"10³ kg/m³",
+"10⁸ kg/m³",
+"10²⁷ kg/m³",
+"10¹⁷ kg/m³"
+],
+"a": 3,
+"ex": "Nearly the same for all nuclei."
+},
+{
+"id": "nex2_153",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "The maximum power transferred to an external resistor from a cell occurs when:",
+"o": [
+"R = 2r",
+"R is very large",
+"R = r",
+"R = 0"
+],
+"a": 2,
+"ex": "Maximum power theorem."
+},
+{
+"id": "nex2_154",
+"section": "Physics",
+"topic": "Electric Charges & Fields",
+"type": "MCQ",
+"q": "A dipole in a uniform field is in stable equilibrium when the angle between p and E is:",
+"o": [
+"45°",
+"0°",
+"180°",
+"90°"
+],
+"a": 1,
+"ex": "Potential energy −pE is minimum."
+},
+{
+"id": "nex2_155",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "A rod of length L and mass M is pivoted at one end. Its moment of inertia about that end is:",
+"o": [
+"ML²/12",
+"ML²/2",
+"ML²",
+"ML²/3"
+],
+"a": 3,
+"ex": "Parallel axis: ML²/12 + M(L/2)²."
+},
+{
+"id": "nex2_156",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "Surface tension of a liquid decreases with:",
+"o": [
+"Decrease in temperature",
+"Nothing",
+"Pressure only",
+"Increase in temperature"
+],
+"a": 3,
+"ex": "It becomes zero at the critical temperature."
+},
+{
+"id": "nex2_157",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "Efficiency of a Carnot engine is 50% with sink at 300 K. Source temperature is:",
+"o": [
+"150 K",
+"600 K",
+"900 K",
+"450 K"
+],
+"a": 1,
+"ex": "1 − 300/T₁ = 0.5."
+},
+{
+"id": "nex2_158",
+"section": "Physics",
+"topic": "Work, Energy & Power",
+"type": "MCQ",
+"q": "A 2 kg body's momentum is increased by 50%. Its kinetic energy increases by:",
+"o": [
+"125%",
+"150%",
+"50%",
+"100%"
+],
+"a": 0,
+"ex": "K ∝ p²: (1.5)² = 2.25."
+},
+{
+"id": "nex2_159",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> The centre of mass of a body must lie inside the body.<br><b>Statement II:</b> The centre of mass of a ring is at its centre.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 3,
+"ex": "A ring's centre of mass lies outside its material."
+},
+{
+"id": "nex2_160",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "A solid sphere, a disc and a ring of same mass and radius roll down the same incline. Which reaches the bottom first?",
+"o": [
+"Solid sphere",
+"All together",
+"Disc",
+"Ring"
+],
+"a": 0,
+"ex": "Smallest k²/R² gives largest acceleration."
+},
+{
+"id": "nex2_161",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "A 10 μF capacitor charged to 100 V is discharged through a resistor. Heat produced is:",
+"o": [
+"5 J",
+"0.1 J",
+"0.5 J",
+"0.05 J"
+],
+"a": 3,
+"ex": "½CV²."
+},
+{
+"id": "nex2_162",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "Three capacitors of 3 μF each in series give:",
+"o": [
+"9 μF",
+"3 μF",
+"6 μF",
+"1 μF"
+],
+"a": 3,
+"ex": "1/C = 1/3 × 3."
+},
+{
+"id": "nex2_163",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "A gas is compressed adiabatically. Its temperature:",
+"o": [
+"Stays the same",
+"Falls",
+"Rises",
+"Becomes zero"
+],
+"a": 2,
+"ex": "Work done on it raises internal energy."
+},
+{
+"id": "nex2_164",
+"section": "Physics",
+"topic": "Circular Motion",
+"type": "MCQ",
+"q": "A body moving in a circle at constant speed has:",
+"o": [
+"Constant velocity",
+"Zero acceleration",
+"Acceleration towards the centre",
+"Tangential acceleration only"
+],
+"a": 2,
+"ex": "a = v²/r."
+},
+{
+"id": "nex2_165",
+"section": "Physics",
+"topic": "Circular Motion",
+"type": "MCQ",
+"q": "In non-uniform circular motion:<br>A. Speed changes<br>B. There is a tangential acceleration<br>C. There is a centripetal acceleration<br>D. Net acceleration always points to the centre<br>Choose the correct answer.",
+"o": [
+"A, B and C only",
+"A and D only",
+"A, B, C and D",
+"B and D only"
+],
+"a": 0,
+"ex": "Net acceleration is not radial."
+},
+{
+"id": "nex2_166",
+"section": "Physics",
+"topic": "Magnetism & Magnetic Effects of Current",
+"type": "MCQ",
+"q": "A current loop of area A with current I has magnetic moment:",
+"o": [
+"A/I",
+"IA",
+"IA²",
+"I/A"
+],
+"a": 1,
+"ex": "Direction by the right-hand rule."
 },
 {
 "id": "nex2_167",
 "section": "Physics",
-"topic": "Gravitation",
+"topic": "Dual Nature of Radiation & Matter",
 "type": "MCQ",
-"q": "The orbital speed of a satellite close to the Earth's surface is about:",
+"q": "The energy of a photon of wavelength 1240 nm is:",
 "o": [
-"1 km/s",
-"7.9 km/s",
-"11.2 km/s",
-"3 km/s"
+"1 eV",
+"12.4 eV",
+"10 eV",
+"0.1 eV"
 ],
-"a": 1,
-"ex": "vₒ = √(gR) = vₑ/√2."
+"a": 0,
+"ex": "E (eV) = 1240/λ (nm)."
 },
 {
 "id": "nex2_168",
 "section": "Physics",
-"topic": "Sound & Waves",
+"topic": "Wave Optics",
 "type": "MCQ",
-"q": "The tension in a string is increased 4 times. The wave speed becomes:",
+"q": "Path difference for the 3rd dark fringe in YDSE is:",
 "o": [
-"4 times",
-"2 times",
-"1/2",
-"16 times"
+"5λ/2",
+"2λ",
+"3λ",
+"3λ/2"
 ],
-"a": 1,
-"ex": "v = √(T/μ)."
+"a": 0,
+"ex": "(2n − 1)λ/2 with n = 3."
 },
 {
 "id": "nex2_169",
 "section": "Physics",
-"topic": "Friction",
+"topic": "Kinetic Theory of Gases",
 "type": "MCQ",
-"q": "A block slides down a rough 45° incline with μ = 0.5. Its acceleration is (g = 10 m/s²):",
+"q": "The mean kinetic energy of 1 mole of gas at T is:",
 "o": [
-"10/√2 m/s²",
-"5/√2 m/s²",
-"5 m/s²",
-"Zero"
+"3RT",
+"(3/2)RT",
+"RT",
+"(1/2)RT"
 ],
 "a": 1,
-"ex": "a = g(sin θ − μcos θ) = 10(1 − 0.5)/√2."
+"ex": "For translational motion."
 },
 {
 "id": "nex2_170",
 "section": "Physics",
-"topic": "Sound & Waves",
+"topic": "Electric Potential & Capacitance",
 "type": "MCQ",
-"q": "<b>Assertion (A):</b> A closed organ pipe produces only odd harmonics.<br><b>Reason (R):</b> There is a node at the closed end and an antinode at the open end.<br>Choose the correct answer.",
+"q": "Electric potential due to a dipole at a point on its equatorial line is:",
 "o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
+"2kp/r³",
+"kp/r²",
+"kp/r³",
+"Zero"
 ],
-"a": 0,
-"ex": "Frequencies are v/4L, 3v/4L, 5v/4L, …"
+"a": 3,
+"ex": "Contributions of ±q cancel."
 },
 {
 "id": "nex2_171",
 "section": "Physics",
-"topic": "Oscillations (SHM)",
+"topic": "Friction",
 "type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> A simple pendulum's period is independent of its mass.<br><b>Statement II:</b> The period increases if the pendulum is taken into a lift accelerating upward.<br>Choose the correct answer.",
+"q": "A car of 1000 kg on a level road (μ = 0.5) can turn on a curve of radius 50 m at a maximum speed of (g = 10 m/s²):",
+"o": [
+"25 m/s",
+"50 m/s",
+"√250 ≈ 15.8 m/s",
+"5 m/s"
+],
+"a": 2,
+"ex": "v = √(μrg)."
+},
+{
+"id": "nex2_172",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "Kirchhoff's laws are based on:<br>A. Conservation of charge (junction rule)<br>B. Conservation of energy (loop rule)<br>C. Both hold for DC circuits<br>D. Conservation of momentum<br>Choose the correct answer.",
+"o": [
+"B and D only",
+"A and D only",
+"A, B and C only",
+"A, B, C and D"
+],
+"a": 2,
+"ex": "Momentum is not involved."
+},
+{
+"id": "nex2_173",
+"section": "Physics",
+"topic": "Sound & Waves",
+"type": "MCQ",
+"q": "y = 0.02 sin(100πt − 2πx) (SI units). The wave speed is:",
+"o": [
+"25 m/s",
+"200 m/s",
+"50 m/s",
+"100 m/s"
+],
+"a": 2,
+"ex": "v = ω/k = 100π/2π."
+},
+{
+"id": "nex2_174",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "For an ideal monatomic gas, γ = Cp/Cv is:",
+"o": [
+"7/5",
+"5/3",
+"1",
+"4/3"
+],
+"a": 1,
+"ex": "Cv = 3R/2, Cp = 5R/2."
+},
+{
+"id": "nex2_175",
+"section": "Physics",
+"topic": "Measurement, Units & Errors",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Dimensionless quantities can have units.<br><b>Statement II:</b> Angle is dimensionless but measured in radians.<br>Choose the correct answer.",
 "o": [
 "Both Statement I and Statement II are correct",
 "Both Statement I and Statement II are incorrect",
 "Statement I is correct but Statement II is incorrect",
 "Statement I is incorrect but Statement II is correct"
 ],
-"a": 2,
-"ex": "Effective g increases, so the period decreases."
-},
-{
-"id": "nex2_172",
-"section": "Physics",
-"topic": "Motion in a Straight Line",
-"type": "MCQ",
-"q": "A car moving at 72 km/h stops in 4 s with uniform retardation. The stopping distance is:",
-"o": [
-"40 m",
-"60 m",
-"80 m",
-"20 m"
-],
 "a": 0,
-"ex": "u = 20 m/s, a = −5 m/s², s = u²/2a = 400/10 = 40 m."
-},
-{
-"id": "nex2_173",
-"section": "Physics",
-"topic": "Vectors & Motion in a Plane",
-"type": "MCQ",
-"q": "Rain falls vertically at 30 m/s. A man runs at 10 m/s. To keep dry, he should hold his umbrella tilted forward at angle θ to the vertical where:",
-"o": [
-"cos θ = 1/3",
-"tan θ = 1/3",
-"tan θ = 3",
-"sin θ = 1/3"
-],
-"a": 1,
-"ex": "Rain relative to man has horizontal 10, vertical 30."
-},
-{
-"id": "nex2_174",
-"section": "Physics",
-"topic": "Pressure, Fluids & Buoyancy",
-"type": "MCQ",
-"q": "Water rises 6 cm in a capillary tube. In a tube of half the radius, it rises:",
-"o": [
-"3 cm",
-"6 cm",
-"12 cm",
-"24 cm"
-],
-"a": 2,
-"ex": "h ∝ 1/r."
-},
-{
-"id": "nex2_175",
-"section": "Physics",
-"topic": "Heat, Temperature & Heat Transfer",
-"type": "MCQ",
-"q": "Water has its maximum density at:",
-"o": [
-"−4 °C",
-"100 °C",
-"4 °C",
-"0 °C"
-],
-"a": 2,
-"ex": "Lakes freeze at the top first."
+"ex": "Example: plane angle."
 },
 {
 "id": "nex2_176",
 "section": "Physics",
-"topic": "Motion in a Straight Line",
+"topic": "Nuclei & Radioactivity",
 "type": "MCQ",
-"q": "A balloon rises at 10 m/s. A stone dropped from it at 75 m height reaches the ground after (g = 10 m/s²):",
+"q": "The nuclear radius is proportional to:",
 "o": [
-"3 s",
-"4 s",
-"5 s",
-"6 s"
+"A^(1/3)",
+"A",
+"A²",
+"A^(2/3)"
 ],
-"a": 2,
-"ex": "−75 = 10t − 5t² → t² − 2t − 15 = 0 → t = 5 s."
+"a": 0,
+"ex": "R = R₀A^(1/3); nuclear density is nearly constant."
 },
 {
 "id": "nex2_177",
 "section": "Physics",
-"topic": "Work, Energy & Power",
+"topic": "Mechanical Properties of Solids",
 "type": "MCQ",
-"q": "<b>Assertion (A):</b> In an elastic collision, kinetic energy is conserved.<br><b>Reason (R):</b> In all collisions, total linear momentum is conserved if no external force acts.<br>Choose the correct answer.",
+"q": "The elastic energy stored per unit volume in a stretched wire is:",
 "o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
+"stress/strain",
+"½ × stress × strain",
+"stress × strain",
+"½ × Y × stress"
 ],
 "a": 1,
-"ex": "Both are true; the reason does not explain why KE is conserved."
+"ex": "Also equals stress²/2Y."
 },
 {
 "id": "nex2_178",
 "section": "Physics",
-"topic": "Electromagnetic Waves",
+"topic": "Refraction, Lenses & Optical Instruments",
 "type": "MCQ",
-"q": "Match List I with List II:<br>A. Microwaves &nbsp;—&nbsp; I. Medical diagnosis of bone fractures<br>B. Infrared &nbsp;—&nbsp; II. Radar and microwave ovens<br>C. Ultraviolet &nbsp;—&nbsp; III. Water purification, LASIK<br>D. X-rays &nbsp;—&nbsp; IV. Remote control, heat therapy<br>Choose the correct answer.",
+"q": "Blue colour of the sky is due to:",
 "o": [
-"A-I, B-IV, C-III, D-II",
-"A-II, B-IV, C-III, D-I",
-"A-II, B-III, C-IV, D-I",
-"A-IV, B-II, C-III, D-I"
+"Reflection",
+"Dispersion",
+"Rayleigh scattering (∝ 1/λ⁴)",
+"Refraction"
 ],
-"a": 1,
-"ex": "These are common uses."
+"a": 2,
+"ex": "Shorter wavelengths scatter more."
 },
 {
 "id": "nex2_179",
 "section": "Physics",
-"topic": "Electromagnetic Induction",
+"topic": "Mechanical Properties of Solids",
 "type": "MCQ",
-"q": "A coil rotating in a field generates emf e = NBAω sin ωt. The peak emf for N = 100, B = 0.1 T, A = 0.01 m², ω = 100 rad/s is:",
+"q": "Two wires of the same material, lengths L and 2L, radii 2r and r, under the same force. Ratio of extensions is:",
 "o": [
-"10 V",
-"1 V",
-"0.1 V",
-"100 V"
+"8 : 1",
+"1 : 2",
+"1 : 8",
+"1 : 4"
 ],
-"a": 0,
-"ex": "100×0.1×0.01×100."
+"a": 2,
+"ex": "ΔL ∝ L/r²: (1/4) : (2/1)."
 },
 {
 "id": "nex2_180",
 "section": "Physics",
-"topic": "Wave Optics",
+"topic": "Gravitation",
 "type": "MCQ",
-"q": "<b>Assertion (A):</b> Two independent sodium lamps cannot give a stable interference pattern.<br><b>Reason (R):</b> They are not coherent sources.<br>Choose the correct answer.",
+"q": "If Earth's radius shrinks by 1% (mass same), g at surface:",
 "o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
+"Increases by 1%",
+"Decreases by 2%",
+"Stays same",
+"Increases by about 2%"
 ],
-"a": 0,
-"ex": "Phase difference keeps changing."
+"a": 3,
+"ex": "g ∝ 1/R²."
 }
 ]
 };

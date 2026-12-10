@@ -2034,275 +2034,50 @@ const NEET_EXP_TEST_4 = {
 {
 "id": "nex4_136",
 "section": "Physics",
-"topic": "Kinetic Theory of Gases",
+"topic": "Sound & Waves",
 "type": "MCQ",
-"q": "<b>Assertion (A):</b> At the same temperature, hydrogen molecules move faster than oxygen molecules on average.<br><b>Reason (R):</b> Average kinetic energy is the same, and hydrogen is lighter.<br>Choose the correct answer.",
+"q": "The speed of sound in a gas is proportional to:",
 "o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
+"√T",
+"T²",
+"T",
+"1/√T"
 ],
 "a": 0,
-"ex": "v_rms ∝ 1/√M."
+"ex": "v = √(γRT/M)."
 },
 {
 "id": "nex4_137",
 "section": "Physics",
-"topic": "Nuclei & Radioactivity",
+"topic": "Semiconductor Electronics",
 "type": "MCQ",
-"q": "After 2 half-lives, the activity of a sample is:",
+"q": "Which gates are called universal gates?",
 "o": [
-"1/2",
-"1/4 of the initial",
-"1/8",
-"Zero"
+"NOT and OR",
+"XOR and AND",
+"NAND and NOR",
+"AND and OR"
 ],
-"a": 1,
-"ex": "Activity ∝ N."
+"a": 2,
+"ex": "Any gate can be built from them."
 },
 {
 "id": "nex4_138",
 "section": "Physics",
-"topic": "Heat, Temperature & Heat Transfer",
+"topic": "Pressure, Fluids & Buoyancy",
 "type": "MCQ",
-"q": "If the absolute temperature of a black body is doubled, its radiated power becomes:",
+"q": "Terminal velocity of a small sphere falling through a viscous liquid is proportional to:",
 "o": [
-"16 times",
-"8 times",
-"2 times",
-"4 times"
+"r³",
+"1/r",
+"r",
+"r²"
 ],
-"a": 0,
-"ex": "Stefan's law: P ∝ T⁴."
+"a": 3,
+"ex": "Stokes' law: v_t = 2r²(ρ − σ)g/9η."
 },
 {
 "id": "nex4_139",
-"section": "Physics",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> The efficiency of a heat engine can never be 100%.<br><b>Reason (R):</b> Some heat must always be rejected to a sink (second law).<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Kelvin–Planck statement."
-},
-{
-"id": "nex4_140",
-"section": "Physics",
-"topic": "Measurement, Units & Errors",
-"type": "MCQ",
-"q": "A physical quantity P = a³b²/(c√d). Errors in a, b, c, d are 1%, 3%, 4%, 2%. The error in P is:",
-"o": [
-"13%",
-"10%",
-"14%",
-"12%"
-],
-"a": 2,
-"ex": "3 + 6 + 4 + 1 = 14%."
-},
-{
-"id": "nex4_141",
-"section": "Physics",
-"topic": "Light, Shadows & Reflection",
-"type": "MCQ",
-"q": "If a plane mirror moves 2 m/s away from a stationary object, the image moves away from the object at:",
-"o": [
-"2 m/s",
-"4 m/s",
-"1 m/s",
-"0"
-],
-"a": 1,
-"ex": "Image distance doubles the mirror shift."
-},
-{
-"id": "nex4_142",
-"section": "Physics",
-"topic": "Mechanical Properties of Solids",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> Steel is more elastic than rubber.<br><b>Reason (R):</b> For the same stress, steel shows less strain than rubber (larger Young's modulus).<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Elasticity here means resistance to deformation."
-},
-{
-"id": "nex4_143",
-"section": "Physics",
-"topic": "Mechanical Properties of Solids",
-"type": "MCQ",
-"q": "The breaking stress of a wire depends on:",
-"o": [
-"Its material only",
-"Its length",
-"The load",
-"Its radius"
-],
-"a": 0,
-"ex": "Breaking force depends on area too."
-},
-{
-"id": "nex4_144",
-"section": "Physics",
-"topic": "Kinetic Theory of Gases",
-"type": "MCQ",
-"q": "If the temperature of a gas rises from 27 °C to 927 °C, its rms speed becomes:",
-"o": [
-"2 times",
-"√2 times",
-"Same",
-"4 times"
-],
-"a": 0,
-"ex": "T goes from 300 K to 1200 K: √4 = 2."
-},
-{
-"id": "nex4_145",
-"section": "Physics",
-"topic": "Alternating Current",
-"type": "MCQ",
-"q": "Capacitive reactance of a 10 μF capacitor at 50 Hz is about:",
-"o": [
-"31.8 Ω",
-"0.318 Ω",
-"3180 Ω",
-"318 Ω"
-],
-"a": 3,
-"ex": "X_C = 1/(2πfC) = 1/(2π×50×10⁻⁵)."
-},
-{
-"id": "nex4_146",
-"section": "Physics",
-"topic": "Electric Charges & Fields",
-"type": "MCQ",
-"q": "Electric charge:<br>A. Is quantised<br>B. Is conserved<br>C. Is additive<br>D. Depends on the speed of the body<br>Choose the correct answer.",
-"o": [
-"A, B, C and D",
-"A and D only",
-"B and D only",
-"A, B and C only"
-],
-"a": 3,
-"ex": "Charge is invariant."
-},
-{
-"id": "nex4_147",
-"section": "Physics",
-"topic": "Electric Charges & Fields",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Electric field lines never cross each other.<br><b>Statement II:</b> Field lines form closed loops in electrostatics.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 2,
-"ex": "Electrostatic field lines start on + and end on − charges."
-},
-{
-"id": "nex4_148",
-"section": "Physics",
-"topic": "Atoms",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> Rutherford's model could not explain the stability of atoms.<br><b>Reason (R):</b> An accelerating electron should radiate energy and spiral into the nucleus.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Bohr's postulates solved this."
-},
-{
-"id": "nex4_149",
-"section": "Physics",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "Work done in an isothermal expansion of n moles from V₁ to V₂ is:",
-"o": [
-"Zero",
-"P(V₂ − V₁)",
-"nR(T₂ − T₁)",
-"nRT ln(V₂/V₁)"
-],
-"a": 3,
-"ex": "Area under the PV curve."
-},
-{
-"id": "nex4_150",
-"section": "Physics",
-"topic": "Electric Charges & Fields",
-"type": "MCQ",
-"q": "The electric field due to an infinite line charge λ at distance r is:",
-"o": [
-"λ/(4πε₀r²)",
-"λ/(2πε₀r)",
-"Zero",
-"λ/(ε₀r)"
-],
-"a": 1,
-"ex": "From Gauss's law."
-},
-{
-"id": "nex4_151",
-"section": "Physics",
-"topic": "Motion in a Straight Line",
-"type": "MCQ",
-"q": "A body covers half a distance at 20 m/s and the other half at 30 m/s. Its average speed is:",
-"o": [
-"26 m/s",
-"24 m/s",
-"25 m/s",
-"50 m/s"
-],
-"a": 1,
-"ex": "2v₁v₂/(v₁+v₂) = 1200/50 = 24 m/s."
-},
-{
-"id": "nex4_152",
-"section": "Physics",
-"topic": "Friction",
-"type": "MCQ",
-"q": "A 10 kg block on a floor (μk = 0.2, g = 10 m/s²) is pushed by 50 N. Its acceleration is:",
-"o": [
-"4 m/s²",
-"2 m/s²",
-"5 m/s²",
-"3 m/s²"
-],
-"a": 3,
-"ex": "Friction 20 N; net 30 N; a = 3 m/s²."
-},
-{
-"id": "nex4_153",
-"section": "Physics",
-"topic": "Semiconductor Electronics",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> In an intrinsic semiconductor, electron and hole numbers are equal.<br><b>Statement II:</b> At 0 K, an intrinsic semiconductor behaves as a conductor.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 2,
-"ex": "At 0 K it behaves as an insulator."
-},
-{
-"id": "nex4_154",
 "section": "Physics",
 "topic": "Force & Laws of Motion",
 "type": "MCQ",
@@ -2317,251 +2092,311 @@ const NEET_EXP_TEST_4 = {
 "ex": "a = 2 m/s²; force on 3 kg = 6 N."
 },
 {
-"id": "nex4_155",
+"id": "nex4_140",
 "section": "Physics",
-"topic": "Electricity & Current",
+"topic": "Electromagnetic Induction",
 "type": "MCQ",
-"q": "Drift velocity of electrons is related to current as:",
+"q": "A coil of 100 turns has flux changing from 0.02 Wb to 0.01 Wb per turn in 0.1 s. The induced emf is:",
 "o": [
-"I = vd/neA",
-"I = ne/Avd",
-"I = neAvd",
-"I = nAvd/e"
+"1 V",
+"100 V",
+"10 V",
+"0.1 V"
 ],
 "a": 2,
-"ex": "n = electrons per unit volume."
+"ex": "e = NΔΦ/Δt = 100×0.01/0.1."
+},
+{
+"id": "nex4_141",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "Rolling friction:<br>A. Is usually much smaller than sliding friction<br>B. Is reduced by ball bearings<br>C. Arises from deformation of surfaces<br>D. Is always larger than sliding friction<br>Choose the correct answer.",
+"o": [
+"A and D only",
+"A, B, C and D",
+"B and D only",
+"A, B and C only"
+],
+"a": 3,
+"ex": "That is why wheels are used."
+},
+{
+"id": "nex4_142",
+"section": "Physics",
+"topic": "Nuclei & Radioactivity",
+"type": "MCQ",
+"q": "In α decay, the atomic number and mass number change by:",
+"o": [
+"−2 and −4",
+"−4 and −2",
+"0 and 0",
+"+1 and 0"
+],
+"a": 0,
+"ex": "An He nucleus is emitted."
+},
+{
+"id": "nex4_143",
+"section": "Physics",
+"topic": "Electromagnetic Waves",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Displacement current was introduced by Maxwell.<br><b>Reason (R):</b> It makes Ampere's law consistent for a charging capacitor.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "I_d = ε₀ dΦ_E/dt."
+},
+{
+"id": "nex4_144",
+"section": "Physics",
+"topic": "Magnetism & Magnetic Effects of Current",
+"type": "MCQ",
+"q": "Field at a distance 0.1 m from a long wire with 10 A (μ₀ = 4π×10⁻⁷) is:",
+"o": [
+"2×10⁻⁵ T",
+"10⁻⁴ T",
+"2×10⁻⁶ T",
+"4×10⁻⁵ T"
+],
+"a": 0,
+"ex": "μ₀I/2πr."
+},
+{
+"id": "nex4_145",
+"section": "Physics",
+"topic": "Motion in a Straight Line",
+"type": "MCQ",
+"q": "Velocity varies with displacement as v = α√x. Acceleration is:",
+"o": [
+"α²x",
+"Increasing",
+"α²/2 (constant)",
+"Zero"
+],
+"a": 2,
+"ex": "v² = α²x, so a = (1/2)d(v²)/dx = α²/2."
+},
+{
+"id": "nex4_146",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> A cricketer moves his hands back while catching a ball.<br><b>Reason (R):</b> Increasing the time of contact reduces the force for the same change in momentum.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "F = Δp/Δt."
+},
+{
+"id": "nex4_147",
+"section": "Physics",
+"topic": "Motion in a Straight Line",
+"type": "MCQ",
+"q": "A particle's position is x = 4t − t². It comes to rest at:",
+"o": [
+"t = 0",
+"t = 1 s",
+"t = 2 s",
+"t = 4 s"
+],
+"a": 2,
+"ex": "v = 4 − 2t."
+},
+{
+"id": "nex4_148",
+"section": "Physics",
+"topic": "Atoms",
+"type": "MCQ",
+"q": "The energy of an electron in the n = 2 state of hydrogen is:",
+"o": [
+"−1.51 eV",
+"−13.6 eV",
+"−3.4 eV",
+"−6.8 eV"
+],
+"a": 2,
+"ex": "E = −13.6/n²."
+},
+{
+"id": "nex4_149",
+"section": "Physics",
+"topic": "Motion in a Straight Line",
+"type": "MCQ",
+"q": "x = 3t³ − 6t² + 2 (in m, t in s). The acceleration at t = 2 s is:",
+"o": [
+"36 m/s²",
+"18 m/s²",
+"24 m/s²",
+"12 m/s²"
+],
+"a": 2,
+"ex": "a = 18t − 12 = 24 m/s²."
+},
+{
+"id": "nex4_150",
+"section": "Physics",
+"topic": "Vectors & Motion in a Plane",
+"type": "MCQ",
+"q": "A ball thrown at 20 m/s at 30° to the horizontal (g = 10 m/s²) has time of flight:",
+"o": [
+"√3 s",
+"4 s",
+"1 s",
+"2 s"
+],
+"a": 3,
+"ex": "T = 2u sinθ/g = 2×20×0.5/10 = 2 s."
+},
+{
+"id": "nex4_151",
+"section": "Physics",
+"topic": "Gravitation",
+"type": "MCQ",
+"q": "Escape speed from the Earth is about 11.2 km/s. For a planet with twice the radius and same density, it is:",
+"o": [
+"11.2 km/s",
+"44.8 km/s",
+"22.4 km/s",
+"5.6 km/s"
+],
+"a": 2,
+"ex": "vₑ ∝ R√ρ."
+},
+{
+"id": "nex4_152",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "A 10 kg block lies on a floor (μs = 0.5). A horizontal force of 30 N acts on it. The friction force is:",
+"o": [
+"0",
+"20 N",
+"50 N",
+"30 N"
+],
+"a": 3,
+"ex": "Limiting friction 50 N > 30 N, so static friction equals the applied force."
+},
+{
+"id": "nex4_153",
+"section": "Physics",
+"topic": "Vectors & Motion in a Plane",
+"type": "MCQ",
+"q": "In uniform circular motion, which stays constant?",
+"o": [
+"Acceleration vector",
+"Speed",
+"Momentum",
+"Velocity"
+],
+"a": 1,
+"ex": "Direction of velocity and acceleration changes."
+},
+{
+"id": "nex4_154",
+"section": "Physics",
+"topic": "Vectors & Motion in a Plane",
+"type": "MCQ",
+"q": "Angle between A = î + ĵ and B = î − ĵ is:",
+"o": [
+"90°",
+"0°",
+"45°",
+"60°"
+],
+"a": 0,
+"ex": "Dot product is zero."
+},
+{
+"id": "nex4_155",
+"section": "Physics",
+"topic": "Magnetism & Magnetic Effects of Current",
+"type": "MCQ",
+"q": "Curie's law: susceptibility of a paramagnet varies as:",
+"o": [
+"Independent of T",
+"T",
+"1/T",
+"T²"
+],
+"a": 2,
+"ex": "χ = C/T."
 },
 {
 "id": "nex4_156",
 "section": "Physics",
-"topic": "Refraction, Lenses & Optical Instruments",
+"topic": "Vectors & Motion in a Plane",
 "type": "MCQ",
-"q": "The critical angle for glass (μ = √2) to air is:",
+"q": "A body moves in a circle of radius 2 m at 4 m/s. Its centripetal acceleration is:",
 "o": [
-"45°",
-"60°",
-"90°",
-"30°"
+"4 m/s²",
+"16 m/s²",
+"2 m/s²",
+"8 m/s²"
 ],
-"a": 0,
-"ex": "sin C = 1/μ."
+"a": 3,
+"ex": "v²/r = 16/2 = 8 m/s²."
 },
 {
 "id": "nex4_157",
 "section": "Physics",
-"topic": "Work, Energy & Power",
+"topic": "Circular Motion",
 "type": "MCQ",
-"q": "F = (3î + 4ĵ) N moves a body by d = (2î − ĵ) m. Work done is:",
+"q": "A car takes a turn on a banked road without friction. The centripetal force comes from:",
 "o": [
-"10 J",
-"6 J",
-"2 J",
-"−4 J"
+"Horizontal component of normal reaction",
+"Weight",
+"Friction",
+"Engine"
 ],
-"a": 2,
-"ex": "F·d = 6 − 4."
+"a": 0,
+"ex": "N sin θ."
 },
 {
 "id": "nex4_158",
 "section": "Physics",
-"topic": "Vectors & Motion in a Plane",
+"topic": "Mechanical Properties of Solids",
 "type": "MCQ",
-"q": "The maximum height and range of a projectile are equal. The angle of projection is:",
+"q": "From a stress–strain curve of a metal wire:<br>A. Up to the proportional limit, Hooke's law holds<br>B. Beyond the yield point, deformation is plastic<br>C. Ductile materials have a large plastic region<br>D. Brittle materials have a large plastic region<br>Choose the correct answer.",
 "o": [
-"45°",
-"tan⁻¹ 4",
-"60°",
-"tan⁻¹ 2"
+"A, B, C and D",
+"A and D only",
+"B and D only",
+"A, B and C only"
 ],
-"a": 1,
-"ex": "u²sin²θ/2g = 2u²sinθcosθ/g → tan θ = 4."
+"a": 3,
+"ex": "Brittle materials break soon after the elastic limit."
 },
 {
 "id": "nex4_159",
 "section": "Physics",
-"topic": "Dual Nature of Radiation & Matter",
+"topic": "Circular Motion",
 "type": "MCQ",
-"q": "The energy of a photon of wavelength 1240 nm is:",
+"q": "A stone revolves in a vertical circle of radius 1 m. Minimum speed at the top (g = 10 m/s²) is:",
 "o": [
-"1 eV",
-"12.4 eV",
-"10 eV",
-"0.1 eV"
+"0",
+"√50 m/s",
+"10 m/s",
+"√10 m/s"
 ],
-"a": 0,
-"ex": "E (eV) = 1240/λ (nm)."
+"a": 3,
+"ex": "v = √(gr)."
 },
 {
 "id": "nex4_160",
 "section": "Physics",
-"topic": "Centre of Mass & Rotation",
-"type": "MCQ",
-"q": "A rod of length L and mass M is pivoted at one end. Its moment of inertia about that end is:",
-"o": [
-"ML²/12",
-"ML²/2",
-"ML²",
-"ML²/3"
-],
-"a": 3,
-"ex": "Parallel axis: ML²/12 + M(L/2)²."
-},
-{
-"id": "nex4_161",
-"section": "Physics",
-"topic": "Electricity & Current",
-"type": "MCQ",
-"q": "A wire of resistance R is stretched to double its length. Its new resistance is:",
-"o": [
-"2R",
-"R",
-"4R",
-"R/2"
-],
-"a": 2,
-"ex": "Volume constant: R ∝ L²."
-},
-{
-"id": "nex4_162",
-"section": "Physics",
-"topic": "Magnetism & Magnetic Effects of Current",
-"type": "MCQ",
-"q": "Ferromagnetic substances:<br>A. Have domains<br>B. Become paramagnetic above the Curie temperature<br>C. Have large positive susceptibility<br>D. Are repelled by magnets<br>Choose the correct answer.",
-"o": [
-"A and D only",
-"B and D only",
-"A, B, C and D",
-"A, B and C only"
-],
-"a": 3,
-"ex": "Iron, cobalt, nickel are examples."
-},
-{
-"id": "nex4_163",
-"section": "Physics",
-"topic": "Sound & Waves",
-"type": "MCQ",
-"q": "In a standing wave:<br>A. Nodes have zero amplitude<br>B. Distance between adjacent nodes is λ/2<br>C. Energy is not carried along the medium<br>D. All particles have the same amplitude<br>Choose the correct answer.",
-"o": [
-"B and D only",
-"A, B, C and D",
-"A, B and C only",
-"A and D only"
-],
-"a": 2,
-"ex": "Amplitude varies with position."
-},
-{
-"id": "nex4_164",
-"section": "Physics",
-"topic": "Nuclei & Radioactivity",
-"type": "MCQ",
-"q": "1 amu is equivalent to about:",
-"o": [
-"1 MeV",
-"931.5 MeV",
-"9.31 MeV",
-"0.511 MeV"
-],
-"a": 1,
-"ex": "0.511 MeV is the electron's rest energy."
-},
-{
-"id": "nex4_165",
-"section": "Physics",
-"topic": "Centre of Mass & Rotation",
-"type": "MCQ",
-"q": "In the above, the loss of kinetic energy is:",
-"o": [
-"Iω²/4",
-"Iω²",
-"0",
-"Iω²/2"
-],
-"a": 0,
-"ex": "Initial ½Iω², final ¼Iω²."
-},
-{
-"id": "nex4_166",
-"section": "Physics",
-"topic": "Vectors & Motion in a Plane",
-"type": "MCQ",
-"q": "A ball is thrown horizontally at 10 m/s from a tower 20 m high (g = 10 m/s²). It lands at a horizontal distance:",
-"o": [
-"40 m",
-"15 m",
-"10 m",
-"20 m"
-],
-"a": 3,
-"ex": "t = √(2h/g) = 2 s; x = 10×2 = 20 m."
-},
-{
-"id": "nex4_167",
-"section": "Physics",
-"topic": "Wave Optics",
-"type": "MCQ",
-"q": "In single-slit diffraction, the width of the central maximum is:",
-"o": [
-"λD/2a",
-"4λD/a",
-"λD/a",
-"2λD/a"
-],
-"a": 3,
-"ex": "It is twice the width of other maxima."
-},
-{
-"id": "nex4_168",
-"section": "Physics",
-"topic": "Measurement, Units & Errors",
-"type": "MCQ",
-"q": "The least count of a vernier caliper with 10 vernier divisions equal to 9 main-scale divisions of 1 mm each is:",
-"o": [
-"0.01 mm",
-"0.1 mm",
-"0.9 mm",
-"1 mm"
-],
-"a": 1,
-"ex": "LC = 1 MSD − 1 VSD = 1 − 0.9 = 0.1 mm."
-},
-{
-"id": "nex4_169",
-"section": "Physics",
-"topic": "Sound & Waves",
-"type": "MCQ",
-"q": "The speed of sound in a gas is proportional to:",
-"o": [
-"√T",
-"T²",
-"T",
-"1/√T"
-],
-"a": 0,
-"ex": "v = √(γRT/M)."
-},
-{
-"id": "nex4_170",
-"section": "Physics",
 "topic": "Gravitation",
 "type": "MCQ",
-"q": "A geostationary satellite has a period of:",
-"o": [
-"1 h",
-"12 h",
-"24 h, moving east to west",
-"24 h, moving west to east above the equator"
-],
-"a": 3,
-"ex": "Its orbit radius is about 42,000 km from Earth's centre."
-},
-{
-"id": "nex4_171",
-"section": "Physics",
-"topic": "Magnetism & Magnetic Effects of Current",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Diamagnetic materials have negative susceptibility.<br><b>Statement II:</b> Superconductors are perfect paramagnets.<br>Choose the correct answer.",
+"q": "Given below are two statements:<br><b>Statement I:</b> Kepler's second law is a result of conservation of angular momentum.<br><b>Statement II:</b> A planet moves fastest when it is farthest from the Sun.<br>Choose the correct answer.",
 "o": [
 "Both Statement I and Statement II are correct",
 "Both Statement I and Statement II are incorrect",
@@ -2569,142 +2404,307 @@ const NEET_EXP_TEST_4 = {
 "Statement I is incorrect but Statement II is correct"
 ],
 "a": 2,
-"ex": "Superconductors are perfect diamagnets (Meissner effect)."
+"ex": "It moves fastest at perihelion (nearest)."
+},
+{
+"id": "nex4_161",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Eddy currents are used in electromagnetic braking.<br><b>Statement II:</b> Laminated cores increase eddy currents.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "Laminations reduce eddy current loss."
+},
+{
+"id": "nex4_162",
+"section": "Physics",
+"topic": "Circular Motion",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> In a conical pendulum, tan θ = v²/(rg).<br><b>Statement II:</b> The time period of a conical pendulum is 2π√(l cos θ/g).<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 0,
+"ex": "Here l is the string length and θ its angle with the vertical."
+},
+{
+"id": "nex4_163",
+"section": "Physics",
+"topic": "Vectors & Motion in a Plane",
+"type": "MCQ",
+"q": "A projectile has the same range for angles of projection:",
+"o": [
+"θ and 180° − θ",
+"θ and 2θ",
+"θ and 45° + θ",
+"θ and 90° − θ"
+],
+"a": 3,
+"ex": "sin 2θ is the same for both."
+},
+{
+"id": "nex4_164",
+"section": "Physics",
+"topic": "Mechanical Properties of Solids",
+"type": "MCQ",
+"q": "A wire's length is doubled by stretching. Strain is:",
+"o": [
+"Zero",
+"1",
+"2",
+"0.5"
+],
+"a": 1,
+"ex": "ΔL/L = L/L."
+},
+{
+"id": "nex4_165",
+"section": "Physics",
+"topic": "Dual Nature of Radiation & Matter",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> The threshold frequency depends on the metal.<br><b>Statement II:</b> Photoelectrons are emitted below the threshold frequency if the light is very bright.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "No emission occurs below threshold, whatever the intensity."
+},
+{
+"id": "nex4_166",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> A potentiometer is preferred over a voltmeter for measuring emf.<br><b>Reason (R):</b> At the balance point, no current is drawn from the cell.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "So it measures true emf."
+},
+{
+"id": "nex4_167",
+"section": "Physics",
+"topic": "Gravitation",
+"type": "MCQ",
+"q": "Kepler's third law: T² ∝:",
+"o": [
+"r²",
+"r",
+"r³",
+"1/r"
+],
+"a": 2,
+"ex": "Law of periods."
+},
+{
+"id": "nex4_168",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "Current in a coil of 0.5 H changes from 2 A to 0 in 0.1 s. The induced emf is:",
+"o": [
+"10 V",
+"5 V",
+"1 V",
+"20 V"
+],
+"a": 0,
+"ex": "e = L ΔI/Δt."
+},
+{
+"id": "nex4_169",
+"section": "Physics",
+"topic": "Magnetism & Magnetic Effects of Current",
+"type": "MCQ",
+"q": "A proton moves at 2×10⁶ m/s perpendicular to a 0.1 T field. The force on it is (e = 1.6×10⁻¹⁹ C):",
+"o": [
+"1.6×10⁻¹³ N",
+"3.2×10⁻¹⁴ N",
+"3.2×10⁻¹³ N",
+"Zero"
+],
+"a": 1,
+"ex": "F = qvB."
+},
+{
+"id": "nex4_170",
+"section": "Physics",
+"topic": "Measurement, Units & Errors",
+"type": "MCQ",
+"q": "The number of significant figures in 0.007020 is:",
+"o": [
+"6",
+"7",
+"4",
+"3"
+],
+"a": 2,
+"ex": "Leading zeros are not significant; the trailing zero after the decimal is."
+},
+{
+"id": "nex4_171",
+"section": "Physics",
+"topic": "Heat, Temperature & Heat Transfer",
+"type": "MCQ",
+"q": "Heat needed to raise 2 kg water by 10 °C (c = 4200 J/kg K) is:",
+"o": [
+"84 kJ",
+"8.4 kJ",
+"840 kJ",
+"42 kJ"
+],
+"a": 0,
+"ex": "Q = mcΔT."
 },
 {
 "id": "nex4_172",
 "section": "Physics",
-"topic": "Work, Energy & Power",
+"topic": "Refraction, Lenses & Optical Instruments",
 "type": "MCQ",
-"q": "A 1 kg ball falls from 20 m and rebounds to 5 m (g = 10 m/s²). The energy lost on impact is:",
+"q": "Given below are two statements:<br><b>Statement I:</b> A rainbow forms due to dispersion and total internal reflection in raindrops.<br><b>Statement II:</b> In the primary rainbow, red is on the outer side.<br>Choose the correct answer.",
 "o": [
-"100 J",
-"150 J",
-"50 J",
-"200 J"
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
 ],
-"a": 1,
-"ex": "mg(20 − 5)."
+"a": 0,
+"ex": "Violet is inside."
 },
 {
 "id": "nex4_173",
 "section": "Physics",
-"topic": "Work, Energy & Power",
+"topic": "Friction",
 "type": "MCQ",
-"q": "A ball of mass m at speed v sticks to an identical ball at rest. The fraction of KE lost is:",
+"q": "Given below are two statements:<br><b>Statement I:</b> Kinetic friction is usually less than limiting static friction.<br><b>Statement II:</b> Friction depends on the area of contact.<br>Choose the correct answer.",
 "o": [
-"1/2",
-"0",
-"1/4",
-"3/4"
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
 ],
-"a": 0,
-"ex": "Final speed v/2; KE becomes half."
+"a": 2,
+"ex": "Friction is nearly independent of the area of contact."
 },
 {
 "id": "nex4_174",
 "section": "Physics",
-"topic": "Magnetism & Magnetic Effects of Current",
+"topic": "Gravitation",
 "type": "MCQ",
-"q": "The radius of a charged particle's circular path in a magnetic field is:",
+"q": "Gravitational force:<br>A. Is always attractive<br>B. Is a central force<br>C. Obeys inverse square law<br>D. Depends on the medium between bodies<br>Choose the correct answer.",
 "o": [
-"mvqB",
-"v/qB",
-"mv/qB",
-"qB/mv"
+"B, C and D only",
+"A, B and C only",
+"A and D only",
+"A, B, C and D"
 ],
-"a": 2,
-"ex": "Period 2πm/qB is independent of speed."
+"a": 1,
+"ex": "It does not depend on the medium."
 },
 {
 "id": "nex4_175",
 "section": "Physics",
-"topic": "Oscillations (SHM)",
+"topic": "Electric Charges & Fields",
 "type": "MCQ",
-"q": "Total energy of a particle in SHM is proportional to:",
+"q": "Given below are two statements:<br><b>Statement I:</b> Electric field lines never cross each other.<br><b>Statement II:</b> Field lines form closed loops in electrostatics.<br>Choose the correct answer.",
 "o": [
-"Displacement",
-"Square of amplitude",
-"Amplitude",
-"Velocity"
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
 ],
-"a": 1,
-"ex": "E = ½kA²."
+"a": 2,
+"ex": "Electrostatic field lines start on + and end on − charges."
 },
 {
 "id": "nex4_176",
 "section": "Physics",
-"topic": "Mechanical Properties of Solids",
+"topic": "Dual Nature of Radiation & Matter",
 "type": "MCQ",
-"q": "A steel wire of length 2 m and area 1 mm² is stretched by 100 N (Y = 2×10¹¹ Pa). The extension is:",
+"q": "The de Broglie wavelength of an electron accelerated through 100 V is about:",
 "o": [
-"2 mm",
-"10 mm",
-"1 mm",
-"0.1 mm"
+"0.123 nm",
+"12.3 nm",
+"1.23 nm",
+"0.0123 nm"
 ],
-"a": 2,
-"ex": "ΔL = FL/AY = 200/(10⁻⁶×2×10¹¹) = 10⁻³ m."
+"a": 0,
+"ex": "λ = 1.227/√V nm."
 },
 {
 "id": "nex4_177",
 "section": "Physics",
 "topic": "Motion in a Straight Line",
 "type": "MCQ",
-"q": "A ball is dropped from 80 m (g = 10 m/s²). The distance it covers in the last second is:",
+"q": "<b>Assertion (A):</b> The slope of a velocity–time graph gives acceleration.<br><b>Reason (R):</b> Area under a v–t graph gives displacement.<br>Choose the correct answer.",
 "o": [
-"35 m",
-"30 m",
-"45 m",
-"40 m"
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
 ],
-"a": 0,
-"ex": "t = 4 s; distance in 4th second = g(2n−1)/2 = 5×7 = 35 m."
+"a": 1,
+"ex": "Both are true; the second does not explain the first."
 },
 {
 "id": "nex4_178",
 "section": "Physics",
-"topic": "Force & Laws of Motion",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "A body is in equilibrium under three concurrent forces. Then:<br>A. Their vector sum is zero<br>B. They can form a closed triangle<br>C. Each force is equal and opposite to the resultant of the other two<br>D. They must all be equal<br>Choose the correct answer.",
+"q": "Match List I with List II:<br>A. Stress &nbsp;—&nbsp; I. [M⁻¹L³T⁻²]<br>B. Coefficient of viscosity &nbsp;—&nbsp; II. [ML⁻¹T⁻²]<br>C. Surface tension &nbsp;—&nbsp; III. [MT⁻²]<br>D. Gravitational constant &nbsp;—&nbsp; IV. [ML⁻¹T⁻¹]<br>Choose the correct answer.",
 "o": [
-"A and D only",
-"A, B, C and D",
-"A, B and C only",
-"B and D only"
+"A-I, B-IV, C-III, D-II",
+"A-II, B-IV, C-III, D-I",
+"A-II, B-III, C-IV, D-I",
+"A-IV, B-II, C-III, D-I"
 ],
-"a": 2,
-"ex": "Lami's theorem applies."
+"a": 1,
+"ex": "Derived from their defining equations."
 },
 {
 "id": "nex4_179",
 "section": "Physics",
-"topic": "Electric Potential & Capacitance",
+"topic": "Kinetic Theory of Gases",
 "type": "MCQ",
-"q": "Three capacitors of 3 μF each in series give:",
+"q": "The ratio of rms speeds of O₂ and H₂ at the same temperature is:",
 "o": [
-"9 μF",
-"3 μF",
-"6 μF",
-"1 μF"
+"1 : 2",
+"1 : 16",
+"4 : 1",
+"1 : 4"
 ],
 "a": 3,
-"ex": "1/C = 1/3 × 3."
+"ex": "√(2/32) = 1/4."
 },
 {
 "id": "nex4_180",
 "section": "Physics",
-"topic": "Electric Charges & Fields",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "A dipole of moment p in a uniform field E at angle θ experiences torque:",
+"q": "The percentage error in measuring mass is 2% and in speed is 3%. The maximum error in kinetic energy is:",
 "o": [
-"pE cos θ",
-"pE sin θ",
-"pE",
-"Zero"
+"11%",
+"8%",
+"5%",
+"6%"
 ],
 "a": 1,
-"ex": "Net force is zero in a uniform field."
+"ex": "2% + 2×3% = 8%."
 }
 ]
 };

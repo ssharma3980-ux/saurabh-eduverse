@@ -2034,354 +2034,9 @@ const NEET_EXP_TEST_5 = {
 {
 "id": "nex5_136",
 "section": "Physics",
-"topic": "Electric Charges & Fields",
-"type": "MCQ",
-"q": "Two point charges repel with force F. If the distance is halved and each charge is doubled, the force becomes:",
-"o": [
-"4F",
-"16F",
-"8F",
-"F"
-],
-"a": 1,
-"ex": "F ∝ q₁q₂/r²: 4 × 4."
-},
-{
-"id": "nex5_137",
-"section": "Physics",
-"topic": "Semiconductor Electronics",
-"type": "MCQ",
-"q": "Which gates are called universal gates?",
-"o": [
-"NOT and OR",
-"XOR and AND",
-"NAND and NOR",
-"AND and OR"
-],
-"a": 2,
-"ex": "Any gate can be built from them."
-},
-{
-"id": "nex5_138",
-"section": "Physics",
-"topic": "Measurement, Units & Errors",
-"type": "MCQ",
-"q": "The percentage error in measuring mass is 2% and in speed is 3%. The maximum error in kinetic energy is:",
-"o": [
-"11%",
-"8%",
-"5%",
-"6%"
-],
-"a": 1,
-"ex": "2% + 2×3% = 8%."
-},
-{
-"id": "nex5_139",
-"section": "Physics",
-"topic": "Electromagnetic Induction",
-"type": "MCQ",
-"q": "Induced emf in a coil can be produced by:<br>A. Changing the magnetic field<br>B. Changing the area of the coil in the field<br>C. Rotating the coil in the field<br>D. Keeping everything constant<br>Choose the correct answer.",
-"o": [
-"A, B and C only",
-"A and D only",
-"A, B, C and D",
-"B and D only"
-],
-"a": 0,
-"ex": "Flux must change."
-},
-{
-"id": "nex5_140",
-"section": "Physics",
-"topic": "Electromagnetic Waves",
-"type": "MCQ",
-"q": "EM waves:<br>A. Carry energy and momentum<br>B. Exert radiation pressure<br>C. Have E and B in phase<br>D. Have E parallel to the direction of travel<br>Choose the correct answer.",
-"o": [
-"B and D only",
-"A and D only",
-"A, B, C and D",
-"A, B and C only"
-],
-"a": 3,
-"ex": "E, B and direction are mutually perpendicular."
-},
-{
-"id": "nex5_141",
-"section": "Physics",
-"topic": "Magnetism & Magnetic Effects of Current",
-"type": "MCQ",
-"q": "A galvanometer of resistance G is made into an ammeter by connecting:",
-"o": [
-"A small resistance in parallel",
-"A large resistance in series",
-"A large resistance in parallel",
-"A small resistance in series"
-],
-"a": 0,
-"ex": "The shunt carries most current."
-},
-{
-"id": "nex5_142",
-"section": "Physics",
-"topic": "Wave Optics",
-"type": "MCQ",
-"q": "If YDSE is done in water (μ = 4/3), the fringe width:",
-"o": [
-"Becomes 4/3",
-"Stays same",
-"Becomes 3/4 of that in air",
-"Becomes zero"
-],
-"a": 2,
-"ex": "λ in water = λ/μ."
-},
-{
-"id": "nex5_143",
-"section": "Physics",
-"topic": "Mechanical Properties of Solids",
-"type": "MCQ",
-"q": "From a stress–strain curve of a metal wire:<br>A. Up to the proportional limit, Hooke's law holds<br>B. Beyond the yield point, deformation is plastic<br>C. Ductile materials have a large plastic region<br>D. Brittle materials have a large plastic region<br>Choose the correct answer.",
-"o": [
-"A, B, C and D",
-"A and D only",
-"B and D only",
-"A, B and C only"
-],
-"a": 3,
-"ex": "Brittle materials break soon after the elastic limit."
-},
-{
-"id": "nex5_144",
-"section": "Physics",
-"topic": "Gravitation",
-"type": "MCQ",
-"q": "If the radius of a satellite's orbit is made 4 times, its period becomes:",
-"o": [
-"4 times",
-"8 times",
-"16 times",
-"2 times"
-],
-"a": 1,
-"ex": "T² ∝ r³."
-},
-{
-"id": "nex5_145",
-"section": "Physics",
 "topic": "Refraction, Lenses & Optical Instruments",
 "type": "MCQ",
-"q": "Total internal reflection needs:<br>A. Light to go from a denser to a rarer medium<br>B. Angle of incidence greater than the critical angle<br>C. It is used in optical fibres<br>D. Light going from rarer to denser medium<br>Choose the correct answer.",
-"o": [
-"A, B and C only",
-"A, B, C and D",
-"B and D only",
-"A and D only"
-],
-"a": 0,
-"ex": "Mirages also involve it."
-},
-{
-"id": "nex5_146",
-"section": "Physics",
-"topic": "Circular Motion",
-"type": "MCQ",
-"q": "In non-uniform circular motion:<br>A. Speed changes<br>B. There is a tangential acceleration<br>C. There is a centripetal acceleration<br>D. Net acceleration always points to the centre<br>Choose the correct answer.",
-"o": [
-"A, B and C only",
-"A and D only",
-"A, B, C and D",
-"B and D only"
-],
-"a": 0,
-"ex": "Net acceleration is not radial."
-},
-{
-"id": "nex5_147",
-"section": "Physics",
-"topic": "Atoms",
-"type": "MCQ",
-"q": "The energy of an electron in the n = 2 state of hydrogen is:",
-"o": [
-"−1.51 eV",
-"−13.6 eV",
-"−3.4 eV",
-"−6.8 eV"
-],
-"a": 2,
-"ex": "E = −13.6/n²."
-},
-{
-"id": "nex5_148",
-"section": "Physics",
-"topic": "Centre of Mass & Rotation",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> A diver curls his body to spin faster.<br><b>Reason (R):</b> Curling reduces moment of inertia, and angular momentum is conserved.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Iω is constant."
-},
-{
-"id": "nex5_149",
-"section": "Physics",
-"topic": "Measurement, Units & Errors",
-"type": "MCQ",
-"q": "The dimensions of √(L/C) (L = inductance, C = capacitance) are those of:",
-"o": [
-"Frequency",
-"Resistance",
-"Current",
-"Time"
-],
-"a": 1,
-"ex": "√(LC) is time; L/R is time; so √(L/C) is resistance."
-},
-{
-"id": "nex5_150",
-"section": "Physics",
-"topic": "Light, Shadows & Reflection",
-"type": "MCQ",
-"q": "Two plane mirrors at 60° to each other form how many images of an object between them?",
-"o": [
-"6",
-"4",
-"3",
-"5"
-],
-"a": 3,
-"ex": "360/60 − 1 = 5."
-},
-{
-"id": "nex5_151",
-"section": "Physics",
-"topic": "Magnetism & Magnetic Effects of Current",
-"type": "MCQ",
-"q": "The field at the centre of a circular loop of radius R carrying current I is:",
-"o": [
-"μ₀I/2πR",
-"μ₀I/2R",
-"μ₀IR",
-"μ₀I/4R"
-],
-"a": 1,
-"ex": "For a long straight wire: μ₀I/2πr."
-},
-{
-"id": "nex5_152",
-"section": "Physics",
-"topic": "Wave Optics",
-"type": "MCQ",
-"q": "In Young's double slit, fringe width β = λD/d. If d is halved and D doubled, β becomes:",
-"o": [
-"Same",
-"2 times",
-"4 times",
-"1/4"
-],
-"a": 2,
-"ex": "β ∝ D/d."
-},
-{
-"id": "nex5_153",
-"section": "Physics",
-"topic": "Electricity & Current",
-"type": "MCQ",
-"q": "Kirchhoff's laws are based on:<br>A. Conservation of charge (junction rule)<br>B. Conservation of energy (loop rule)<br>C. Both hold for DC circuits<br>D. Conservation of momentum<br>Choose the correct answer.",
-"o": [
-"B and D only",
-"A and D only",
-"A, B and C only",
-"A, B, C and D"
-],
-"a": 2,
-"ex": "Momentum is not involved."
-},
-{
-"id": "nex5_154",
-"section": "Physics",
-"topic": "Oscillations (SHM)",
-"type": "MCQ",
-"q": "In SHM:<br>A. Velocity is maximum at the mean position<br>B. Acceleration is zero at the mean position<br>C. Phase difference between displacement and velocity is π/2<br>D. KE is maximum at the extremes<br>Choose the correct answer.",
-"o": [
-"B and D only",
-"A, B, C and D",
-"A and D only",
-"A, B and C only"
-],
-"a": 3,
-"ex": "KE is zero at the extremes."
-},
-{
-"id": "nex5_155",
-"section": "Physics",
-"topic": "Alternating Current",
-"type": "MCQ",
-"q": "The power factor of that circuit (R = 30 Ω, Z = 50 Ω) is:",
-"o": [
-"0.6",
-"0.8",
-"0.5",
-"1"
-],
-"a": 0,
-"ex": "cos φ = R/Z."
-},
-{
-"id": "nex5_156",
-"section": "Physics",
-"topic": "Electromagnetic Induction",
-"type": "MCQ",
-"q": "Current in a coil of 0.5 H changes from 2 A to 0 in 0.1 s. The induced emf is:",
-"o": [
-"10 V",
-"5 V",
-"1 V",
-"20 V"
-],
-"a": 0,
-"ex": "e = L ΔI/Δt."
-},
-{
-"id": "nex5_157",
-"section": "Physics",
-"topic": "Force & Laws of Motion",
-"type": "MCQ",
-"q": "A rocket ejects gas at 500 m/s relative to it at 2 kg/s. The thrust is:",
-"o": [
-"1000 N",
-"2000 N",
-"500 N",
-"250 N"
-],
-"a": 0,
-"ex": "F = u (dm/dt)."
-},
-{
-"id": "nex5_158",
-"section": "Physics",
-"topic": "Work, Energy & Power",
-"type": "MCQ",
-"q": "The minimum speed at the lowest point for a bob to complete a vertical circle of radius r is:",
-"o": [
-"√(3gr)",
-"√(gr)",
-"√(2gr)",
-"√(5gr)"
-],
-"a": 3,
-"ex": "Speed at the top must be at least √(gr)."
-},
-{
-"id": "nex5_159",
-"section": "Physics",
-"topic": "Measurement, Units & Errors",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Light-year is a unit of distance.<br><b>Statement II:</b> Parsec is a unit of time.<br>Choose the correct answer.",
+"q": "Given below are two statements:<br><b>Statement I:</b> A myopic person uses a concave lens.<br><b>Statement II:</b> Hypermetropia is corrected with a concave lens.<br>Choose the correct answer.",
 "o": [
 "Both Statement I and Statement II are correct",
 "Both Statement I and Statement II are incorrect",
@@ -2389,10 +2044,235 @@ const NEET_EXP_TEST_5 = {
 "Statement I is incorrect but Statement II is correct"
 ],
 "a": 2,
-"ex": "Parsec is also a unit of distance (about 3.26 light-years)."
+"ex": "Hypermetropia needs a convex lens."
 },
 {
-"id": "nex5_160",
+"id": "nex5_137",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "A block slides down a rough 45° incline with μ = 0.5. Its acceleration is (g = 10 m/s²):",
+"o": [
+"10/√2 m/s²",
+"5/√2 m/s²",
+"5 m/s²",
+"Zero"
+],
+"a": 1,
+"ex": "a = g(sin θ − μcos θ) = 10(1 − 0.5)/√2."
+},
+{
+"id": "nex5_138",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Action and reaction act on the same body.<br><b>Statement II:</b> Action and reaction are equal in magnitude and opposite in direction.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 3,
+"ex": "They act on different bodies."
+},
+{
+"id": "nex5_139",
+"section": "Physics",
+"topic": "Atoms",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Spectrum of hydrogen is a line spectrum.<br><b>Reason (R):</b> Electrons can only have discrete energy levels.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Transitions give fixed wavelengths."
+},
+{
+"id": "nex5_140",
+"section": "Physics",
+"topic": "Gravitation",
+"type": "MCQ",
+"q": "Escape speed is independent of:",
+"o": [
+"Mass of the escaping body",
+"g of the planet",
+"Mass of the planet",
+"Radius of the planet"
+],
+"a": 0,
+"ex": "vₑ = √(2GM/R)."
+},
+{
+"id": "nex5_141",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "A wire of resistance R is stretched to double its length. Its new resistance is:",
+"o": [
+"2R",
+"R",
+"4R",
+"R/2"
+],
+"a": 2,
+"ex": "Volume constant: R ∝ L²."
+},
+{
+"id": "nex5_142",
+"section": "Physics",
+"topic": "Semiconductor Electronics",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> In an intrinsic semiconductor, electron and hole numbers are equal.<br><b>Statement II:</b> At 0 K, an intrinsic semiconductor behaves as a conductor.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "At 0 K it behaves as an insulator."
+},
+{
+"id": "nex5_143",
+"section": "Physics",
+"topic": "Wave Optics",
+"type": "MCQ",
+"q": "Brewster's angle for glass of μ = √3 is:",
+"o": [
+"30°",
+"60°",
+"90°",
+"45°"
+],
+"a": 1,
+"ex": "tan θ_B = μ."
+},
+{
+"id": "nex5_144",
+"section": "Physics",
+"topic": "Atoms",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> In alpha scattering, most alpha particles passed straight through the foil.<br><b>Statement II:</b> This showed that most of the atom is empty space.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 0,
+"ex": "Only a few were deflected strongly."
+},
+{
+"id": "nex5_145",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> It is easier to pull a lawn roller than to push it.<br><b>Reason (R):</b> Pulling at an angle reduces the normal reaction and hence friction.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Pushing increases the normal reaction."
+},
+{
+"id": "nex5_146",
+"section": "Physics",
+"topic": "Motion in a Straight Line",
+"type": "MCQ",
+"q": "A ball is dropped from 80 m (g = 10 m/s²). The distance it covers in the last second is:",
+"o": [
+"35 m",
+"30 m",
+"45 m",
+"40 m"
+],
+"a": 0,
+"ex": "t = 4 s; distance in 4th second = g(2n−1)/2 = 5×7 = 35 m."
+},
+{
+"id": "nex5_147",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "A body is in equilibrium under three concurrent forces. Then:<br>A. Their vector sum is zero<br>B. They can form a closed triangle<br>C. Each force is equal and opposite to the resultant of the other two<br>D. They must all be equal<br>Choose the correct answer.",
+"o": [
+"A and D only",
+"A, B, C and D",
+"A, B and C only",
+"B and D only"
+],
+"a": 2,
+"ex": "Lami's theorem applies."
+},
+{
+"id": "nex5_148",
+"section": "Physics",
+"topic": "Refraction, Lenses & Optical Instruments",
+"type": "MCQ",
+"q": "The critical angle for glass (μ = √2) to air is:",
+"o": [
+"45°",
+"60°",
+"90°",
+"30°"
+],
+"a": 0,
+"ex": "sin C = 1/μ."
+},
+{
+"id": "nex5_149",
+"section": "Physics",
+"topic": "Oscillations (SHM)",
+"type": "MCQ",
+"q": "A spring of constant k is cut into two equal halves. Each half has spring constant:",
+"o": [
+"4k",
+"2k",
+"k/2",
+"k"
+],
+"a": 1,
+"ex": "k ∝ 1/length."
+},
+{
+"id": "nex5_150",
+"section": "Physics",
+"topic": "Refraction, Lenses & Optical Instruments",
+"type": "MCQ",
+"q": "Refractive index of a medium where light travels at 2×10⁸ m/s is:",
+"o": [
+"0.67",
+"1.33",
+"2",
+"1.5"
+],
+"a": 3,
+"ex": "c/v."
+},
+{
+"id": "nex5_151",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "A body of mass 3 kg on a smooth incline of 30° slides with acceleration (g = 10 m/s²):",
+"o": [
+"8.66 m/s²",
+"10 m/s²",
+"5 m/s²",
+"3 m/s²"
+],
+"a": 2,
+"ex": "g sin θ."
+},
+{
+"id": "nex5_152",
 "section": "Physics",
 "topic": "Oscillations (SHM)",
 "type": "MCQ",
@@ -2407,11 +2287,371 @@ const NEET_EXP_TEST_5 = {
 "ex": "KE ∝ cos², which repeats twice per cycle."
 },
 {
+"id": "nex5_153",
+"section": "Physics",
+"topic": "Electromagnetic Waves",
+"type": "MCQ",
+"q": "Electromagnetic waves are produced by:",
+"o": [
+"Neutral particles only",
+"Accelerated charges",
+"Charges moving at constant velocity",
+"Charges at rest"
+],
+"a": 1,
+"ex": "Oscillating charges radiate."
+},
+{
+"id": "nex5_154",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "A coil rotating in a field generates emf e = NBAω sin ωt. The peak emf for N = 100, B = 0.1 T, A = 0.01 m², ω = 100 rad/s is:",
+"o": [
+"10 V",
+"1 V",
+"0.1 V",
+"100 V"
+],
+"a": 0,
+"ex": "100×0.1×0.01×100."
+},
+{
+"id": "nex5_155",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "An ideal gas expands at constant pressure 10⁵ Pa from 1 L to 3 L. Work done by gas is:",
+"o": [
+"300 J",
+"100 J",
+"200 J",
+"20 J"
+],
+"a": 2,
+"ex": "PΔV = 10⁵ × 2×10⁻³."
+},
+{
+"id": "nex5_156",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "A Carnot engine works between 500 K and 300 K. Its efficiency is:",
+"o": [
+"60%",
+"30%",
+"40%",
+"50%"
+],
+"a": 2,
+"ex": "1 − 300/500."
+},
+{
+"id": "nex5_157",
+"section": "Physics",
+"topic": "Gravitation",
+"type": "MCQ",
+"q": "Gravitational potential energy of a mass m at Earth's surface is:",
+"o": [
+"GMm/R",
+"Zero",
+"−GMm/R",
+"−GMm/R²"
+],
+"a": 2,
+"ex": "Zero at infinity."
+},
+{
+"id": "nex5_158",
+"section": "Physics",
+"topic": "Oscillations (SHM)",
+"type": "MCQ",
+"q": "A particle in SHM has period 2 s and amplitude 0.1 m. Its maximum acceleration is:",
+"o": [
+"π² m/s²",
+"0.2π m/s²",
+"0.1π² m/s²",
+"π m/s²"
+],
+"a": 2,
+"ex": "ω = π; a = ω²A."
+},
+{
+"id": "nex5_159",
+"section": "Physics",
+"topic": "Mechanical Properties of Solids",
+"type": "MCQ",
+"q": "The shear modulus of a liquid is:",
+"o": [
+"Zero",
+"Infinite",
+"Equal to bulk modulus",
+"Equal to Young's modulus"
+],
+"a": 0,
+"ex": "Liquids cannot sustain shear stress."
+},
+{
+"id": "nex5_160",
+"section": "Physics",
+"topic": "Dual Nature of Radiation & Matter",
+"type": "MCQ",
+"q": "Davisson–Germer experiment:<br>A. Confirmed the wave nature of electrons<br>B. Used diffraction from a nickel crystal<br>C. Agreed with de Broglie's relation<br>D. Proved electrons are massless<br>Choose the correct answer.",
+"o": [
+"A, B, C and D",
+"A and D only",
+"B and D only",
+"A, B and C only"
+],
+"a": 3,
+"ex": "Electrons have mass."
+},
+{
 "id": "nex5_161",
+"section": "Physics",
+"topic": "Heat, Temperature & Heat Transfer",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> A body with high specific heat takes longer to heat up.<br><b>Reason (R):</b> It needs more heat per unit mass per degree rise.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Water has a high specific heat."
+},
+{
+"id": "nex5_162",
+"section": "Physics",
+"topic": "Refraction, Lenses & Optical Instruments",
+"type": "MCQ",
+"q": "An object 30 cm from a convex lens of focal length 20 cm forms an image at:",
+"o": [
+"−60 cm",
+"20 cm",
+"12 cm",
+"60 cm"
+],
+"a": 3,
+"ex": "1/v = 1/20 − 1/30."
+},
+{
+"id": "nex5_163",
+"section": "Physics",
+"topic": "Refraction, Lenses & Optical Instruments",
+"type": "MCQ",
+"q": "Lens maker's formula involves:",
+"o": [
+"Only focal length",
+"Refractive index and radii of curvature",
+"Only object distance",
+"Mass of lens"
+],
+"a": 1,
+"ex": "1/f = (μ − 1)(1/R₁ − 1/R₂)."
+},
+{
+"id": "nex5_164",
+"section": "Physics",
+"topic": "Electric Charges & Fields",
+"type": "MCQ",
+"q": "Two point charges repel with force F. If the distance is halved and each charge is doubled, the force becomes:",
+"o": [
+"4F",
+"16F",
+"8F",
+"F"
+],
+"a": 1,
+"ex": "F ∝ q₁q₂/r²: 4 × 4."
+},
+{
+"id": "nex5_165",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Static friction is a self-adjusting force.<br><b>Reason (R):</b> It equals the applied force until the limiting value is reached.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Up to μsN."
+},
+{
+"id": "nex5_166",
+"section": "Physics",
+"topic": "Nuclei & Radioactivity",
+"type": "MCQ",
+"q": "The mean life of a radioactive substance is related to half-life by:",
+"o": [
+"τ = T½",
+"τ = 2T½",
+"τ = 0.693T½",
+"τ = T½/0.693"
+],
+"a": 3,
+"ex": "τ = 1/λ."
+},
+{
+"id": "nex5_167",
+"section": "Physics",
+"topic": "Atoms",
+"type": "MCQ",
+"q": "The number of spectral lines when an electron falls from n = 4 to n = 1 (all transitions) is:",
+"o": [
+"10",
+"6",
+"4",
+"3"
+],
+"a": 1,
+"ex": "n(n − 1)/2."
+},
+{
+"id": "nex5_168",
+"section": "Physics",
+"topic": "Magnetism & Magnetic Effects of Current",
+"type": "MCQ",
+"q": "Cyclotron frequency of a charge q, mass m in field B is:",
+"o": [
+"qBm",
+"qB/2πm",
+"m/qB",
+"2πm/qB"
+],
+"a": 1,
+"ex": "Independent of speed."
+},
+{
+"id": "nex5_169",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "A disc of moment of inertia I rotating at ω is joined by an identical non-rotating disc coaxially. The final angular speed is:",
+"o": [
+"ω/4",
+"ω",
+"2ω",
+"ω/2"
+],
+"a": 3,
+"ex": "Iω = 2Iω'."
+},
+{
+"id": "nex5_170",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "In an Atwood machine with masses 3 kg and 2 kg (g = 10 m/s²), the acceleration is:",
+"o": [
+"10 m/s²",
+"2 m/s²",
+"5 m/s²",
+"1 m/s²"
+],
+"a": 1,
+"ex": "a = (m₁ − m₂)g/(m₁ + m₂) = 10/5 = 2 m/s²."
+},
+{
+"id": "nex5_171",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "Two capillaries of radii 1 mm and 2 mm dipped in water. Ratio of heights is:",
+"o": [
+"2 : 1",
+"1 : 2",
+"1 : 4",
+"4 : 1"
+],
+"a": 0,
+"ex": "h ∝ 1/r."
+},
+{
+"id": "nex5_172",
+"section": "Physics",
+"topic": "Force & Laws of Motion",
+"type": "MCQ",
+"q": "A man of 60 kg stands in a lift accelerating upward at 2 m/s² (g = 10 m/s²). The reading of the weighing machine is:",
+"o": [
+"600 N",
+"620 N",
+"720 N",
+"480 N"
+],
+"a": 2,
+"ex": "N = m(g + a) = 720 N."
+},
+{
+"id": "nex5_173",
+"section": "Physics",
+"topic": "Sound & Waves",
+"type": "MCQ",
+"q": "An open pipe and a closed pipe have the same length. Ratio of their fundamental frequencies (open : closed) is:",
+"o": [
+"1 : 2",
+"2 : 1",
+"4 : 1",
+"1 : 1"
+],
+"a": 1,
+"ex": "v/2L : v/4L."
+},
+{
+"id": "nex5_174",
 "section": "Physics",
 "topic": "Light, Shadows & Reflection",
 "type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> The focal length of a spherical mirror is half its radius of curvature.<br><b>Statement II:</b> Focal length of a mirror depends on the medium around it.<br>Choose the correct answer.",
+"q": "Magnification by a convex mirror is always:",
+"o": [
+"Zero",
+"Greater than 1",
+"Positive and less than 1",
+"Negative"
+],
+"a": 2,
+"ex": "Virtual, erect, diminished."
+},
+{
+"id": "nex5_175",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> If the Earth shrank (same mass), the day would become shorter.<br><b>Reason (R):</b> Angular momentum is conserved and I would decrease.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "ω increases."
+},
+{
+"id": "nex5_176",
+"section": "Physics",
+"topic": "Alternating Current",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Average power in a pure inductor over a cycle is zero.<br><b>Reason (R):</b> The phase difference between voltage and current is 90°, so the power factor is zero.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "P = V I cos φ."
+},
+{
+"id": "nex5_177",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Viscosity of liquids decreases with temperature.<br><b>Statement II:</b> Viscosity of gases decreases with temperature.<br>Choose the correct answer.",
 "o": [
 "Both Statement I and Statement II are correct",
 "Both Statement I and Statement II are incorrect",
@@ -2419,292 +2659,52 @@ const NEET_EXP_TEST_5 = {
 "Statement I is incorrect but Statement II is correct"
 ],
 "a": 2,
-"ex": "It does not depend on the medium."
-},
-{
-"id": "nex5_162",
-"section": "Physics",
-"topic": "Oscillations (SHM)",
-"type": "MCQ",
-"q": "The time period of a simple pendulum on a planet where g is 1/4th of Earth's becomes:",
-"o": [
-"4 times",
-"1/2",
-"2 times",
-"Same"
-],
-"a": 2,
-"ex": "T ∝ 1/√g."
-},
-{
-"id": "nex5_163",
-"section": "Physics",
-"topic": "Circular Motion",
-"type": "MCQ",
-"q": "A 0.5 kg stone tied to a 1 m string is whirled in a horizontal circle at 4 m/s. The tension is (ignore gravity):",
-"o": [
-"2 N",
-"8 N",
-"4 N",
-"16 N"
-],
-"a": 1,
-"ex": "mv²/r = 0.5×16/1."
-},
-{
-"id": "nex5_164",
-"section": "Physics",
-"topic": "Friction",
-"type": "MCQ",
-"q": "A block on an inclined plane just begins to slide at 30°. The coefficient of static friction is:",
-"o": [
-"√3/2",
-"1/√3",
-"1/2",
-"√3"
-],
-"a": 1,
-"ex": "μ = tan θ (angle of repose)."
-},
-{
-"id": "nex5_165",
-"section": "Physics",
-"topic": "Motion in a Straight Line",
-"type": "MCQ",
-"q": "The ratio of distances covered by a freely falling body in the 1st, 2nd and 3rd seconds is:",
-"o": [
-"1 : 2 : 3",
-"1 : 3 : 5",
-"1 : 4 : 9",
-"1 : 1 : 1"
-],
-"a": 1,
-"ex": "Distances in successive seconds go as odd numbers."
-},
-{
-"id": "nex5_166",
-"section": "Physics",
-"topic": "Oscillations (SHM)",
-"type": "MCQ",
-"q": "A particle in SHM has amplitude 4 cm. At what displacement is its KE equal to its PE?",
-"o": [
-"1 cm",
-"2 cm",
-"2√2 cm",
-"4 cm"
-],
-"a": 2,
-"ex": "x = A/√2."
-},
-{
-"id": "nex5_167",
-"section": "Physics",
-"topic": "Circular Motion",
-"type": "MCQ",
-"q": "The angular speed of the hour hand of a clock is:",
-"o": [
-"π/21600 rad/s",
-"2π/3600 rad/s",
-"π/1800 rad/s",
-"π/30 rad/s"
-],
-"a": 0,
-"ex": "2π in 12 h = 43200 s."
-},
-{
-"id": "nex5_168",
-"section": "Physics",
-"topic": "Electric Potential & Capacitance",
-"type": "MCQ",
-"q": "A capacitor of 2 μF charged to 100 V stores energy:",
-"o": [
-"0.02 J",
-"0.01 J",
-"1 J",
-"0.1 J"
-],
-"a": 1,
-"ex": "½CV² = ½×2×10⁻⁶×10⁴."
-},
-{
-"id": "nex5_169",
-"section": "Physics",
-"topic": "Vectors & Motion in a Plane",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> At the highest point, the velocity of a projectile is perpendicular to its acceleration.<br><b>Reason (R):</b> At the top, velocity is horizontal and acceleration is vertically downward.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Only the horizontal component remains."
-},
-{
-"id": "nex5_170",
-"section": "Physics",
-"topic": "Refraction, Lenses & Optical Instruments",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> Diamond sparkles because of total internal reflection.<br><b>Reason (R):</b> Diamond has a small critical angle (about 24°).<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Light is trapped and reflected many times."
-},
-{
-"id": "nex5_171",
-"section": "Physics",
-"topic": "Measurement, Units & Errors",
-"type": "MCQ",
-"q": "If force F, velocity v and time T are fundamental units, the dimensions of mass are:",
-"o": [
-"[F v⁻¹ T]",
-"[F v T]",
-"[F⁻¹ v T]",
-"[F v T⁻¹]"
-],
-"a": 0,
-"ex": "F = m·v/T, so m = F T/v."
-},
-{
-"id": "nex5_172",
-"section": "Physics",
-"topic": "Gravitation",
-"type": "MCQ",
-"q": "The total energy of a satellite of mass m in a circular orbit of radius r is:",
-"o": [
-"−GMm/r",
-"GMm/2r",
-"−GMm/2r",
-"GMm/r"
-],
-"a": 2,
-"ex": "KE = GMm/2r; PE = −GMm/r."
-},
-{
-"id": "nex5_173",
-"section": "Physics",
-"topic": "Work, Energy & Power",
-"type": "MCQ",
-"q": "A spring (k = 200 N/m) is compressed by 10 cm. The energy stored is:",
-"o": [
-"2 J",
-"1 J",
-"0.5 J",
-"10 J"
-],
-"a": 1,
-"ex": "½kx² = ½×200×0.01."
-},
-{
-"id": "nex5_174",
-"section": "Physics",
-"topic": "Force & Laws of Motion",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> A cricketer moves his hands back while catching a ball.<br><b>Reason (R):</b> Increasing the time of contact reduces the force for the same change in momentum.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "F = Δp/Δt."
-},
-{
-"id": "nex5_175",
-"section": "Physics",
-"topic": "Nuclei & Radioactivity",
-"type": "MCQ",
-"q": "The nuclear radius is proportional to:",
-"o": [
-"A^(1/3)",
-"A",
-"A²",
-"A^(2/3)"
-],
-"a": 0,
-"ex": "R = R₀A^(1/3); nuclear density is nearly constant."
-},
-{
-"id": "nex5_176",
-"section": "Physics",
-"topic": "Electricity & Current",
-"type": "MCQ",
-"q": "A 100 W, 220 V bulb has resistance:",
-"o": [
-"220 Ω",
-"484 Ω",
-"2.2 Ω",
-"48.4 Ω"
-],
-"a": 1,
-"ex": "R = V²/P."
-},
-{
-"id": "nex5_177",
-"section": "Physics",
-"topic": "Heat, Temperature & Heat Transfer",
-"type": "MCQ",
-"q": "Wien's law: the wavelength of maximum emission λₘ and temperature T are related as:",
-"o": [
-"λₘ ∝ T⁴",
-"λₘT = constant",
-"λₘ/T = constant",
-"λₘ ∝ T²"
-],
-"a": 1,
-"ex": "Hotter bodies peak at shorter wavelengths."
+"ex": "Gas viscosity increases with temperature."
 },
 {
 "id": "nex5_178",
 "section": "Physics",
-"topic": "Electric Potential & Capacitance",
+"topic": "Nuclei & Radioactivity",
 "type": "MCQ",
-"q": "For a parallel plate capacitor (battery disconnected), inserting a dielectric:<br>A. Decreases V<br>B. Decreases the field between plates<br>C. Decreases stored energy<br>D. Increases charge<br>Choose the correct answer.",
+"q": "In β⁻ decay, the mass number:",
 "o": [
-"A and D only",
-"B and D only",
-"A, B, C and D",
-"A, B and C only"
+"Stays the same, atomic number increases by 1",
+"Increases by 1",
+"Stays same, atomic number decreases by 1",
+"Decreases by 4"
 ],
-"a": 3,
-"ex": "Charge stays constant."
+"a": 0,
+"ex": "A neutron becomes a proton."
 },
 {
 "id": "nex5_179",
 "section": "Physics",
-"topic": "Measurement, Units & Errors",
+"topic": "Force & Laws of Motion",
 "type": "MCQ",
-"q": "A screw gauge has pitch 0.5 mm and 50 circular divisions. Its least count is:",
+"q": "In that Atwood machine (3 kg and 2 kg), the tension in the string is:",
 "o": [
-"0.1 mm",
-"0.001 mm",
-"0.01 mm",
-"0.05 mm"
+"30 N",
+"12 N",
+"24 N",
+"20 N"
 ],
 "a": 2,
-"ex": "0.5/50 = 0.01 mm."
+"ex": "T = 2m₁m₂g/(m₁+m₂) = 120/5 = 24 N."
 },
 {
 "id": "nex5_180",
 "section": "Physics",
-"topic": "Thermodynamics",
+"topic": "Sound & Waves",
 "type": "MCQ",
-"q": "For an isochoric process:<br>A. Work done is zero<br>B. Heat supplied changes internal energy only<br>C. Pressure is proportional to temperature<br>D. Volume changes<br>Choose the correct answer.",
+"q": "Two tuning forks of 256 Hz and 260 Hz sound together. The number of beats per second is:",
 "o": [
-"A and D only",
-"B and D only",
-"A, B, C and D",
-"A, B and C only"
+"4",
+"8",
+"2",
+"516"
 ],
-"a": 3,
-"ex": "Volume stays constant."
+"a": 0,
+"ex": "Beat frequency = difference."
 }
 ]
 };
