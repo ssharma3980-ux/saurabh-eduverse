@@ -84,7 +84,7 @@ const css = `
 .ga-hud .pill{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 13px;font-weight:900;font-size:.95rem}
 .ga-hud .sp{flex:1}.ga-hud button{border:0;background:rgba(255,255,255,.18);border-radius:999px;width:40px;height:40px;font-size:1.1rem;color:#fff}
 .ga-prog{position:absolute;left:0;right:0;top:0;height:5px;background:rgba(255,255,255,.12);z-index:16}.ga-prog i{display:block;height:100%;background:linear-gradient(90deg,#FFD98A,#F472B6);transition:width .4s}
-.ga-prompt{position:absolute;left:50%;transform:translateX(-50%);z-index:12;text-align:center;width:min(92%,640px);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.3);border-radius:22px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.ga-prompt{position:absolute;left:0;right:0;margin:0 auto;z-index:12;text-align:center;width:min(92%,640px);background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1.5px solid rgba(255,255,255,.3);border-radius:22px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
 .ga-prompt .lab{font-size:.72rem;letter-spacing:2px;font-weight:900;opacity:.8}.ga-prompt .m{font:700 clamp(1.05rem,2.6vw,1.4rem)/1.3 var(--b);margin-top:2px}
 .ga-prompt .emo{font-size:clamp(2.6rem,8vw,3.6rem);line-height:1.1;animation:gaBob 2.4s ease-in-out infinite}
 .ga-prompt .hi{display:inline-block;margin-top:4px;font-size:.9rem;opacity:.85}
@@ -152,6 +152,30 @@ const css = `
 .ga-tf button{border:0;width:84px;height:84px;border-radius:50%;font-size:2.2rem;color:#fff;box-shadow:0 10px 25px rgba(0,0,0,.3);transition:transform .12s}
 .ga-tf button:active{transform:scale(.9)}.ga-tf .no{background:linear-gradient(180deg,#FB7185,#E11D48)}.ga-tf .yes{background:linear-gradient(180deg,#4ADE80,#16A34A)}
 .ga-streak{position:absolute;z-index:12;top:64px;left:50%;transform:translateX(-50%);font-weight:900;font-size:1.1rem;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+/* quiz options */
+.ga-qopts{position:absolute;z-index:12;left:0;right:0;margin:0 auto;bottom:16px;width:min(94%,720px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ga-qo{border:0;border-radius:18px;padding:12px 14px;text-align:left;display:flex;gap:10px;align-items:center;font-weight:800;font-size:clamp(.88rem,2.2vw,1.05rem);color:#0B1F4D;background:linear-gradient(180deg,#fff,#E0ECFF);box-shadow:0 6px 0 #93C5FD,0 12px 22px rgba(0,0,0,.25);animation:gaPop .4s cubic-bezier(.2,1.6,.4,1) both;transition:transform .1s}
+.ga-qo:active{transform:translateY(4px);box-shadow:0 2px 0 #93C5FD}.ga-qo span{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1D4ED8;color:#fff;font-size:.85rem}
+.ga-qo.ok{background:linear-gradient(180deg,#DCFCE7,#86EFAC);box-shadow:0 6px 0 #22C55E}.ga-qo.ok span{background:#16A34A}.ga-qo.no{background:linear-gradient(180deg,#FFE4E6,#FDA4AF);box-shadow:0 6px 0 #E11D48;animation:gaShake .4s}.ga-qo.no span{background:#E11D48}
+.ga-qo:disabled{cursor:default}
+@media(max-width:560px){.ga-qopts{grid-template-columns:1fr;gap:8px}.ga-qo{padding:10px 12px}}
+/* race */
+.ga-track{position:absolute;z-index:8;left:4%;right:4%;height:150px;display:flex;flex-direction:column;gap:12px}
+.ga-track .lane{position:relative;flex:1;border-radius:16px;overflow:hidden;background:#334155;box-shadow:inset 0 0 0 3px rgba(255,255,255,.15)}
+.ga-track .road{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#FDE68A 0 40px,transparent 40px 80px);background-position-x:var(--roll,0)}
+.ga-track .car{position:absolute;left:6px;top:50%;margin-top:-26px;font-size:46px;line-height:52px;transition:transform .6s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.ga-track .car span{display:inline-block;transform:scaleX(-1)}.ga-track .car.boost span{animation:gaRumble .08s linear infinite}
+.ga-track .nitro{position:absolute;right:100%;top:50%;width:0;height:10px;margin-top:-2px;border-radius:6px;background:linear-gradient(90deg,transparent,#F97316,#FDE68A);transition:width .2s}
+.ga-track .car.boost .nitro{width:60px}
+.ga-track .flag{position:absolute;right:-6px;top:50%;transform:translateY(-50%);font-size:34px}
+/* tower */
+.ga-tower{position:absolute;z-index:8;left:0;right:0;overflow:hidden}
+.ga-tower .cam{position:absolute;inset:0;transition:transform .6s ease}
+.ga-tower .cam.wob{animation:gaWob .7s}@keyframes gaWob{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.ga-tower .ground{position:absolute;left:18%;right:18%;bottom:0;height:22px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#A3E635,#4D7C0F)}
+.ga-tower .blk{position:absolute;height:32px;border-radius:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.25);color:#fff;font-weight:900;font-size:.85rem;display:grid;place-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;text-shadow:0 1px 2px rgba(0,0,0,.4);animation:gaDrop .55s cubic-bezier(.3,1.4,.6,1)}
+@keyframes gaDrop{from{transform:translateY(-420px)}}
+.ga-tower .blk.fall{transition:transform .9s ease-in,opacity .9s;transform:translate(160px,300px) rotate(70deg);opacity:0}
 /* end */
 .ga-end{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(11,21,48,.55);backdrop-filter:blur(6px);animation:gaFade .3s}
 @keyframes gaFade{from{opacity:0}}
@@ -223,9 +247,21 @@ V.games = () => {
 <div class="ga-lv">${LVS.map(L => `<button class="${L === lv ? 'on' : ''}" onclick="S.glv='${L}';render()">${L === 'Kids' ? '🧸 Kids' : L + ' · ' + LVN[L]}</button>`).join('')}</div>
 <div class="ga-packs">${packs.map(p => `<button class="${p.id === P.id ? 'on' : ''}" onclick="st.gpack='${p.id}';save();render()">${p.ic} ${esc(p.t)} <small>(${p.items.length})</small></button>`).join('')}</div>
 <h2 style="font:800 1.3rem var(--d);margin-top:20px">2 · Pick a game</h2>
-<div class="ga-grid">${GAMES.map(g => {const ok = g.ok(P), b = st.gbest[g.id + ':' + P.id];
-  return `<button class="ga-card" style="--c1:${g.c1};--c2:${g.c2}" ${ok ? `onclick="EAG.play('${g.id}','${P.id}')"` : 'disabled title="Not enough suitable words in this set"'}>${b ? `<span class="best">🏆 ${b}</span>` : ''}<span class="gi">${g.ic}</span><b>${g.t}</b><small>${ok ? g.d : 'Pick another word set for this game.'}</small></button>`}).join('')}</div></div>`;
+<div class="ga-grid">${GAMES.filter(g => !g.quiz).map(g => {const ok = g.ok(P), b = st.gbest[g.id + ':' + P.id];
+  return `<button class="ga-card" style="--c1:${g.c1};--c2:${g.c2}" ${ok ? `onclick="EAG.play('${g.id}','${P.id}')"` : 'disabled title="Not enough suitable words in this set"'}>${b ? `<span class="best">🏆 ${b}</span>` : ''}<span class="gi">${g.ic}</span><b>${g.t}</b><small>${ok ? g.d : 'Pick another word set for this game.'}</small></button>`}).join('')}</div></div>
+<div class="card sec fade"><h2 style="font:800 1.3rem var(--d)">📘 Grammar, reading & listening games</h2><p class="sub">Every practice quiz at this level can be played as Bubble Pop, Meteor Blast, Speed Race or Tower Builder. Pick one:</p>
+<div class="ga-packs">${quizList(lv).map(([ic, t, fn, n]) => `<button onclick="${fn}">${ic} ${esc(t)}${n ? ` <small>(${n})</small>` : ''}</button>`).join('') || '<span class="sub">More coming soon.</span>'}</div></div>`;
 };
+function quizList(lv) {
+  const out = [];
+  if (lv === 'Kids') {out.push(['🎯', 'Picture Quiz', 'pgame()', 10], ['🎧', 'Listen & choose', 'sgame()', 10]); (K.stories || []).forEach((x, i) => out.push([x.ic || '📚', 'Story: ' + x.t, `squiz(${i})`, x.q.length])); return out}
+  EA_G.filter(g => g.lv === lv).forEach(g => out.push(['📘', g.t, `practise('${g.id}')`, g.q.length]));
+  (window.EA_READ || []).forEach((r, i) => r.lv === lv && out.push(['📖', 'Reading: ' + r.t, `rquiz(${i})`, r.q.length]));
+  ((window.EA_LISTEN || {}).audio || []).forEach((a, i) => a.lv === lv && out.push(['🎧', 'Listening: ' + a.t, `audQuiz(${i})`, a.q.length]));
+  if (lv === 'B1' && TN.idioms) out.push(['💡', 'Idioms quiz', "tquiz('idioms')", 10]);
+  if (lv === 'B1' && TN.confusables) out.push(['🤔', 'Confusing words quiz', "tquiz('confuse')", 10]);
+  return out;
+}
 
 /* ---------------- play view + engine ---------------- */
 let G = null; // running game
@@ -237,7 +273,7 @@ function shade(c) {return {'#7C3AED': '#1E1150', '#0EA5E9': '#062A44', '#F97316'
 
 window.EAG = {
   play(gid, pid) {go('gplay', {g: gid, p: pid}); },
-  quit() {if (G) G.dead = 1; go('games')},
+  quit() {const q = G && G.g.quiz; if (G) G.dead = 1; go(q && QP ? 'qpick' : 'games')},
   state: () => G
 };
 
@@ -287,7 +323,7 @@ function learn(me, it) {if (!me.learnt.find(x => x.w === it.w)) me.learnt.push(i
 
 function finish(me, stars, title) {
   if (me.dead) return; me.tick = null;
-  const key = me.g.id + ':' + me.pack.id, best = Math.max(st.gbest[key] || 0, me.score); const nb = me.score > (st.gbest[key] || 0) && me.score > 0;
+  const key = me.g.id + ':' + (me.key || me.pack.id), best = Math.max(st.gbest[key] || 0, me.score); const nb = me.score > (st.gbest[key] || 0) && me.score > 0;
   st.gbest[key] = best; st.xp += Math.round(me.score / 25); st.done['game_' + me.g.id] = (st.done['game_' + me.g.id] || 0) + 1; save();
   if (stars > 0) {SFX.win(); me.fx.confetti()} else SFX.bad();
   const acc = me.right + me.wrong ? Math.round(100 * me.right / (me.right + me.wrong)) : 0;
@@ -295,7 +331,7 @@ function finish(me, stars, title) {
   end.innerHTML = `<div class="ga-endc"><h2>${title || (stars >= 3 ? 'Superstar! 🌟' : stars === 2 ? 'Great job! 🎉' : stars === 1 ? 'Good try! 👍' : 'Keep practising! 💪')}</h2>
 <div class="ga-stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? '' : 'off'}" style="animation-delay:${i * .18}s">⭐</span>`).join('')}</div>
 <div class="sc">${me.score}</div><p style="color:#55658A;font-weight:800">${nb ? '🏆 New best score!' : 'Best: ' + best} · Correct ${me.right} · Accuracy ${acc}%</p>
-<div class="row"><button class="btn p" onclick="go('gplay',{g:'${me.g.id}',p:'${me.pack.id}'})">🔁 Play again</button><button class="btn gold" onclick="go('games')">🎮 Other games</button></div>
+${me.extra || ''}<div class="row">${me.btns || `<button class="btn p" onclick="go('gplay',{g:'${me.g.id}',p:'${me.pack.id}'})">🔁 Play again</button><button class="btn gold" onclick="go('games')">🎮 Other games</button>`}</div>
 ${me.learnt.length ? `<div class="ga-learnt"><b style="color:#0B1F4D">Words in this round</b>${me.learnt.slice(-12).map(it => `<div><button onclick='say(${JSON.stringify(it.w)})' title="Listen">🔊</button><b>${esc(it.w)}</b> — ${it.emo ? it.emo : esc(it.h)}${it.ex ? `<br><small style="color:#55658A"><i>${esc(it.ex)}</i></small>` : ''}</div>`).join('')}</div>` : ''}</div>`;
   me.stage.appendChild(end); prog(1);
 }
@@ -593,13 +629,226 @@ RUN.dash = me => {
   deal();
 };
 
+/* =====================================================================
+   QUIZ GAMES — every multiple-choice practice in the Academy (grammar,
+   reading, listening, stories, idioms, picture quiz…) can be played as a game.
+   ===================================================================== */
+const QGAMES = [
+  {id: 'qbubble', ic: '🫧', t: 'Bubble Pop', d: 'The answers float up in bubbles. Pop the right one!', c1: '#0EA5E9', c2: '#14B8A6'},
+  {id: 'qmeteor', ic: '☄️', t: 'Meteor Blast', d: 'Answers fall from space. Blast the right one before it lands.', c1: '#F97316', c2: '#DB2777'},
+  {id: 'qrace', ic: '🏎️', t: 'Speed Race', d: 'Every right answer is a turbo boost. Beat the rival car to the finish!', c1: '#E11D48', c2: '#F59E0B'},
+  {id: 'qtower', ic: '🧱', t: 'Tower Builder', d: 'Each right answer adds a block. Build the tallest tower you can!', c1: '#16A34A', c2: '#0EA5A4'}
+];
+GAMES.push(...QGAMES.map(g => ({...g, quiz: 1, ok: () => true})));
+let QP = null;
+const _startQuiz = startQuiz;
+startQuiz = function (title, qs, onEnd, back) {
+  if (title === 'Level Test' || window.__plainQuiz) {window.__plainQuiz = false; return _startQuiz(title, qs, onEnd, back)}
+  QP = {title, qs, onEnd, back}; go('qpick');
+};
+V.qpick = () => {
+  if (!QP) return V.games();
+  return topbar() + `<section class="hero ga-hero fade"><p style="font-weight:900;letter-spacing:2px;font-size:.8rem;opacity:.85">PRACTICE · ${QP.qs.length} QUESTIONS</p><h1>${esc(QP.title)}</h1><p>How do you want to practise? Play it as a game, or take the normal quiz.</p></section>
+<div class="card sec fade"><div class="ga-grid">${QGAMES.map(g => {const b = st.gbest[g.id + ':' + QP.title]; return `<button class="ga-card" style="--c1:${g.c1};--c2:${g.c2}" onclick="EAG.qplay('${g.id}')">${b ? `<span class="best">🏆 ${b}</span>` : ''}<span class="gi">${g.ic}</span><b>${g.t}</b><small>${g.d}</small></button>`}).join('')}
+<button class="ga-card" style="--c1:#475569;--c2:#1D4ED8" onclick="EAG.plain()"><span class="gi">📝</span><b>Normal quiz</b><small>Answer one question at a time with explanations.</small></button></div>
+${QP.back ? `<p style="margin-top:14px"><button class="btn g" onclick="${QP.back.replace(/"/g, '&quot;')}">← Back</button></p>` : ''}</div>`;
+};
+EAG.plain = () => {if (!QP) return; window.__plainQuiz = true; startQuiz(QP.title, QP.qs, QP.onEnd, QP.back)};
+EAG.qplay = gid => {if (QP) go('gplay', {g: gid, quiz: 1})};
+const qtext = q => String(q).replace(/_{3,}/g, '<span style="display:inline-block;min-width:60px;border-bottom:3px solid #FDE68A">&nbsp;</span>');
+function qprep(qs) {
+  return qs.map(q => {const idx = shuf(q.o.map((_, i) => i)); return {q: q.q, o: idx.map(i => q.o[i]), a: idx.indexOf(q.a), ex: q.ex || '', lv: q.lv}});
+}
+function qPrompt(me, q, label) {
+  const gp = document.getElementById('gp');
+  gp.innerHTML = `<div class="lab">${label} · ${me.qi + 1} / ${me.Q.length}</div><div class="m">${qtext(q.q)}</div>`;
+  gp.classList.remove('ga-pop'); void gp.offsetWidth; gp.classList.add('ga-pop');
+  gp.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => e.stopPropagation()));
+}
+function qMark(me, q, first) {
+  me.log.push({lv: q.lv, ok: first}); if (first) me.firstRight++; else me.review.push(q);
+}
+function qEnd(me, title) {
+  if (me.ended) return; me.ended = 1;
+  const n = me.Q.length, acc = n ? me.firstRight / n : 0;
+  try {QP.onEnd && QP.onEnd({title: QP.title, qs: me.Q, right: me.firstRight, log: me.log})} catch (e) {}
+  me.learnt = [];
+  me.btns = `<button class="btn p" onclick="EAG.qplay('${me.g.id}')">🔁 Play again</button><button class="btn gold" onclick="go('qpick')">🎮 Other games</button>${QP.back ? `<button class="btn g" onclick="${QP.back.replace(/"/g, '&quot;')}">← Back</button>` : ''}`;
+  me.extra = `<p style="font-weight:900;margin-top:6px">✅ ${me.firstRight} / ${n} right first time</p>` + (me.review.length ? `<div class="ga-learnt"><b style="color:#0B1F4D">Review these</b>${me.review.slice(0, 12).map(q => `<div>${qtext(q.q)}<br>✔ <b>${esc(q.o[q.a])}</b>${q.ex ? `<br><small style="color:#55658A">${esc(q.ex)}</small>` : ''}</div>`).join('')}</div>` : '');
+  finish(me, acc >= .85 ? 3 : acc >= .6 ? 2 : acc >= .3 ? 1 : 0, title);
+}
+function qInit(me) {me.Q = qprep(QP.qs).slice(0, 25); me.qi = 0; me.firstRight = 0; me.log = []; me.review = []; me.key = QP.title}
+
+/* ===== Quiz Bubble Pop ===== */
+RUN.qbubble = me => {
+  qInit(me); let bubbles = [], first = true, combo = 0, speed = 60, busy = false;
+  me.el.innerHTML = hud(`<span class="pill" id="gcb"></span>`) + `<div class="ga-prompt" id="gp" style="top:62px"></div>`;
+  function show() {
+    bubbles.forEach(o => o.b.remove()); bubbles = []; busy = false; first = true; prog(me.qi / me.Q.length);
+    if (me.qi >= me.Q.length) return qEnd(me);
+    const q = me.Q[me.qi]; qPrompt(me, q, 'POP THE RIGHT ANSWER');
+    const W = me.stage.clientWidth, H = me.stage.clientHeight, cnt = q.o.length;
+    q.o.forEach((t, i) => {
+      const len = t.length, d = Math.max(84, Math.min(W < 500 ? 150 : 190, 52 + len * 6.5)), fs = len > 26 ? .78 : len > 14 ? .9 : 1.1;
+      const b = document.createElement('div'); b.className = 'ga-bub'; b.style.cssText = `width:${d}px;height:${d}px;--h:${(i * 83 + me.qi * 37) % 360};font-size:${fs}rem`; b.textContent = t;
+      const lane = (W - d) / cnt; const o = {b, i, d, x: Math.max(0, lane * i + Math.random() * Math.max(4, lane - d * .3)), y: H - d * .3 + Math.random() * 80 + i * 30, vy: speed * (.85 + Math.random() * .35), ph: Math.random() * 6, f: .7 + Math.random()};
+      b.onpointerdown = e => {e.preventDefault(); hit(o)}; me.stage.appendChild(b); bubbles.push(o);
+    });
+  }
+  function hit(o) {
+    if (busy || me.dead) return; const q = me.Q[me.qi], x = o.x + o.d / 2, y = o.y + o.d / 2;
+    if (o.i === q.a) {
+      busy = true; qMark(me, q, first); if (first) {combo++; me.right++; setScore(me, 100 + Math.min(combo - 1, 5) * 20)} else setScore(me, 30);
+      SFX.pop(); SFX.ok(); me.fx.burst(x, y, ['#fff', '#BAE6FD', '#FDE68A', '#F9A8D4'], 36, 1.1); o.b.remove(); bubbles = bubbles.filter(z => z !== o);
+      document.getElementById('gcb').textContent = combo > 1 ? `🔥 x${combo}` : ''; bubbles.forEach(z => z.vy *= 2.5); speed = Math.min(110, speed + 3);
+      me.qi++; setTimeout(() => !me.dead && show(), 420);
+    } else {
+      if (first) {me.wrong++; first = false} combo = 0; setScore(me, -20); SFX.bad(); document.getElementById('gcb').textContent = '';
+      o.b.classList.add('bad', 'ga-shake'); me.fx.burst(x, y, ['#FB7185', '#fff'], 16, .7); setTimeout(() => {o.b.remove(); bubbles = bubbles.filter(z => z !== o)}, 380);
+    }
+  }
+  me.tick = (dt, t) => {
+    const H = me.stage.clientHeight, top = (document.getElementById('gp') || {offsetTop: 0, offsetHeight: 0});
+    const lim = top.offsetTop + top.offsetHeight - 10;
+    for (const o of bubbles) {o.y -= o.vy * dt; if (o.y < lim - o.d) {o.y = H + Math.random() * 40}
+      const wx = RM ? 0 : Math.sin(t * o.f + o.ph) * 12, sc = 1 + (RM ? 0 : Math.sin(t * 2.2 + o.ph) * .03);
+      o.b.style.transform = `translate(${o.x + wx}px,${o.y}px) scale(${sc},${2 - sc})`}
+  };
+  show();
+};
+
+/* ===== Quiz Meteor Blast ===== */
+RUN.qmeteor = me => {
+  qInit(me); let lives = 5, mets = [], vy = 34, lock = false, first = true;
+  me.el.innerHTML = hud(`<span class="pill ga-hearts" id="glv"></span>`) +
+    `<svg class="ga-city" viewBox="0 0 400 120" preserveAspectRatio="none"><path fill="#13244F" d="M0 120V70h20V50h18v20h14V35h22v35h10V58h16v12h18V40h12V25h14v15h12v30h20V52h22v18h14V45h18v25h16V60h22v10h18V38h16v32h18V55h20v65zM340 120V58h60v62z"/></svg>
+<div class="ga-base">🛸</div><div class="ga-prompt" id="gp" style="top:62px"></div><svg class="ga-line"><line id="glz" stroke="#67E8F9" stroke-width="6" stroke-linecap="round" opacity="0"/></svg>`;
+  const lz = document.getElementById('glz');
+  const hearts = () => document.getElementById('glv').textContent = '❤️'.repeat(lives) + '🖤'.repeat(5 - lives);
+  function show() {
+    mets.forEach(m => m.el.remove()); mets = []; lock = false; first = true; hearts(); prog(me.qi / me.Q.length);
+    if (lives <= 0) return qEnd(me, 'Game over! ☄️');
+    if (me.qi >= me.Q.length) return qEnd(me, 'Planet saved! 🌍');
+    const q = me.Q[me.qi]; qPrompt(me, q, 'BLAST THE RIGHT ANSWER');
+    const W = me.stage.clientWidth, gp = document.getElementById('gp'), y0 = gp.offsetTop + gp.offsetHeight;
+    q.o.forEach((t, i) => {
+      const el = document.createElement('div'); el.className = 'ga-met'; el.innerHTML = `<div class="tail"></div><div class="rock" style="white-space:normal;max-width:${Math.min(220, W / q.o.length + 40)}px;text-align:center">${esc(t)}</div>`; me.stage.appendChild(el);
+      const w = el.offsetWidth, lane = W / q.o.length;
+      const m = {el, i, w, x: Math.max(6, Math.min(W - w - 6, lane * i + lane / 2 - w / 2)), y: y0 - 40 - Math.random() * 90 - i * 18, v: vy * (.85 + Math.random() * .3)};
+      el.onpointerdown = e => {e.preventDefault(); shoot(m)}; mets.push(m);
+    });
+  }
+  function laser(x, y) {const W = me.stage.clientWidth, H = me.stage.clientHeight; lz.setAttribute('x1', W / 2); lz.setAttribute('y1', H - 50); lz.setAttribute('x2', x); lz.setAttribute('y2', y); lz.style.transition = 'none'; lz.setAttribute('opacity', 1); requestAnimationFrame(() => {lz.style.transition = 'opacity .35s'; lz.setAttribute('opacity', 0)})}
+  function shoot(m) {
+    if (lock || me.dead) return; const q = me.Q[me.qi], x = m.x + m.w / 2, y = m.y + 20; laser(x, y);
+    if (m.i === q.a) {
+      lock = true; qMark(me, q, first); if (first) me.right++; setScore(me, first ? 120 : 40); SFX.boom(); SFX.ok();
+      me.fx.burst(x, y, ['#FDBA74', '#FACC15', '#fff', '#F97316', '#FB7185'], 46, 1.3); m.el.remove(); mets = mets.filter(z => z !== m);
+      mets.forEach(o => o.v *= 3); me.qi++; vy = Math.min(70, vy + 2); setTimeout(() => !me.dead && show(), 650);
+    } else {
+      if (first) {me.wrong++; first = false} lives--; hearts(); SFX.bad(); me.fx.burst(x, y, ['#FDA4AF', '#fff'], 18, .7); m.el.remove(); mets = mets.filter(z => z !== m);
+      me.stage.classList.add('ga-shake'); setTimeout(() => me.stage.classList.remove('ga-shake'), 400);
+      if (lives <= 0) {lock = true; setTimeout(() => !me.dead && show(), 700)}
+    }
+  }
+  me.tick = dt => {
+    const G0 = me.stage.clientHeight - 110;
+    for (const m of mets) {m.y += m.v * dt; m.el.style.transform = `translate(${m.x}px,${m.y}px)`;
+      if (m.y > G0 && !lock) {
+        const q = me.Q[me.qi];
+        if (m.i === q.a) {lock = true; lives--; if (first) me.wrong++; qMark(me, q, false); hearts(); SFX.boom(); me.fx.burst(m.x + m.w / 2, G0 + 30, ['#F97316', '#FACC15', '#7C2D12', '#fff'], 50, 1.4);
+          me.stage.classList.add('ga-shake'); setTimeout(() => me.stage.classList.remove('ga-shake'), 400);
+          document.getElementById('gp').innerHTML = `<div class="lab">THE ANSWER WAS</div><div class="m"><b>${esc(q.o[q.a])}</b></div>${q.ex ? `<div style="font-size:.9rem;opacity:.9">${esc(q.ex)}</div>` : ''}`; me.qi++; setTimeout(() => !me.dead && show(), 2200)}
+        else {m.el.remove(); mets = mets.filter(z => z !== m)}
+        break;
+      }
+    }
+  };
+  show();
+};
+
+/* shared answer buttons for race and tower */
+function qOpts(me, q, onPick) {
+  const box = document.getElementById('gopt');
+  box.innerHTML = q.o.map((t, i) => `<button class="ga-qo" data-i="${i}" style="animation-delay:${i * 60}ms"><span>${'ABCD'[i]}</span>${esc(t)}</button>`).join('');
+  box.querySelectorAll('.ga-qo').forEach(b => b.onclick = () => onPick(+b.dataset.i, b));
+}
+function qReveal(me, q, pick) {
+  document.querySelectorAll('#gopt .ga-qo').forEach(b => {const i = +b.dataset.i; b.disabled = true; if (i === q.a) b.classList.add('ok'); else if (i === pick) b.classList.add('no')});
+}
+
+/* ===== Speed Race ===== */
+RUN.qrace = me => {
+  qInit(me); const N = me.Q.length;
+  const per = me.Q.reduce((a, q) => a + 6 + (String(q.q).replace(/<[^>]+>/g, '').length + q.o.join('').length) / 16, 0) / N;
+  let you = 0, rival = 0, rivalT = per * N * 1.15, busy = false, boost = 0, roll = 0;
+  me.el.innerHTML = hud(`<span class="pill" id="gpos"></span>`) + `<div class="ga-prompt" id="gp" style="top:62px"></div>
+<div class="ga-track" id="gtr"><div class="lane"><div class="road"></div><div class="car you" id="cy"><span>🏎️</span><i class="nitro"></i></div></div><div class="lane"><div class="road"></div><div class="car riv" id="cr"><span>🚙</span></div></div><div class="flag">🏁</div></div>
+<div class="ga-qopts" id="gopt"></div>`;
+  const tr = document.getElementById('gtr'), cy = document.getElementById('cy'), cr = document.getElementById('cr');
+  function layout() {const gp = document.getElementById('gp'); tr.style.top = (gp.offsetTop + gp.offsetHeight + 14) + 'px'}
+  function pos() {const w = tr.clientWidth - 70; cy.style.transform = `translateX(${you * w}px)`; cr.style.transform = `translateX(${rival * w}px)`;
+    document.getElementById('gpos').textContent = you >= rival ? '🥇 You lead!' : '🥈 Catch up!'}
+  function show() {
+    busy = false; prog(me.qi / N);
+    if (me.qi >= N || you >= 1) return qEnd(me, you >= rival ? 'You won the race! 🏆' : 'So close! 🏁');
+    const q = me.Q[me.qi]; qPrompt(me, q, 'ANSWER TO BOOST'); layout(); qOpts(me, q, pick);
+  }
+  function pick(i) {
+    if (busy) return; busy = true; const q = me.Q[me.qi], ok = i === q.a; qReveal(me, q, i); qMark(me, q, ok);
+    if (ok) {me.right++; you = Math.min(1, you + 1 / N); boost = 1.2; setScore(me, 100 + Math.round((you - rival) * 100)); SFX.ok(); tone(220, .5, 'sawtooth', .07, 700);
+      const [x, y] = rel(me, cy); me.fx.burst(x - 20, y, ['#FDE68A', '#F97316', '#fff'], 22, .8)}
+    else {me.wrong++; SFX.bad(); cy.classList.add('ga-shake'); setTimeout(() => cy.classList.remove('ga-shake'), 400)}
+    me.qi++; pos(); setTimeout(() => !me.dead && show(), ok ? 900 : 1900);
+  }
+  me.tick = dt => {
+    if (rival < 1 && me.qi < N && you < 1) {rival = Math.min(1, rival + dt / rivalT); pos();
+      if (rival >= 1 && !busy) {busy = true; SFX.bad(); setTimeout(() => !me.dead && qEnd(me, 'The rival won this time! 🚙'), 500)}}
+    boost = Math.max(0, boost - dt); cy.classList.toggle('boost', boost > 0);
+    roll += dt * (90 + boost * 300); tr.style.setProperty('--roll', (-roll % 80) + 'px');
+  };
+  me.onResize = () => {layout(); pos()};
+  show(); pos();
+};
+
+/* ===== Tower Builder ===== */
+RUN.qtower = me => {
+  qInit(me); const N = me.Q.length; let blocks = 0, busy = false, miss = 0;
+  me.el.innerHTML = hud(`<span class="pill" id="ght">🧱 0</span>`) + `<div class="ga-prompt" id="gp" style="top:62px"></div>
+<div class="ga-tower" id="gtw"><div class="cam" id="gcam"><div class="ground"></div></div></div><div class="ga-qopts" id="gopt"></div>`;
+  const tw = document.getElementById('gtw'), cam = document.getElementById('gcam');
+  const cols = ['#F43F5E', '#F97316', '#FACC15', '#22C55E', '#14B8A6', '#0EA5E9', '#6366F1', '#A855F7', '#EC4899'];
+  function layout() {const gp = document.getElementById('gp'), op = document.getElementById('gopt'); tw.style.top = (gp.offsetTop + gp.offsetHeight + 8) + 'px'; tw.style.bottom = (me.stage.clientHeight - op.offsetTop + 8) + 'px'; cameraFix()}
+  function cameraFix() {const h = tw.clientHeight, top = 22 + blocks * 34 + 40; cam.style.transform = `translateY(${Math.max(0, top - h)}px)`}
+  function show() {
+    busy = false; prog(me.qi / N);
+    if (me.qi >= N) return qEnd(me, `Tower of ${blocks} blocks! 🏗️`);
+    const q = me.Q[me.qi]; qPrompt(me, q, 'ANSWER TO BUILD'); qOpts(me, q, pick); layout();
+  }
+  function drop(label) {
+    const b = document.createElement('div'); b.className = 'blk'; const w = 46 + Math.random() * 12, off = (Math.random() - .5) * 10;
+    b.style.cssText = `--c:${cols[blocks % cols.length]};bottom:${22 + blocks * 34}px;width:${w}%;left:${50 - w / 2 + off}%`; b.textContent = label;
+    cam.appendChild(b); blocks++; document.getElementById('ght').textContent = '🧱 ' + blocks; cameraFix();
+    setTimeout(() => {const [x, y] = rel(me, b); me.fx.burst(x, y + 14, ['#fff', '#FDE68A', '#94A3B8'], 16, .6); tone(160, .12, 'triangle', .14)}, 520);
+  }
+  function pick(i) {
+    if (busy) return; busy = true; const q = me.Q[me.qi], ok = i === q.a; qReveal(me, q, i); qMark(me, q, ok);
+    if (ok) {me.right++; miss = 0; setScore(me, 100 + blocks * 5); SFX.ok(); drop(q.o[q.a])}
+    else {me.wrong++; miss++; SFX.bad(); cam.classList.add('wob'); setTimeout(() => cam.classList.remove('wob'), 700);
+      if (miss >= 3 && blocks > 0) {const last = cam.querySelector('.blk:last-of-type'); if (last) {last.classList.add('fall'); blocks--; document.getElementById('ght').textContent = '🧱 ' + blocks; SFX.boom(); setTimeout(() => last.remove(), 900)} miss = 0}}
+    me.qi++; setTimeout(() => !me.dead && show(), ok ? 1000 : 2000);
+  }
+  me.onResize = layout;
+  show();
+};
+
 /* ---------------- entry points across the Academy ---------------- */
 const NB = NAV.findIndex(n => n[0] === 'vocab'); NAV.splice(NB + 1, 0, ['games', '🎮 Games']);
 MODS.splice(1, 0, ['games', '🎮', 'Word Games Arcade', 'Every word becomes a game — Word Wheel, Bubble Pop, Word Rain and more', '#F43F5E', () => `${TOTAL} words · ${GAMES.length} games`]);
 BL.games = 'Play word games';
 function banner(pid, txt) {
   const P = packById(pid);
-  return `<div class="ga-banner fade"><div class="t"><b>🎮 Play these words!</b><small>${txt || esc(P.t) + ' · ' + P.items.length + ' words'}</small></div><div class="bs">${GAMES.filter(g => g.ok(P)).map(g => `<button onclick="st.gpack='${pid}';save();EAG.play('${g.id}','${pid}')">${g.ic} ${g.t}</button>`).join('')}</div></div>`;
+  return `<div class="ga-banner fade"><div class="t"><b>🎮 Play these words!</b><small>${txt || esc(P.t) + ' · ' + P.items.length + ' words'}</small></div><div class="bs">${GAMES.filter(g => !g.quiz && g.ok(P)).map(g => `<button onclick="st.gpack='${pid}';save();EAG.play('${g.id}','${pid}')">${g.ic} ${g.t}</button>`).join('')}</div></div>`;
 }
 const _vset = V.vset; V.vset = () => _vset() + banner('v' + S.id);
 if (V.wworld) {const _ww = V.wworld; V.wworld = () => _ww() + banner('k' + S.id)}
