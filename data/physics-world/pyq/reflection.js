@@ -1,0 +1,1 @@
+(window.PWPYQ=window.PWPYQ||{})["reflection"]=[["data/neet-pyq/en2023m/q125.webp","",3,"NEET 2023 (Manipur)","D"],["data/neet-pyq/hi2020/q117.webp","",1,"NEET 2020 Phase 1","B"],["data/neet-pyq/en2019/q137.webp","data/neet-pyq/hi2019/q137.webp",1,"NEET 2019","B"]];
