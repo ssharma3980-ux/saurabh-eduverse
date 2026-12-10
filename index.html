@@ -3528,11 +3528,11 @@ V.more=()=>{const h=uxHi();return `<div class="ux-ex" style="margin-top:0"><h2 c
 /* ================= PHYSICS WORLD (More → Physics World) ================= */
 const PW_VER='pw4';
 const PW_SUBS={phy:{dir:'data/physics-world/',art:'pw-art.js',view:'physics',name:'Physics',title:'Physics World',emo:'🌌',atom:'⚛️',
- L:{1:['Basic','Class 6–8','🌱'],2:['Standard','Class 9–10','📘'],3:['Advanced','Class 11–12','🚀'],4:['Achiever','JEE Main','🏆'],5:['NEET PYQ-style','Asked-before concepts, fresh questions','📜']},
+ L:{1:['Basic','Class 6–8','🌱'],2:['Standard','Class 9–10','📘'],3:['Advanced','Class 11–12','🚀'],4:['Achiever','JEE Main','🏆'],5:['NEET PYQ-style','Asked-before concepts, fresh questions','📜'],6:['NEET Expert','2027-trend, deep concepts and numericals','🎯']},
  hero:'Every physics concept from your first ruler to JEE — start with the basics and climb step by step. Short concept notes, key formulas and practice at four levels.',
  foot:'Levels: 🌱 Basic (Class 6–8) · 📘 Standard (Class 9–10) · 🚀 Advanced (Class 11–12) · 🏆 Achiever (JEE Main). All questions are original Saurabh Eduverse practice questions written to the NCERT and JEE Main syllabus; numerical answers are calculated, not copied. Checked by Saurabh Sir.'},
  bio:{dir:'data/biology-world/',art:'bw-art.js',view:'biology',name:'Biology',title:'Biology World',emo:'🧬',atom:'🧬',
- L:{1:['NEET Basic','NCERT line-by-line','🌱'],2:['NEET Standard','Concept & application','📘'],3:['NEET Achiever','PYQ-level: statements, A–R, match','🏆'],4:['NEET PYQ-style','Asked-before concepts, fresh questions','📜']},
+ L:{1:['NEET Basic','NCERT line-by-line','🌱'],2:['NEET Standard','Concept & application','📘'],3:['NEET Achiever','PYQ-level: statements, A–R, match','🏆'],4:['NEET PYQ-style','Asked-before concepts, fresh questions','📜'],5:['NEET Expert','2027-trend: statements, A–R, match lists','🎯']},
  hero:'Every NEET biology chapter of the NMC 2026 syllabus and NCERT Class 11–12 — from NCERT lines to the toughest statement, Assertion–Reason and Match-the-column questions, each with a full answer analysis.',
  foot:'Levels: 🌱 NEET Basic (NCERT recall) · 📘 NEET Standard (concepts and pairs) · 🏆 NEET Achiever (multi-statement, Statement I/II, Assertion–Reason, Match List-I/List-II). Original Saurabh Eduverse questions written in the current NEET pattern on the NMC NEET UG 2026 syllabus and NCERT books — not copied from past papers. Checked by Saurabh Sir.'}};
 let pwSub='phy',PWL=PW_SUBS.phy.L;
@@ -3569,7 +3569,9 @@ const PW_TRN={hi:['हिन्दी','✅ ये प्रश्न हिन�
 function pwTrNote(id){const L=store.get('lang','en');if(L==='en')return '';const n=PW_TRN[L];if(!n)return `<p class="small dim">${esc(LANGS[L]||L)}: English only for now — translation coming soon.</p>`;return `<p class="small ${pwTrOk(id)?'':'dim'}" style="margin:6px 0 0">${pwTrOk(id)?n[1]:n[2]}</p>`}
 function pwPyq(id){const b=id.startsWith('b-'),base=(b?PW_SUBS.bio:PW_SUBS.phy).dir,lv=b?4:5,P=b?PW_SUBS.bio:PW_SUBS.phy;if(!P.L[lv])return Promise.resolve([]);const ok=()=>((window.PWPYQ||{})[id]||[]).map(r=>[lv,r[0]+`<div class="small dim" style="margin-top:6px">📜 Concept asked in ${r[4]}</div>`,r[1],r[2],r[3],'','','en',r[4]]);
  return window.PWPYQ&&PWPYQ[id]?Promise.resolve(ok()):pwJS(base+'pyq/'+id+'.js?v='+PW_VER).then(ok,()=>[])}
-function pwQ(id){return Promise.all([pwQ0(id),pwPyq(id)]).then(([a,b])=>a.concat(b))}
+function pwAdv(id){const b=id.startsWith('b-'),P=b?PW_SUBS.bio:PW_SUBS.phy,lv=b?5:6;if(!P.L[lv])return Promise.resolve([]);const ok=()=>((window.PWADV||{})[id]||[]).map(r=>[lv,r[0],r[1],r[2],r[3],'','','en','adv']);
+ return window.PWADV&&PWADV[id]?Promise.resolve(ok()):pwJS(P.dir+'adv/'+id+'.js?v='+PW_VER).then(ok,()=>[])}
+function pwQ(id){return Promise.all([pwQ0(id),pwPyq(id),pwAdv(id)]).then(([a,b,c])=>a.concat(b,c))}
 function pwQ0(id){const L=store.get('lang','en'),base=(id.startsWith('b-')?PW_SUBS.bio:PW_SUBS.phy).dir;
  const en=PWQ[id]?Promise.resolve(PWQ[id]):pwJS(base+'q-'+id+'.js?v='+PW_VER).then(()=>PWQ[id]);
  if(!pwTrOk(id))return en;const k=L+':'+id;pwUiLoad(L,base+L+'/n-'+id+'.js');
@@ -3577,7 +3579,7 @@ function pwQ0(id){const L=store.get('lang','en'),base=(id.startsWith('b-')?PW_SU
  return Promise.all([en,tp]).then(([raw])=>{const T=window.PWQL&&PWQL[k];return T?raw.map((x,i)=>T[i]?[x[0],T[i][0],T[i][1],x[3],T[i][2],x[5],x[6],L]:x):raw})}
 function pwNeed(){if(window.PW_MAPS&&PW_MAPS[pwSub]){window.PW_MAP=PW_MAPS[pwSub];return false}pwMap().then(()=>{if(/^(physics|biology|physicsCh|pwq)$/.test(view))render()}).catch(()=>{app.innerHTML='<div class="card">Could not load Physics World. Please check your internet connection and try again.</div>'});return true}
 const pwTot=c=>Object.values(c.n).reduce((a,b)=>a+b,0);
-function pwItems(c,raw){return raw.map((x,i)=>({id:'pw_'+c.id+'_'+i,cls:PWL[x[0]][1],subj:PWS().name,chap:c.title,sec:PWL[x[0]][0],diff:['','easy','std','adv','adv','adv'][x[0]],type:{n:'Numerical',m:'Match the column',s:'Statement-based',a:'Assertion–Reason'}[x[5]]||'Concept',lang:x[7]||'en',q:x[1],o:x[2],a:x[3],ex:x[4],status:x[8]?'Original question on a concept asked in '+x[8]:'Teacher reviewed',src:PWS().title+' · '+PWL[x[0]][0],lvl:x[0],cid:c.id,ref:x[6]}))}
+function pwItems(c,raw){return raw.map((x,i)=>({id:'pw_'+c.id+'_'+i,cls:PWL[x[0]][1],subj:PWS().name,chap:c.title,sec:PWL[x[0]][0],diff:['','easy','std','adv','adv','adv','adv'][x[0]],type:{n:'Numerical',m:'Match the column',s:'Statement-based',a:'Assertion–Reason'}[x[5]]||'Concept',lang:x[7]||'en',q:x[1],o:x[2],a:x[3],ex:x[4],status:x[8]==='adv'?'NEET Expert – original question':x[8]?'Original question on a concept asked in '+x[8]:'Teacher reviewed',src:PWS().title+' · '+PWL[x[0]][0],lvl:x[0],cid:c.id,ref:x[6]}))}
 function pwStart(){const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return;
  pwQ(c.id).then(raw=>{let it=pwItems(c,raw);if(pwS.lvl)it=it.filter(q=>q.lvl===pwS.lvl);pwGo(pwS.n,PWS().title+' · '+c.title+(pwS.lvl?' · '+PWL[pwS.lvl][0]:''),it)})
  .catch(()=>alert('Could not load questions. Please check your internet connection.'))}
