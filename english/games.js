@@ -176,6 +176,28 @@ const css = `
 .ga-tower .blk{position:absolute;height:32px;border-radius:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.25);color:#fff;font-weight:900;font-size:.85rem;display:grid;place-items:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px;text-shadow:0 1px 2px rgba(0,0,0,.4);animation:gaDrop .55s cubic-bezier(.3,1.4,.6,1)}
 @keyframes gaDrop{from{transform:translateY(-420px)}}
 .ga-tower .blk.fall{transition:transform .9s ease-in,opacity .9s;transform:translate(160px,300px) rotate(70deg);opacity:0}
+/* motion polish */
+.ga-fly{position:absolute;left:0;top:0;z-index:22;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:900 1.5rem var(--b);text-transform:uppercase;color:#7C2D12;background:radial-gradient(circle at 35% 30%,#FFF7D6,#FBBF24 70%);box-shadow:0 0 24px rgba(251,191,36,.9);pointer-events:none}
+.ga-combo{position:absolute;z-index:24;left:50%;top:38%;font:900 clamp(1.8rem,6vw,3rem) var(--d);color:#FDE68A;text-shadow:0 4px 0 #B45309,0 10px 30px rgba(0,0,0,.45);pointer-events:none;white-space:nowrap;animation:gaCombo 1.1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes gaCombo{0%{transform:translate(-50%,-50%) scale(.2) rotate(-14deg);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15) rotate(4deg);opacity:1}45%{transform:translate(-50%,-50%) scale(1) rotate(-2deg)}80%{opacity:1}100%{transform:translate(-50%,-120%) scale(.9);opacity:0}}
+.ga-flash{position:absolute;inset:0;z-index:19;pointer-events:none;background:radial-gradient(circle,rgba(255,237,180,.55),transparent 70%);animation:gaFlash .35s ease-out forwards}@keyframes gaFlash{to{opacity:0}}
+.ga-intro .halo{position:relative;width:150px;height:150px;margin:0 auto 8px;display:grid;place-items:center}
+.ga-intro .halo:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#FDE68A,#F472B6,#38BDF8,#4ADE80,#FDE68A);filter:blur(18px);opacity:.75;animation:gaSpin 4s linear infinite}
+.ga-intro .halo:after{content:"";position:absolute;inset:12px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);backdrop-filter:blur(6px)}
+.ga-intro .halo .big{position:relative;z-index:1}@keyframes gaSpin{to{transform:rotate(360deg)}}
+.ga-intro h2{animation:gaRise .6s .1s cubic-bezier(.2,1.2,.4,1) both}.ga-intro p{animation:gaRise .6s .2s cubic-bezier(.2,1.2,.4,1) both}.ga-intro .btn{animation:gaRise .6s .3s cubic-bezier(.2,1.2,.4,1) both,gaPulse 1.6s 1s ease-in-out infinite}
+@keyframes gaRise{from{transform:translateY(24px);opacity:0}}@keyframes gaPulse{50%{box-shadow:0 0 0 12px rgba(253,230,138,.25),0 10px 24px rgba(227,167,47,.45)}}
+.ga-cd{font:900 clamp(6rem,22vw,10rem) var(--d);color:#fff;text-shadow:0 8px 0 rgba(0,0,0,.2),0 0 40px rgba(255,255,255,.6);animation:gaCd .65s cubic-bezier(.2,1.6,.4,1) both}
+.ga-cd.go{color:#FDE68A;text-shadow:0 8px 0 #B45309,0 0 60px rgba(253,230,138,.9)}@keyframes gaCd{0%{transform:scale(2.6);opacity:0;filter:blur(8px)}60%{transform:scale(.92);opacity:1;filter:blur(0)}100%{transform:scale(1)}}
+.ga-stage{animation:gaStageIn .55s cubic-bezier(.2,1.1,.3,1) backwards}@keyframes gaStageIn{from{transform:scale(.94);opacity:0;filter:blur(6px)}}
+.ga-card{transform-style:preserve-3d;will-change:transform}.ga-card .gi,.ga-card b{transform:translateZ(30px)}
+.ga-rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:gaRip .55s ease-out forwards;pointer-events:none}@keyframes gaRip{to{transform:scale(4);opacity:0}}
+.ga-qo,.ga-tools button,.ga-tile,.ga-tf button,.ga-hud button{position:relative;overflow:hidden}
+.ga-let{will-change:transform}.ga-let.u{animation:gaGlow 1.2s ease-in-out infinite}@keyframes gaGlow{50%{box-shadow:0 0 0 7px rgba(251,191,36,.25),0 8px 30px rgba(251,191,36,.9)}}
+.ga-prompt{transition:box-shadow .3s}.ga-prompt.ga-pop{animation:gaPrompt .5s cubic-bezier(.2,1.4,.4,1)}@keyframes gaPrompt{from{transform:translateY(-16px) scale(.92);opacity:0;filter:blur(4px)}}
+.ga-bub{transition:filter .2s}.ga-bub:hover{filter:brightness(1.15) drop-shadow(0 0 12px rgba(255,255,255,.7))}
+.ga-met .rock{animation:gaRockGlow 1s ease-in-out infinite alternate}@keyframes gaRockGlow{to{box-shadow:0 0 0 3px rgba(255,255,255,.2),0 0 46px rgba(249,115,22,.95)}}
+.ga-dcard{will-change:transform}
 /* end */
 .ga-end{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(11,21,48,.55);backdrop-filter:blur(6px);animation:gaFade .3s}
 @keyframes gaFade{from{opacity:0}}
@@ -196,44 +218,105 @@ const css = `
 `;
 const sEl = document.createElement('style'); sEl.textContent = css; document.head.appendChild(sEl);
 
-/* ---------------- particles / background ---------------- */
+/* ---------------- particles, animated scenes, effects ---------------- */
+const SCENE = {wheel: 'aurora', bubble: 'ocean', qbubble: 'ocean', meteor: 'space', qmeteor: 'space', rocket: 'space', flip: 'bokeh', dash: 'speed', qrace: 'sky', qtower: 'sky'};
 function FX(cv, opt = {}) {
-  const x = cv.getContext('2d'), P = [], orbs = [];
-  let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1);
-  function size() {const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0)}
+  const x = cv.getContext('2d'), P = [], R = [], TX = [], L = {};
+  let W = 0, H = 0, T = 0; const dpr = Math.min(2, devicePixelRatio || 1);
+  function size() {const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); build()}
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function build() {
+    const sc = opt.scene; if (!sc) return; const k = RM ? .3 : 1;
+    L.stars = Array.from({length: Math.round((sc === 'space' ? 150 : sc === 'aurora' ? 90 : 0) * k)}, () => ({x: rnd(0, W), y: rnd(0, H), z: Math.random() ** 2 * 3 + .3, a: rnd(0, 6.3)}));
+    L.bub = Array.from({length: Math.round((sc === 'ocean' ? 45 : 0) * k)}, () => ({x: rnd(0, W), y: rnd(0, H), r: rnd(1.5, 6), v: rnd(20, 60), a: rnd(0, 6.3)}));
+    L.weed = Array.from({length: sc === 'ocean' ? Math.ceil(W / 70) : 0}, (_, i) => ({x: i * 70 + rnd(0, 40), h: rnd(H * .12, H * .3), a: rnd(0, 6.3), w: rnd(6, 12)}));
+    L.bok = Array.from({length: Math.round((sc === 'bokeh' ? 22 : 10) * k)}, () => ({x: rnd(0, W), y: rnd(0, H), r: rnd(15, 60), v: rnd(4, 16), a: rnd(0, 6.3), h: rnd(0, 360)}));
+    L.cloud = Array.from({length: sc === 'sky' ? 7 : 0}, (_, i) => ({x: rnd(0, W), y: rnd(H * .05, H * .45), s: rnd(.6, 1.4), v: rnd(.3, 1)}));
+    L.neb = sc === 'space' ? [{x: W * .25, y: H * .3, r: W * .45, c: '168,85,247'}, {x: W * .8, y: H * .65, r: W * .4, c: '236,72,153'}, {x: W * .5, y: H * .9, r: W * .5, c: '56,189,248'}] : [];
+    L.shoot = null; L.lines = [];
+  }
   size();
-  if (opt.bg) for (let i = 0; i < (RM ? 0 : (opt.stars ? 70 : 14)); i++) orbs.push({x: Math.random() * W, y: Math.random() * H, r: opt.stars ? Math.random() * 1.8 + .4 : Math.random() * 40 + 15, v: opt.stars ? Math.random() * 30 + 10 : Math.random() * 12 + 4, a: Math.random() * 6.28});
+  function scene(dt) {
+    const sc = opt.scene; if (!sc) return; T += dt; const sp = opt.speed ? opt.speed() : 1;
+    if (sc === 'space' || sc === 'aurora') {
+      for (const n of L.neb) {const g = x.createRadialGradient(n.x + Math.sin(T * .1) * 30, n.y, 0, n.x, n.y, n.r); g.addColorStop(0, `rgba(${n.c},.22)`); g.addColorStop(1, `rgba(${n.c},0)`); x.fillStyle = g; x.fillRect(0, 0, W, H)}
+      if (sc === 'aurora') for (let k = 0; k < 3; k++) {
+        x.beginPath(); x.moveTo(0, H); for (let px = 0; px <= W; px += 20) x.lineTo(px, H * (.25 + k * .12) + Math.sin(px / 140 + T * (.5 + k * .2) + k) * 40 + Math.sin(px / 60 - T * .7) * 12);
+        x.lineTo(W, H); x.closePath(); const g = x.createLinearGradient(0, H * .15, 0, H * .8); g.addColorStop(0, ['rgba(74,222,128,.18)', 'rgba(168,85,247,.16)', 'rgba(56,189,248,.14)'][k]); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fill();
+      }
+      for (const s of L.stars) {s.y += s.z * 14 * dt * sp; if (s.y > H) {s.y = -2; s.x = rnd(0, W)} s.a += dt * 2.5; x.globalAlpha = .35 + .45 * Math.abs(Math.sin(s.a)); x.fillStyle = '#fff'; x.beginPath(); x.arc(s.x, s.y, s.z * .7, 0, 6.283); x.fill()}
+      x.globalAlpha = 1;
+      if (!RM && !L.shoot && Math.random() < dt * .35) L.shoot = {x: rnd(W * .2, W), y: rnd(0, H * .4), l: 1};
+      if (L.shoot) {const s = L.shoot; s.x -= 700 * dt; s.y += 260 * dt; s.l -= dt * 1.4; if (s.l <= 0) L.shoot = null; else {const g = x.createLinearGradient(s.x, s.y, s.x + 140, s.y - 52); g.addColorStop(0, `rgba(255,255,255,${s.l})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.strokeStyle = g; x.lineWidth = 2.5; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(s.x + 140, s.y - 52); x.stroke()}}
+    }
+    if (sc === 'ocean') {
+      x.save(); x.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < 6; k++) {const cx = W * (k + .5) / 6 + Math.sin(T * .3 + k) * 40, a = Math.sin(T * .25 + k * 1.7) * .12, w = 40 + k % 3 * 25;
+        x.save(); x.translate(cx, -20); x.rotate(a); const g = x.createLinearGradient(0, 0, 0, H * .9); g.addColorStop(0, 'rgba(186,230,253,.16)'); g.addColorStop(1, 'rgba(186,230,253,0)'); x.fillStyle = g; x.beginPath(); x.moveTo(-w * .3, 0); x.lineTo(w * .3, 0); x.lineTo(w, H); x.lineTo(-w, H); x.closePath(); x.fill(); x.restore()}
+      x.restore();
+      x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 2; for (let k = 0; k < 3; k++) {x.beginPath(); for (let px = 0; px <= W; px += 16) x.lineTo(px, 14 + k * 9 + Math.sin(px / 50 + T * 2 + k) * 4); x.stroke()}
+      for (const b of L.bub) {b.y -= b.v * dt; b.a += dt * 2; if (b.y < -10) {b.y = H + 10; b.x = rnd(0, W)} x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = 1.2; x.beginPath(); x.arc(b.x + Math.sin(b.a) * 6, b.y, b.r, 0, 6.283); x.stroke()}
+      for (const s of L.weed) {x.beginPath(); x.moveTo(s.x, H); const sw = Math.sin(T * 1.1 + s.a) * 18; x.quadraticCurveTo(s.x + sw, H - s.h * .5, s.x + sw * 1.6, H - s.h); x.lineWidth = s.w; x.lineCap = 'round'; x.strokeStyle = 'rgba(6,78,59,.55)'; x.stroke()}
+    }
+    if (sc === 'bokeh' || sc === 'aurora') for (const o of L.bok) {o.y -= o.v * dt; o.a += dt; if (o.y < -o.r) {o.y = H + o.r; o.x = rnd(0, W)} const g = x.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r); g.addColorStop(0, `hsla(${sc === 'bokeh' ? o.h : 260},90%,80%,.18)`); g.addColorStop(1, 'hsla(0,0%,100%,0)'); x.fillStyle = g; x.beginPath(); x.arc(o.x + Math.sin(o.a) * 10, o.y, o.r, 0, 6.283); x.fill()}
+    if (sc === 'speed') {
+      const cx = W / 2, cy = H * .45; if (L.lines.length < (RM ? 10 : 46)) L.lines.push({a: rnd(0, 6.283), d: rnd(20, 120), v: rnd(300, 700)});
+      x.lineCap = 'round'; for (const l of L.lines) {l.d += l.v * dt * sp; if (l.d > Math.max(W, H)) {l.d = rnd(10, 60); l.a = rnd(0, 6.283)} const len = 30 + l.d * .25 * sp, a = Math.min(.5, l.d / 600) * Math.min(1.6, sp);
+        x.strokeStyle = `rgba(255,255,255,${a})`; x.lineWidth = 2 + l.d / 300; x.beginPath(); x.moveTo(cx + Math.cos(l.a) * l.d, cy + Math.sin(l.a) * l.d); x.lineTo(cx + Math.cos(l.a) * (l.d + len), cy + Math.sin(l.a) * (l.d + len)); x.stroke()}
+    }
+    if (sc === 'sky') {
+      const g = x.createRadialGradient(W * .85, H * .12, 0, W * .85, H * .12, 120); g.addColorStop(0, 'rgba(255,241,170,.9)'); g.addColorStop(.25, 'rgba(255,214,102,.5)'); g.addColorStop(1, 'rgba(255,214,102,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      for (const c of L.cloud) {c.x -= c.v * 18 * dt * sp; if (c.x < -160) c.x = W + 160; x.fillStyle = 'rgba(255,255,255,.32)'; for (const [dx, dy, r] of [[0, 0, 26], [26, -12, 32], [58, 0, 26], [30, 8, 28]]) {x.beginPath(); x.arc(c.x + dx * c.s, c.y + dy * c.s, r * c.s, 0, 6.283); x.fill()}}
+      [['rgba(255,255,255,.10)', .12, .55, 90], ['rgba(255,255,255,.16)', .3, .7, 60]].forEach(([col, v, base, amp], k) => {
+        const off = T * v * 60 * sp; x.fillStyle = col; x.beginPath(); x.moveTo(0, H); for (let px = 0; px <= W + 20; px += 20) x.lineTo(px, H * base + Math.sin((px + off) / (180 - k * 50)) * amp * .5 + Math.sin((px + off) / 70) * 10); x.lineTo(W, H); x.closePath(); x.fill()});
+    }
+  }
   return {
     size, get W() {return W}, get H() {return H},
     burst(px, py, cols, n = 26, sp = 1) {
       if (RM) n = Math.min(n, 8);
       for (let i = 0; i < n; i++) {const a = Math.random() * 6.283, v = (Math.random() * 260 + 80) * sp;
-        P.push({x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, l: 1, d: Math.random() * .8 + .6, c: cols[i % cols.length], s: Math.random() * 5 + 3, sh: Math.random() < .4 ? 1 : 0, r: Math.random() * 6})}
+        P.push({x: px, y: py, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, l: 1, d: Math.random() * .8 + .6, c: cols[i % cols.length], s: Math.random() * 5 + 3, sh: Math.random() < .4 ? 1 : 0, r: Math.random() * 6, glow: i % 3 === 0})}
+      if (!RM) R.push({x: px, y: py, r: 6, v: 260 * sp, l: 1, c: cols[0]});
     },
-    confetti(n = 140) {
+    ring(px, py, c = '#fff', v = 320) {R.push({x: px, y: py, r: 8, v, l: 1, c})},
+    text(px, py, t, c = '#FDE68A', s = 28) {TX.push({x: px, y: py, t, c, s, l: 1})},
+    confetti(n = 160) {
       if (RM) n = 30;
       const cols = ['#F43F5E', '#FACC15', '#4ADE80', '#38BDF8', '#A78BFA', '#FB923C', '#fff'];
       for (let i = 0; i < n; i++) P.push({x: Math.random() * W, y: -20 - Math.random() * H * .5, vx: (Math.random() - .5) * 120, vy: Math.random() * 120 + 120, l: 1, d: .25, c: cols[i % cols.length], s: Math.random() * 7 + 5, sh: 2, r: Math.random() * 6, g: 1})
     },
     step(dt) {
-      x.clearRect(0, 0, W, H);
-      for (const o of orbs) {
-        if (opt.stars) {o.y += o.v * dt; if (o.y > H) {o.y = -2; o.x = Math.random() * W} x.fillStyle = 'rgba(255,255,255,' + (.35 + .35 * Math.sin(o.a += dt * 3)) + ')'; x.beginPath(); x.arc(o.x, o.y, o.r, 0, 6.283); x.fill()}
-        else {o.y -= o.v * dt; o.a += dt; if (o.y < -o.r) {o.y = H + o.r; o.x = Math.random() * W} const g = x.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r); g.addColorStop(0, 'rgba(255,255,255,.16)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(o.x + Math.sin(o.a) * 8, o.y, o.r, 0, 6.283); x.fill()}
-      }
+      x.clearRect(0, 0, W, H); scene(dt);
+      for (let i = R.length - 1; i >= 0; i--) {const r = R[i]; r.l -= dt * 1.8; r.r += r.v * dt; if (r.l <= 0) {R.splice(i, 1); continue} x.globalAlpha = r.l * .8; x.strokeStyle = r.c; x.lineWidth = 2 + r.l * 6; x.beginPath(); x.arc(r.x, r.y, r.r, 0, 6.283); x.stroke()}
       for (let i = P.length - 1; i >= 0; i--) {
         const p = P[i]; p.l -= dt * p.d; if (p.l <= 0 || p.y > H + 40) {P.splice(i, 1); continue}
         p.vy += (p.g ? 30 : 420) * dt; p.vx *= .99; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 6;
         x.globalAlpha = Math.max(0, Math.min(1, p.l * 1.4)); x.fillStyle = p.c;
-        if (p.sh === 2) {x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore()}
+        if (p.glow && !RM) {const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 3); g.addColorStop(0, p.c); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.s * 3, 0, 6.283); x.fill(); x.fillStyle = p.c}
+        if (p.sh === 2) {x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.r * 2)); x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore()}
         else if (p.sh === 1) {x.save(); x.translate(p.x, p.y); x.rotate(p.r); star(x, p.s); x.restore()}
         else {x.beginPath(); x.arc(p.x, p.y, p.s * p.l, 0, 6.283); x.fill()}
       }
+      for (let i = TX.length - 1; i >= 0; i--) {const t = TX[i]; t.l -= dt * .9; t.y -= 55 * dt; if (t.l <= 0) {TX.splice(i, 1); continue}
+        const sc = t.l > .85 ? 1 + (t.l - .85) * 4 : 1; x.globalAlpha = Math.min(1, t.l * 1.6); x.font = `900 ${t.s * sc}px Nunito,system-ui,sans-serif`; x.textAlign = 'center'; x.lineWidth = 5; x.strokeStyle = 'rgba(0,0,0,.35)'; x.strokeText(t.t, t.x, t.y); x.fillStyle = t.c; x.fillText(t.t, t.x, t.y)}
       x.globalAlpha = 1;
     }
   };
 }
 function star(x, s) {x.beginPath(); for (let i = 0; i < 10; i++) {const r = i % 2 ? s * .45 : s, a = i * Math.PI / 5 - Math.PI / 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r)} x.closePath(); x.fill()}
+function flash(me) {if (RM) return; const f = document.createElement('div'); f.className = 'ga-flash'; me.stage.appendChild(f); setTimeout(() => f.remove(), 350)}
+function shake(me, a = 12) {me.shk = Math.max(me.shk || 0, a)}
+function comboFx(me, n) {if (n < 2) return; me.stage.querySelectorAll('.ga-combo').forEach(o => o.remove()); const e = document.createElement('div'); e.className = 'ga-combo'; e.textContent = n >= 5 ? `🔥 ON FIRE x${n}!` : `COMBO x${n}!`; me.stage.appendChild(e); setTimeout(() => e.remove(), 1100)}
+function fly(me, from, toEl, ch, cb) {
+  if (RM || !toEl) return cb(); const d = document.createElement('div'); d.className = 'ga-fly'; d.textContent = ch; me.stage.appendChild(d); const [tx, ty] = rel(me, toEl);
+  const a = d.animate([{transform: `translate(${from[0]}px,${from[1]}px) translate(-50%,-50%) scale(1.2)`}, {transform: `translate(${(from[0] + tx) / 2}px,${Math.min(from[1], ty) - 70}px) translate(-50%,-50%) scale(1.6) rotate(14deg)`, offset: .5}, {transform: `translate(${tx}px,${ty}px) translate(-50%,-50%) scale(1)`}], {duration: 360, easing: 'cubic-bezier(.3,.7,.3,1)'});
+  a.onfinish = () => {d.remove(); cb()};
+}
+function hitFx(me, x, y, ok, pts) {
+  if (ok) {me.fx.ring(x, y, '#FDE68A'); if (pts) me.fx.text(x, y - 20, '+' + pts, '#FDE68A', 30)}
+  else {me.fx.ring(x, y, '#FB7185', 220); me.fx.text(x, y - 20, '✗', '#FB7185', 34); shake(me, 9)}
+}
 
 /* ---------------- arcade view ---------------- */
 const curPack = () => packById(st.gpack || (st.level && LV.includes(st.level) ? 'mix-' + st.level : 'mix-A1'));
@@ -285,25 +368,28 @@ function start() {
   const stage = document.getElementById('gst'); if (!stage) return;
   if (G) G.dead = 1;
   const g = GAMES.find(x => x.id === S.g) || GAMES[0], pack = packById(S.p || st.gpack);
-  const bg = FX(document.getElementById('gbg'), {bg: 1, stars: g.id === 'meteor' || g.id === 'rocket'}), fx = FX(document.getElementById('gfx'));
+  const bg = FX(document.getElementById('gbg'), {scene: SCENE[g.id] || 'bokeh', speed: () => (G && G.spd) || 1}), fx = FX(document.getElementById('gfx'));
   G = {g, pack, stage, bg, fx, score: 0, right: 0, wrong: 0, learnt: [], dead: 0, tick: null, el: document.getElementById('gin')};
   const me = G; let last = performance.now();
   function loop(t) {
     if (me.dead || !document.body.contains(stage)) {me.dead = 1; return}
     const dt = Math.min(.05, (t - last) / 1000); last = t;
     bg.step(dt); fx.step(dt); if (me.tick) me.tick(dt, t / 1000);
+    if (me.shk > .3 && !RM) {me.shk *= Math.pow(.004, dt); stage.style.transform = `translate(${(Math.random() - .5) * me.shk}px,${(Math.random() - .5) * me.shk}px)`} else if (me.shk) {me.shk = 0; stage.style.transform = ''}
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
   addEventListener('resize', () => {if (!me.dead) {bg.size(); fx.size(); me.onResize && me.onResize()}});
   // intro + countdown
-  me.el.innerHTML = `<div class="ga-intro"><div><div class="big">${g.ic}</div><h2>${g.t}</h2><p>${g.d}</p><p style="font-size:.9rem;opacity:.8">Words: ${pack.ic} ${esc(pack.t)}</p><button class="btn gold" id="ggo">▶ Play</button></div></div>`;
+  me.el.innerHTML = `<div class="ga-intro"><div><div class="halo"><div class="big">${g.ic}</div></div><h2>${g.t}</h2><p>${g.d}</p><p style="font-size:.9rem;opacity:.8">Words: ${pack.ic} ${esc(pack.t)}</p><button class="btn gold" id="ggo">▶ Play</button></div></div>`;
   document.getElementById('ggo').onclick = () => {
     tone(1, .01); // unlock audio
     let n = 3; const cd = () => {
       if (me.dead) return;
-      if (n === 0) {RUN[g.id](me); return}
-      me.el.innerHTML = `<div class="ga-intro"><div class="ga-cd" key="${n}">${n}</div></div>`; SFX.tap(); n--; setTimeout(cd, RM ? 250 : 600);
+      if (n === -1) {RUN[g.id](me); return}
+      me.el.innerHTML = `<div class="ga-intro"><div class="ga-cd ${n ? '' : 'go'}">${n || 'GO!'}</div></div>`;
+      me.fx.ring(stage.clientWidth / 2, stage.clientHeight / 2, n ? '#fff' : '#FDE68A', n ? 380 : 620); if (!n) {me.fx.burst(stage.clientWidth / 2, stage.clientHeight / 2, ['#FDE68A', '#fff', '#F472B6', '#38BDF8'], 40, 1.4); tone(988, .25, 'triangle', .16)} else tone(523, .12, 'triangle', .14);
+      n--; setTimeout(cd, RM ? 250 : n < 0 ? 450 : 650);
     };
     cd();
   };
@@ -311,7 +397,7 @@ function start() {
 const _render = render;
 render = function () {_render.apply(this, arguments); document.body.classList.toggle('ga-on', S.v === 'gplay'); if (S.v === 'gplay') start(); else if (G) G.dead = 1};
 
-function setScore(me, add) {me.score = Math.max(0, me.score + add); const e = document.getElementById('gsc'); if (e) {e.textContent = '⭐ ' + me.score; e.classList.remove('ga-pop'); void e.offsetWidth; e.classList.add('ga-pop')}}
+function setScore(me, add) {me.score = Math.max(0, me.score + add); const e = document.getElementById('gsc'); if (e && add) {const [px, py] = rel(me, e); me.fx.text(px + 30, py + 44, (add > 0 ? '+' : '') + add, add > 0 ? '#FDE68A' : '#FB7185', add > 0 ? 26 : 22)} if (e) {e.textContent = '⭐ ' + me.score; e.classList.remove('ga-pop'); void e.offsetWidth; e.classList.add('ga-pop')}}
 function prog(f) {const e = document.getElementById('gprog'); if (e) e.style.width = Math.min(100, f * 100) + '%'}
 function rel(me, el) {const a = me.stage.getBoundingClientRect(), b = el.getBoundingClientRect(); return [b.left - a.left + b.width / 2, b.top - a.top + b.height / 2]}
 function pick(arr, n) {return shuf(arr).slice(0, n)}
@@ -330,10 +416,12 @@ function finish(me, stars, title) {
   const end = document.createElement('div'); end.className = 'ga-end';
   end.innerHTML = `<div class="ga-endc"><h2>${title || (stars >= 3 ? 'Superstar! 🌟' : stars === 2 ? 'Great job! 🎉' : stars === 1 ? 'Good try! 👍' : 'Keep practising! 💪')}</h2>
 <div class="ga-stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? '' : 'off'}" style="animation-delay:${i * .18}s">⭐</span>`).join('')}</div>
-<div class="sc">${me.score}</div><p style="color:#55658A;font-weight:800">${nb ? '🏆 New best score!' : 'Best: ' + best} · Correct ${me.right} · Accuracy ${acc}%</p>
+<div class="sc" id="gesc">0</div><p style="color:#55658A;font-weight:800">${nb ? '🏆 New best score!' : 'Best: ' + best} · Correct ${me.right} · Accuracy ${acc}%</p>
 ${me.extra || ''}<div class="row">${me.btns || `<button class="btn p" onclick="go('gplay',{g:'${me.g.id}',p:'${me.pack.id}'})">🔁 Play again</button><button class="btn gold" onclick="go('games')">🎮 Other games</button>`}</div>
 ${me.learnt.length ? `<div class="ga-learnt"><b style="color:#0B1F4D">Words in this round</b>${me.learnt.slice(-12).map(it => `<div><button onclick='say(${JSON.stringify(it.w)})' title="Listen">🔊</button><b>${esc(it.w)}</b> — ${it.emo ? it.emo : esc(it.h)}${it.ex ? `<br><small style="color:#55658A"><i>${esc(it.ex)}</i></small>` : ''}</div>`).join('')}</div>` : ''}</div>`;
   me.stage.appendChild(end); prog(1);
+  const sc = end.querySelector('#gesc'), t0 = performance.now(), dur = RM ? 1 : 1100; (function up(t) {const k = Math.min(1, (t - t0) / dur); sc.textContent = Math.round(me.score * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(up)})(t0);
+  end.querySelectorAll('.ga-stars span:not(.off)').forEach((el, i) => setTimeout(() => {if (!document.body.contains(el)) return; const [x, y] = rel(me, el); me.fx.burst(x, y, ['#FDE68A', '#FACC15', '#fff'], 24, .9); tone(660 + i * 180, .15, 'triangle', .12)}, 360 + i * 180));
 }
 
 const RUN = {};
@@ -381,14 +469,14 @@ RUN.wheel = me => {
     if (busy || used[i]) return false;
     const el = ring.children[i];
     if (L[i] === L[need]) {
-      used[i] = 1; sel.push(i); el.classList.add('u'); fill(need, L[i]); need++; SFX.tap(); tone(520 + need * 60, .06, 'triangle', .08);
+      used[i] = 1; sel.push(i); el.classList.add('u'); {const slot = need, ch = L[i]; fly(me, centre(i), document.querySelector(`#gsl .ga-slot[data-i="${slot}"]`), ch, () => fill(slot, ch))} need++; SFX.tap(); tone(520 + need * 60, .06, 'triangle', .08);
       const [px, py] = centre(i); me.fx.burst(px, py, ['#FDE68A', '#fff', '#F9A8D4'], 8, .5);
-      if (need === L.length) win(); return true;
+      if (need === L.length) {busy = true; setTimeout(() => !me.dead && win(), RM ? 0 : 400)} return true;
     }
-    el.classList.add('x', 'ga-shake'); mist++; me.wrong++; SFX.bad(); setTimeout(() => el.classList.remove('x', 'ga-shake'), 400); drag = false; return false;
+    el.classList.add('x', 'ga-shake'); me.wstreak = 0; mist++; me.wrong++; SFX.bad(); setTimeout(() => el.classList.remove('x', 'ga-shake'), 400); drag = false; return false;
   }
   function win() {
-    busy = true; drag = false; me.right++; learn(me, it); const pts = Math.max(30, 100 + L.length * 10 - hints * 0);
+    drag = false; me.right++; learn(me, it); {const W = me.stage.clientWidth; me.fx.ring(W / 2, document.getElementById('gsl').offsetTop + 30, '#86EFAC', 500); comboFx(me, ++me.wstreak || (me.wstreak = 1))} const pts = Math.max(30, 100 + L.length * 10 - hints * 0);
     setScore(me, pts); SFX.ok(); say(it.w);
     const sl = document.getElementById('gsl'); sl.classList.add('win'); [...sl.querySelectorAll('.ga-slot.f')].forEach((e, i) => {e.style.animationDelay = i * 60 + 'ms'; const [x, y] = rel(me, e); setTimeout(() => me.fx.burst(x, y, ['#4ADE80', '#FDE68A', '#fff', '#38BDF8'], 14), i * 60)});
     spd = 6; if (it.ex) {const gp = document.getElementById('gp'); gp.innerHTML = `<div class="lab">✅ ${esc(it.w.toUpperCase())}</div><div class="m" style="font-size:1rem"><i>${esc(it.ex)}</i></div>`}
@@ -442,12 +530,12 @@ RUN.bubble = me => {
     if (me.dead || left <= 0) return; const [x, y] = [o.x + o.d / 2, o.y + o.d / 2];
     if (o.it.w === cur.w) {
       combo++; n++; me.right++; learn(me, cur); setScore(me, 100 + Math.min(combo - 1, 5) * 20); SFX.pop(); SFX.ok();
-      me.fx.burst(x, y, ['#fff', '#BAE6FD', '#FDE68A', '#F9A8D4'], 34, 1.1); o.b.remove(); bubbles = bubbles.filter(z => z !== o);
+      me.fx.burst(x, y, ['#fff', '#BAE6FD', '#FDE68A', '#F9A8D4'], 34, 1.1); hitFx(me, x, y, 1); comboFx(me, combo); o.b.remove(); bubbles = bubbles.filter(z => z !== o);
       speed = Math.min(130, 68 + n * 4); document.getElementById('gcb').textContent = combo > 1 ? `🔥 x${combo}` : '';
       bubbles.forEach(z => {z.vy *= 2.4}); setTimeout(() => {if (!me.dead && left > 0) round()}, 380);
     } else {
       combo = 0; me.wrong++; setScore(me, -40); SFX.bad(); o.b.classList.add('bad', 'ga-shake'); document.getElementById('gcb').textContent = '';
-      me.fx.burst(x, y, ['#FB7185', '#fff'], 14, .6); setTimeout(() => {o.b.classList.remove('bad', 'ga-shake')}, 450);
+      me.fx.burst(x, y, ['#FB7185', '#fff'], 14, .6); hitFx(me, x, y, 0); setTimeout(() => {o.b.classList.remove('bad', 'ga-shake')}, 450);
     }
   }
   me.tick = (dt, t) => {
@@ -493,11 +581,11 @@ RUN.meteor = me => {
     if (lock || me.dead) return; const x = m.x + m.w / 2, y = m.y + 20; laser(x, y);
     if (m.it.w === cur.w) {
       lock = true; me.right++; learn(me, cur); setScore(me, 100 + wave * 10); SFX.boom(); SFX.ok();
-      me.fx.burst(x, y, ['#FDBA74', '#FACC15', '#fff', '#F97316', '#FB7185'], 46, 1.3); m.el.remove(); mets = mets.filter(z => z !== m);
+      me.fx.burst(x, y, ['#FDBA74', '#FACC15', '#fff', '#F97316', '#FB7185'], 46, 1.3); hitFx(me, x, y, 1); me.fx.ring(x, y, '#F97316', 520); shake(me, 6); flash(me); m.el.remove(); mets = mets.filter(z => z !== m);
       mets.forEach(o => o.v *= 3); setTimeout(() => !me.dead && launch(), 650);
     } else {
-      me.wrong++; lives--; hearts(); SFX.bad(); m.el.classList.add('bad'); me.fx.burst(x, y, ['#FDA4AF', '#fff'], 18, .7); m.el.remove(); mets = mets.filter(z => z !== m);
-      me.stage.classList.add('ga-shake'); setTimeout(() => me.stage.classList.remove('ga-shake'), 400);
+      me.wrong++; lives--; hearts(); SFX.bad(); m.el.classList.add('bad'); me.fx.burst(x, y, ['#FDA4AF', '#fff'], 18, .7); hitFx(me, x, y, 0); m.el.remove(); mets = mets.filter(z => z !== m);
+      shake(me, 14);
       if (lives <= 0) {lock = true; setTimeout(() => !me.dead && launch(), 700)}
     }
   }
@@ -506,7 +594,7 @@ RUN.meteor = me => {
     for (const m of mets) {m.y += m.v * dt; m.el.style.transform = `translate(${m.x}px,${m.y}px)`;
       if (m.y > G0 && !lock) {
         if (m.it.w === cur.w) {lock = true; lives--; me.wrong++; learn(me, cur); hearts(); SFX.boom(); me.fx.burst(m.x + m.w / 2, G0 + 30, ['#F97316', '#FACC15', '#7C2D12', '#fff'], 50, 1.4);
-          me.stage.classList.add('ga-shake'); setTimeout(() => me.stage.classList.remove('ga-shake'), 400);
+          shake(me, 14);
           gp.innerHTML = `<div class="lab">IT WAS</div><div class="m"><b>${esc(cur.w)}</b></div>`; setTimeout(() => !me.dead && launch(), 1300)}
         else {m.el.remove(); mets = mets.filter(z => z !== m)}
         break;
@@ -532,7 +620,7 @@ RUN.flip = me => {
       moves++; document.getElementById('gmv').textContent = `👆 ${moves} moves`; const [a, b] = open;
       if (cards[a].i === cards[b].i) {
         matched++; me.right++; learn(me, cards[a].it); setScore(me, 150); open = [];
-        setTimeout(() => {[a, b].forEach(q => {els[q].classList.add('m'); const [x, y] = rel(me, els[q]); me.fx.burst(x, y, ['#4ADE80', '#FDE68A', '#fff'], 22)}); SFX.ok();
+        setTimeout(() => {[a, b].forEach(q => {els[q].classList.add('m'); const [x, y] = rel(me, els[q]); me.fx.burst(x, y, ['#4ADE80', '#FDE68A', '#fff'], 22); me.fx.ring(x, y, '#4ADE80')}); SFX.ok();
           prog(matched / N); if (matched === N) {setScore(me, Math.max(0, 600 - Math.round(time) * 5 - Math.max(0, moves - N) * 20)); setTimeout(() => finish(me, moves <= N + 3 ? 3 : moves <= N * 2 ? 2 : 1), 700)}}, 350);
       } else {
         lock = true; me.wrong++; setTimeout(() => {SFX.bad(); [a, b].forEach(q => els[q].classList.add('ga-shake'))}, 450);
@@ -586,7 +674,7 @@ RUN.rocket = me => {
   function liftoff() {
     busy = true; me.right++; learn(me, it); setScore(me, 120); SFX.ok(); say(it.w);
     document.getElementById('gsl').classList.add('win');
-    setTimeout(() => {if (me.dead) return; SFX.launch(); fl.style.setProperty('--fl', 1.4); shipEl.classList.add('sh');
+    setTimeout(() => {if (me.dead) return; SFX.launch(); fl.style.setProperty('--fl', 1.4); shipEl.classList.add('sh'); shake(me, 8); me.spd = 6; setTimeout(() => {me.spd = 1}, 1800);
       const [x, y] = rel(me, shipEl); let n = 0; const iv = setInterval(() => {if (me.dead || n++ > 14) return clearInterval(iv); me.fx.burst(x, y + 80 - n * 10, ['#F97316', '#FACC15', '#94A3B8', '#fff'], 10, .5)}, 60);
       setTimeout(() => {shipEl.classList.remove('sh'); shipEl.style.transition = 'transform 1.4s cubic-bezier(.6,0,.9,.4)'; shipEl.style.transform = 'translate(-50%,-140vh)'}, 500)}, 600);
     setTimeout(() => {if (!me.dead) {document.getElementById('gsl').classList.remove('win'); next()}}, 2800);
@@ -612,8 +700,8 @@ RUN.dash = me => {
     if (busy || left <= 0) return; busy = true; const ok = yes === truth;
     card.classList.remove('in'); card.classList.add(yes ? 'R' : 'L');
     const [x, y] = rel(me, card);
-    if (ok) {streak++; me.right++; setScore(me, 50 + Math.min(streak, 10) * 10); SFX.ok(); me.fx.burst(x, y, ['#4ADE80', '#FDE68A', '#fff'], 20); learn(me, cur)}
-    else {streak = 0; me.wrong++; setScore(me, -30); SFX.bad(); left -= 2; me.stage.classList.add('ga-shake'); setTimeout(() => me.stage.classList.remove('ga-shake'), 400); learn(me, cur)}
+    if (ok) {streak++; me.spd = 1 + Math.min(streak, 10) * .3; if (streak >= 3) comboFx(me, streak); me.right++; setScore(me, 50 + Math.min(streak, 10) * 10); SFX.ok(); me.fx.burst(x, y, ['#4ADE80', '#FDE68A', '#fff'], 20); learn(me, cur)}
+    else {streak = 0; me.spd = 1; me.wrong++; setScore(me, -30); SFX.bad(); left -= 2; shake(me, 14); learn(me, cur)}
     document.getElementById('gstk').textContent = streak >= 3 ? `🔥 ${streak} in a row!` : '';
     setTimeout(() => {busy = false; if (!me.dead && left > 0) deal()}, 300);
   }
@@ -699,12 +787,12 @@ RUN.qbubble = me => {
     if (busy || me.dead) return; const q = me.Q[me.qi], x = o.x + o.d / 2, y = o.y + o.d / 2;
     if (o.i === q.a) {
       busy = true; qMark(me, q, first); if (first) {combo++; me.right++; setScore(me, 100 + Math.min(combo - 1, 5) * 20)} else setScore(me, 30);
-      SFX.pop(); SFX.ok(); me.fx.burst(x, y, ['#fff', '#BAE6FD', '#FDE68A', '#F9A8D4'], 36, 1.1); o.b.remove(); bubbles = bubbles.filter(z => z !== o);
+      SFX.pop(); SFX.ok(); me.fx.burst(x, y, ['#fff', '#BAE6FD', '#FDE68A', '#F9A8D4'], 36, 1.1); hitFx(me, x, y, 1); comboFx(me, combo); o.b.remove(); bubbles = bubbles.filter(z => z !== o);
       document.getElementById('gcb').textContent = combo > 1 ? `🔥 x${combo}` : ''; bubbles.forEach(z => z.vy *= 2.5); speed = Math.min(110, speed + 3);
       me.qi++; setTimeout(() => !me.dead && show(), 420);
     } else {
       if (first) {me.wrong++; first = false} combo = 0; setScore(me, -20); SFX.bad(); document.getElementById('gcb').textContent = '';
-      o.b.classList.add('bad', 'ga-shake'); me.fx.burst(x, y, ['#FB7185', '#fff'], 16, .7); setTimeout(() => {o.b.remove(); bubbles = bubbles.filter(z => z !== o)}, 380);
+      o.b.classList.add('bad', 'ga-shake'); me.fx.burst(x, y, ['#FB7185', '#fff'], 16, .7); hitFx(me, x, y, 0); setTimeout(() => {o.b.remove(); bubbles = bubbles.filter(z => z !== o)}, 380);
     }
   }
   me.tick = (dt, t) => {
@@ -743,11 +831,11 @@ RUN.qmeteor = me => {
     if (lock || me.dead) return; const q = me.Q[me.qi], x = m.x + m.w / 2, y = m.y + 20; laser(x, y);
     if (m.i === q.a) {
       lock = true; qMark(me, q, first); if (first) me.right++; setScore(me, first ? 120 : 40); SFX.boom(); SFX.ok();
-      me.fx.burst(x, y, ['#FDBA74', '#FACC15', '#fff', '#F97316', '#FB7185'], 46, 1.3); m.el.remove(); mets = mets.filter(z => z !== m);
+      me.fx.burst(x, y, ['#FDBA74', '#FACC15', '#fff', '#F97316', '#FB7185'], 46, 1.3); hitFx(me, x, y, 1); me.fx.ring(x, y, '#F97316', 520); shake(me, 6); flash(me); m.el.remove(); mets = mets.filter(z => z !== m);
       mets.forEach(o => o.v *= 3); me.qi++; vy = Math.min(70, vy + 2); setTimeout(() => !me.dead && show(), 650);
     } else {
-      if (first) {me.wrong++; first = false} lives--; hearts(); SFX.bad(); me.fx.burst(x, y, ['#FDA4AF', '#fff'], 18, .7); m.el.remove(); mets = mets.filter(z => z !== m);
-      me.stage.classList.add('ga-shake'); setTimeout(() => me.stage.classList.remove('ga-shake'), 400);
+      if (first) {me.wrong++; first = false} lives--; hearts(); SFX.bad(); me.fx.burst(x, y, ['#FDA4AF', '#fff'], 18, .7); hitFx(me, x, y, 0); m.el.remove(); mets = mets.filter(z => z !== m);
+      shake(me, 14);
       if (lives <= 0) {lock = true; setTimeout(() => !me.dead && show(), 700)}
     }
   }
@@ -757,7 +845,7 @@ RUN.qmeteor = me => {
       if (m.y > G0 && !lock) {
         const q = me.Q[me.qi];
         if (m.i === q.a) {lock = true; lives--; if (first) me.wrong++; qMark(me, q, false); hearts(); SFX.boom(); me.fx.burst(m.x + m.w / 2, G0 + 30, ['#F97316', '#FACC15', '#7C2D12', '#fff'], 50, 1.4);
-          me.stage.classList.add('ga-shake'); setTimeout(() => me.stage.classList.remove('ga-shake'), 400);
+          shake(me, 14);
           document.getElementById('gp').innerHTML = `<div class="lab">THE ANSWER WAS</div><div class="m"><b>${esc(q.o[q.a])}</b></div>${q.ex ? `<div style="font-size:.9rem;opacity:.9">${esc(q.ex)}</div>` : ''}`; me.qi++; setTimeout(() => !me.dead && show(), 2200)}
         else {m.el.remove(); mets = mets.filter(z => z !== m)}
         break;
@@ -796,15 +884,15 @@ RUN.qrace = me => {
   }
   function pick(i) {
     if (busy) return; busy = true; const q = me.Q[me.qi], ok = i === q.a; qReveal(me, q, i); qMark(me, q, ok);
-    if (ok) {me.right++; you = Math.min(1, you + 1 / N); boost = 1.2; setScore(me, 100 + Math.round((you - rival) * 100)); SFX.ok(); tone(220, .5, 'sawtooth', .07, 700);
+    if (ok) {me.right++; you = Math.min(1, you + 1 / N); boost = 1.2; comboFx(me, ++me.rstk || (me.rstk = 1)); setScore(me, 100 + Math.round((you - rival) * 100)); SFX.ok(); tone(220, .5, 'sawtooth', .07, 700);
       const [x, y] = rel(me, cy); me.fx.burst(x - 20, y, ['#FDE68A', '#F97316', '#fff'], 22, .8)}
-    else {me.wrong++; SFX.bad(); cy.classList.add('ga-shake'); setTimeout(() => cy.classList.remove('ga-shake'), 400)}
+    else {me.rstk = 0; me.wrong++; SFX.bad(); shake(me, 10); cy.classList.add('ga-shake'); setTimeout(() => cy.classList.remove('ga-shake'), 400)}
     me.qi++; pos(); setTimeout(() => !me.dead && show(), ok ? 900 : 1900);
   }
   me.tick = dt => {
     if (rival < 1 && me.qi < N && you < 1) {rival = Math.min(1, rival + dt / rivalT); pos();
       if (rival >= 1 && !busy) {busy = true; SFX.bad(); setTimeout(() => !me.dead && qEnd(me, 'The rival won this time! 🚙'), 500)}}
-    boost = Math.max(0, boost - dt); cy.classList.toggle('boost', boost > 0);
+    boost = Math.max(0, boost - dt); cy.classList.toggle('boost', boost > 0); me.spd = 1 + boost * 4;
     roll += dt * (90 + boost * 300); tr.style.setProperty('--roll', (-roll % 80) + 'px');
   };
   me.onResize = () => {layout(); pos()};
@@ -829,7 +917,7 @@ RUN.qtower = me => {
     const b = document.createElement('div'); b.className = 'blk'; const w = 46 + Math.random() * 12, off = (Math.random() - .5) * 10;
     b.style.cssText = `--c:${cols[blocks % cols.length]};bottom:${22 + blocks * 34}px;width:${w}%;left:${50 - w / 2 + off}%`; b.textContent = label;
     cam.appendChild(b); blocks++; document.getElementById('ght').textContent = '🧱 ' + blocks; cameraFix();
-    setTimeout(() => {const [x, y] = rel(me, b); me.fx.burst(x, y + 14, ['#fff', '#FDE68A', '#94A3B8'], 16, .6); tone(160, .12, 'triangle', .14)}, 520);
+    setTimeout(() => {const [x, y] = rel(me, b); me.fx.burst(x, y + 14, ['#fff', '#FDE68A', '#94A3B8'], 16, .6); shake(me, 5); tone(160, .12, 'triangle', .14)}, 520);
   }
   function pick(i) {
     if (busy) return; busy = true; const q = me.Q[me.qi], ok = i === q.a; qReveal(me, q, i); qMark(me, q, ok);
@@ -841,6 +929,11 @@ RUN.qtower = me => {
   me.onResize = layout;
   show();
 };
+
+/* ripple on game buttons, 3-D tilt on arcade cards */
+document.addEventListener('pointerdown', e => {const b = e.target.closest && e.target.closest('.ga-qo,.ga-tools button,.ga-tile,.ga-tf button,.ga-hud button'); if (!b || RM) return; const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height); const d = document.createElement('span'); d.className = 'ga-rip'; d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`; b.appendChild(d); setTimeout(() => d.remove(), 600)}, true);
+document.addEventListener('pointermove', e => {const c = e.target.closest && e.target.closest('.ga-card'); if (!c || RM || e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${px * 14}deg) rotateX(${-py * 14}deg) translateY(-6px)`});
+document.addEventListener('pointerout', e => {const c = e.target.closest && e.target.closest('.ga-card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''});
 
 /* ---------------- entry points across the Academy ---------------- */
 const NB = NAV.findIndex(n => n[0] === 'vocab'); NAV.splice(NB + 1, 0, ['games', '🎮 Games']);
