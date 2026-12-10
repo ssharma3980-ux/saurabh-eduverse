@@ -1361,63 +1361,213 @@ const NEET_OWN_TEST_1 = {
 "section": "Chemistry",
 "topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "NH₃ has a pyramidal shape because nitrogen has:",
+"q": "Between the two carbon atoms of ethyne there are:",
 "o": [
-"One lone pair",
-"sp² hybridisation",
-"Two lone pairs",
-"No lone pair"
+"One σ and one π bond",
+"One σ and two π bonds",
+"Two σ bonds",
+"One σ bond"
 ],
-"a": 0,
-"ex": "3 bond pairs + 1 lone pair."
+"a": 1,
+"ex": "A triple bond = 1 σ + 2 π."
 },
 {
 "id": "neo1_092",
 "section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
+"topic": "Structure of Atom",
 "type": "MCQ",
-"q": "Glycerol, which decomposes at its boiling point, is purified by:",
+"q": "The electronic configuration of Cr (Z = 24) is:",
 "o": [
-"Steam distillation",
-"Sublimation",
-"Distillation under reduced pressure",
-"Simple distillation"
+"[Ar] 3d⁵ 4s¹",
+"[Ar] 3d⁴ 4s²",
+"[Ar] 3d⁶",
+"[Ar] 4s² 4p⁴"
 ],
-"a": 2,
-"ex": "Lower pressure lowers the boiling point."
+"a": 0,
+"ex": "Half-filled d⁵ is extra stable."
 },
 {
 "id": "neo1_093",
 "section": "Chemistry",
-"topic": "Some Basic Concepts of Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
 "type": "MCQ",
-"q": "1 g of NaOH (M = 40) reacts with 10 mL of 1 M HCl. The mass of NaOH left over is:",
+"q": "Which shows geometrical isomerism?",
 "o": [
-"Zero",
-"0.4 g",
-"0.6 g",
-"0.25 g"
+"But-2-ene",
+"Pent-1-ene",
+"2-methylpropene",
+"2,3-dimethylbut-2-ene"
 ],
-"a": 2,
-"ex": "HCl = 0.01 mol uses 0.4 g NaOH; 1.0 − 0.4 = 0.6 g left."
+"a": 0,
+"ex": "Each double-bond carbon has two different groups."
 },
 {
 "id": "neo1_094",
 "section": "Chemistry",
-"topic": "Hydrocarbons",
+"topic": "Electrochemistry",
 "type": "MCQ",
-"q": "Which does NOT decolourise bromine water?",
+"q": "The molar conductivity of a weak electrolyte at infinite dilution is found using:",
 "o": [
-"Ethane",
-"Ethene",
-"Ethyne",
-"Propene"
+"Ohm's law",
+"Faraday's law",
+"Kohlrausch's law",
+"Henry's law"
 ],
-"a": 0,
-"ex": "Alkanes are saturated."
+"a": 2,
+"ex": "Independent migration of ions."
 },
 {
 "id": "neo1_095",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "How much 80% pure CaCO₃ is needed to neutralise 100 mL of 0.2 M HCl? (CaCO₃ = 100 g mol⁻¹)",
+"o": [
+"1.25 g",
+"0.8 g",
+"1.0 g",
+"2.5 g"
+],
+"a": 0,
+"ex": "0.02 mol HCl needs 0.01 mol CaCO₃ = 1.0 g pure; 1.0/0.8 = 1.25 g."
+},
+{
+"id": "neo1_096",
+"section": "Chemistry",
+"topic": "Amines",
+"type": "MCQ",
+"q": "Hinsberg's reagent is:",
+"o": [
+"Nitrous acid",
+"Acetyl chloride",
+"Benzenesulphonyl chloride",
+"Bromine water"
+],
+"a": 2,
+"ex": "It distinguishes 1°, 2° and 3° amines."
+},
+{
+"id": "neo1_097",
+"section": "Chemistry",
+"topic": "Biomolecules",
+"type": "MCQ",
+"q": "Which statement about DNA and RNA is correct?",
+"o": [
+"RNA has thymine",
+"DNA is a double helix; RNA is usually single-stranded with uracil",
+"Both contain ribose",
+"DNA has uracil"
+],
+"a": 1,
+"ex": "DNA has deoxyribose and thymine."
+},
+{
+"id": "neo1_098",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "[Ni(CN)₄]²⁻ is:",
+"o": [
+"Linear",
+"Tetrahedral",
+"Square planar",
+"Octahedral"
+],
+"a": 2,
+"ex": "dsp² hybridisation with strong-field CN⁻."
+},
+{
+"id": "neo1_099",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "For one mole of an ideal gas expanding reversibly and isothermally at 300 K from 10 atm to 1 atm (R = 8.314), the work is about:",
+"o": [
+"−0.57 kJ",
+"+5.74 kJ",
+"−2.49 kJ",
+"−5.74 kJ"
+],
+"a": 3,
+"ex": "w = −2.303 nRT log(P₁/P₂) = −2.303 × 8.314 × 300 × 1."
+},
+{
+"id": "neo1_100",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "Among [Ti(H₂O)₆]³⁺ complexes, a stronger-field ligand makes the absorbed wavelength:",
+"o": [
+"Longer",
+"Unchanged",
+"Shorter",
+"Infinite"
+],
+"a": 2,
+"ex": "Larger Δo means higher energy, shorter wavelength."
+},
+{
+"id": "neo1_101",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "1,2-dimethylcyclohexane shows:",
+"o": [
+"No isomerism",
+"cis–trans isomerism",
+"Only optical isomerism",
+"Metamerism"
+],
+"a": 1,
+"ex": "Substituents can be on the same or opposite faces."
+},
+{
+"id": "neo1_102",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "Transition metals form coloured ions mainly because of:",
+"o": [
+"d–d transitions",
+"s–p transitions",
+"Full d orbitals",
+"Ionic bonds"
+],
+"a": 0,
+"ex": "Zn²⁺ (d¹⁰) is colourless."
+},
+{
+"id": "neo1_103",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "Adding a common ion to a solution of a weak electrolyte:",
+"o": [
+"Suppresses its ionisation",
+"Has no effect",
+"Makes it a strong electrolyte",
+"Increases its ionisation"
+],
+"a": 0,
+"ex": "This is the common ion effect."
+},
+{
+"id": "neo1_104",
+"section": "Chemistry",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Alcohols can be oxidised to carboxylic acids by:",
+"o": [
+"NaBH₄",
+"H₂/Pd",
+"LiAlH₄",
+"Acidified KMnO₄"
+],
+"a": 3,
+"ex": "Strong oxidising agents give acids."
+},
+{
+"id": "neo1_105",
 "section": "Chemistry",
 "topic": "p-Block Elements",
 "type": "MCQ",
@@ -1432,217 +1582,22 @@ const NEET_OWN_TEST_1 = {
 "ex": "Al completes its octet by forming chlorine bridges."
 },
 {
-"id": "neo1_096",
-"section": "Chemistry",
-"topic": "Equilibrium",
-"type": "MCQ",
-"q": "The pH of 0.001 M HCl is:",
-"o": [
-"3",
-"1",
-"2",
-"11"
-],
-"a": 0,
-"ex": "[H⁺] = 10⁻³."
-},
-{
-"id": "neo1_097",
-"section": "Chemistry",
-"topic": "Amines",
-"type": "MCQ",
-"q": "The foul-smelling product of the carbylamine reaction is a/an:",
-"o": [
-"Nitro compound",
-"Amide",
-"Nitrile",
-"Isocyanide"
-],
-"a": 3,
-"ex": "Primary amines + CHCl₃ + KOH give isocyanides."
-},
-{
-"id": "neo1_098",
-"section": "Chemistry",
-"topic": "Chemical Kinetics",
-"type": "MCQ",
-"q": "For a zero-order reaction, the half-life is:",
-"o": [
-"Always 1 hour",
-"Proportional to initial concentration",
-"Independent of concentration",
-"Inversely proportional to concentration"
-],
-"a": 1,
-"ex": "t½ = [A]₀/2k."
-},
-{
-"id": "neo1_099",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "The hybridisation of carbon in CO₂ is:",
-"o": [
-"dsp²",
-"sp³",
-"sp",
-"sp²"
-],
-"a": 2,
-"ex": "CO₂ is linear."
-},
-{
-"id": "neo1_100",
-"section": "Chemistry",
-"topic": "Hydrocarbons",
-"type": "MCQ",
-"q": "Ozonolysis of 2-butene gives:",
-"o": [
-"Formaldehyde and propanal",
-"Acetic acid",
-"Two molecules of acetaldehyde",
-"Acetone"
-],
-"a": 2,
-"ex": "The double bond is split symmetrically."
-},
-{
-"id": "neo1_101",
-"section": "Chemistry",
-"topic": "Solutions",
-"type": "MCQ",
-"q": "Which 0.01 M aqueous solution has the highest boiling point?",
-"o": [
-"NaCl",
-"Urea",
-"K₂SO₄",
-"Glucose"
-],
-"a": 2,
-"ex": "K₂SO₄ gives 3 ions (i = 3), the largest elevation."
-},
-{
-"id": "neo1_102",
-"section": "Chemistry",
-"topic": "Amines",
-"type": "MCQ",
-"q": "Which reagent reduces nitriles to primary amines?",
-"o": [
-"Br₂/H₂O",
-"KMnO₄",
-"LiAlH₄",
-"PCC"
-],
-"a": 2,
-"ex": "Na/C₂H₅OH and H₂/Ni also work."
-},
-{
-"id": "neo1_103",
-"section": "Chemistry",
-"topic": "Redox Reactions",
-"type": "MCQ",
-"q": "The oxidation state of Mn in KMnO₄ is:",
-"o": [
-"+2",
-"+4",
-"+6",
-"+7"
-],
-"a": 3,
-"ex": "+1 + x − 8 = 0."
-},
-{
-"id": "neo1_104",
-"section": "Chemistry",
-"topic": "Aldehydes, Ketones and Carboxylic Acids",
-"type": "MCQ",
-"q": "Aldol condensation needs a carbonyl compound with:",
-"o": [
-"No α-hydrogen",
-"A halogen",
-"An amine",
-"At least one α-hydrogen"
-],
-"a": 3,
-"ex": "The enolate attacks another carbonyl."
-},
-{
-"id": "neo1_105",
-"section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
-"type": "MCQ",
-"q": "The most stable carbocation is:",
-"o": [
-"Secondary",
-"Primary",
-"Tertiary",
-"Methyl"
-],
-"a": 2,
-"ex": "More alkyl groups give more hyperconjugation and +I effect."
-},
-{
 "id": "neo1_106",
 "section": "Chemistry",
-"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"topic": "Amines",
 "type": "MCQ",
-"q": "Williamson synthesis is used to make:",
+"q": "Primary aliphatic amines with nitrous acid give:",
 "o": [
-"Ethers",
-"Amines",
-"Aldehydes",
-"Alcohols"
+"Nitro compounds",
+"No reaction",
+"Unstable diazonium salts that release N₂ and form alcohols",
+"Stable diazonium salts"
 ],
-"a": 0,
-"ex": "Alkyl halide + sodium alkoxide."
+"a": 2,
+"ex": "Aromatic diazonium salts are stable at 273–278 K."
 },
 {
 "id": "neo1_107",
-"section": "Chemistry",
-"topic": "Classification of Elements and Periodicity",
-"type": "MCQ",
-"q": "Which ion is the largest?",
-"o": [
-"Na⁺",
-"Mg²⁺",
-"Al³⁺",
-"F⁻"
-],
-"a": 3,
-"ex": "All are isoelectronic; the one with the least nuclear charge is largest."
-},
-{
-"id": "neo1_108",
-"section": "Chemistry",
-"topic": "Coordination Compounds",
-"type": "MCQ",
-"q": "The oxidation state of Fe in K₄[Fe(CN)₆] is:",
-"o": [
-"+3",
-"0",
-"+2",
-"+4"
-],
-"a": 2,
-"ex": "4 + x − 6 = 0."
-},
-{
-"id": "neo1_109",
-"section": "Chemistry",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "Which is an extensive property?",
-"o": [
-"Enthalpy",
-"Temperature",
-"Pressure",
-"Density"
-],
-"a": 0,
-"ex": "Extensive properties depend on the amount of matter."
-},
-{
-"id": "neo1_110",
 "section": "Chemistry",
 "topic": "Amines",
 "type": "MCQ",
@@ -1657,187 +1612,7 @@ const NEET_OWN_TEST_1 = {
 "ex": "Aryl amines are weaker because the lone pair is delocalised."
 },
 {
-"id": "neo1_111",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "A molecule with bond order zero is:",
-"o": [
-"Diamagnetic and stable",
-"Paramagnetic",
-"Very stable",
-"Not expected to exist"
-],
-"a": 3,
-"ex": "He₂ has bond order 0."
-},
-{
-"id": "neo1_112",
-"section": "Chemistry",
-"topic": "d- and f-Block Elements",
-"type": "MCQ",
-"q": "Iron is used as a catalyst in:",
-"o": [
-"Haber's process for ammonia",
-"Contact process",
-"Wacker process",
-"Ziegler–Natta polymerisation"
-],
-"a": 0,
-"ex": "V₂O₅ is used in the contact process."
-},
-{
-"id": "neo1_113",
-"section": "Chemistry",
-"topic": "Coordination Compounds",
-"type": "MCQ",
-"q": "[Co(NH₃)₅(NO₂)]²⁺ and [Co(NH₃)₅(ONO)]²⁺ show:",
-"o": [
-"Solvate isomerism",
-"Ionisation isomerism",
-"Optical isomerism",
-"Linkage isomerism"
-],
-"a": 3,
-"ex": "NO₂⁻ binds through N or O."
-},
-{
-"id": "neo1_114",
-"section": "Chemistry",
-"topic": "Electrochemistry",
-"type": "MCQ",
-"q": "CuSO₄ solution is electrolysed with 1.93 A for 1000 s. The mass of copper deposited (Cu = 63.5, F = 96500 C) is about:",
-"o": [
-"1.27 g",
-"0.635 g",
-"0.32 g",
-"0.16 g"
-],
-"a": 1,
-"ex": "Q = 1930 C = 0.02 F; Cu²⁺ needs 2F per mole, so 0.01 mol = 0.635 g."
-},
-{
-"id": "neo1_115",
-"section": "Chemistry",
-"topic": "Hydrocarbons",
-"type": "MCQ",
-"q": "Passing ethyne through a red-hot iron tube gives:",
-"o": [
-"Benzene",
-"Ethane",
-"Toluene",
-"Methane"
-],
-"a": 0,
-"ex": "Cyclic polymerisation of three ethyne molecules."
-},
-{
-"id": "neo1_116",
-"section": "Chemistry",
-"topic": "Redox Reactions",
-"type": "MCQ",
-"q": "A disproportionation reaction is one in which:",
-"o": [
-"Two elements are oxidised",
-"The same element is both oxidised and reduced",
-"No electrons are transferred",
-"Only reduction occurs"
-],
-"a": 1,
-"ex": "Example: 2H₂O₂ → 2H₂O + O₂."
-},
-{
-"id": "neo1_117",
-"section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
-"type": "MCQ",
-"q": "In Lassaigne's test, elements in an organic compound are converted from:",
-"o": [
-"Covalent to ionic form",
-"Gas to solid",
-"Ionic to ionic form",
-"Ionic to covalent form"
-],
-"a": 0,
-"ex": "Sodium fusion forms NaCN, Na₂S, NaX."
-},
-{
-"id": "neo1_118",
-"section": "Chemistry",
-"topic": "Equilibrium",
-"type": "MCQ",
-"q": "Which salt gives an acidic solution in water?",
-"o": [
-"NaCl",
-"NH₄Cl",
-"Na₂CO₃",
-"CH₃COONa"
-],
-"a": 1,
-"ex": "Salt of a strong acid and weak base."
-},
-{
-"id": "neo1_119",
-"section": "Chemistry",
-"topic": "Some Basic Concepts of Chemistry",
-"type": "MCQ",
-"q": "Dalton's atomic theory could NOT explain the:",
-"o": [
-"Law of multiple proportions",
-"Law of conservation of mass",
-"Law of gaseous volumes",
-"Law of definite proportions"
-],
-"a": 2,
-"ex": "Gay-Lussac's law of combining volumes needed Avogadro's idea of molecules."
-},
-{
-"id": "neo1_120",
-"section": "Chemistry",
-"topic": "Biomolecules",
-"type": "MCQ",
-"q": "Proteins are polymers of:",
-"o": [
-"Monosaccharides",
-"Fatty acids",
-"α-amino acids",
-"Nucleotides"
-],
-"a": 2,
-"ex": "Joined by peptide bonds."
-},
-{
-"id": "neo1_121",
-"section": "Chemistry",
-"topic": "Hydrocarbons",
-"type": "MCQ",
-"q": "Methane reacts with steam over nickel at about 1273 K to give:",
-"o": [
-"CO and H₂",
-"CO₂ and H₂",
-"C and H₂",
-"CH₃OH"
-],
-"a": 0,
-"ex": "CH₄ + H₂O → CO + 3H₂ (water gas / syngas)."
-},
-{
-"id": "neo1_122",
-"section": "Chemistry",
-"topic": "Electrochemistry",
-"type": "MCQ",
-"q": "The Nernst equation relates electrode potential to:",
-"o": [
-"Concentration of ions",
-"Mass of electrode",
-"Only temperature",
-"Only pressure"
-],
-"a": 0,
-"ex": "E = E° − (0.059/n) log Q at 298 K."
-},
-{
-"id": "neo1_123",
+"id": "neo1_108",
 "section": "Chemistry",
 "topic": "Biomolecules",
 "type": "MCQ",
@@ -1852,67 +1627,187 @@ const NEET_OWN_TEST_1 = {
 "ex": "Fructose is a ketohexose."
 },
 {
-"id": "neo1_124",
+"id": "neo1_109",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "Which configuration belongs to a main-group (s- or p-block) element?",
+"o": [
+"[Ne] 3s² 3p³",
+"[Ar] 3d¹⁰ 4s¹",
+"[Ar] 3d⁵ 4s¹",
+"[Kr] 4d⁵ 5s¹"
+],
+"a": 0,
+"ex": "Phosphorus is in group 15."
+},
+{
+"id": "neo1_110",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "Colligative properties depend on the:",
+"o": [
+"Nature of solute",
+"Number of solute particles",
+"Type of solvent only",
+"Colour of solution"
+],
+"a": 1,
+"ex": "They depend on the number of particles, not their nature."
+},
+{
+"id": "neo1_111",
 "section": "Chemistry",
 "topic": "Equilibrium",
 "type": "MCQ",
-"q": "The conjugate base of H₂SO₄ is:",
+"q": "Which salt gives an acidic solution in water?",
 "o": [
-"SO₃",
-"H₃SO₄⁺",
-"SO₄²⁻",
-"HSO₄⁻"
+"NaCl",
+"NH₄Cl",
+"Na₂CO₃",
+"CH₃COONa"
 ],
-"a": 3,
-"ex": "Remove one H⁺."
+"a": 1,
+"ex": "Salt of a strong acid and weak base."
 },
 {
-"id": "neo1_125",
+"id": "neo1_112",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "Chlorobenzene is made from benzene using:",
+"o": [
+"HCl and light",
+"Cl₂ in water",
+"Cl₂ and anhydrous FeCl₃",
+"NaCl"
+],
+"a": 2,
+"ex": "Electrophilic substitution with a Lewis acid."
+},
+{
+"id": "neo1_113",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "The Nernst equation relates electrode potential to:",
+"o": [
+"Concentration of ions",
+"Mass of electrode",
+"Only temperature",
+"Only pressure"
+],
+"a": 0,
+"ex": "E = E° − (0.059/n) log Q at 298 K."
+},
+{
+"id": "neo1_114",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "The element with the most negative electron gain enthalpy is:",
+"o": [
+"O",
+"Cl",
+"Br",
+"F"
+],
+"a": 1,
+"ex": "Fluorine's small size causes electron repulsion."
+},
+{
+"id": "neo1_115",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "A higher Henry's law constant (KH) for a gas means:",
+"o": [
+"No effect",
+"Lower solubility",
+"It reacts with water",
+"Higher solubility"
+],
+"a": 1,
+"ex": "p = KH × x; larger KH means smaller x."
+},
+{
+"id": "neo1_116",
 "section": "Chemistry",
 "topic": "Some Basic Concepts of Chemistry",
 "type": "MCQ",
-"q": "The molarity of a solution with 4 g of NaOH in 500 mL of solution is:",
+"q": "The number of moles in 11.2 L of a gas at STP (22.4 L mol⁻¹) is:",
 "o": [
-"0.8 M",
-"0.1 M",
-"0.4 M",
-"0.2 M"
+"1",
+"0.5",
+"2",
+"0.25"
 ],
-"a": 3,
-"ex": "0.1 mol ÷ 0.5 L."
+"a": 1,
+"ex": "11.2 / 22.4."
 },
 {
-"id": "neo1_126",
+"id": "neo1_117",
 "section": "Chemistry",
 "topic": "Coordination Compounds",
 "type": "MCQ",
-"q": "The coordination number of Co in [Co(en)₃]³⁺ is:",
+"q": "[Co(NH₃)₅(NO₂)]²⁺ and [Co(NH₃)₅(ONO)]²⁺ show:",
 "o": [
-"4",
-"9",
-"6",
-"3"
+"Solvate isomerism",
+"Ionisation isomerism",
+"Optical isomerism",
+"Linkage isomerism"
 ],
-"a": 2,
-"ex": "Each ethylenediamine is bidentate."
+"a": 3,
+"ex": "NO₂⁻ binds through N or O."
 },
 {
-"id": "neo1_127",
+"id": "neo1_118",
 "section": "Chemistry",
-"topic": "Amines",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
 "type": "MCQ",
-"q": "Benzenediazonium chloride is prepared from aniline and nitrous acid at:",
+"q": "Williamson synthesis is used to make:",
 "o": [
-"273–278 K",
-"373 K",
-"500 K",
-"Room temperature, above 300 K"
+"Ethers",
+"Amines",
+"Aldehydes",
+"Alcohols"
 ],
 "a": 0,
-"ex": "It decomposes at higher temperatures."
+"ex": "Alkyl halide + sodium alkoxide."
 },
 {
-"id": "neo1_128",
+"id": "neo1_119",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "Which is a disproportionation reaction?",
+"o": [
+"2Cu⁺ → Cu²⁺ + Cu",
+"Zn + Cu²⁺ → Zn²⁺ + Cu",
+"H₂ + Cl₂ → 2HCl",
+"NaOH + HCl → NaCl + H₂O"
+],
+"a": 0,
+"ex": "Cu(+1) is both oxidised and reduced."
+},
+{
+"id": "neo1_120",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "How many moles of H₂ are needed to make 10 mol of NH₃ by the Haber process?",
+"o": [
+"10",
+"15",
+"20",
+"30"
+],
+"a": 1,
+"ex": "N₂ + 3H₂ → 2NH₃: 3/2 × 10."
+},
+{
+"id": "neo1_121",
 "section": "Chemistry",
 "topic": "Coordination Compounds",
 "type": "MCQ",
@@ -1927,109 +1822,214 @@ const NEET_OWN_TEST_1 = {
 "ex": "It can bind through S or N."
 },
 {
+"id": "neo1_122",
+"section": "Chemistry",
+"topic": "Amines",
+"type": "MCQ",
+"q": "The foul-smelling product of the carbylamine reaction is a/an:",
+"o": [
+"Nitro compound",
+"Amide",
+"Nitrile",
+"Isocyanide"
+],
+"a": 3,
+"ex": "Primary amines + CHCl₃ + KOH give isocyanides."
+},
+{
+"id": "neo1_123",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "The unit of molar conductivity is:",
+"o": [
+"mol L⁻¹",
+"S cm² mol⁻¹",
+"S cm⁻¹",
+"Ω cm"
+],
+"a": 1,
+"ex": "Λm = κ × 1000/M."
+},
+{
+"id": "neo1_124",
+"section": "Chemistry",
+"topic": "Chemical Kinetics",
+"type": "MCQ",
+"q": "A first-order reaction has a half-life of 1 minute. The time for about 99.9% completion is closest to:",
+"o": [
+"100 min",
+"10 min",
+"20 min",
+"5 min"
+],
+"a": 1,
+"ex": "t(99.9%) ≈ 10 half-lives."
+},
+{
+"id": "neo1_125",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "A redox couple consists of:",
+"o": [
+"Two different elements",
+"Two reduced forms",
+"Two oxidised forms",
+"Oxidised and reduced forms of the same substance"
+],
+"a": 3,
+"ex": "Example: Zn²⁺/Zn."
+},
+{
+"id": "neo1_126",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "A buffer has equal concentrations of a weak acid (Ka = 10⁻⁴) and its salt. Its pH is:",
+"o": [
+"7",
+"10",
+"2",
+"4"
+],
+"a": 3,
+"ex": "pH = pKa + log([salt]/[acid]) = 4."
+},
+{
+"id": "neo1_127",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "Among N, O and F, the order of first ionisation enthalpy is:",
+"o": [
+"N < O < F",
+"O < F < N",
+"O < N < F",
+"F < O < N"
+],
+"a": 2,
+"ex": "N has a stable half-filled 2p³, so N > O."
+},
+{
+"id": "neo1_128",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "Kjeldahl's method can NOT estimate nitrogen in:",
+"o": [
+"Aniline",
+"Urea",
+"Acetamide",
+"Nitrobenzene"
+],
+"a": 3,
+"ex": "It fails for nitro, azo and ring nitrogen compounds."
+},
+{
 "id": "neo1_129",
 "section": "Chemistry",
 "topic": "d- and f-Block Elements",
 "type": "MCQ",
-"q": "The spin-only magnetic moment of a d³ ion is:",
+"q": "Gadolinium has a low third ionisation enthalpy because Gd³⁺ has:",
 "o": [
-"3.87 BM",
-"1.73 BM",
-"4.90 BM",
-"2.84 BM"
+"A stable half-filled 4f⁷ configuration (high exchange energy)",
+"Empty 4f",
+"Full 5d",
+"A small size"
 ],
 "a": 0,
-"ex": "√(3 × 5) = 3.87 BM."
+"ex": "Half-filled shells are extra stable."
 },
 {
 "id": "neo1_130",
 "section": "Chemistry",
-"topic": "Thermodynamics",
+"topic": "Hydrocarbons",
 "type": "MCQ",
-"q": "A reaction with ΔH < 0 and ΔS > 0 is:",
+"q": "Ozonolysis of 2-butene gives:",
 "o": [
-"Never spontaneous",
-"Spontaneous only at low temperature",
-"Spontaneous at all temperatures",
-"Spontaneous only at high temperature"
+"Formaldehyde and propanal",
+"Acetic acid",
+"Two molecules of acetaldehyde",
+"Acetone"
 ],
 "a": 2,
-"ex": "ΔG = ΔH − TΔS is always negative."
+"ex": "The double bond is split symmetrically."
 },
 {
 "id": "neo1_131",
 "section": "Chemistry",
-"topic": "Electrochemistry",
+"topic": "Chemical Kinetics",
 "type": "MCQ",
-"q": "In a galvanic cell, oxidation takes place at the:",
+"q": "A first-order reaction falls from 0.1 M to 0.01 M in 10 min. Its rate constant is:",
 "o": [
-"Cathode",
-"Anode",
-"Salt bridge",
-"Both electrodes"
+"0.0693 min⁻¹",
+"0.230 min⁻¹",
+"2.30 min⁻¹",
+"0.0230 min⁻¹"
 ],
 "a": 1,
-"ex": "An Ox, Red Cat."
+"ex": "k = (2.303/10) log 10."
 },
 {
 "id": "neo1_132",
 "section": "Chemistry",
-"topic": "Structure of Atom",
+"topic": "Organic Chemistry – Basic Principles",
 "type": "MCQ",
-"q": "Which set of quantum numbers is NOT possible?",
+"q": "A compound C₆H₁₄ with two tertiary carbons is:",
 "o": [
-"n = 3, l = 2, m = −2",
-"n = 2, l = 1, m = 0",
-"n = 2, l = 2, m = 1",
-"n = 1, l = 0, m = 0"
+"3-methylpentane",
+"2,3-dimethylbutane",
+"n-hexane",
+"2-methylpentane"
 ],
-"a": 2,
-"ex": "l must be less than n."
+"a": 1,
+"ex": "C2 and C3 are each bonded to three carbons."
 },
 {
 "id": "neo1_133",
 "section": "Chemistry",
-"topic": "Hydrocarbons",
+"topic": "Biomolecules",
 "type": "MCQ",
-"q": "Addition of HBr to propene (no peroxide) gives mainly:",
+"q": "Which vitamin is water-soluble?",
 "o": [
-"Propane",
-"2-bromopropane",
-"1,2-dibromopropane",
-"1-bromopropane"
+"Vitamin C",
+"Vitamin A",
+"Vitamin D",
+"Vitamin K"
 ],
-"a": 1,
-"ex": "Markovnikov's rule."
+"a": 0,
+"ex": "B-group vitamins and vitamin C are water-soluble."
 },
 {
 "id": "neo1_134",
 "section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
+"topic": "Coordination Compounds",
 "type": "MCQ",
-"q": "Which molecule is paramagnetic?",
+"q": "The oxidation state of Fe in K₄[Fe(CN)₆] is:",
 "o": [
-"F₂",
-"O₂",
-"C₂H₄",
-"N₂"
+"+3",
+"0",
+"+2",
+"+4"
 ],
-"a": 1,
-"ex": "O₂ has two unpaired electrons in π* orbitals."
+"a": 2,
+"ex": "4 + x − 6 = 0."
 },
 {
 "id": "neo1_135",
 "section": "Chemistry",
-"topic": "Thermodynamics",
+"topic": "Amines",
 "type": "MCQ",
-"q": "Entropy increases when:",
+"q": "Which reagent reduces nitriles to primary amines?",
 "o": [
-"Water freezes",
-"A solid melts",
-"Gas molecules combine",
-"A gas condenses"
+"Br₂/H₂O",
+"KMnO₄",
+"LiAlH₄",
+"PCC"
 ],
-"a": 1,
-"ex": "Disorder rises from solid to liquid."
+"a": 2,
+"ex": "Na/C₂H₅OH and H₂/Ni also work."
 },
 {
 "id": "neo1_136",

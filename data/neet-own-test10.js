@@ -9,677 +9,677 @@ const NEET_OWN_TEST_10 = {
 {
 "id": "neo10_001",
 "section": "Physics",
-"topic": "Electricity & Current",
+"topic": "Atoms",
 "type": "MCQ",
-"q": "Which acts as a circuit protection device?",
+"q": "The ratio of the longest wavelength in the Lyman series to the longest in the Balmer series is:",
 "o": [
-"Fuse",
-"Inductor",
-"Switch",
-"Conductor"
+"5/27",
+"27/5",
+"4/9",
+"1/4"
 ],
 "a": 0,
-"ex": "A fuse melts when current is too high."
+"ex": "Lyman: 4/(3R); Balmer: 36/(5R)."
 },
 {
 "id": "neo10_002",
 "section": "Physics",
-"topic": "Electric Charges & Fields",
+"topic": "Sound & Waves",
 "type": "MCQ",
-"q": "Which statement about a charged conductor in electrostatic equilibrium is WRONG?",
+"q": "A string fixed at both ends has resonant frequencies 360 Hz and 450 Hz with none in between. Its fundamental frequency is:",
 "o": [
-"The field at the surface is normal to it",
-"Charge resides on the outer surface",
-"The potential inside is zero",
-"The field inside is zero"
+"90 Hz",
+"45 Hz",
+"180 Hz",
+"360 Hz"
 ],
-"a": 2,
-"ex": "The potential inside is constant and equal to the surface value, not necessarily zero."
+"a": 0,
+"ex": "Consecutive harmonics differ by the fundamental."
 },
 {
 "id": "neo10_003",
 "section": "Physics",
-"topic": "Refraction, Lenses & Optical Instruments",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "Light travels from medium A (speed 2.0 × 10⁸ m s⁻¹) to B (speed 2.5 × 10⁸ m s⁻¹). The critical angle sin C equals:",
+"q": "A rectangular field measures 12.4 m by 3.0 m. Its area with correct significant figures is:",
 "o": [
-"0.8",
-"0.5",
-"0.6",
-"1.25"
+"40 m²",
+"37.20 m²",
+"37.2 m²",
+"37 m²"
 ],
-"a": 0,
-"ex": "sin C = v_A / v_B."
+"a": 3,
+"ex": "The answer keeps the least number of significant figures (2)."
 },
 {
 "id": "neo10_004",
 "section": "Physics",
-"topic": "Mechanical Properties of Solids",
+"topic": "Thermodynamics",
 "type": "MCQ",
-"q": "Poisson's ratio is the ratio of:",
+"q": "In which process is heat neither absorbed nor released by the system?",
 "o": [
-"Volume strain to stress",
-"Lateral strain to longitudinal strain",
-"Stress to strain",
-"Shear stress to shear strain"
+"Isothermal",
+"Isochoric",
+"Adiabatic",
+"Isobaric"
 ],
-"a": 1,
-"ex": "It has no units."
+"a": 2,
+"ex": "Q = 0 in an adiabatic process."
 },
 {
 "id": "neo10_005",
 "section": "Physics",
-"topic": "Pressure, Fluids & Buoyancy",
+"topic": "Motion in a Straight Line",
 "type": "MCQ",
-"q": "A venturimeter works on:",
+"q": "Displacement–time graphs of two particles make angles of 30° and 45° with the time axis. The ratio of their velocities is:",
 "o": [
-"Archimedes' principle",
-"Pascal's law",
-"Stokes' law",
-"Bernoulli's principle"
+"1 : 2",
+"1 : 1",
+"√3 : 1",
+"1 : √3"
 ],
 "a": 3,
-"ex": "Speed rises and pressure falls at the narrow part."
+"ex": "v = tan θ: tan 30° : tan 45° = 1/√3 : 1."
 },
 {
 "id": "neo10_006",
 "section": "Physics",
 "topic": "Pressure, Fluids & Buoyancy",
 "type": "MCQ",
-"q": "A tube of radius R carries liquid at speed V into n holes of radius r. The speed out of each hole is:",
+"q": "A soap bubble of radius 1 mm has T = 0.02 N m⁻¹. The excess pressure inside equals the pressure at what depth in water (g = 10 m s⁻²)?",
 "o": [
-"nVr²/R²",
-"VR²/r²",
-"VR²/(nr²)",
-"VR/(nr)"
+"8 cm",
+"8 mm",
+"4 mm",
+"0.8 mm"
 ],
-"a": 2,
-"ex": "Continuity: πR²V = nπr²v."
+"a": 1,
+"ex": "ΔP = 4T/r = 80 Pa = ρgh, h = 8 × 10⁻³ m."
 },
 {
 "id": "neo10_007",
 "section": "Physics",
-"topic": "Gravitation",
+"topic": "Electric Potential & Capacitance",
 "type": "MCQ",
-"q": "A planet has half the Earth's mass and half its radius. The value of g there is:",
+"q": "The potential is V = 2x² (V, x in m). The electric field at x = 1 m is:",
 "o": [
-"g",
-"g/2",
-"4g",
-"2g"
+"−4 î V m⁻¹",
+"2 î V m⁻¹",
+"−2 î V m⁻¹",
+"4 î V m⁻¹"
 ],
-"a": 3,
-"ex": "g ∝ M/R²: (1/2)/(1/4) = 2."
+"a": 0,
+"ex": "E = −dV/dx = −4x."
 },
 {
 "id": "neo10_008",
 "section": "Physics",
 "topic": "Refraction, Lenses & Optical Instruments",
 "type": "MCQ",
-"q": "A microscope has objective f = 1 cm, eyepiece f = 5 cm, tube length 20 cm, D = 25 cm. Its magnification (final image at infinity) is about:",
+"q": "To get an image the same size as an object on a parallel wall using a convex lens, the lens must be placed:",
 "o": [
-"100",
-"125",
-"25",
-"50"
+"Exactly midway, with walls 4f apart",
+"Close to the image wall",
+"At f from the object",
+"Anywhere"
 ],
 "a": 0,
-"ex": "m = (L/fₒ)(D/fₑ) = 20 × 5."
+"ex": "u = v = 2f."
 },
 {
 "id": "neo10_009",
 "section": "Physics",
-"topic": "Refraction, Lenses & Optical Instruments",
+"topic": "Oscillations (SHM)",
 "type": "MCQ",
-"q": "Which colour has the longest wavelength?",
+"q": "y = 3 sin ωt + 4 cos ωt describes SHM with amplitude:",
 "o": [
-"Blue",
-"Violet",
-"Green",
-"Red"
+"12",
+"5",
+"7",
+"1"
 ],
-"a": 3,
-"ex": "Red bends the least in a prism."
+"a": 1,
+"ex": "A = √(3² + 4²)."
 },
 {
 "id": "neo10_010",
 "section": "Physics",
-"topic": "Gravitation",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "The escape speed from the Earth is related to the orbital speed of a satellite near the surface by:",
+"q": "Plane angle and solid angle have:",
 "o": [
-"vₑ = 2vₒ",
-"vₑ = vₒ",
-"vₑ = vₒ/√2",
-"vₑ = √2 vₒ"
+"Units but no dimensions",
+"Dimensions but no units",
+"No units and no dimensions",
+"Both units and dimensions"
 ],
-"a": 3,
-"ex": "vₒ = √(gR), vₑ = √(2gR)."
+"a": 0,
+"ex": "Radian and steradian are units, but the quantities are dimensionless."
 },
 {
 "id": "neo10_011",
 "section": "Physics",
-"topic": "Sound & Waves",
+"topic": "Magnetism & Magnetic Effects of Current",
 "type": "MCQ",
-"q": "An open pipe and a closed pipe of the same length: the ratio of their fundamental frequencies is:",
+"q": "The magnetic field at the centre of a circular coil of N turns, radius R and current I is:",
 "o": [
-"4 : 1",
-"2 : 1",
-"1 : 2",
-"1 : 1"
+"μ₀NI/2R",
+"μ₀I/4R",
+"μ₀NI/R",
+"μ₀NI/2πR"
 ],
-"a": 1,
-"ex": "Open v/2L; closed v/4L."
+"a": 0,
+"ex": "For a single loop, B = μ₀I/2R."
 },
 {
 "id": "neo10_012",
 "section": "Physics",
-"topic": "Electromagnetic Induction",
+"topic": "Sound & Waves",
 "type": "MCQ",
-"q": "The dimensions [MLT⁻²A⁻²] belong to:",
+"q": "Two guitar strings give 5 beats per second. The number of beats is the:",
 "o": [
-"Electric permittivity",
-"Self-inductance",
-"Magnetic flux",
-"Magnetic permeability"
+"Average frequency",
+"Sum of the frequencies",
+"Difference of the frequencies",
+"Product of the frequencies"
 ],
-"a": 3,
-"ex": "From F = μ₀I₁I₂L/(2πd)."
+"a": 2,
+"ex": "Beat frequency = |f₁ − f₂|."
 },
 {
 "id": "neo10_013",
 "section": "Physics",
-"topic": "Thermodynamics",
+"topic": "Electric Potential & Capacitance",
 "type": "MCQ",
-"q": "In an isothermal process for an ideal gas:",
+"q": "Three identical capacitors, each C, in series give:",
 "o": [
-"Q = 0",
-"W = 0",
-"P is constant",
-"ΔU = 0"
+"C/3",
+"2C/3",
+"C",
+"3C"
 ],
-"a": 3,
-"ex": "Internal energy depends only on temperature."
+"a": 0,
+"ex": "1/C(eq) = 3/C."
 },
 {
 "id": "neo10_014",
 "section": "Physics",
-"topic": "Friction",
+"topic": "Alternating Current",
 "type": "MCQ",
-"q": "A 2 kg block rests on a 30° incline with μ = 0.7 (g = 10 m s⁻²). The net force on it is:",
+"q": "A series RC circuit has an air capacitor. When a dielectric is inserted, the current:",
 "o": [
-"12 N",
-"Zero",
-"10 N",
-"2 N"
+"Increases",
+"Decreases",
+"Becomes zero",
+"Stays the same"
 ],
-"a": 1,
-"ex": "mg sin 30° = 10 N is less than the maximum friction ≈ 12.1 N, so the block stays at rest."
+"a": 0,
+"ex": "C increases, so Xc and impedance fall."
 },
 {
 "id": "neo10_015",
 "section": "Physics",
-"topic": "Electric Potential & Capacitance",
+"topic": "Centre of Mass & Rotation",
 "type": "MCQ",
-"q": "A parallel plate air capacitor has capacitance 6 μF. With a dielectric of K = 5 filling it, its capacitance becomes:",
+"q": "A flywheel's speed rises uniformly from 600 rpm to 1500 rpm in 15 s. Its angular acceleration is:",
 "o": [
-"1.2 μF",
-"30 μF",
-"6 μF",
-"11 μF"
+"π rad s⁻²",
+"60 rad s⁻²",
+"4π rad s⁻²",
+"2π rad s⁻²"
 ],
-"a": 1,
-"ex": "C = KC₀."
+"a": 3,
+"ex": "Δω = 900 rpm = 15 rev s⁻¹ = 30π rad s⁻¹; α = 30π/15."
 },
 {
 "id": "neo10_016",
 "section": "Physics",
-"topic": "Semiconductor Electronics",
+"topic": "Kinetic Theory of Gases",
 "type": "MCQ",
-"q": "A gate whose output is 1 only when both inputs are 0 is:",
+"q": "A vessel of volume V holds 0.2 mol of H₂ and 0.3 mol of Ar at temperature T. The pressure is:",
 "o": [
-"NAND",
-"NOR",
-"OR",
-"AND"
+"0.2 RT/V",
+"0.5 RT/V",
+"RT/V",
+"0.3 RT/V"
 ],
 "a": 1,
-"ex": "NOR = NOT (A OR B)."
+"ex": "Dalton's law: total moles = 0.5."
 },
 {
 "id": "neo10_017",
 "section": "Physics",
-"topic": "Semiconductor Electronics",
+"topic": "Electricity & Current",
 "type": "MCQ",
-"q": "A Zener diode is used as a voltage regulator in:",
+"q": "A heater supplies 100 W of heat while the system does 75 W of work. Internal energy increases at:",
 "o": [
-"Either bias",
-"Forward bias",
-"Reverse bias (breakdown region)",
-"Zero bias"
+"75 W",
+"25 W",
+"100 W",
+"175 W"
 ],
-"a": 2,
-"ex": "Voltage stays almost constant in breakdown."
+"a": 1,
+"ex": "dU/dt = dQ/dt − dW/dt."
 },
 {
 "id": "neo10_018",
 "section": "Physics",
-"topic": "Light, Shadows & Reflection",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "Unpolarised light falls on glass (μ = √3) at Brewster's angle. The reflected light is:",
+"q": "Errors due to irregular changes in temperature or supply voltage during measurement are:",
 "o": [
-"Absent",
-"Completely polarised",
-"Partially polarised",
-"Unpolarised"
+"Least count errors",
+"Systematic errors",
+"Random errors",
+"Gross errors"
 ],
-"a": 1,
-"ex": "tan iB = μ gives iB = 60°."
+"a": 2,
+"ex": "Random errors occur irregularly."
 },
 {
 "id": "neo10_019",
 "section": "Physics",
-"topic": "Friction",
+"topic": "Refraction, Lenses & Optical Instruments",
 "type": "MCQ",
-"q": "A box starts to slip when a plank is tilted to 30°. The coefficient of static friction is about:",
+"q": "Two identical thin equi-convex lenses of focal length f each are placed in contact. The combined focal length is:",
 "o": [
-"0.87",
-"0.5",
-"0.58",
-"0.25"
+"f/4",
+"f/2",
+"f",
+"2f"
 ],
-"a": 2,
-"ex": "μs = tan 30° ≈ 0.58."
+"a": 1,
+"ex": "1/F = 2/f."
 },
 {
 "id": "neo10_020",
 "section": "Physics",
-"topic": "Friction",
+"topic": "Electricity & Current",
 "type": "MCQ",
-"q": "A box lies on the floor of a car; μs = 0.3 (g = 10 m s⁻²). The maximum acceleration of the car without the box slipping is:",
+"q": "100 Ω and 200 Ω resistors are in parallel. The ratio of heat produced in them is:",
 "o": [
-"0.3 m s⁻²",
-"1 m s⁻²",
-"30 m s⁻²",
-"3 m s⁻²"
+"2 : 1",
+"1 : 4",
+"4 : 1",
+"1 : 2"
 ],
-"a": 3,
-"ex": "a = μg."
+"a": 0,
+"ex": "In parallel, H ∝ 1/R."
 },
 {
 "id": "neo10_021",
 "section": "Physics",
-"topic": "Oscillations (SHM)",
+"topic": "Earth, Sky & Universe",
 "type": "MCQ",
-"q": "The total energy of a pendulum bob of mass 0.1 kg is 0.02 J. Its speed at the mean position is about:",
+"q": "Mars' orbit radius is about 4 times Mercury's. If a Martian year is 687 days, Mercury's year is about:",
 "o": [
-"2 m s⁻¹",
-"0.2 m s⁻¹",
-"0.4 m s⁻¹",
-"0.63 m s⁻¹"
+"86 days",
+"43 days",
+"172 days",
+"344 days"
 ],
-"a": 3,
-"ex": "½mv² = 0.02 → v = √0.4 ≈ 0.63 m s⁻¹."
+"a": 0,
+"ex": "T ∝ r^(3/2): 687/8."
 },
 {
 "id": "neo10_022",
 "section": "Physics",
-"topic": "Circular Motion",
+"topic": "Force & Laws of Motion",
 "type": "MCQ",
-"q": "A stone whirled in a horizontal circle has tension T. If its speed is doubled at the same radius, the tension becomes:",
+"q": "Blocks of 4 kg and 6 kg hang over a frictionless pulley (g = 10 m s⁻²). Their acceleration is:",
 "o": [
-"4T",
-"T",
-"2T",
-"T/2"
+"4 m s⁻²",
+"1 m s⁻²",
+"2 m s⁻²",
+"5 m s⁻²"
 ],
-"a": 0,
-"ex": "T = mv²/r."
+"a": 2,
+"ex": "a = (6 − 4)g/(6 + 4)."
 },
 {
 "id": "neo10_023",
 "section": "Physics",
-"topic": "Centre of Mass & Rotation",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "The moment of inertia of a thin rod of mass M and length L about an axis through its centre and perpendicular to it is:",
+"q": "A vernier calliper has 10 vernier divisions equal to 9 main scale divisions of 1 mm. Its least count is:",
 "o": [
-"ML²/2",
-"ML²",
-"ML²/3",
-"ML²/12"
+"1 mm",
+"0.01 mm",
+"0.9 mm",
+"0.1 mm"
 ],
 "a": 3,
-"ex": "About one end it is ML²/3."
+"ex": "1 − 0.9 = 0.1 mm."
 },
 {
 "id": "neo10_024",
 "section": "Physics",
-"topic": "Dual Nature of Radiation & Matter",
+"topic": "Atoms",
 "type": "MCQ",
-"q": "The de Broglie wavelength of a particle varies with its kinetic energy K as:",
+"q": "In Bohr's model, the ratio of radii of the 2nd and 4th orbits is:",
 "o": [
-"λ ∝ K",
-"λ ∝ 1/K",
-"λ ∝ √K",
-"λ ∝ 1/√K"
+"1 : 2",
+"1 : 4",
+"2 : 1",
+"4 : 1"
 ],
-"a": 3,
-"ex": "λ = h/√(2mK)."
+"a": 1,
+"ex": "r ∝ n²."
 },
 {
 "id": "neo10_025",
 "section": "Physics",
-"topic": "Oscillations (SHM)",
+"topic": "Motion in a Straight Line",
 "type": "MCQ",
-"q": "The distance covered by a particle in SHM of amplitude A in one time period is:",
+"q": "A person in a lift moving up with constant velocity drops a coin. Compared with a stationary lift, the time to reach the floor is:",
 "o": [
-"4A",
-"2A",
-"Zero",
-"A"
+"The same",
+"More",
+"Less",
+"Zero"
 ],
 "a": 0,
-"ex": "It goes to each extreme and back."
+"ex": "With constant velocity, the lift is an inertial frame."
 },
 {
 "id": "neo10_026",
 "section": "Physics",
-"topic": "Semiconductor Electronics",
+"topic": "Electromagnetic Induction",
 "type": "MCQ",
-"q": "In a p-type semiconductor:",
+"q": "The net magnetic flux through any closed surface is:",
 "o": [
-"Holes are majority carriers and the dopant is trivalent",
-"The dopant is pentavalent",
-"There are no holes",
-"Electrons are majority carriers"
+"Positive",
+"Negative",
+"Infinite",
+"Zero"
 ],
-"a": 0,
-"ex": "Electrons are minority carriers."
+"a": 3,
+"ex": "Magnetic monopoles do not exist (Gauss's law for magnetism)."
 },
 {
 "id": "neo10_027",
 "section": "Physics",
-"topic": "Work, Energy & Power",
+"topic": "Wave Optics",
 "type": "MCQ",
-"q": "A 0.5 kg ball dropped from 20 m rebounds to 5 m (g = 10 m s⁻²). The impulse from the floor is:",
+"q": "If the screen in YDSE is moved away from the slits, the fringe width:",
 "o": [
-"10 N s",
-"15 N s",
-"5 N s",
-"20 N s"
+"Increases",
+"Decreases",
+"Stays the same",
+"Becomes zero"
 ],
-"a": 1,
-"ex": "Down speed 20 m s⁻¹, up speed 10 m s⁻¹; impulse = 0.5 × (20 + 10)."
+"a": 0,
+"ex": "β = λD/d."
 },
 {
 "id": "neo10_028",
 "section": "Physics",
-"topic": "Motion in a Straight Line",
+"topic": "Refraction, Lenses & Optical Instruments",
 "type": "MCQ",
-"q": "A ball is thrown down at 10 m s⁻¹ from a tower and hits the ground at 30 m s⁻¹ (g = 10 m s⁻²). The height of the tower is:",
+"q": "In a concave lens, a ray parallel to the principal axis, after refraction:",
 "o": [
-"45 m",
-"50 m",
-"80 m",
-"40 m"
+"Goes back along itself",
+"Appears to diverge from the focus on the same side",
+"Passes through the optical centre",
+"Passes through the focus"
 ],
-"a": 3,
-"ex": "v² = u² + 2gh: 900 = 100 + 20h, h = 40 m."
+"a": 1,
+"ex": "Concave lenses diverge light."
 },
 {
 "id": "neo10_029",
 "section": "Physics",
-"topic": "Electricity & Current",
+"topic": "Pressure, Fluids & Buoyancy",
 "type": "MCQ",
-"q": "A 4 V cell of internal resistance 0.5 Ω is connected to a 7.5 Ω resistor. The terminal voltage is:",
+"q": "As a soap bubble expands, the excess pressure inside it:",
 "o": [
-"0.25 V",
-"3.5 V",
-"4 V",
-"3.75 V"
+"Decreases",
+"Becomes zero",
+"Stays the same",
+"Increases"
 ],
-"a": 3,
-"ex": "I = 0.5 A; V = 0.5 × 7.5."
+"a": 0,
+"ex": "Excess pressure = 4T/r falls as r grows."
 },
 {
 "id": "neo10_030",
 "section": "Physics",
-"topic": "Pressure, Fluids & Buoyancy",
+"topic": "Kinetic Theory of Gases",
 "type": "MCQ",
-"q": "The viscous drag on a sphere of radius r moving at v through a fluid of viscosity η is:",
+"q": "Two ideal gases A and B at the same temperature have P(A) = 2P(B) and M(A) = M(B). Their densities are:",
 "o": [
-"πηrv",
-"6πηr²v",
-"6πηrv",
-"3πηrv"
+"ρA = ρB/2",
+"ρA = 2ρB",
+"ρA = ρB",
+"ρA = 4ρB"
 ],
-"a": 2,
-"ex": "This is Stokes' law."
+"a": 1,
+"ex": "ρ = PM/RT."
 },
 {
 "id": "neo10_031",
 "section": "Physics",
-"topic": "Heat, Temperature & Heat Transfer",
+"topic": "Force & Laws of Motion",
 "type": "MCQ",
-"q": "Two copper spheres of radii r and 2r are heated to the same temperature. The ratio of their increase in volume is:",
+"q": "Newton's first law gives the idea of:",
 "o": [
-"1 : 2",
-"1 : 4",
-"1 : 8",
-"1 : 1"
+"Impulse",
+"Momentum",
+"Energy",
+"Inertia"
 ],
-"a": 2,
-"ex": "ΔV ∝ V ∝ r³."
+"a": 3,
+"ex": "A body stays at rest or in uniform motion unless a net force acts."
 },
 {
 "id": "neo10_032",
 "section": "Physics",
-"topic": "Alternating Current",
+"topic": "Oscillations (SHM)",
 "type": "MCQ",
-"q": "The peak voltage of an AC source of rms value V is:",
+"q": "For a simple pendulum of period T, the kinetic energy varies with a period of:",
 "o": [
-"V/√2",
-"V",
-"2V",
-"√2 V"
+"T/4",
+"T/2",
+"T",
+"2T"
 ],
-"a": 3,
-"ex": "V₀ = √2 Vrms."
+"a": 1,
+"ex": "KE is maximum twice in each oscillation."
 },
 {
 "id": "neo10_033",
 "section": "Physics",
-"topic": "Pressure, Fluids & Buoyancy",
+"topic": "Motion in a Straight Line",
 "type": "MCQ",
-"q": "Water flows out of a 1 mm² hole at the bottom of an open tank filled to 5 m (g = 10 m s⁻²). The rate of flow is:",
+"q": "A ball is thrown straight up and returns. Its velocity–time graph (taking up as positive) is:",
 "o": [
-"10⁻⁶ m³ s⁻¹",
-"5 × 10⁻⁵ m³ s⁻¹",
-"10⁻⁴ m³ s⁻¹",
-"10⁻⁵ m³ s⁻¹"
+"A parabola",
+"A V-shaped graph",
+"A straight line with negative slope crossing the time axis",
+"A horizontal line"
 ],
-"a": 3,
-"ex": "v = √(2gh) = 10 m s⁻¹; Q = 10⁻⁶ × 10."
+"a": 2,
+"ex": "Acceleration is constant (−g) throughout."
 },
 {
 "id": "neo10_034",
 "section": "Physics",
-"topic": "Pressure, Fluids & Buoyancy",
+"topic": "Atoms",
 "type": "MCQ",
-"q": "Two vessels have the same base area but different shapes, filled to the same height with water. The force on the base is:",
+"q": "A proton and an α-particle with the same momentum enter a magnetic field at right angles. The ratio of their radii rp : rα is:",
 "o": [
-"More in the wider vessel",
-"The same in both",
-"More in the narrower vessel",
-"Zero"
+"2 : 1",
+"1 : 1",
+"1 : 2",
+"4 : 1"
 ],
-"a": 1,
-"ex": "Pressure depends only on depth (hydrostatic paradox)."
+"a": 0,
+"ex": "r = p/(qB); α has twice the charge."
 },
 {
 "id": "neo10_035",
 "section": "Physics",
-"topic": "Electromagnetic Induction",
+"topic": "Mechanical Properties of Solids",
 "type": "MCQ",
-"q": "Eddy currents are NOT used in:",
+"q": "A steel wire 2 m long has an elastic limit of 2 × 10⁸ N m⁻² and Y = 2 × 10¹¹ N m⁻². Its maximum elongation within the elastic limit is:",
 "o": [
-"Electromagnetic damping",
-"Magnetic braking in trains",
-"Induction furnaces",
-"Electric heaters (resistive)"
+"0.2 mm",
+"20 mm",
+"2 mm",
+"0.02 mm"
 ],
-"a": 3,
-"ex": "A resistive heater uses the heating effect of current."
+"a": 2,
+"ex": "ΔL = σL/Y = 2 × 10⁸ × 2 / 2 × 10¹¹ = 2 × 10⁻³ m."
 },
 {
 "id": "neo10_036",
 "section": "Physics",
 "topic": "Centre of Mass & Rotation",
 "type": "MCQ",
-"q": "A dancer pulls her arms in while spinning. Her angular speed increases because:",
+"q": "A constant torque of 10 N m acts on a wheel with I = 2 kg m² starting from rest. Its angular velocity after 4 s is:",
 "o": [
-"Torque increases",
-"Friction decreases",
-"Angular momentum is conserved and moment of inertia decreases",
-"Energy is conserved"
+"40 rad s⁻¹",
+"80 rad s⁻¹",
+"20 rad s⁻¹",
+"5 rad s⁻¹"
 ],
 "a": 2,
-"ex": "Iω = constant when no external torque acts."
+"ex": "α = τ/I = 5 rad s⁻²; ω = αt = 20 rad s⁻¹."
 },
 {
 "id": "neo10_037",
 "section": "Physics",
-"topic": "Semiconductor Electronics",
+"topic": "Electric Potential & Capacitance",
 "type": "MCQ",
-"q": "The I–V characteristic of a solar cell lies in the:",
+"q": "The force between the plates of a parallel plate capacitor with charge Q and area A is:",
 "o": [
-"First quadrant",
-"Fourth quadrant",
-"Third quadrant",
-"Second quadrant"
+"Q/(2ε₀A)",
+"2Q²/(ε₀A)",
+"Q²/(2ε₀A)",
+"Q²/(ε₀A)"
 ],
-"a": 1,
-"ex": "A solar cell supplies current to the load."
+"a": 2,
+"ex": "F = QE/2 with E = Q/(ε₀A)."
 },
 {
 "id": "neo10_038",
 "section": "Physics",
-"topic": "Work, Energy & Power",
+"topic": "Measurement, Units & Errors",
 "type": "MCQ",
-"q": "A force acts on a 0.5 kg body at rest and gives it a speed of 4 m s⁻¹. The work done is:",
+"q": "g is found from g = 4π²L/T². If L has an error of 1% and T has an error of 2%, the percentage error in g is:",
 "o": [
-"8 J",
-"4 J",
-"2 J",
-"1 J"
+"3%",
+"1%",
+"4%",
+"5%"
 ],
-"a": 1,
-"ex": "W = ½mv² = 0.5 × 0.5 × 16 = 4 J."
+"a": 3,
+"ex": "1% + 2 × 2% = 5%."
 },
 {
 "id": "neo10_039",
 "section": "Physics",
-"topic": "Electromagnetic Waves",
+"topic": "Wave Optics",
 "type": "MCQ",
-"q": "Electromagnetic radiation of energy about 15 keV belongs to:",
+"q": "Unpolarised light strikes glass at Brewster's angle. The reflected and refracted rays are:",
 "o": [
-"X-rays",
-"Ultraviolet",
-"Infrared",
-"Radio waves"
+"At 45°",
+"At 90° to each other",
+"Parallel",
+"At 60°"
 ],
-"a": 0,
-"ex": "X-ray photons have energies of keV order."
+"a": 1,
+"ex": "At Brewster's angle the reflected light is fully polarised."
 },
 {
 "id": "neo10_040",
 "section": "Physics",
-"topic": "Thermodynamics",
+"topic": "Wave Optics",
 "type": "MCQ",
-"q": "A gas expands at a constant pressure of 2 × 10⁵ Pa from 1 L to 3 L. The work done by the gas is:",
+"q": "Two slits with widths in the ratio 1 : 9 give interference. The ratio of maximum to minimum intensity is:",
 "o": [
-"600 J",
-"4 × 10⁵ J",
-"200 J",
-"400 J"
+"16 : 1",
+"9 : 1",
+"4 : 1",
+"2 : 1"
 ],
-"a": 3,
-"ex": "W = PΔV = 2 × 10⁵ × 2 × 10⁻³."
+"a": 2,
+"ex": "Amplitudes 1 : 3; Imax : Imin = (1 + 3)² : (3 − 1)²."
 },
 {
 "id": "neo10_041",
 "section": "Physics",
-"topic": "Thermodynamics",
+"topic": "Electromagnetic Induction",
 "type": "MCQ",
-"q": "For a monoatomic ideal gas, γ = Cp/Cv is:",
+"q": "An AC generator has 100 turns, area 0.1 m², rotates at 1 rev s⁻¹ in a 0.02 T field. The peak emf is about:",
 "o": [
-"1",
-"7/5",
-"5/3",
-"4/3"
+"0.63 V",
+"0.2 V",
+"1.26 V",
+"12.6 V"
 ],
 "a": 2,
-"ex": "Cv = 3R/2, Cp = 5R/2."
+"ex": "ε₀ = NBAω = 100 × 0.02 × 0.1 × 2π."
 },
 {
 "id": "neo10_042",
 "section": "Physics",
-"topic": "Electric Potential & Capacitance",
+"topic": "Pressure, Fluids & Buoyancy",
 "type": "MCQ",
-"q": "A 200 pF capacitor charged to 100 V is connected to an identical uncharged capacitor. The energy lost is:",
+"q": "A capillary tube is shorter than the height to which water would rise in it. Then water:",
 "o": [
-"0.25 μJ",
-"Zero",
-"0.5 μJ",
-"1 μJ"
+"Overflows like a fountain",
+"Rises to the top and its meniscus becomes flatter",
+"Rises only halfway",
+"Does not rise at all"
 ],
-"a": 2,
-"ex": "Initial energy ½CV² = 1 μJ; final energy 0.5 μJ (charge shared, V = 50 V)."
+"a": 1,
+"ex": "The radius of curvature adjusts; there is no overflow."
 },
 {
 "id": "neo10_043",
 "section": "Physics",
-"topic": "Kinetic Theory of Gases",
+"topic": "Heat, Temperature & Heat Transfer",
 "type": "MCQ",
-"q": "Hydrogen (M = 2) and oxygen (M = 32) are at the same temperature. The ratio of rms speeds v(H₂) : v(O₂) is:",
+"q": "The SI unit of thermal conductivity is:",
 "o": [
-"16 : 1",
-"4 : 1",
-"1 : 16",
-"1 : 4"
+"W m K⁻¹",
+"J m K⁻¹",
+"J m⁻¹ K⁻¹",
+"W m⁻¹ K⁻¹"
 ],
-"a": 1,
-"ex": "v ∝ 1/√M: √(32/2) = 4."
+"a": 3,
+"ex": "Heat current = kA ΔT / L."
 },
 {
 "id": "neo10_044",
 "section": "Physics",
-"topic": "Electromagnetic Induction",
+"topic": "Motion in a Straight Line",
 "type": "MCQ",
-"q": "A 500-turn coil of area 0.04 m² is perpendicular to a 10⁻⁴ T field. It is turned through 90° in 0.2 s. The average induced emf is:",
+"q": "Two cars with kinetic energies 200 J and 450 J are stopped by brakes in 50 m and 75 m. The ratio of braking forces is:",
 "o": [
-"1 V",
-"0.01 V",
-"0.1 V",
-"0.001 V"
+"2 : 3",
+"1 : 1",
+"4 : 9",
+"3 : 2"
 ],
-"a": 1,
-"ex": "ε = NΔΦ/Δt = 500 × 10⁻⁴ × 0.04 / 0.2."
+"a": 0,
+"ex": "F = KE/d: 4 N and 6 N."
 },
 {
 "id": "neo10_045",
 "section": "Physics",
-"topic": "Wave Optics",
+"topic": "Heat, Temperature & Heat Transfer",
 "type": "MCQ",
-"q": "In interference, the dark and bright fringes show that:",
+"q": "A metal sphere is heated slightly. If its radius increases by 0.1%, its volume increases by:",
 "o": [
-"Energy is created",
-"Light stops",
-"Energy is redistributed and conserved",
-"Energy is destroyed"
+"0.1%",
+"0.4%",
+"0.3%",
+"0.2%"
 ],
 "a": 2,
-"ex": "Energy is conserved."
+"ex": "ΔV/V = 3 ΔR/R."
 }
 ]
 };

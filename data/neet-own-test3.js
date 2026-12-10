@@ -3,7 +3,7 @@ const NEET_OWN_TEST_3 = {
 "status": "Original questions on NCERT concepts",
 "title": "NEET full mock test 3",
 "exam": "NEET UG",
-"structure": "Biology 90, Chemistry 40, Physics 45. +4 / −1. 200 minutes.",
+"structure": "Biology 90, Chemistry 45, Physics 45. +4 / −1. 200 minutes.",
 "note": "Original NEET-style questions written on concepts asked in past NEET/AIPMT papers. Not an official NTA paper.",
 "questions": [
 {
@@ -1359,35 +1359,50 @@ const NEET_OWN_TEST_3 = {
 {
 "id": "neo3_091",
 "section": "Chemistry",
-"topic": "Some Basic Concepts of Chemistry",
+"topic": "Thermodynamics",
 "type": "MCQ",
-"q": "Which has the largest number of molecules?",
+"q": "In an isochoric process:",
 "o": [
-"1 g O₂",
-"1 g N₂",
-"1 g H₂",
-"1 g CO₂"
+"Temperature is constant",
+"Volume stays constant, so w = 0",
+"Pressure is constant",
+"No heat is exchanged"
 ],
-"a": 2,
-"ex": "H₂ has the smallest molar mass, so the most moles."
+"a": 1,
+"ex": "No pressure–volume work is done."
 },
 {
 "id": "neo3_092",
 "section": "Chemistry",
-"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"topic": "Biomolecules",
 "type": "MCQ",
-"q": "Which alcohol gives turbidity with Lucas reagent immediately?",
+"q": "Which statement about enzymes is WRONG?",
 "o": [
-"Ethanol",
-"Propan-2-ol",
-"Methanol",
-"2-methylpropan-2-ol"
+"They are highly specific",
+"They lower the activation energy",
+"They are consumed in the reaction",
+"Enzymes are biocatalysts"
 ],
-"a": 3,
-"ex": "Tertiary alcohols react instantly."
+"a": 2,
+"ex": "Catalysts are not used up."
 },
 {
 "id": "neo3_093",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "Methane reacts with steam over nickel at about 1273 K to give:",
+"o": [
+"CO and H₂",
+"CO₂ and H₂",
+"C and H₂",
+"CH₃OH"
+],
+"a": 0,
+"ex": "CH₄ + H₂O → CO + 3H₂ (water gas / syngas)."
+},
+{
+"id": "neo3_094",
 "section": "Chemistry",
 "topic": "Structure of Atom",
 "type": "MCQ",
@@ -1402,352 +1417,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "For d orbitals l = 2."
 },
 {
-"id": "neo3_094",
-"section": "Chemistry",
-"topic": "p-Block Elements",
-"type": "MCQ",
-"q": "Which noble gas forms the most compounds?",
-"o": [
-"Argon",
-"Xenon",
-"Neon",
-"Helium"
-],
-"a": 1,
-"ex": "Xe forms fluorides and oxides."
-},
-{
 "id": "neo3_095",
-"section": "Chemistry",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "For a process at constant temperature and pressure, spontaneity is shown by:",
-"o": [
-"ΔH > 0",
-"ΔG > 0",
-"ΔG < 0",
-"ΔS < 0"
-],
-"a": 2,
-"ex": "Gibbs energy decreases in a spontaneous process."
-},
-{
-"id": "neo3_096",
-"section": "Chemistry",
-"topic": "d- and f-Block Elements",
-"type": "MCQ",
-"q": "The spin-only magnetic moment of Fe³⁺ (d⁵) is:",
-"o": [
-"5.92 BM",
-"2.84 BM",
-"4.90 BM",
-"3.87 BM"
-],
-"a": 0,
-"ex": "μ = √(n(n + 2)) with n = 5."
-},
-{
-"id": "neo3_097",
-"section": "Chemistry",
-"topic": "p-Block Elements",
-"type": "MCQ",
-"q": "Like nitrogen forms ammonia, arsenic forms:",
-"o": [
-"No hydride",
-"As₂H₆ only",
-"Arsine (AsH₃)",
-"Arsenic oxide only"
-],
-"a": 2,
-"ex": "Group 15 elements form EH₃ hydrides."
-},
-{
-"id": "neo3_098",
-"section": "Chemistry",
-"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
-"type": "MCQ",
-"q": "Phenol is more acidic than ethanol because:",
-"o": [
-"Ethanol is aromatic",
-"Phenol is a gas",
-"Phenol has more hydrogen",
-"Phenoxide ion is stabilised by resonance"
-],
-"a": 3,
-"ex": "Negative charge spreads into the ring."
-},
-{
-"id": "neo3_099",
-"section": "Chemistry",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "A system absorbs 500 J of heat and does 200 J of work. The change in internal energy is:",
-"o": [
-"300 J",
-"−300 J",
-"−700 J",
-"700 J"
-],
-"a": 0,
-"ex": "ΔU = q + w = 500 − 200."
-},
-{
-"id": "neo3_100",
-"section": "Chemistry",
-"topic": "Solutions",
-"type": "MCQ",
-"q": "Humidity is an example of:",
-"o": [
-"Liquid in gas",
-"Solid in gas",
-"Liquid in solid",
-"Gas in liquid"
-],
-"a": 0,
-"ex": "Water vapour in air."
-},
-{
-"id": "neo3_101",
-"section": "Chemistry",
-"topic": "Thermodynamics",
-"type": "MCQ",
-"q": "For N₂(g) + 3H₂(g) → 2NH₃(g), Δn(g) is:",
-"o": [
-"−2",
-"+2",
-"0",
-"+4"
-],
-"a": 0,
-"ex": "2 − 4 = −2."
-},
-{
-"id": "neo3_102",
-"section": "Chemistry",
-"topic": "Hydrocarbons",
-"type": "MCQ",
-"q": "Benzene undergoes mainly:",
-"o": [
-"Nucleophilic addition",
-"Free radical addition only",
-"Elimination",
-"Electrophilic substitution"
-],
-"a": 3,
-"ex": "This preserves the aromatic ring."
-},
-{
-"id": "neo3_103",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "Between the two carbon atoms of ethyne there are:",
-"o": [
-"One σ and one π bond",
-"One σ and two π bonds",
-"Two σ bonds",
-"One σ bond"
-],
-"a": 1,
-"ex": "A triple bond = 1 σ + 2 π."
-},
-{
-"id": "neo3_104",
-"section": "Chemistry",
-"topic": "Some Basic Concepts of Chemistry",
-"type": "MCQ",
-"q": "The molality of a solution of 3.0 g of acetic acid (M = 60 g mol⁻¹) in 100 g of benzene is:",
-"o": [
-"0.5 m",
-"5 m",
-"0.05 m",
-"0.03 m"
-],
-"a": 0,
-"ex": "0.05 mol ÷ 0.1 kg = 0.5 m."
-},
-{
-"id": "neo3_105",
-"section": "Chemistry",
-"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
-"type": "MCQ",
-"q": "The phthalein dye test identifies the:",
-"o": [
-"Amine group",
-"Aldehyde group",
-"Carboxylic group",
-"Phenolic group"
-],
-"a": 3,
-"ex": "Phenols condense with phthalic anhydride."
-},
-{
-"id": "neo3_106",
-"section": "Chemistry",
-"topic": "Solutions",
-"type": "MCQ",
-"q": "A higher Henry's law constant (KH) for a gas means:",
-"o": [
-"No effect",
-"Lower solubility",
-"It reacts with water",
-"Higher solubility"
-],
-"a": 1,
-"ex": "p = KH × x; larger KH means smaller x."
-},
-{
-"id": "neo3_107",
-"section": "Chemistry",
-"topic": "d- and f-Block Elements",
-"type": "MCQ",
-"q": "The lanthanoid contraction is due to:",
-"o": [
-"Increase in s-electrons",
-"Decrease in nuclear charge",
-"Strong shielding by 4f electrons",
-"Poor shielding by 4f electrons"
-],
-"a": 3,
-"ex": "The effective nuclear charge rises."
-},
-{
-"id": "neo3_108",
-"section": "Chemistry",
-"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
-"type": "MCQ",
-"q": "Which reacts fastest by the SN1 mechanism?",
-"o": [
-"(CH₃)₂CHCl",
-"CH₃CH₂Cl",
-"CH₃Cl",
-"(CH₃)₃CCl"
-],
-"a": 3,
-"ex": "It forms the most stable (tertiary) carbocation."
-},
-{
-"id": "neo3_109",
-"section": "Chemistry",
-"topic": "Redox Reactions",
-"type": "MCQ",
-"q": "In 2Na + Cl₂ → 2NaCl, sodium is:",
-"o": [
-"Reduced",
-"Oxidised",
-"Neither",
-"Both"
-],
-"a": 1,
-"ex": "It loses electrons."
-},
-{
-"id": "neo3_110",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "As bond order increases, bond length:",
-"o": [
-"Doubles",
-"Stays the same",
-"Decreases",
-"Increases"
-],
-"a": 2,
-"ex": "Higher bond order means a stronger, shorter bond."
-},
-{
-"id": "neo3_111",
-"section": "Chemistry",
-"topic": "Structure of Atom",
-"type": "MCQ",
-"q": "The energy of the first Bohr orbit of He⁺ compared with hydrogen (−13.6 eV) is:",
-"o": [
-"−27.2 eV",
-"−3.4 eV",
-"−13.6 eV",
-"−54.4 eV"
-],
-"a": 3,
-"ex": "E ∝ Z²: 4 × (−13.6)."
-},
-{
-"id": "neo3_112",
-"section": "Chemistry",
-"topic": "d- and f-Block Elements",
-"type": "MCQ",
-"q": "Wilkinson's catalyst contains:",
-"o": [
-"Pt",
-"Ni",
-"Fe",
-"Rh"
-],
-"a": 3,
-"ex": "[RhCl(PPh₃)₃] is used for hydrogenation."
-},
-{
-"id": "neo3_113",
-"section": "Chemistry",
-"topic": "d- and f-Block Elements",
-"type": "MCQ",
-"q": "Transition metals form coloured ions mainly because of:",
-"o": [
-"d–d transitions",
-"s–p transitions",
-"Full d orbitals",
-"Ionic bonds"
-],
-"a": 0,
-"ex": "Zn²⁺ (d¹⁰) is colourless."
-},
-{
-"id": "neo3_114",
-"section": "Chemistry",
-"topic": "Structure of Atom",
-"type": "MCQ",
-"q": "The electronic configuration of Cr (Z = 24) is:",
-"o": [
-"[Ar] 3d⁵ 4s¹",
-"[Ar] 3d⁴ 4s²",
-"[Ar] 3d⁶",
-"[Ar] 4s² 4p⁴"
-],
-"a": 0,
-"ex": "Half-filled d⁵ is extra stable."
-},
-{
-"id": "neo3_115",
-"section": "Chemistry",
-"topic": "Amines",
-"type": "MCQ",
-"q": "Hinsberg's reagent is:",
-"o": [
-"Nitrous acid",
-"Acetyl chloride",
-"Benzenesulphonyl chloride",
-"Bromine water"
-],
-"a": 2,
-"ex": "It distinguishes 1°, 2° and 3° amines."
-},
-{
-"id": "neo3_116",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "ClF₃ has a:",
-"o": [
-"T-shape with two lone pairs on Cl",
-"Pyramidal shape",
-"Trigonal planar shape",
-"Tetrahedral shape"
-],
-"a": 0,
-"ex": "sp³d hybridisation with 3 bond pairs and 2 lone pairs."
-},
-{
-"id": "neo3_117",
 "section": "Chemistry",
 "topic": "Equilibrium",
 "type": "MCQ",
@@ -1762,97 +1432,67 @@ const NEET_OWN_TEST_3 = {
 "ex": "Le Chatelier: heat favours the endothermic direction."
 },
 {
-"id": "neo3_118",
+"id": "neo3_096",
 "section": "Chemistry",
-"topic": "Solutions",
+"topic": "Organic Chemistry – Basic Principles",
 "type": "MCQ",
-"q": "A chloroform–acetone mixture shows negative deviation from Raoult's law because:",
+"q": "Which effect explains the stability of tertiary carbocations?",
 "o": [
-"Molecules escape more easily",
-"Hydrogen bonds form between them",
-"Both are non-polar",
-"Their volumes add up exactly"
-],
-"a": 1,
-"ex": "Stronger interactions lower the vapour pressure."
-},
-{
-"id": "neo3_119",
-"section": "Chemistry",
-"topic": "Structure of Atom",
-"type": "MCQ",
-"q": "A 100 W bulb emits light of photon energy 4 × 10⁻¹⁹ J. The number of photons emitted per second is:",
-"o": [
-"2.5 × 10¹⁸",
-"1 × 10²⁰",
-"4 × 10²⁰",
-"2.5 × 10²⁰"
-],
-"a": 3,
-"ex": "100 / (4 × 10⁻¹⁹)."
-},
-{
-"id": "neo3_120",
-"section": "Chemistry",
-"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
-"type": "MCQ",
-"q": "Chloroform on oxidation by air and light gives a poisonous gas:",
-"o": [
-"Phosgene (COCl₂)",
-"Chlorine",
-"CO₂ only",
-"Methane"
+"Hyperconjugation",
+"Mesomeric effect",
+"Steric effect",
+"Electromeric effect"
 ],
 "a": 0,
-"ex": "Chloroform is stored in dark bottles."
+"ex": "C–H σ electrons delocalise into the empty p orbital."
 },
 {
-"id": "neo3_121",
+"id": "neo3_097",
 "section": "Chemistry",
-"topic": "Coordination Compounds",
+"topic": "Electrochemistry",
 "type": "MCQ",
-"q": "Among [Ti(H₂O)₆]³⁺ complexes, a stronger-field ligand makes the absorbed wavelength:",
+"q": "CuSO₄ solution is electrolysed with 1.93 A for 1000 s. The mass of copper deposited (Cu = 63.5, F = 96500 C) is about:",
 "o": [
-"Longer",
-"Unchanged",
-"Shorter",
-"Infinite"
-],
-"a": 2,
-"ex": "Larger Δo means higher energy, shorter wavelength."
-},
-{
-"id": "neo3_122",
-"section": "Chemistry",
-"topic": "Structure of Atom",
-"type": "MCQ",
-"q": "The number of radial nodes in a 3p orbital is:",
-"o": [
-"0",
-"2",
-"1",
-"3"
-],
-"a": 2,
-"ex": "Radial nodes = n − l − 1 = 1."
-},
-{
-"id": "neo3_123",
-"section": "Chemistry",
-"topic": "Equilibrium",
-"type": "MCQ",
-"q": "For H₃PO₄, the overall ionisation constant K equals:",
-"o": [
-"K₁/K₃",
-"K₁ × K₂ × K₃",
-"K₁ + K₂ + K₃",
-"K₁ − K₃"
+"1.27 g",
+"0.635 g",
+"0.32 g",
+"0.16 g"
 ],
 "a": 1,
-"ex": "Multiply the stepwise constants."
+"ex": "Q = 1930 C = 0.02 F; Cu²⁺ needs 2F per mole, so 0.01 mol = 0.635 g."
 },
 {
-"id": "neo3_124",
+"id": "neo3_098",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "Aldol condensation needs a carbonyl compound with:",
+"o": [
+"No α-hydrogen",
+"A halogen",
+"An amine",
+"At least one α-hydrogen"
+],
+"a": 3,
+"ex": "The enolate attacks another carbonyl."
+},
+{
+"id": "neo3_099",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "Entropy decreases (ΔS < 0) in:",
+"o": [
+"Sublimation",
+"Evaporation of water",
+"2H(g) → H₂(g)",
+"Expansion of a gas"
+],
+"a": 2,
+"ex": "Two particles become one."
+},
+{
+"id": "neo3_100",
 "section": "Chemistry",
 "topic": "Classification of Elements and Periodicity",
 "type": "MCQ",
@@ -1867,22 +1507,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "IE generally rises across a period; Mg > Al because of its filled 3s²."
 },
 {
-"id": "neo3_125",
-"section": "Chemistry",
-"topic": "Structure of Atom",
-"type": "MCQ",
-"q": "The maximum number of electrons that can have n = 3 is:",
-"o": [
-"18",
-"8",
-"9",
-"32"
-],
-"a": 0,
-"ex": "2n² = 18."
-},
-{
-"id": "neo3_126",
+"id": "neo3_101",
 "section": "Chemistry",
 "topic": "Structure of Atom",
 "type": "MCQ",
@@ -1897,7 +1522,67 @@ const NEET_OWN_TEST_3 = {
 "ex": "l = 0 is s; 1 is p; 2 is d; 3 is f."
 },
 {
-"id": "neo3_127",
+"id": "neo3_102",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "Which gives a positive iodoform test?",
+"o": [
+"Propanal",
+"Ethanal",
+"Benzaldehyde",
+"Methanal"
+],
+"a": 1,
+"ex": "It has a CH₃CO– group."
+},
+{
+"id": "neo3_103",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "The conjugate base of H₂SO₄ is:",
+"o": [
+"SO₃",
+"H₃SO₄⁺",
+"SO₄²⁻",
+"HSO₄⁻"
+],
+"a": 3,
+"ex": "Remove one H⁺."
+},
+{
+"id": "neo3_104",
+"section": "Chemistry",
+"topic": "p-Block Elements",
+"type": "MCQ",
+"q": "Which species is NOT stable?",
+"o": [
+"[SiF₆]²⁻",
+"[Sn(OH)₆]²⁻",
+"[GeCl₆]²⁻",
+"[SiCl₆]²⁻"
+],
+"a": 3,
+"ex": "Six large Cl atoms cannot fit around small Si."
+},
+{
+"id": "neo3_105",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "For N₂(g) + 3H₂(g) → 2NH₃(g), Δn(g) is:",
+"o": [
+"−2",
+"+2",
+"0",
+"+4"
+],
+"a": 0,
+"ex": "2 − 4 = −2."
+},
+{
+"id": "neo3_106",
 "section": "Chemistry",
 "topic": "Chemical Kinetics",
 "type": "MCQ",
@@ -1912,52 +1597,442 @@ const NEET_OWN_TEST_3 = {
 "ex": "[A] = [A]₀ − kt."
 },
 {
-"id": "neo3_128",
+"id": "neo3_107",
 "section": "Chemistry",
-"topic": "p-Block Elements",
+"topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "The oxidation state of sulphur in H₂S₂O₈ (peroxydisulphuric acid) is:",
+"q": "Intramolecular hydrogen bonding is present in:",
 "o": [
-"+6",
-"+8",
-"+5",
-"+7"
+"Water",
+"HF",
+"p-nitrophenol",
+"o-nitrophenol"
+],
+"a": 3,
+"ex": "The –OH and –NO₂ groups are close to each other."
+},
+{
+"id": "neo3_108",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "Which pair of lanthanoid ions is diamagnetic?",
+"o": [
+"Gd³⁺ and Eu³⁺",
+"Sm³⁺ and Gd³⁺",
+"Ce³⁺ and Eu²⁺",
+"Ce⁴⁺ and Yb²⁺"
+],
+"a": 3,
+"ex": "Ce⁴⁺ is 4f⁰ and Yb²⁺ is 4f¹⁴."
+},
+{
+"id": "neo3_109",
+"section": "Chemistry",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Nitrophenols are more acidic than phenol because the –NO₂ group:",
+"o": [
+"Is basic",
+"Withdraws electrons and stabilises the phenoxide ion",
+"Has no effect",
+"Donates electrons"
+],
+"a": 1,
+"ex": "Electron-withdrawing groups increase acidity."
+},
+{
+"id": "neo3_110",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "ClF₃ has a:",
+"o": [
+"T-shape with two lone pairs on Cl",
+"Pyramidal shape",
+"Trigonal planar shape",
+"Tetrahedral shape"
 ],
 "a": 0,
-"ex": "It has a peroxide link; S stays at +6."
+"ex": "sp³d hybridisation with 3 bond pairs and 2 lone pairs."
+},
+{
+"id": "neo3_111",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "For H₃PO₄, the overall ionisation constant K equals:",
+"o": [
+"K₁/K₃",
+"K₁ × K₂ × K₃",
+"K₁ + K₂ + K₃",
+"K₁ − K₃"
+],
+"a": 1,
+"ex": "Multiply the stepwise constants."
+},
+{
+"id": "neo3_112",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "On the Pauling scale, the most electronegative element is:",
+"o": [
+"Fluorine",
+"Chlorine",
+"Oxygen",
+"Nitrogen"
+],
+"a": 0,
+"ex": "F has electronegativity 4.0."
+},
+{
+"id": "neo3_113",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "Osmotic pressure is given by:",
+"o": [
+"π = RT/C",
+"π = C/RT",
+"π = nRT²",
+"π = CRT"
+],
+"a": 3,
+"ex": "Van 't Hoff equation for dilute solutions."
+},
+{
+"id": "neo3_114",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "EDTA is a:",
+"o": [
+"Monodentate ligand",
+"Hexadentate ligand",
+"Bidentate ligand",
+"Neutral ligand"
+],
+"a": 1,
+"ex": "It binds through 2 N and 4 O atoms."
+},
+{
+"id": "neo3_115",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "The metal with the most negative E° is the best:",
+"o": [
+"Catalyst",
+"Electrolyte",
+"Oxidising agent",
+"Reducing agent"
+],
+"a": 3,
+"ex": "It loses electrons most easily."
+},
+{
+"id": "neo3_116",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "Amalgam of mercury with sodium is a:",
+"o": [
+"Solid in liquid",
+"Solid in solid",
+"Gas in solid",
+"Liquid in solid"
+],
+"a": 3,
+"ex": "Mercury (liquid) dissolved in a metal."
+},
+{
+"id": "neo3_117",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "Mn³⁺/Mn²⁺ has a high positive E° because Mn²⁺ has:",
+"o": [
+"d⁴",
+"A stable half-filled d⁵",
+"d⁰",
+"d¹⁰"
+],
+"a": 1,
+"ex": "Mn³⁺ readily gains an electron."
+},
+{
+"id": "neo3_118",
+"section": "Chemistry",
+"topic": "Amines",
+"type": "MCQ",
+"q": "Butanamide treated with Br₂ and NaOH (Hofmann bromamide) gives:",
+"o": [
+"Butanenitrile",
+"Butanoic acid",
+"Propylamine",
+"Butylamine"
+],
+"a": 2,
+"ex": "The amine has one carbon fewer than the amide."
+},
+{
+"id": "neo3_119",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "Passing ethyne through a red-hot iron tube gives:",
+"o": [
+"Benzene",
+"Ethane",
+"Toluene",
+"Methane"
+],
+"a": 0,
+"ex": "Cyclic polymerisation of three ethyne molecules."
+},
+{
+"id": "neo3_120",
+"section": "Chemistry",
+"topic": "Chemical Kinetics",
+"type": "MCQ",
+"q": "A first-order reaction has k = 0.0693 min⁻¹. Its half-life is:",
+"o": [
+"100 min",
+"0.1 min",
+"10 min",
+"1 min"
+],
+"a": 2,
+"ex": "t½ = 0.693/k."
+},
+{
+"id": "neo3_121",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "How many faradays are needed to reduce 1 mol of MnO₄⁻ to Mn²⁺?",
+"o": [
+"5F",
+"7F",
+"3F",
+"2F"
+],
+"a": 0,
+"ex": "Mn goes from +7 to +2."
+},
+{
+"id": "neo3_122",
+"section": "Chemistry",
+"topic": "Structure of Atom",
+"type": "MCQ",
+"q": "Which species are isoelectronic?",
+"o": [
+"O, S, Se",
+"N³⁻, O²⁻, F⁻, Na⁺",
+"Na⁺, K⁺, Rb⁺",
+"Cl⁻, F⁻, Br⁻"
+],
+"a": 1,
+"ex": "Each has 10 electrons."
+},
+{
+"id": "neo3_123",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "As bond order increases, bond length:",
+"o": [
+"Doubles",
+"Stays the same",
+"Decreases",
+"Increases"
+],
+"a": 2,
+"ex": "Higher bond order means a stronger, shorter bond."
+},
+{
+"id": "neo3_124",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "Standard potentials: Cu²⁺/Cu +0.34 V, Zn²⁺/Zn −0.76 V. The E°cell of the Daniell cell is:",
+"o": [
+"0.76 V",
+"0.42 V",
+"−1.10 V",
+"1.10 V"
+],
+"a": 3,
+"ex": "E°cell = E°cathode − E°anode."
+},
+{
+"id": "neo3_125",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "Dalton's atomic theory could NOT explain the:",
+"o": [
+"Law of multiple proportions",
+"Law of conservation of mass",
+"Law of gaseous volumes",
+"Law of definite proportions"
+],
+"a": 2,
+"ex": "Gay-Lussac's law of combining volumes needed Avogadro's idea of molecules."
+},
+{
+"id": "neo3_126",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "The bond orders of O₂⁺, O₂, O₂⁻ and O₂²⁻ are:",
+"o": [
+"2.5, 2, 1.5, 1",
+"3, 2, 1, 0",
+"1, 1.5, 2, 2.5",
+"2, 2.5, 1, 1.5"
+],
+"a": 0,
+"ex": "Adding electrons fills antibonding π* orbitals."
+},
+{
+"id": "neo3_127",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "Aldehydes and ketones have higher boiling points than hydrocarbons of similar mass because of:",
+"o": [
+"Hydrogen bonding",
+"Dipole–dipole interactions",
+"Ionic bonds",
+"Lower polarity"
+],
+"a": 1,
+"ex": "They cannot form H-bonds among themselves."
+},
+{
+"id": "neo3_128",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "Which oxide is amphoteric?",
+"o": [
+"SO₃",
+"Na₂O",
+"Al₂O₃",
+"CO"
+],
+"a": 2,
+"ex": "Na₂O – basic; SO₃ – acidic; CO – neutral."
 },
 {
 "id": "neo3_129",
 "section": "Chemistry",
-"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"topic": "Thermodynamics",
 "type": "MCQ",
-"q": "The correct order of acidity is:",
+"q": "In an adiabatic process:",
 "o": [
-"CCl₃COOH > CHCl₂COOH > CH₂ClCOOH > CH₃COOH",
-"CH₂ClCOOH > CCl₃COOH > CH₃COOH",
-"All equal",
-"CH₃COOH > CH₂ClCOOH > CHCl₂COOH > CCl₃COOH"
+"ΔT = 0",
+"w = 0",
+"ΔU = 0",
+"q = 0"
 ],
-"a": 0,
-"ex": "More –I groups stabilise the anion."
+"a": 3,
+"ex": "No heat is exchanged."
 },
 {
 "id": "neo3_130",
 "section": "Chemistry",
-"topic": "Chemical Kinetics",
+"topic": "Coordination Compounds",
 "type": "MCQ",
-"q": "The unit of the rate constant of a first-order reaction is:",
+"q": "[Co(NH₃)₆]Cl₃ is a homoleptic complex because:",
 "o": [
-"s⁻¹",
-"L mol⁻¹ s⁻¹",
-"mol L⁻¹ s⁻¹",
-"L² mol⁻² s⁻¹"
+"It is a double salt",
+"It has only one type of ligand",
+"It has no ligands",
+"It has two types of ligands"
 ],
-"a": 0,
-"ex": "Zero order: mol L⁻¹ s⁻¹; second order: L mol⁻¹ s⁻¹."
+"a": 1,
+"ex": "Heteroleptic complexes have more than one type of ligand."
 },
 {
 "id": "neo3_131",
+"section": "Chemistry",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Which alcohol gives turbidity with Lucas reagent immediately?",
+"o": [
+"Ethanol",
+"Propan-2-ol",
+"Methanol",
+"2-methylpropan-2-ol"
+],
+"a": 3,
+"ex": "Tertiary alcohols react instantly."
+},
+{
+"id": "neo3_132",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "Manganate and permanganate ions are tetrahedral because π bonding involves:",
+"o": [
+"p–p overlap only",
+"Overlap of oxygen p orbitals with manganese d orbitals",
+"s–s overlap",
+"No π bonding"
+],
+"a": 1,
+"ex": "dπ–pπ bonding."
+},
+{
+"id": "neo3_133",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "Addition of HBr to propene (no peroxide) gives mainly:",
+"o": [
+"Propane",
+"2-bromopropane",
+"1,2-dibromopropane",
+"1-bromopropane"
+],
+"a": 1,
+"ex": "Markovnikov's rule."
+},
+{
+"id": "neo3_134",
+"section": "Chemistry",
+"topic": "p-Block Elements",
+"type": "MCQ",
+"q": "Which group 16 element does NOT show a −2 oxidation state?",
+"o": [
+"Po",
+"S",
+"Se",
+"O"
+],
+"a": 0,
+"ex": "Metallic character increases down the group."
+},
+{
+"id": "neo3_135",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "The number of hydrogen atoms in 6.0 g of urea (NH₂CONH₂, M = 60 g mol⁻¹) is:",
+"o": [
+"4.8 × 10²³",
+"2.4 × 10²³",
+"6.02 × 10²²",
+"1.2 × 10²³"
+],
+"a": 1,
+"ex": "0.1 mol urea × 4 H × 6.02 × 10²³ = 2.4 × 10²³."
+},
+{
+"id": "neo3_136",
 "section": "Physics",
 "topic": "Atoms",
 "type": "MCQ",
@@ -1972,7 +2047,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "KE = −E; PE = 2E."
 },
 {
-"id": "neo3_132",
+"id": "neo3_137",
 "section": "Physics",
 "topic": "Motion in a Straight Line",
 "type": "MCQ",
@@ -1987,7 +2062,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "2v₁v₂/(v₁ + v₂) = 3600/90 = 40 km/h."
 },
 {
-"id": "neo3_133",
+"id": "neo3_138",
 "section": "Physics",
 "topic": "Dual Nature of Radiation & Matter",
 "type": "MCQ",
@@ -2002,7 +2077,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "λ ∝ 1/√(mq): √(4 × 2) / √(1 × 1)."
 },
 {
-"id": "neo3_134",
+"id": "neo3_139",
 "section": "Physics",
 "topic": "Measurement, Units & Errors",
 "type": "MCQ",
@@ -2017,7 +2092,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Both have dimensions [ML⁻¹T⁻²]."
 },
 {
-"id": "neo3_135",
+"id": "neo3_140",
 "section": "Physics",
 "topic": "Alternating Current",
 "type": "MCQ",
@@ -2032,7 +2107,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "A full-wave rectifier would give 120 Hz."
 },
 {
-"id": "neo3_136",
+"id": "neo3_141",
 "section": "Physics",
 "topic": "Measurement, Units & Errors",
 "type": "MCQ",
@@ -2047,7 +2122,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "V = (0.040)³ = 6.4 × 10⁻⁵ m³; ρ = 0.640 / 6.4 × 10⁻⁵ = 1.0 × 10⁴. The side has 2 significant figures, so the answer has 2."
 },
 {
-"id": "neo3_137",
+"id": "neo3_142",
 "section": "Physics",
 "topic": "Alternating Current",
 "type": "MCQ",
@@ -2062,7 +2137,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Xc = 1/(2π × 50 × 40 × 10⁻⁶) ≈ 80 Ω."
 },
 {
-"id": "neo3_138",
+"id": "neo3_143",
 "section": "Physics",
 "topic": "Magnetism & Magnetic Effects of Current",
 "type": "MCQ",
@@ -2077,7 +2152,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "B = μ₀nI = 4π × 10⁻⁷ × 200 × 2.5."
 },
 {
-"id": "neo3_139",
+"id": "neo3_144",
 "section": "Physics",
 "topic": "Electromagnetic Waves",
 "type": "MCQ",
@@ -2092,7 +2167,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "They share the energy equally."
 },
 {
-"id": "neo3_140",
+"id": "neo3_145",
 "section": "Physics",
 "topic": "Mechanical Properties of Solids",
 "type": "MCQ",
@@ -2107,7 +2182,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Both strain and angle are dimensionless."
 },
 {
-"id": "neo3_141",
+"id": "neo3_146",
 "section": "Physics",
 "topic": "Atoms",
 "type": "MCQ",
@@ -2122,7 +2197,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "13.6/9."
 },
 {
-"id": "neo3_142",
+"id": "neo3_147",
 "section": "Physics",
 "topic": "Friction",
 "type": "MCQ",
@@ -2137,7 +2212,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "It matches the applied force until the limit is reached."
 },
 {
-"id": "neo3_143",
+"id": "neo3_148",
 "section": "Physics",
 "topic": "Dual Nature of Radiation & Matter",
 "type": "MCQ",
@@ -2152,7 +2227,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Intensity changes the number of electrons, not their energy."
 },
 {
-"id": "neo3_144",
+"id": "neo3_149",
 "section": "Physics",
 "topic": "Friction",
 "type": "MCQ",
@@ -2167,7 +2242,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "v = √(μrg) = √100."
 },
 {
-"id": "neo3_145",
+"id": "neo3_150",
 "section": "Physics",
 "topic": "Dual Nature of Radiation & Matter",
 "type": "MCQ",
@@ -2182,7 +2257,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Threshold λ = 1240/4.0 = 310 nm."
 },
 {
-"id": "neo3_146",
+"id": "neo3_151",
 "section": "Physics",
 "topic": "Refraction, Lenses & Optical Instruments",
 "type": "MCQ",
@@ -2197,7 +2272,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "P = P₁ + P₂ = 0."
 },
 {
-"id": "neo3_147",
+"id": "neo3_152",
 "section": "Physics",
 "topic": "Thermodynamics",
 "type": "MCQ",
@@ -2212,7 +2287,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "v ∝ √T; T must become 4 × 300 = 1200 K = 927°C."
 },
 {
-"id": "neo3_148",
+"id": "neo3_153",
 "section": "Physics",
 "topic": "Work, Energy & Power",
 "type": "MCQ",
@@ -2227,7 +2302,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Momentum conservation: mu = 2mv."
 },
 {
-"id": "neo3_149",
+"id": "neo3_154",
 "section": "Physics",
 "topic": "Friction",
 "type": "MCQ",
@@ -2242,7 +2317,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "μ = (1 − 1/n²) tan θ = (1 − 1/4) × 1 = 0.75."
 },
 {
-"id": "neo3_150",
+"id": "neo3_155",
 "section": "Physics",
 "topic": "Dual Nature of Radiation & Matter",
 "type": "MCQ",
@@ -2257,7 +2332,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "1.227/√10000 nm = 0.0123 nm."
 },
 {
-"id": "neo3_151",
+"id": "neo3_156",
 "section": "Physics",
 "topic": "Alternating Current",
 "type": "MCQ",
@@ -2272,7 +2347,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "XL = 2πfL."
 },
 {
-"id": "neo3_152",
+"id": "neo3_157",
 "section": "Physics",
 "topic": "Pressure, Fluids & Buoyancy",
 "type": "MCQ",
@@ -2287,7 +2362,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Water pressure = 50 atm = 5 × 10⁶ Pa = ρgh."
 },
 {
-"id": "neo3_153",
+"id": "neo3_158",
 "section": "Physics",
 "topic": "Electromagnetic Waves",
 "type": "MCQ",
@@ -2302,7 +2377,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Order: gamma < X-rays < UV < visible < IR < microwaves < radio."
 },
 {
-"id": "neo3_154",
+"id": "neo3_159",
 "section": "Physics",
 "topic": "Electromagnetic Waves",
 "type": "MCQ",
@@ -2317,7 +2392,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "E = Pt = 10⁵ × 3600."
 },
 {
-"id": "neo3_155",
+"id": "neo3_160",
 "section": "Physics",
 "topic": "Electric Potential & Capacitance",
 "type": "MCQ",
@@ -2332,7 +2407,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "No work is done along an equipotential surface."
 },
 {
-"id": "neo3_156",
+"id": "neo3_161",
 "section": "Physics",
 "topic": "Mechanical Properties of Solids",
 "type": "MCQ",
@@ -2347,7 +2422,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "U = ½ × force × extension."
 },
 {
-"id": "neo3_157",
+"id": "neo3_162",
 "section": "Physics",
 "topic": "Oscillations (SHM)",
 "type": "MCQ",
@@ -2362,7 +2437,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "T = 2π√(m/k)."
 },
 {
-"id": "neo3_158",
+"id": "neo3_163",
 "section": "Physics",
 "topic": "Vectors & Motion in a Plane",
 "type": "MCQ",
@@ -2377,7 +2452,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "R = u² sin 2θ / g = 400/10 = 40 m."
 },
 {
-"id": "neo3_159",
+"id": "neo3_164",
 "section": "Physics",
 "topic": "Electric Potential & Capacitance",
 "type": "MCQ",
@@ -2392,7 +2467,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "C₁ + C₂ = 16, C₁C₂/16 = 3 → C₁C₂ = 48."
 },
 {
-"id": "neo3_160",
+"id": "neo3_165",
 "section": "Physics",
 "topic": "Electricity & Current",
 "type": "MCQ",
@@ -2407,7 +2482,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Series: 0.5R; parallel: 0.02R; total 0.52R."
 },
 {
-"id": "neo3_161",
+"id": "neo3_166",
 "section": "Physics",
 "topic": "Light, Shadows & Reflection",
 "type": "MCQ",
@@ -2422,7 +2497,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "This is the condition for minimum deviation."
 },
 {
-"id": "neo3_162",
+"id": "neo3_167",
 "section": "Physics",
 "topic": "Measurement, Units & Errors",
 "type": "MCQ",
@@ -2437,7 +2512,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Mean = 2.63 cm, to the same precision as the readings."
 },
 {
-"id": "neo3_163",
+"id": "neo3_168",
 "section": "Physics",
 "topic": "Electricity & Current",
 "type": "MCQ",
@@ -2452,7 +2527,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Metals have a positive temperature coefficient."
 },
 {
-"id": "neo3_164",
+"id": "neo3_169",
 "section": "Physics",
 "topic": "Wave Optics",
 "type": "MCQ",
@@ -2467,7 +2542,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Phase difference π/2: I = I₀ cos²(π/4)."
 },
 {
-"id": "neo3_165",
+"id": "neo3_170",
 "section": "Physics",
 "topic": "Dual Nature of Radiation & Matter",
 "type": "MCQ",
@@ -2482,7 +2557,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Kmax = 4.2 − 2.2 = 2.0 eV."
 },
 {
-"id": "neo3_166",
+"id": "neo3_171",
 "section": "Physics",
 "topic": "Semiconductor Electronics",
 "type": "MCQ",
@@ -2497,7 +2572,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "E = 1240/λ: for 650 nm ≈ 1.9 eV."
 },
 {
-"id": "neo3_167",
+"id": "neo3_172",
 "section": "Physics",
 "topic": "Alternating Current",
 "type": "MCQ",
@@ -2512,7 +2587,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "f = 1/(2π√LC) = 1/(2π × 10⁻⁴)."
 },
 {
-"id": "neo3_168",
+"id": "neo3_173",
 "section": "Physics",
 "topic": "Vectors & Motion in a Plane",
 "type": "MCQ",
@@ -2527,7 +2602,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "t = √(2h/g) = 2 s; x = 10 × 2 = 20 m."
 },
 {
-"id": "neo3_169",
+"id": "neo3_174",
 "section": "Physics",
 "topic": "Mechanical Properties of Solids",
 "type": "MCQ",
@@ -2542,7 +2617,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Extension ∝ 1/Y."
 },
 {
-"id": "neo3_170",
+"id": "neo3_175",
 "section": "Physics",
 "topic": "Wave Optics",
 "type": "MCQ",
@@ -2557,7 +2632,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Path difference = λ."
 },
 {
-"id": "neo3_171",
+"id": "neo3_176",
 "section": "Physics",
 "topic": "Kinetic Theory of Gases",
 "type": "MCQ",
@@ -2572,7 +2647,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "ρ = PM/RT = 166,000 × 0.002 / (8.3 × 200)."
 },
 {
-"id": "neo3_172",
+"id": "neo3_177",
 "section": "Physics",
 "topic": "Alternating Current",
 "type": "MCQ",
@@ -2587,7 +2662,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Vs/Vp = Ns/Np = Ip/Is."
 },
 {
-"id": "neo3_173",
+"id": "neo3_178",
 "section": "Physics",
 "topic": "Force & Laws of Motion",
 "type": "MCQ",
@@ -2602,7 +2677,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "Momentum conservation: 0.01 × 400 = 2 × v."
 },
 {
-"id": "neo3_174",
+"id": "neo3_179",
 "section": "Physics",
 "topic": "Earth, Sky & Universe",
 "type": "MCQ",
@@ -2617,7 +2692,7 @@ const NEET_OWN_TEST_3 = {
 "ex": "6 × 60 + 40 = 400 s."
 },
 {
-"id": "neo3_175",
+"id": "neo3_180",
 "section": "Physics",
 "topic": "Magnetism & Magnetic Effects of Current",
 "type": "MCQ",

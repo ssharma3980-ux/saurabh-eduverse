@@ -1,9 +1,9 @@
-/* NEET Biology test 1 — original NEET-style questions (Saurabh Eduverse) */
+/* NEET full mock test 4 — original NEET-style questions (Saurabh Eduverse) */
 const NEET_OWN_TEST_4 = {
 "status": "Original questions on NCERT concepts",
-"title": "NEET Biology test 1",
+"title": "NEET full mock test 4",
 "exam": "NEET UG",
-"structure": "Biology 90 questions. +4 / −1.",
+"structure": "Biology 90, Chemistry 45, Physics 45. +4 / −1. 200 minutes.",
 "note": "Original NEET-style questions written on concepts asked in past NEET/AIPMT papers. Not an official NTA paper.",
 "questions": [
 {
@@ -1355,6 +1355,1356 @@ const NEET_OWN_TEST_4 = {
 ],
 "a": 0,
 "ex": "Carrageen comes from red algae; algin from brown algae."
+},
+{
+"id": "neo4_091",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "Reduction of an acid chloride to an aldehyde with H₂/Pd–BaSO₄ is the:",
+"o": [
+"Cannizzaro reaction",
+"Rosenmund reduction",
+"Etard reaction",
+"Stephen reaction"
+],
+"a": 1,
+"ex": "BaSO₄ poisons the catalyst to stop at the aldehyde."
+},
+{
+"id": "neo4_092",
+"section": "Chemistry",
+"topic": "p-Block Elements",
+"type": "MCQ",
+"q": "Like nitrogen forms ammonia, arsenic forms:",
+"o": [
+"No hydride",
+"As₂H₆ only",
+"Arsine (AsH₃)",
+"Arsenic oxide only"
+],
+"a": 2,
+"ex": "Group 15 elements form EH₃ hydrides."
+},
+{
+"id": "neo4_093",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "Reduction of nitriles to aldehydes with SnCl₂/HCl and hydrolysis is the:",
+"o": [
+"Stephen reaction",
+"Rosenmund reduction",
+"Gattermann–Koch reaction",
+"Wolff–Kishner reduction"
+],
+"a": 0,
+"ex": "It forms an imine that is hydrolysed."
+},
+{
+"id": "neo4_094",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "[CoCl₂(en)₂]⁺ can show:",
+"o": [
+"Geometrical and optical isomerism",
+"No isomerism",
+"Only linkage isomerism",
+"Ionisation isomerism only"
+],
+"a": 0,
+"ex": "The cis form is optically active."
+},
+{
+"id": "neo4_095",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "A weak acid has Λm = 39 S cm² mol⁻¹ and Λm° = 390 S cm² mol⁻¹. Its degree of dissociation is:",
+"o": [
+"1",
+"0.1",
+"0.01",
+"0.39"
+],
+"a": 1,
+"ex": "α = Λm/Λm°."
+},
+{
+"id": "neo4_096",
+"section": "Chemistry",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Phenol is more acidic than ethanol because:",
+"o": [
+"Ethanol is aromatic",
+"Phenol is a gas",
+"Phenol has more hydrogen",
+"Phenoxide ion is stabilised by resonance"
+],
+"a": 3,
+"ex": "Negative charge spreads into the ring."
+},
+{
+"id": "neo4_097",
+"section": "Chemistry",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "An alkyl halide gives mainly an isonitrile when treated with:",
+"o": [
+"NaCN",
+"KCN",
+"HCN",
+"AgCN"
+],
+"a": 3,
+"ex": "AgCN is mainly covalent and attacks through N."
+},
+{
+"id": "neo4_098",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "Iron is used as a catalyst in:",
+"o": [
+"Haber's process for ammonia",
+"Contact process",
+"Wacker process",
+"Ziegler–Natta polymerisation"
+],
+"a": 0,
+"ex": "V₂O₅ is used in the contact process."
+},
+{
+"id": "neo4_099",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "A buffer has 0.1 M CH₃COOH and 0.1 M CH₃COONa (pKa = 4.74). Its pH is:",
+"o": [
+"3.74",
+"7",
+"4.74",
+"5.74"
+],
+"a": 2,
+"ex": "pH = pKa when [salt] = [acid]."
+},
+{
+"id": "neo4_100",
+"section": "Chemistry",
+"topic": "Chemical Kinetics",
+"type": "MCQ",
+"q": "Activation energy can be found if we know the rate constants at:",
+"o": [
+"Equilibrium",
+"Two different temperatures",
+"Standard pressure",
+"One temperature"
+],
+"a": 1,
+"ex": "Use the Arrhenius equation."
+},
+{
+"id": "neo4_101",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "Benzene undergoes mainly:",
+"o": [
+"Nucleophilic addition",
+"Free radical addition only",
+"Elimination",
+"Electrophilic substitution"
+],
+"a": 3,
+"ex": "This preserves the aromatic ring."
+},
+{
+"id": "neo4_102",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "According to MO theory, which molecule has only π bonds?",
+"o": [
+"Be₂",
+"O₂",
+"C₂",
+"N₂"
+],
+"a": 2,
+"ex": "Both bonds in C₂ are π bonds."
+},
+{
+"id": "neo4_103",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "The increasing order of electronegativity is:",
+"o": [
+"C < Si < N < O < F",
+"F < O < N < C < Si",
+"Si < N < C < O < F",
+"Si < C < N < O < F"
+],
+"a": 3,
+"ex": "It rises across a period and falls down a group."
+},
+{
+"id": "neo4_104",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "In 2Na + Cl₂ → 2NaCl, sodium is:",
+"o": [
+"Reduced",
+"Oxidised",
+"Neither",
+"Both"
+],
+"a": 1,
+"ex": "It loses electrons."
+},
+{
+"id": "neo4_105",
+"section": "Chemistry",
+"topic": "Structure of Atom",
+"type": "MCQ",
+"q": "Which series of hydrogen lines lies in the visible region?",
+"o": [
+"Lyman",
+"Balmer",
+"Paschen",
+"Brackett"
+],
+"a": 1,
+"ex": "Lyman is UV; Paschen and Brackett are IR."
+},
+{
+"id": "neo4_106",
+"section": "Chemistry",
+"topic": "Chemical Kinetics",
+"type": "MCQ",
+"q": "According to the Arrhenius equation, a plot of ln k against 1/T is:",
+"o": [
+"A straight line with positive slope",
+"A straight line with negative slope",
+"Horizontal",
+"A curve"
+],
+"a": 1,
+"ex": "Slope = −Ea/R."
+},
+{
+"id": "neo4_107",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "Which is an extensive property?",
+"o": [
+"Enthalpy",
+"Temperature",
+"Pressure",
+"Density"
+],
+"a": 0,
+"ex": "Extensive properties depend on the amount of matter."
+},
+{
+"id": "neo4_108",
+"section": "Chemistry",
+"topic": "Electrochemistry",
+"type": "MCQ",
+"q": "A current of 0.965 A flows for 1000 s through AgNO₃ solution. The mass of silver deposited (Ag = 108, F = 96500 C) is:",
+"o": [
+"0.108 g",
+"10.8 g",
+"2.16 g",
+"1.08 g"
+],
+"a": 3,
+"ex": "Q = 965 C = 0.01 F → 0.01 mol Ag."
+},
+{
+"id": "neo4_109",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "NH₃ has a pyramidal shape because nitrogen has:",
+"o": [
+"One lone pair",
+"sp² hybridisation",
+"Two lone pairs",
+"No lone pair"
+],
+"a": 0,
+"ex": "3 bond pairs + 1 lone pair."
+},
+{
+"id": "neo4_110",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "For the second period, the correct order of first ionisation enthalpy is:",
+"o": [
+"Li < Be < B < C < N < O < F < Ne",
+"Li < B < Be < C < N < O < F < Ne",
+"Li < B < Be < C < O < N < F < Ne",
+"B < Li < Be < C < O < N < F < Ne"
+],
+"a": 2,
+"ex": "Be (2s²) and N (2p³) are extra stable."
+},
+{
+"id": "neo4_111",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "The IUPAC name of CH₃–CH(CH₃)–CH₂–CH₃ is:",
+"o": [
+"3-methylbutane",
+"Pentane",
+"2-methylbutane",
+"Isobutane"
+],
+"a": 2,
+"ex": "Number from the end nearest the branch."
+},
+{
+"id": "neo4_112",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "The empirical formula of a compound with molecular formula C₆H₁₂O₆ is:",
+"o": [
+"C₆H₁₂O₆",
+"C₂H₄O₂",
+"CHO",
+"CH₂O"
+],
+"a": 3,
+"ex": "Divide by the common factor 6."
+},
+{
+"id": "neo4_113",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "The shape of XeF₄ is:",
+"o": [
+"Octahedral",
+"Tetrahedral",
+"Square planar",
+"See-saw"
+],
+"a": 2,
+"ex": "sp³d² with 2 lone pairs."
+},
+{
+"id": "neo4_114",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "The most stable carbocation is:",
+"o": [
+"Secondary",
+"Primary",
+"Tertiary",
+"Methyl"
+],
+"a": 2,
+"ex": "More alkyl groups give more hyperconjugation and +I effect."
+},
+{
+"id": "neo4_115",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "The spin-only magnetic moment of Fe³⁺ (d⁵) is:",
+"o": [
+"5.92 BM",
+"2.84 BM",
+"4.90 BM",
+"3.87 BM"
+],
+"a": 0,
+"ex": "μ = √(n(n + 2)) with n = 5."
+},
+{
+"id": "neo4_116",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "A mixture of two compounds with very different boiling points is best separated by:",
+"o": [
+"Crystallisation",
+"Sublimation",
+"Simple distillation",
+"Chromatography only"
+],
+"a": 2,
+"ex": "Fractional distillation is used when boiling points are close."
+},
+{
+"id": "neo4_117",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "A 1 molal solution contains 0.5 mol of solute. The mass of solvent is:",
+"o": [
+"250 g",
+"500 mL",
+"500 g",
+"1000 g"
+],
+"a": 2,
+"ex": "Molality = mol solute per kg solvent."
+},
+{
+"id": "neo4_118",
+"section": "Chemistry",
+"topic": "Chemical Kinetics",
+"type": "MCQ",
+"q": "For a zero-order reaction, the half-life is:",
+"o": [
+"Always 1 hour",
+"Proportional to initial concentration",
+"Independent of concentration",
+"Inversely proportional to concentration"
+],
+"a": 1,
+"ex": "t½ = [A]₀/2k."
+},
+{
+"id": "neo4_119",
+"section": "Chemistry",
+"topic": "Biomolecules",
+"type": "MCQ",
+"q": "Proteins are polymers of:",
+"o": [
+"Monosaccharides",
+"Fatty acids",
+"α-amino acids",
+"Nucleotides"
+],
+"a": 2,
+"ex": "Joined by peptide bonds."
+},
+{
+"id": "neo4_120",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "Which 0.01 M aqueous solution has the highest boiling point?",
+"o": [
+"NaCl",
+"Urea",
+"K₂SO₄",
+"Glucose"
+],
+"a": 2,
+"ex": "K₂SO₄ gives 3 ions (i = 3), the largest elevation."
+},
+{
+"id": "neo4_121",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "Mohr's salt FeSO₄·(NH₄)₂SO₄·6H₂O is a:",
+"o": [
+"Homoleptic complex",
+"Complex compound",
+"Double salt",
+"Chelate"
+],
+"a": 2,
+"ex": "It dissociates completely into simple ions in water."
+},
+{
+"id": "neo4_122",
+"section": "Chemistry",
+"topic": "Biomolecules",
+"type": "MCQ",
+"q": "Deficiency of vitamin B6 can cause:",
+"o": [
+"Rickets",
+"Scurvy",
+"Night blindness",
+"Convulsions"
+],
+"a": 3,
+"ex": "B2 deficiency – cheilosis; C – scurvy; A – night blindness."
+},
+{
+"id": "neo4_123",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "In Lassaigne's test, elements in an organic compound are converted from:",
+"o": [
+"Covalent to ionic form",
+"Gas to solid",
+"Ionic to ionic form",
+"Ionic to covalent form"
+],
+"a": 0,
+"ex": "Sodium fusion forms NaCN, Na₂S, NaX."
+},
+{
+"id": "neo4_124",
+"section": "Chemistry",
+"topic": "Structure of Atom",
+"type": "MCQ",
+"q": "The maximum number of electrons that can have n = 3 is:",
+"o": [
+"18",
+"8",
+"9",
+"32"
+],
+"a": 0,
+"ex": "2n² = 18."
+},
+{
+"id": "neo4_125",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "A compound gives an orange precipitate with 2,4-DNP but does not reduce Fehling's solution. It is most likely:",
+"o": [
+"An alcohol",
+"An aldehyde",
+"An acid",
+"A ketone"
+],
+"a": 3,
+"ex": "Both form 2,4-DNP derivatives; only aldehydes reduce Fehling's."
+},
+{
+"id": "neo4_126",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "Entropy increases when:",
+"o": [
+"Water freezes",
+"A solid melts",
+"Gas molecules combine",
+"A gas condenses"
+],
+"a": 1,
+"ex": "Disorder rises from solid to liquid."
+},
+{
+"id": "neo4_127",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "A gas expands from 0.1 L to 0.6 L against a constant external pressure of 1 bar. The work done is:",
+"o": [
+"−5 J",
+"−500 J",
+"−50 J",
+"+50 J"
+],
+"a": 2,
+"ex": "w = −PΔV = −1 bar × 0.5 L = −0.5 L bar = −50 J."
+},
+{
+"id": "neo4_128",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "The IUPAC name of element 119 is:",
+"o": [
+"Ununennium",
+"Unununnium",
+"Ununoctium",
+"Unnilennium"
+],
+"a": 0,
+"ex": "1 = un, 1 = un, 9 = enn + ium."
+},
+{
+"id": "neo4_129",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "Glycerol, which decomposes at its boiling point, is purified by:",
+"o": [
+"Steam distillation",
+"Sublimation",
+"Distillation under reduced pressure",
+"Simple distillation"
+],
+"a": 2,
+"ex": "Lower pressure lowers the boiling point."
+},
+{
+"id": "neo4_130",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "The oxidation state of S in H₂SO₄ is:",
+"o": [
+"+4",
+"−2",
+"+2",
+"+6"
+],
+"a": 3,
+"ex": "2 + x − 8 = 0."
+},
+{
+"id": "neo4_131",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "A reaction with ΔH < 0 and ΔS > 0 is:",
+"o": [
+"Never spontaneous",
+"Spontaneous only at low temperature",
+"Spontaneous at all temperatures",
+"Spontaneous only at high temperature"
+],
+"a": 2,
+"ex": "ΔG = ΔH − TΔS is always negative."
+},
+{
+"id": "neo4_132",
+"section": "Chemistry",
+"topic": "p-Block Elements",
+"type": "MCQ",
+"q": "Which noble gas forms the most compounds?",
+"o": [
+"Argon",
+"Xenon",
+"Neon",
+"Helium"
+],
+"a": 1,
+"ex": "Xe forms fluorides and oxides."
+},
+{
+"id": "neo4_133",
+"section": "Chemistry",
+"topic": "p-Block Elements",
+"type": "MCQ",
+"q": "When CO₂ is passed over hot coke, the gas formed is:",
+"o": [
+"H₂",
+"O₂",
+"CO",
+"CH₄"
+],
+"a": 2,
+"ex": "C + CO₂ → 2CO."
+},
+{
+"id": "neo4_134",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "The correct order of acidity is:",
+"o": [
+"CCl₃COOH > CHCl₂COOH > CH₂ClCOOH > CH₃COOH",
+"CH₂ClCOOH > CCl₃COOH > CH₃COOH",
+"All equal",
+"CH₃COOH > CH₂ClCOOH > CHCl₂COOH > CCl₃COOH"
+],
+"a": 0,
+"ex": "More –I groups stabilise the anion."
+},
+{
+"id": "neo4_135",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "A compound has 40% C, 6.7% H and 53.3% O by mass. Its empirical formula is:",
+"o": [
+"CH₂O",
+"CHO",
+"C₂H₄O",
+"CH₃O"
+],
+"a": 0,
+"ex": "Mole ratio C : H : O = 3.33 : 6.7 : 3.33 = 1 : 2 : 1."
+},
+{
+"id": "neo4_136",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "Which acts as a circuit protection device?",
+"o": [
+"Fuse",
+"Inductor",
+"Switch",
+"Conductor"
+],
+"a": 0,
+"ex": "A fuse melts when current is too high."
+},
+{
+"id": "neo4_137",
+"section": "Physics",
+"topic": "Electric Charges & Fields",
+"type": "MCQ",
+"q": "Which statement about a charged conductor in electrostatic equilibrium is WRONG?",
+"o": [
+"The field at the surface is normal to it",
+"Charge resides on the outer surface",
+"The potential inside is zero",
+"The field inside is zero"
+],
+"a": 2,
+"ex": "The potential inside is constant and equal to the surface value, not necessarily zero."
+},
+{
+"id": "neo4_138",
+"section": "Physics",
+"topic": "Refraction, Lenses & Optical Instruments",
+"type": "MCQ",
+"q": "Light travels from medium A (speed 2.0 × 10⁸ m s⁻¹) to B (speed 2.5 × 10⁸ m s⁻¹). The critical angle sin C equals:",
+"o": [
+"0.8",
+"0.5",
+"0.6",
+"1.25"
+],
+"a": 0,
+"ex": "sin C = v_A / v_B."
+},
+{
+"id": "neo4_139",
+"section": "Physics",
+"topic": "Mechanical Properties of Solids",
+"type": "MCQ",
+"q": "Poisson's ratio is the ratio of:",
+"o": [
+"Volume strain to stress",
+"Lateral strain to longitudinal strain",
+"Stress to strain",
+"Shear stress to shear strain"
+],
+"a": 1,
+"ex": "It has no units."
+},
+{
+"id": "neo4_140",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "A venturimeter works on:",
+"o": [
+"Archimedes' principle",
+"Pascal's law",
+"Stokes' law",
+"Bernoulli's principle"
+],
+"a": 3,
+"ex": "Speed rises and pressure falls at the narrow part."
+},
+{
+"id": "neo4_141",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "A tube of radius R carries liquid at speed V into n holes of radius r. The speed out of each hole is:",
+"o": [
+"nVr²/R²",
+"VR²/r²",
+"VR²/(nr²)",
+"VR/(nr)"
+],
+"a": 2,
+"ex": "Continuity: πR²V = nπr²v."
+},
+{
+"id": "neo4_142",
+"section": "Physics",
+"topic": "Gravitation",
+"type": "MCQ",
+"q": "A planet has half the Earth's mass and half its radius. The value of g there is:",
+"o": [
+"g",
+"g/2",
+"4g",
+"2g"
+],
+"a": 3,
+"ex": "g ∝ M/R²: (1/2)/(1/4) = 2."
+},
+{
+"id": "neo4_143",
+"section": "Physics",
+"topic": "Refraction, Lenses & Optical Instruments",
+"type": "MCQ",
+"q": "A microscope has objective f = 1 cm, eyepiece f = 5 cm, tube length 20 cm, D = 25 cm. Its magnification (final image at infinity) is about:",
+"o": [
+"100",
+"125",
+"25",
+"50"
+],
+"a": 0,
+"ex": "m = (L/fₒ)(D/fₑ) = 20 × 5."
+},
+{
+"id": "neo4_144",
+"section": "Physics",
+"topic": "Refraction, Lenses & Optical Instruments",
+"type": "MCQ",
+"q": "Which colour has the longest wavelength?",
+"o": [
+"Blue",
+"Violet",
+"Green",
+"Red"
+],
+"a": 3,
+"ex": "Red bends the least in a prism."
+},
+{
+"id": "neo4_145",
+"section": "Physics",
+"topic": "Gravitation",
+"type": "MCQ",
+"q": "The escape speed from the Earth is related to the orbital speed of a satellite near the surface by:",
+"o": [
+"vₑ = 2vₒ",
+"vₑ = vₒ",
+"vₑ = vₒ/√2",
+"vₑ = √2 vₒ"
+],
+"a": 3,
+"ex": "vₒ = √(gR), vₑ = √(2gR)."
+},
+{
+"id": "neo4_146",
+"section": "Physics",
+"topic": "Sound & Waves",
+"type": "MCQ",
+"q": "An open pipe and a closed pipe of the same length: the ratio of their fundamental frequencies is:",
+"o": [
+"4 : 1",
+"2 : 1",
+"1 : 2",
+"1 : 1"
+],
+"a": 1,
+"ex": "Open v/2L; closed v/4L."
+},
+{
+"id": "neo4_147",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "The dimensions [MLT⁻²A⁻²] belong to:",
+"o": [
+"Electric permittivity",
+"Self-inductance",
+"Magnetic flux",
+"Magnetic permeability"
+],
+"a": 3,
+"ex": "From F = μ₀I₁I₂L/(2πd)."
+},
+{
+"id": "neo4_148",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "In an isothermal process for an ideal gas:",
+"o": [
+"Q = 0",
+"W = 0",
+"P is constant",
+"ΔU = 0"
+],
+"a": 3,
+"ex": "Internal energy depends only on temperature."
+},
+{
+"id": "neo4_149",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "A 2 kg block rests on a 30° incline with μ = 0.7 (g = 10 m s⁻²). The net force on it is:",
+"o": [
+"12 N",
+"Zero",
+"10 N",
+"2 N"
+],
+"a": 1,
+"ex": "mg sin 30° = 10 N is less than the maximum friction ≈ 12.1 N, so the block stays at rest."
+},
+{
+"id": "neo4_150",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "A parallel plate air capacitor has capacitance 6 μF. With a dielectric of K = 5 filling it, its capacitance becomes:",
+"o": [
+"1.2 μF",
+"30 μF",
+"6 μF",
+"11 μF"
+],
+"a": 1,
+"ex": "C = KC₀."
+},
+{
+"id": "neo4_151",
+"section": "Physics",
+"topic": "Semiconductor Electronics",
+"type": "MCQ",
+"q": "A gate whose output is 1 only when both inputs are 0 is:",
+"o": [
+"NAND",
+"NOR",
+"OR",
+"AND"
+],
+"a": 1,
+"ex": "NOR = NOT (A OR B)."
+},
+{
+"id": "neo4_152",
+"section": "Physics",
+"topic": "Semiconductor Electronics",
+"type": "MCQ",
+"q": "A Zener diode is used as a voltage regulator in:",
+"o": [
+"Either bias",
+"Forward bias",
+"Reverse bias (breakdown region)",
+"Zero bias"
+],
+"a": 2,
+"ex": "Voltage stays almost constant in breakdown."
+},
+{
+"id": "neo4_153",
+"section": "Physics",
+"topic": "Light, Shadows & Reflection",
+"type": "MCQ",
+"q": "Unpolarised light falls on glass (μ = √3) at Brewster's angle. The reflected light is:",
+"o": [
+"Absent",
+"Completely polarised",
+"Partially polarised",
+"Unpolarised"
+],
+"a": 1,
+"ex": "tan iB = μ gives iB = 60°."
+},
+{
+"id": "neo4_154",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "A box starts to slip when a plank is tilted to 30°. The coefficient of static friction is about:",
+"o": [
+"0.87",
+"0.5",
+"0.58",
+"0.25"
+],
+"a": 2,
+"ex": "μs = tan 30° ≈ 0.58."
+},
+{
+"id": "neo4_155",
+"section": "Physics",
+"topic": "Friction",
+"type": "MCQ",
+"q": "A box lies on the floor of a car; μs = 0.3 (g = 10 m s⁻²). The maximum acceleration of the car without the box slipping is:",
+"o": [
+"0.3 m s⁻²",
+"1 m s⁻²",
+"30 m s⁻²",
+"3 m s⁻²"
+],
+"a": 3,
+"ex": "a = μg."
+},
+{
+"id": "neo4_156",
+"section": "Physics",
+"topic": "Oscillations (SHM)",
+"type": "MCQ",
+"q": "The total energy of a pendulum bob of mass 0.1 kg is 0.02 J. Its speed at the mean position is about:",
+"o": [
+"2 m s⁻¹",
+"0.2 m s⁻¹",
+"0.4 m s⁻¹",
+"0.63 m s⁻¹"
+],
+"a": 3,
+"ex": "½mv² = 0.02 → v = √0.4 ≈ 0.63 m s⁻¹."
+},
+{
+"id": "neo4_157",
+"section": "Physics",
+"topic": "Circular Motion",
+"type": "MCQ",
+"q": "A stone whirled in a horizontal circle has tension T. If its speed is doubled at the same radius, the tension becomes:",
+"o": [
+"4T",
+"T",
+"2T",
+"T/2"
+],
+"a": 0,
+"ex": "T = mv²/r."
+},
+{
+"id": "neo4_158",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "The moment of inertia of a thin rod of mass M and length L about an axis through its centre and perpendicular to it is:",
+"o": [
+"ML²/2",
+"ML²",
+"ML²/3",
+"ML²/12"
+],
+"a": 3,
+"ex": "About one end it is ML²/3."
+},
+{
+"id": "neo4_159",
+"section": "Physics",
+"topic": "Dual Nature of Radiation & Matter",
+"type": "MCQ",
+"q": "The de Broglie wavelength of a particle varies with its kinetic energy K as:",
+"o": [
+"λ ∝ K",
+"λ ∝ 1/K",
+"λ ∝ √K",
+"λ ∝ 1/√K"
+],
+"a": 3,
+"ex": "λ = h/√(2mK)."
+},
+{
+"id": "neo4_160",
+"section": "Physics",
+"topic": "Oscillations (SHM)",
+"type": "MCQ",
+"q": "The distance covered by a particle in SHM of amplitude A in one time period is:",
+"o": [
+"4A",
+"2A",
+"Zero",
+"A"
+],
+"a": 0,
+"ex": "It goes to each extreme and back."
+},
+{
+"id": "neo4_161",
+"section": "Physics",
+"topic": "Semiconductor Electronics",
+"type": "MCQ",
+"q": "In a p-type semiconductor:",
+"o": [
+"Holes are majority carriers and the dopant is trivalent",
+"The dopant is pentavalent",
+"There are no holes",
+"Electrons are majority carriers"
+],
+"a": 0,
+"ex": "Electrons are minority carriers."
+},
+{
+"id": "neo4_162",
+"section": "Physics",
+"topic": "Work, Energy & Power",
+"type": "MCQ",
+"q": "A 0.5 kg ball dropped from 20 m rebounds to 5 m (g = 10 m s⁻²). The impulse from the floor is:",
+"o": [
+"10 N s",
+"15 N s",
+"5 N s",
+"20 N s"
+],
+"a": 1,
+"ex": "Down speed 20 m s⁻¹, up speed 10 m s⁻¹; impulse = 0.5 × (20 + 10)."
+},
+{
+"id": "neo4_163",
+"section": "Physics",
+"topic": "Motion in a Straight Line",
+"type": "MCQ",
+"q": "A ball is thrown down at 10 m s⁻¹ from a tower and hits the ground at 30 m s⁻¹ (g = 10 m s⁻²). The height of the tower is:",
+"o": [
+"45 m",
+"50 m",
+"80 m",
+"40 m"
+],
+"a": 3,
+"ex": "v² = u² + 2gh: 900 = 100 + 20h, h = 40 m."
+},
+{
+"id": "neo4_164",
+"section": "Physics",
+"topic": "Electricity & Current",
+"type": "MCQ",
+"q": "A 4 V cell of internal resistance 0.5 Ω is connected to a 7.5 Ω resistor. The terminal voltage is:",
+"o": [
+"0.25 V",
+"3.5 V",
+"4 V",
+"3.75 V"
+],
+"a": 3,
+"ex": "I = 0.5 A; V = 0.5 × 7.5."
+},
+{
+"id": "neo4_165",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "The viscous drag on a sphere of radius r moving at v through a fluid of viscosity η is:",
+"o": [
+"πηrv",
+"6πηr²v",
+"6πηrv",
+"3πηrv"
+],
+"a": 2,
+"ex": "This is Stokes' law."
+},
+{
+"id": "neo4_166",
+"section": "Physics",
+"topic": "Heat, Temperature & Heat Transfer",
+"type": "MCQ",
+"q": "Two copper spheres of radii r and 2r are heated to the same temperature. The ratio of their increase in volume is:",
+"o": [
+"1 : 2",
+"1 : 4",
+"1 : 8",
+"1 : 1"
+],
+"a": 2,
+"ex": "ΔV ∝ V ∝ r³."
+},
+{
+"id": "neo4_167",
+"section": "Physics",
+"topic": "Alternating Current",
+"type": "MCQ",
+"q": "The peak voltage of an AC source of rms value V is:",
+"o": [
+"V/√2",
+"V",
+"2V",
+"√2 V"
+],
+"a": 3,
+"ex": "V₀ = √2 Vrms."
+},
+{
+"id": "neo4_168",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "Water flows out of a 1 mm² hole at the bottom of an open tank filled to 5 m (g = 10 m s⁻²). The rate of flow is:",
+"o": [
+"10⁻⁶ m³ s⁻¹",
+"5 × 10⁻⁵ m³ s⁻¹",
+"10⁻⁴ m³ s⁻¹",
+"10⁻⁵ m³ s⁻¹"
+],
+"a": 3,
+"ex": "v = √(2gh) = 10 m s⁻¹; Q = 10⁻⁶ × 10."
+},
+{
+"id": "neo4_169",
+"section": "Physics",
+"topic": "Pressure, Fluids & Buoyancy",
+"type": "MCQ",
+"q": "Two vessels have the same base area but different shapes, filled to the same height with water. The force on the base is:",
+"o": [
+"More in the wider vessel",
+"The same in both",
+"More in the narrower vessel",
+"Zero"
+],
+"a": 1,
+"ex": "Pressure depends only on depth (hydrostatic paradox)."
+},
+{
+"id": "neo4_170",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "Eddy currents are NOT used in:",
+"o": [
+"Electromagnetic damping",
+"Magnetic braking in trains",
+"Induction furnaces",
+"Electric heaters (resistive)"
+],
+"a": 3,
+"ex": "A resistive heater uses the heating effect of current."
+},
+{
+"id": "neo4_171",
+"section": "Physics",
+"topic": "Centre of Mass & Rotation",
+"type": "MCQ",
+"q": "A dancer pulls her arms in while spinning. Her angular speed increases because:",
+"o": [
+"Torque increases",
+"Friction decreases",
+"Angular momentum is conserved and moment of inertia decreases",
+"Energy is conserved"
+],
+"a": 2,
+"ex": "Iω = constant when no external torque acts."
+},
+{
+"id": "neo4_172",
+"section": "Physics",
+"topic": "Semiconductor Electronics",
+"type": "MCQ",
+"q": "The I–V characteristic of a solar cell lies in the:",
+"o": [
+"First quadrant",
+"Fourth quadrant",
+"Third quadrant",
+"Second quadrant"
+],
+"a": 1,
+"ex": "A solar cell supplies current to the load."
+},
+{
+"id": "neo4_173",
+"section": "Physics",
+"topic": "Work, Energy & Power",
+"type": "MCQ",
+"q": "A force acts on a 0.5 kg body at rest and gives it a speed of 4 m s⁻¹. The work done is:",
+"o": [
+"8 J",
+"4 J",
+"2 J",
+"1 J"
+],
+"a": 1,
+"ex": "W = ½mv² = 0.5 × 0.5 × 16 = 4 J."
+},
+{
+"id": "neo4_174",
+"section": "Physics",
+"topic": "Electromagnetic Waves",
+"type": "MCQ",
+"q": "Electromagnetic radiation of energy about 15 keV belongs to:",
+"o": [
+"X-rays",
+"Ultraviolet",
+"Infrared",
+"Radio waves"
+],
+"a": 0,
+"ex": "X-ray photons have energies of keV order."
+},
+{
+"id": "neo4_175",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "A gas expands at a constant pressure of 2 × 10⁵ Pa from 1 L to 3 L. The work done by the gas is:",
+"o": [
+"600 J",
+"4 × 10⁵ J",
+"200 J",
+"400 J"
+],
+"a": 3,
+"ex": "W = PΔV = 2 × 10⁵ × 2 × 10⁻³."
+},
+{
+"id": "neo4_176",
+"section": "Physics",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "For a monoatomic ideal gas, γ = Cp/Cv is:",
+"o": [
+"1",
+"7/5",
+"5/3",
+"4/3"
+],
+"a": 2,
+"ex": "Cv = 3R/2, Cp = 5R/2."
+},
+{
+"id": "neo4_177",
+"section": "Physics",
+"topic": "Electric Potential & Capacitance",
+"type": "MCQ",
+"q": "A 200 pF capacitor charged to 100 V is connected to an identical uncharged capacitor. The energy lost is:",
+"o": [
+"0.25 μJ",
+"Zero",
+"0.5 μJ",
+"1 μJ"
+],
+"a": 2,
+"ex": "Initial energy ½CV² = 1 μJ; final energy 0.5 μJ (charge shared, V = 50 V)."
+},
+{
+"id": "neo4_178",
+"section": "Physics",
+"topic": "Kinetic Theory of Gases",
+"type": "MCQ",
+"q": "Hydrogen (M = 2) and oxygen (M = 32) are at the same temperature. The ratio of rms speeds v(H₂) : v(O₂) is:",
+"o": [
+"16 : 1",
+"4 : 1",
+"1 : 16",
+"1 : 4"
+],
+"a": 1,
+"ex": "v ∝ 1/√M: √(32/2) = 4."
+},
+{
+"id": "neo4_179",
+"section": "Physics",
+"topic": "Electromagnetic Induction",
+"type": "MCQ",
+"q": "A 500-turn coil of area 0.04 m² is perpendicular to a 10⁻⁴ T field. It is turned through 90° in 0.2 s. The average induced emf is:",
+"o": [
+"1 V",
+"0.01 V",
+"0.1 V",
+"0.001 V"
+],
+"a": 1,
+"ex": "ε = NΔΦ/Δt = 500 × 10⁻⁴ × 0.04 / 0.2."
+},
+{
+"id": "neo4_180",
+"section": "Physics",
+"topic": "Wave Optics",
+"type": "MCQ",
+"q": "In interference, the dark and bright fringes show that:",
+"o": [
+"Energy is created",
+"Light stops",
+"Energy is redistributed and conserved",
+"Energy is destroyed"
+],
+"a": 2,
+"ex": "Energy is conserved."
 }
 ]
 };

@@ -1,7 +1,7 @@
-/* NEET Biology test 6 — original NEET-style questions (Saurabh Eduverse) */
+/* NEET Biology test 5 — original NEET-style questions (Saurabh Eduverse) */
 const NEET_OWN_TEST_9 = {
 "status": "Original questions on NCERT concepts",
-"title": "NEET Biology test 6",
+"title": "NEET Biology test 5",
 "exam": "NEET UG",
 "structure": "Biology 85 questions. +4 / −1.",
 "note": "Original NEET-style questions written on concepts asked in past NEET/AIPMT papers. Not an official NTA paper.",

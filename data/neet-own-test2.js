@@ -1359,365 +1359,65 @@ const NEET_OWN_TEST_2 = {
 {
 "id": "neo2_091",
 "section": "Chemistry",
-"topic": "Redox Reactions",
+"topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "The oxidation state of S in H₂SO₄ is:",
+"q": "The hybridisation of carbon in CO₂ is:",
 "o": [
-"+4",
-"−2",
-"+2",
-"+6"
+"dsp²",
+"sp³",
+"sp",
+"sp²"
 ],
-"a": 3,
-"ex": "2 + x − 8 = 0."
+"a": 2,
+"ex": "CO₂ is linear."
 },
 {
 "id": "neo2_092",
 "section": "Chemistry",
-"topic": "Thermodynamics",
+"topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "In an adiabatic process:",
+"q": "A molecule with bond order zero is:",
 "o": [
-"ΔT = 0",
-"w = 0",
-"ΔU = 0",
-"q = 0"
+"Diamagnetic and stable",
+"Paramagnetic",
+"Very stable",
+"Not expected to exist"
 ],
 "a": 3,
-"ex": "No heat is exchanged."
+"ex": "He₂ has bond order 0."
 },
 {
 "id": "neo2_093",
 "section": "Chemistry",
-"topic": "Chemical Kinetics",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
 "type": "MCQ",
-"q": "A catalyst increases the rate of a reaction by:",
+"q": "SN1 reactions of a chiral alkyl halide usually give:",
 "o": [
-"Increasing temperature",
-"Lowering the activation energy",
-"Shifting equilibrium",
-"Increasing ΔH"
+"Pure retention",
+"A racemic mixture",
+"No product",
+"Pure inversion"
 ],
 "a": 1,
-"ex": "It provides an alternative pathway."
+"ex": "The planar carbocation is attacked from both sides."
 },
 {
 "id": "neo2_094",
 "section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
+"topic": "Chemical Kinetics",
 "type": "MCQ",
-"q": "A mixture of two compounds with very different boiling points is best separated by:",
+"q": "The unit of the rate constant of a first-order reaction is:",
 "o": [
-"Crystallisation",
-"Sublimation",
-"Simple distillation",
-"Chromatography only"
+"s⁻¹",
+"L mol⁻¹ s⁻¹",
+"mol L⁻¹ s⁻¹",
+"L² mol⁻² s⁻¹"
 ],
-"a": 2,
-"ex": "Fractional distillation is used when boiling points are close."
+"a": 0,
+"ex": "Zero order: mol L⁻¹ s⁻¹; second order: L mol⁻¹ s⁻¹."
 },
 {
 "id": "neo2_095",
-"section": "Chemistry",
-"topic": "Chemical Kinetics",
-"type": "MCQ",
-"q": "Activation energy can be found if we know the rate constants at:",
-"o": [
-"Equilibrium",
-"Two different temperatures",
-"Standard pressure",
-"One temperature"
-],
-"a": 1,
-"ex": "Use the Arrhenius equation."
-},
-{
-"id": "neo2_096",
-"section": "Chemistry",
-"topic": "Biomolecules",
-"type": "MCQ",
-"q": "Which statement about DNA and RNA is correct?",
-"o": [
-"RNA has thymine",
-"DNA is a double helix; RNA is usually single-stranded with uracil",
-"Both contain ribose",
-"DNA has uracil"
-],
-"a": 1,
-"ex": "DNA has deoxyribose and thymine."
-},
-{
-"id": "neo2_097",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "Intramolecular hydrogen bonding is present in:",
-"o": [
-"Water",
-"HF",
-"p-nitrophenol",
-"o-nitrophenol"
-],
-"a": 3,
-"ex": "The –OH and –NO₂ groups are close to each other."
-},
-{
-"id": "neo2_098",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "The shape of XeF₄ is:",
-"o": [
-"Octahedral",
-"Tetrahedral",
-"Square planar",
-"See-saw"
-],
-"a": 2,
-"ex": "sp³d² with 2 lone pairs."
-},
-{
-"id": "neo2_099",
-"section": "Chemistry",
-"topic": "Equilibrium",
-"type": "MCQ",
-"q": "A buffer has equal concentrations of a weak acid (Ka = 10⁻⁴) and its salt. Its pH is:",
-"o": [
-"7",
-"10",
-"2",
-"4"
-],
-"a": 3,
-"ex": "pH = pKa + log([salt]/[acid]) = 4."
-},
-{
-"id": "neo2_100",
-"section": "Chemistry",
-"topic": "Chemical Bonding and Molecular Structure",
-"type": "MCQ",
-"q": "Which has the highest boiling point among group 16 hydrides?",
-"o": [
-"H₂Se",
-"H₂S",
-"H₂O",
-"H₂Te"
-],
-"a": 2,
-"ex": "Hydrogen bonding in water."
-},
-{
-"id": "neo2_101",
-"section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
-"type": "MCQ",
-"q": "1,2-dimethylcyclohexane shows:",
-"o": [
-"No isomerism",
-"cis–trans isomerism",
-"Only optical isomerism",
-"Metamerism"
-],
-"a": 1,
-"ex": "Substituents can be on the same or opposite faces."
-},
-{
-"id": "neo2_102",
-"section": "Chemistry",
-"topic": "Electrochemistry",
-"type": "MCQ",
-"q": "The unit of molar conductivity is:",
-"o": [
-"mol L⁻¹",
-"S cm² mol⁻¹",
-"S cm⁻¹",
-"Ω cm"
-],
-"a": 1,
-"ex": "Λm = κ × 1000/M."
-},
-{
-"id": "neo2_103",
-"section": "Chemistry",
-"topic": "d- and f-Block Elements",
-"type": "MCQ",
-"q": "Cerium shows a +4 oxidation state because Ce⁴⁺ has:",
-"o": [
-"A full 5d",
-"A half-filled 4f",
-"Unpaired 6s electrons",
-"The stable noble gas configuration [Xe]"
-],
-"a": 3,
-"ex": "Ce⁴⁺ has an empty 4f (4f⁰)."
-},
-{
-"id": "neo2_104",
-"section": "Chemistry",
-"topic": "Coordination Compounds",
-"type": "MCQ",
-"q": "[Ni(CN)₄]²⁻ is:",
-"o": [
-"Linear",
-"Tetrahedral",
-"Square planar",
-"Octahedral"
-],
-"a": 2,
-"ex": "dsp² hybridisation with strong-field CN⁻."
-},
-{
-"id": "neo2_105",
-"section": "Chemistry",
-"topic": "Classification of Elements and Periodicity",
-"type": "MCQ",
-"q": "On the Pauling scale, the most electronegative element is:",
-"o": [
-"Fluorine",
-"Chlorine",
-"Oxygen",
-"Nitrogen"
-],
-"a": 0,
-"ex": "F has electronegativity 4.0."
-},
-{
-"id": "neo2_106",
-"section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
-"type": "MCQ",
-"q": "The IUPAC name of CH₃–CH(CH₃)–CH₂–CH₃ is:",
-"o": [
-"3-methylbutane",
-"Pentane",
-"2-methylbutane",
-"Isobutane"
-],
-"a": 2,
-"ex": "Number from the end nearest the branch."
-},
-{
-"id": "neo2_107",
-"section": "Chemistry",
-"topic": "Chemical Kinetics",
-"type": "MCQ",
-"q": "A first-order reaction has k = 0.0693 min⁻¹. Its half-life is:",
-"o": [
-"100 min",
-"0.1 min",
-"10 min",
-"1 min"
-],
-"a": 2,
-"ex": "t½ = 0.693/k."
-},
-{
-"id": "neo2_108",
-"section": "Chemistry",
-"topic": "Some Basic Concepts of Chemistry",
-"type": "MCQ",
-"q": "The empirical formula of a compound with molecular formula C₆H₁₂O₆ is:",
-"o": [
-"C₆H₁₂O₆",
-"C₂H₄O₂",
-"CHO",
-"CH₂O"
-],
-"a": 3,
-"ex": "Divide by the common factor 6."
-},
-{
-"id": "neo2_109",
-"section": "Chemistry",
-"topic": "Solutions",
-"type": "MCQ",
-"q": "Amalgam of mercury with sodium is a:",
-"o": [
-"Solid in liquid",
-"Solid in solid",
-"Gas in solid",
-"Liquid in solid"
-],
-"a": 3,
-"ex": "Mercury (liquid) dissolved in a metal."
-},
-{
-"id": "neo2_110",
-"section": "Chemistry",
-"topic": "Electrochemistry",
-"type": "MCQ",
-"q": "The molar conductivity of a weak electrolyte at infinite dilution is found using:",
-"o": [
-"Ohm's law",
-"Faraday's law",
-"Kohlrausch's law",
-"Henry's law"
-],
-"a": 2,
-"ex": "Independent migration of ions."
-},
-{
-"id": "neo2_111",
-"section": "Chemistry",
-"topic": "Electrochemistry",
-"type": "MCQ",
-"q": "A weak acid has Λm = 39 S cm² mol⁻¹ and Λm° = 390 S cm² mol⁻¹. Its degree of dissociation is:",
-"o": [
-"1",
-"0.1",
-"0.01",
-"0.39"
-],
-"a": 1,
-"ex": "α = Λm/Λm°."
-},
-{
-"id": "neo2_112",
-"section": "Chemistry",
-"topic": "Aldehydes, Ketones and Carboxylic Acids",
-"type": "MCQ",
-"q": "Cannizzaro reaction is shown by aldehydes that have:",
-"o": [
-"No α-hydrogen",
-"Two carbonyl groups",
-"A carboxyl group",
-"α-hydrogen"
-],
-"a": 0,
-"ex": "Example: HCHO, benzaldehyde."
-},
-{
-"id": "neo2_113",
-"section": "Chemistry",
-"topic": "Classification of Elements and Periodicity",
-"type": "MCQ",
-"q": "Among N, O and F, the order of first ionisation enthalpy is:",
-"o": [
-"N < O < F",
-"O < F < N",
-"O < N < F",
-"F < O < N"
-],
-"a": 2,
-"ex": "N has a stable half-filled 2p³, so N > O."
-},
-{
-"id": "neo2_114",
-"section": "Chemistry",
-"topic": "Solutions",
-"type": "MCQ",
-"q": "Osmotic pressure is given by:",
-"o": [
-"π = RT/C",
-"π = C/RT",
-"π = nRT²",
-"π = CRT"
-],
-"a": 3,
-"ex": "Van 't Hoff equation for dilute solutions."
-},
-{
-"id": "neo2_115",
 "section": "Chemistry",
 "topic": "Equilibrium",
 "type": "MCQ",
@@ -1732,22 +1432,97 @@ const NEET_OWN_TEST_2 = {
 "ex": "Kc = kf/kb = 1/2500."
 },
 {
-"id": "neo2_116",
+"id": "neo2_096",
 "section": "Chemistry",
-"topic": "Biomolecules",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
 "type": "MCQ",
-"q": "Which vitamin is water-soluble?",
+"q": "Chloroform on oxidation by air and light gives a poisonous gas:",
 "o": [
-"Vitamin C",
-"Vitamin A",
-"Vitamin D",
-"Vitamin K"
+"Phosgene (COCl₂)",
+"Chlorine",
+"CO₂ only",
+"Methane"
 ],
 "a": 0,
-"ex": "B-group vitamins and vitamin C are water-soluble."
+"ex": "Chloroform is stored in dark bottles."
 },
 {
-"id": "neo2_117",
+"id": "neo2_097",
+"section": "Chemistry",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "The phthalein dye test identifies the:",
+"o": [
+"Amine group",
+"Aldehyde group",
+"Carboxylic group",
+"Phenolic group"
+],
+"a": 3,
+"ex": "Phenols condense with phthalic anhydride."
+},
+{
+"id": "neo2_098",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "The spin-only magnetic moment of a d³ ion is:",
+"o": [
+"3.87 BM",
+"1.73 BM",
+"4.90 BM",
+"2.84 BM"
+],
+"a": 0,
+"ex": "√(3 × 5) = 3.87 BM."
+},
+{
+"id": "neo2_099",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "The technique of passing a solid directly into vapour for purification is:",
+"o": [
+"Chromatography",
+"Sublimation",
+"Distillation",
+"Crystallisation"
+],
+"a": 1,
+"ex": "Used for camphor, naphthalene, etc."
+},
+{
+"id": "neo2_100",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "A disproportionation reaction is one in which:",
+"o": [
+"Two elements are oxidised",
+"The same element is both oxidised and reduced",
+"No electrons are transferred",
+"Only reduction occurs"
+],
+"a": 1,
+"ex": "Example: 2H₂O₂ → 2H₂O + O₂."
+},
+{
+"id": "neo2_101",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "Humidity is an example of:",
+"o": [
+"Liquid in gas",
+"Solid in gas",
+"Liquid in solid",
+"Gas in liquid"
+],
+"a": 0,
+"ex": "Water vapour in air."
+},
+{
+"id": "neo2_102",
 "section": "Chemistry",
 "topic": "p-Block Elements",
 "type": "MCQ",
@@ -1762,82 +1537,112 @@ const NEET_OWN_TEST_2 = {
 "ex": "Heavier elements do not form pπ–pπ bonds easily."
 },
 {
-"id": "neo2_118",
+"id": "neo2_103",
 "section": "Chemistry",
-"topic": "Classification of Elements and Periodicity",
+"topic": "d- and f-Block Elements",
 "type": "MCQ",
-"q": "The correct order of increasing metallic character is:",
+"q": "Wilkinson's catalyst contains:",
 "o": [
-"Na < Mg < Si",
-"Si < Mg < Na",
-"Mg < Si < Na",
-"Si < Na < Mg"
+"Pt",
+"Ni",
+"Fe",
+"Rh"
 ],
-"a": 1,
-"ex": "Metallic character increases right to left across a period."
+"a": 3,
+"ex": "[RhCl(PPh₃)₃] is used for hydrogenation."
 },
 {
-"id": "neo2_119",
-"section": "Chemistry",
-"topic": "Classification of Elements and Periodicity",
-"type": "MCQ",
-"q": "Which configuration belongs to a main-group (s- or p-block) element?",
-"o": [
-"[Ne] 3s² 3p³",
-"[Ar] 3d¹⁰ 4s¹",
-"[Ar] 3d⁵ 4s¹",
-"[Kr] 4d⁵ 5s¹"
-],
-"a": 0,
-"ex": "Phosphorus is in group 15."
-},
-{
-"id": "neo2_120",
-"section": "Chemistry",
-"topic": "Classification of Elements and Periodicity",
-"type": "MCQ",
-"q": "The element with the most negative electron gain enthalpy is:",
-"o": [
-"O",
-"Cl",
-"Br",
-"F"
-],
-"a": 1,
-"ex": "Fluorine's small size causes electron repulsion."
-},
-{
-"id": "neo2_121",
-"section": "Chemistry",
-"topic": "Solutions",
-"type": "MCQ",
-"q": "Colligative properties depend on the:",
-"o": [
-"Nature of solute",
-"Number of solute particles",
-"Type of solvent only",
-"Colour of solution"
-],
-"a": 1,
-"ex": "They depend on the number of particles, not their nature."
-},
-{
-"id": "neo2_122",
+"id": "neo2_104",
 "section": "Chemistry",
 "topic": "Coordination Compounds",
 "type": "MCQ",
-"q": "EDTA is a:",
+"q": "The coordination number of Co in [Co(en)₃]³⁺ is:",
 "o": [
-"Monodentate ligand",
-"Hexadentate ligand",
-"Bidentate ligand",
-"Neutral ligand"
+"4",
+"9",
+"6",
+"3"
 ],
-"a": 1,
-"ex": "It binds through 2 N and 4 O atoms."
+"a": 2,
+"ex": "Each ethylenediamine is bidentate."
 },
 {
-"id": "neo2_123",
+"id": "neo2_105",
+"section": "Chemistry",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"type": "MCQ",
+"q": "A Grignard reagent RMgX reacts with CO₂ to give an intermediate that is hydrolysed to:",
+"o": [
+"A ketone",
+"A carboxylic acid",
+"An aldehyde",
+"An alcohol"
+],
+"a": 1,
+"ex": "RMgX + CO₂ → RCOOMgX → RCOOH."
+},
+{
+"id": "neo2_106",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "Ozone has how many resonance structures?",
+"o": [
+"One",
+"Three",
+"Four",
+"Two"
+],
+"a": 3,
+"ex": "The two O–O bonds are equal in length."
+},
+{
+"id": "neo2_107",
+"section": "Chemistry",
+"topic": "Coordination Compounds",
+"type": "MCQ",
+"q": "The IUPAC name of K₃[Fe(CN)₆] is:",
+"o": [
+"Tripotassium iron cyanide",
+"Potassium hexacyanoiron(II)",
+"Potassium hexacyanidoferrate(III)",
+"Potassium ferricyanide(II)"
+],
+"a": 2,
+"ex": "Fe is +3."
+},
+{
+"id": "neo2_108",
+"section": "Chemistry",
+"topic": "Organic Chemistry – Basic Principles",
+"type": "MCQ",
+"q": "Which is NOT aromatic?",
+"o": [
+"Cyclooctatetraene",
+"Naphthalene",
+"Pyridine",
+"Benzene"
+],
+"a": 0,
+"ex": "It has 8 π electrons and is non-planar."
+},
+{
+"id": "neo2_109",
+"section": "Chemistry",
+"topic": "Solutions",
+"type": "MCQ",
+"q": "A chloroform–acetone mixture shows negative deviation from Raoult's law because:",
+"o": [
+"Molecules escape more easily",
+"Hydrogen bonds form between them",
+"Both are non-polar",
+"Their volumes add up exactly"
+],
+"a": 1,
+"ex": "Stronger interactions lower the vapour pressure."
+},
+{
+"id": "neo2_110",
 "section": "Chemistry",
 "topic": "Biomolecules",
 "type": "MCQ",
@@ -1852,157 +1657,337 @@ const NEET_OWN_TEST_2 = {
 "ex": "Invert sugar."
 },
 {
-"id": "neo2_124",
+"id": "neo2_111",
 "section": "Chemistry",
-"topic": "Chemical Kinetics",
+"topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "A first-order reaction has a half-life of 1 minute. The time for about 99.9% completion is closest to:",
+"q": "Which molecule has the maximum lone pair–lone pair repulsion?",
 "o": [
-"100 min",
-"10 min",
-"20 min",
-"5 min"
+"XeF₂",
+"ClF₃",
+"SF₄",
+"IF₅"
+],
+"a": 0,
+"ex": "XeF₂ has three lone pairs on Xe."
+},
+{
+"id": "neo2_112",
+"section": "Chemistry",
+"topic": "p-Block Elements",
+"type": "MCQ",
+"q": "MgH₂, GeH₄ and B₂H₆ are respectively:",
+"o": [
+"All covalent electron-precise",
+"Electron-rich, electron-deficient, saline",
+"Electron-deficient, saline, electron-rich",
+"Saline, electron-precise, electron-deficient"
+],
+"a": 3,
+"ex": "HF and NH₃ are electron-rich hydrides."
+},
+{
+"id": "neo2_113",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "The correct order of increasing metallic character is:",
+"o": [
+"Na < Mg < Si",
+"Si < Mg < Na",
+"Mg < Si < Na",
+"Si < Na < Mg"
 ],
 "a": 1,
-"ex": "t(99.9%) ≈ 10 half-lives."
+"ex": "Metallic character increases right to left across a period."
+},
+{
+"id": "neo2_114",
+"section": "Chemistry",
+"topic": "Structure of Atom",
+"type": "MCQ",
+"q": "The energy of the first Bohr orbit of He⁺ compared with hydrogen (−13.6 eV) is:",
+"o": [
+"−27.2 eV",
+"−3.4 eV",
+"−13.6 eV",
+"−54.4 eV"
+],
+"a": 3,
+"ex": "E ∝ Z²: 4 × (−13.6)."
+},
+{
+"id": "neo2_115",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "Cerium shows a +4 oxidation state because Ce⁴⁺ has:",
+"o": [
+"A full 5d",
+"A half-filled 4f",
+"Unpaired 6s electrons",
+"The stable noble gas configuration [Xe]"
+],
+"a": 3,
+"ex": "Ce⁴⁺ has an empty 4f (4f⁰)."
+},
+{
+"id": "neo2_116",
+"section": "Chemistry",
+"topic": "Haloalkanes, Alcohols, Phenols and Ethers",
+"type": "MCQ",
+"q": "Which reacts fastest by the SN1 mechanism?",
+"o": [
+"(CH₃)₂CHCl",
+"CH₃CH₂Cl",
+"CH₃Cl",
+"(CH₃)₃CCl"
+],
+"a": 3,
+"ex": "It forms the most stable (tertiary) carbocation."
+},
+{
+"id": "neo2_117",
+"section": "Chemistry",
+"topic": "Chemical Bonding and Molecular Structure",
+"type": "MCQ",
+"q": "BrF₅ has the shape:",
+"o": [
+"Trigonal bipyramidal",
+"Octahedral",
+"Square planar",
+"Square pyramidal"
+],
+"a": 3,
+"ex": "sp³d² with one lone pair."
+},
+{
+"id": "neo2_118",
+"section": "Chemistry",
+"topic": "Redox Reactions",
+"type": "MCQ",
+"q": "The oxidation state of Mn in KMnO₄ is:",
+"o": [
+"+2",
+"+4",
+"+6",
+"+7"
+],
+"a": 3,
+"ex": "+1 + x − 8 = 0."
+},
+{
+"id": "neo2_119",
+"section": "Chemistry",
+"topic": "Classification of Elements and Periodicity",
+"type": "MCQ",
+"q": "Which ion is the largest?",
+"o": [
+"Na⁺",
+"Mg²⁺",
+"Al³⁺",
+"F⁻"
+],
+"a": 3,
+"ex": "All are isoelectronic; the one with the least nuclear charge is largest."
+},
+{
+"id": "neo2_120",
+"section": "Chemistry",
+"topic": "d- and f-Block Elements",
+"type": "MCQ",
+"q": "In preparing Mohr's salt, which acid is added to prevent hydrolysis of Fe²⁺?",
+"o": [
+"Dilute H₂SO₄",
+"HCl",
+"Acetic acid",
+"HNO₃"
+],
+"a": 0,
+"ex": "It keeps the solution acidic."
+},
+{
+"id": "neo2_121",
+"section": "Chemistry",
+"topic": "Some Basic Concepts of Chemistry",
+"type": "MCQ",
+"q": "The molarity of a solution with 4 g of NaOH in 500 mL of solution is:",
+"o": [
+"0.8 M",
+"0.1 M",
+"0.4 M",
+"0.2 M"
+],
+"a": 3,
+"ex": "0.1 mol ÷ 0.5 L."
+},
+{
+"id": "neo2_122",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "For a process at constant temperature and pressure, spontaneity is shown by:",
+"o": [
+"ΔH > 0",
+"ΔG > 0",
+"ΔG < 0",
+"ΔS < 0"
+],
+"a": 2,
+"ex": "Gibbs energy decreases in a spontaneous process."
+},
+{
+"id": "neo2_123",
+"section": "Chemistry",
+"topic": "Equilibrium",
+"type": "MCQ",
+"q": "A basic buffer is formed by:",
+"o": [
+"Only NH₄Cl",
+"100 mL of 0.1 M HCl + 100 mL of 0.1 M NaOH",
+"100 mL of 0.1 M HCl + 200 mL of 0.1 M NH₄OH",
+"100 mL of 0.1 M HCl + 100 mL of 0.1 M NH₄OH"
+],
+"a": 2,
+"ex": "Excess NH₄OH remains with NH₄Cl."
+},
+{
+"id": "neo2_124",
+"section": "Chemistry",
+"topic": "Thermodynamics",
+"type": "MCQ",
+"q": "A system absorbs 500 J of heat and does 200 J of work. The change in internal energy is:",
+"o": [
+"300 J",
+"−300 J",
+"−700 J",
+"700 J"
+],
+"a": 0,
+"ex": "ΔU = q + w = 500 − 200."
 },
 {
 "id": "neo2_125",
 "section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
+"topic": "p-Block Elements",
 "type": "MCQ",
-"q": "The boiling points of isomeric pentanes follow:",
+"q": "The oxidation state of sulphur in H₂S₂O₈ (peroxydisulphuric acid) is:",
 "o": [
-"isopentane > n-pentane > neopentane",
-"neopentane > isopentane > n-pentane",
-"All equal",
-"n-pentane > isopentane > neopentane"
+"+6",
+"+8",
+"+5",
+"+7"
 ],
-"a": 3,
-"ex": "More branching gives less surface area."
+"a": 0,
+"ex": "It has a peroxide link; S stays at +6."
 },
 {
 "id": "neo2_126",
 "section": "Chemistry",
-"topic": "Some Basic Concepts of Chemistry",
+"topic": "Hydrocarbons",
 "type": "MCQ",
-"q": "The number of hydrogen atoms in 6.0 g of urea (NH₂CONH₂, M = 60 g mol⁻¹) is:",
+"q": "Which does NOT decolourise bromine water?",
 "o": [
-"4.8 × 10²³",
-"2.4 × 10²³",
-"6.02 × 10²²",
-"1.2 × 10²³"
+"Ethane",
+"Ethene",
+"Ethyne",
+"Propene"
 ],
-"a": 1,
-"ex": "0.1 mol urea × 4 H × 6.02 × 10²³ = 2.4 × 10²³."
+"a": 0,
+"ex": "Alkanes are saturated."
 },
 {
 "id": "neo2_127",
 "section": "Chemistry",
-"topic": "Biomolecules",
+"topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "Deficiency of vitamin B6 can cause:",
+"q": "Which molecule is paramagnetic?",
 "o": [
-"Rickets",
-"Scurvy",
-"Night blindness",
-"Convulsions"
+"F₂",
+"O₂",
+"C₂H₄",
+"N₂"
 ],
-"a": 3,
-"ex": "B2 deficiency – cheilosis; C – scurvy; A – night blindness."
+"a": 1,
+"ex": "O₂ has two unpaired electrons in π* orbitals."
 },
 {
 "id": "neo2_128",
 "section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
+"topic": "Aldehydes, Ketones and Carboxylic Acids",
 "type": "MCQ",
-"q": "Metamers differ in:",
+"q": "Cannizzaro reaction is shown by aldehydes that have:",
 "o": [
-"The alkyl groups on either side of the functional group",
-"The carbon chain only",
-"The position of the functional group",
-"Spatial arrangement"
+"No α-hydrogen",
+"Two carbonyl groups",
+"A carboxyl group",
+"α-hydrogen"
 ],
 "a": 0,
-"ex": "Example: diethyl ether and methyl propyl ether."
+"ex": "Example: HCHO, benzaldehyde."
 },
 {
 "id": "neo2_129",
 "section": "Chemistry",
-"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"topic": "Amines",
 "type": "MCQ",
-"q": "Which gives a positive iodoform test?",
+"q": "Benzenediazonium chloride is prepared from aniline and nitrous acid at:",
 "o": [
-"Propanal",
-"Ethanal",
-"Benzaldehyde",
-"Methanal"
+"273–278 K",
+"373 K",
+"500 K",
+"Room temperature, above 300 K"
 ],
-"a": 1,
-"ex": "It has a CH₃CO– group."
+"a": 0,
+"ex": "It decomposes at higher temperatures."
 },
 {
 "id": "neo2_130",
 "section": "Chemistry",
-"topic": "Organic Chemistry – Basic Principles",
+"topic": "Equilibrium",
 "type": "MCQ",
-"q": "Which effect explains the stability of tertiary carbocations?",
+"q": "For which reaction is Kp = Kc?",
 "o": [
-"Hyperconjugation",
-"Mesomeric effect",
-"Steric effect",
-"Electromeric effect"
+"H₂ + I₂ ⇌ 2HI",
+"N₂ + 3H₂ ⇌ 2NH₃",
+"2SO₂ + O₂ ⇌ 2SO₃",
+"PCl₅ ⇌ PCl₃ + Cl₂"
 ],
 "a": 0,
-"ex": "C–H σ electrons delocalise into the empty p orbital."
+"ex": "Δn(g) = 0."
 },
 {
 "id": "neo2_131",
 "section": "Chemistry",
-"topic": "p-Block Elements",
+"topic": "Chemical Bonding and Molecular Structure",
 "type": "MCQ",
-"q": "When CO₂ is passed over hot coke, the gas formed is:",
+"q": "Which has the highest boiling point among group 16 hydrides?",
 "o": [
-"H₂",
-"O₂",
-"CO",
-"CH₄"
+"H₂Se",
+"H₂S",
+"H₂O",
+"H₂Te"
 ],
 "a": 2,
-"ex": "C + CO₂ → 2CO."
+"ex": "Hydrogen bonding in water."
 },
 {
 "id": "neo2_132",
 "section": "Chemistry",
-"topic": "Equilibrium",
+"topic": "p-Block Elements",
 "type": "MCQ",
-"q": "Adding a common ion to a solution of a weak electrolyte:",
+"q": "In diborane (B₂H₆), the number of three-centre two-electron bonds is:",
 "o": [
-"Suppresses its ionisation",
-"Has no effect",
-"Makes it a strong electrolyte",
-"Increases its ionisation"
+"One",
+"Six",
+"Four",
+"Two"
 ],
-"a": 0,
-"ex": "This is the common ion effect."
+"a": 3,
+"ex": "The two bridging B–H–B bonds."
 },
 {
 "id": "neo2_133",
-"section": "Chemistry",
-"topic": "Some Basic Concepts of Chemistry",
-"type": "MCQ",
-"q": "The number of moles in 11.2 L of a gas at STP (22.4 L mol⁻¹) is:",
-"o": [
-"1",
-"0.5",
-"2",
-"0.25"
-],
-"a": 1,
-"ex": "11.2 / 22.4."
-},
-{
-"id": "neo2_134",
 "section": "Chemistry",
 "topic": "Redox Reactions",
 "type": "MCQ",
@@ -2017,19 +2002,34 @@ const NEET_OWN_TEST_2 = {
 "ex": "2(+1) + 2x + 7(−2) = 0."
 },
 {
+"id": "neo2_134",
+"section": "Chemistry",
+"topic": "Hydrocarbons",
+"type": "MCQ",
+"q": "Aniline does not undergo Friedel–Crafts reaction because:",
+"o": [
+"It has no hydrogen",
+"It forms a salt with the Lewis acid AlCl₃",
+"It is too reactive",
+"It is a gas"
+],
+"a": 1,
+"ex": "The –NH₂ group becomes deactivating."
+},
+{
 "id": "neo2_135",
 "section": "Chemistry",
-"topic": "Aldehydes, Ketones and Carboxylic Acids",
+"topic": "Equilibrium",
 "type": "MCQ",
-"q": "A compound gives an orange precipitate with 2,4-DNP but does not reduce Fehling's solution. It is most likely:",
+"q": "A saturated M(OH)₂ solution has [OH⁻] = 2 × 10⁻⁵ M. Its Ksp is:",
 "o": [
-"An alcohol",
-"An aldehyde",
-"An acid",
-"A ketone"
+"4 × 10⁻¹⁰",
+"1 × 10⁻¹⁵",
+"2 × 10⁻¹⁵",
+"4 × 10⁻¹⁵"
 ],
 "a": 3,
-"ex": "Both form 2,4-DNP derivatives; only aldehydes reduce Fehling's."
+"ex": "s = 10⁻⁵; Ksp = s(2s)² = 4s³."
 },
 {
 "id": "neo2_136",

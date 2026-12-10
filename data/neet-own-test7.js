@@ -1,7 +1,7 @@
-/* NEET Biology test 4 — original NEET-style questions (Saurabh Eduverse) */
+/* NEET Biology test 3 — original NEET-style questions (Saurabh Eduverse) */
 const NEET_OWN_TEST_7 = {
 "status": "Original questions on NCERT concepts",
-"title": "NEET Biology test 4",
+"title": "NEET Biology test 3",
 "exam": "NEET UG",
 "structure": "Biology 90 questions. +4 / −1.",
 "note": "Original NEET-style questions written on concepts asked in past NEET/AIPMT papers. Not an official NTA paper.",
