@@ -9,845 +9,125 @@ const NEET_EXP_TEST_5 = {
 {
 "id": "nex5_001",
 "section": "Biology",
-"topic": "Principles of Inheritance and Variation",
+"topic": "Morphology of Flowering Plants",
 "type": "MCQ",
-"q": "Thalassaemia differs from sickle-cell anaemia because thalassaemia is:",
+"q": "Match List I with List II:<br>A. Stem tendrils &nbsp;—&nbsp; I. Opuntia<br>B. Thorns &nbsp;—&nbsp; II. Agave<br>C. Phylloclade &nbsp;—&nbsp; III. Bougainvillea, Citrus<br>D. Bulbil &nbsp;—&nbsp; IV. Cucumber, grapes<br>Choose the correct answer.",
 "o": [
-"Caused by a virus",
-"A quantitative problem (too little globin made)",
-"X-linked",
-"A qualitative problem (wrong globin)"
+"A-III, B-IV, C-I, D-II",
+"A-II, B-III, C-I, D-IV",
+"A-IV, B-III, C-I, D-II",
+"A-IV, B-I, C-III, D-II"
 ],
-"a": 1,
-"ex": "Sickle-cell is qualitative – an abnormal globin."
+"a": 2,
+"ex": "Bulbils also occur in Dioscorea."
 },
 {
 "id": "nex5_002",
 "section": "Biology",
-"topic": "Locomotion and Movement",
+"topic": "Body Fluids and Circulation",
 "type": "MCQ",
-"q": "The smallest bones in the human body are the:",
+"q": "Eosinophils increase in:",
 "o": [
-"Phalanges",
-"Ear ossicles (malleus, incus, stapes)",
-"Ribs",
-"Carpals"
+"Allergic reactions",
+"Anaemia",
+"Viral infections only",
+"Diabetes"
 ],
-"a": 1,
-"ex": "There are three ossicles in each middle ear."
+"a": 0,
+"ex": "They resist infections."
 },
 {
 "id": "nex5_003",
 "section": "Biology",
-"topic": "Molecular Basis of Inheritance",
+"topic": "Ecosystem",
 "type": "MCQ",
-"q": "In translation, the ribosome moves along mRNA in the direction:",
+"q": "Features of the phosphorus cycle compared with the carbon cycle:<br>A. No respiratory release of P into air<br>B. Main reservoir is rocks<br>C. Gaseous exchange is negligible<br>D. Atmospheric input through rainfall is large<br>Choose the correct answer.",
 "o": [
-"3′ → 5′",
-"5′ → 3′",
-"Both directions",
-"Randomly"
+"A, B and C only",
+"B, C and D only",
+"A, B, C and D",
+"A and D only"
 ],
-"a": 1,
-"ex": "The protein is made from N- to C-terminus."
+"a": 0,
+"ex": "Atmospheric input of P is much smaller than of C."
 },
 {
 "id": "nex5_004",
 "section": "Biology",
-"topic": "Cell Cycle and Cell Division",
+"topic": "Plant Kingdom",
 "type": "MCQ",
-"q": "The M phase lasts about how much of the 24-hour cell cycle?",
+"q": "Heterospory, a precursor to the seed habit, is seen in:",
 "o": [
-"1 hour",
-"6 hours",
-"23 hours",
-"12 hours"
+"Marchantia",
+"Selaginella and Salvinia",
+"Dryopteris",
+"Funaria"
 ],
-"a": 0,
-"ex": "Interphase takes more than 95% of the time."
+"a": 1,
+"ex": "They produce megaspores and microspores."
 },
 {
 "id": "nex5_005",
 "section": "Biology",
-"topic": "Principles of Inheritance and Variation",
+"topic": "Chemical Coordination and Integration",
 "type": "MCQ",
-"q": "Genes A–B are 8 cM apart, B–C 12 cM and A–C 20 cM. The middle gene is:",
+"q": "Calcitonin lowers blood:",
 "o": [
-"C",
-"B",
-"Cannot be found",
-"A"
+"Calcium",
+"Sugar",
+"Sodium",
+"Potassium"
 ],
-"a": 1,
-"ex": "A–B + B–C = A–C."
+"a": 0,
+"ex": "Made by thyroid; PTH raises calcium."
 },
 {
 "id": "nex5_006",
 "section": "Biology",
-"topic": "Structural Organisation in Animals",
+"topic": "Cell Cycle and Cell Division",
 "type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Blood is a specialised connective tissue.<br><b>Statement II:</b> Bone matrix is rich in calcium salts and collagen fibres.<br>Choose the correct answer.",
+"q": "Number of chromosomes in human gametes is:",
 "o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
+"23",
+"92",
+"22",
+"46"
 ],
 "a": 0,
-"ex": "Osteocytes lie in lacunae."
+"ex": "Haploid."
 },
 {
 "id": "nex5_007",
 "section": "Biology",
-"topic": "Evolution",
+"topic": "Principles of Inheritance and Variation",
 "type": "MCQ",
-"q": "In S.L. Miller's experiment, the mixture in the closed flask was:",
+"q": "Phenylketonuria is an:",
 "o": [
-"CO₂ only",
-"CH₄, H₂, NH₃ and water vapour at 800 °C",
-"Glucose solution",
-"O₂ and N₂"
+"Chromosomal disorder",
+"Infection",
+"Autosomal recessive inborn error of metabolism",
+"X-linked dominant disorder"
 ],
-"a": 1,
-"ex": "Electric discharge produced amino acids."
+"a": 2,
+"ex": "Phenylalanine is not converted to tyrosine."
 },
 {
 "id": "nex5_008",
 "section": "Biology",
 "topic": "Photosynthesis in Higher Plants",
 "type": "MCQ",
-"q": "The proton gradient in chloroplasts builds up in the:",
+"q": "Joseph Priestley showed that plants:",
 "o": [
-"Stroma",
-"Cytoplasm",
-"Outer membrane",
-"Thylakoid lumen"
+"Need light",
+"Release CO₂ only",
+"Restore air that a burning candle or breathing mouse uses up",
+"Need chlorophyll"
 ],
-"a": 3,
-"ex": "Protons flow back to the stroma through ATP synthase (CF₀–CF₁)."
+"a": 2,
+"ex": "Ingenhousz later showed sunlight is needed."
 },
 {
 "id": "nex5_009",
-"section": "Biology",
-"topic": "Morphology of Flowering Plants",
-"type": "MCQ",
-"q": "Marginal placentation is seen in:",
-"o": [
-"China rose",
-"Pea",
-"Sunflower",
-"Mustard"
-],
-"a": 1,
-"ex": "Parietal: mustard; axile: China rose; basal: sunflower."
-},
-{
-"id": "nex5_010",
-"section": "Biology",
-"topic": "Human Health and Disease",
-"type": "MCQ",
-"q": "Colostrum gives the baby:",
-"o": [
-"Active immunity",
-"Innate immunity",
-"Cell-mediated immunity",
-"Passive immunity through IgA"
-],
-"a": 3,
-"ex": "Foetal IgG also crosses the placenta."
-},
-{
-"id": "nex5_011",
-"section": "Biology",
-"topic": "Sexual Reproduction in Flowering Plants",
-"type": "MCQ",
-"q": "The integuments of the ovule develop into the:",
-"o": [
-"Seed coat",
-"Fruit wall",
-"Embryo",
-"Endosperm"
-],
-"a": 0,
-"ex": "The ovary wall forms the pericarp."
-},
-{
-"id": "nex5_012",
-"section": "Biology",
-"topic": "The Living World",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> Consciousness is a defining property of living organisms.<br><b>Reason (R):</b> All organisms, from prokaryotes to complex eukaryotes, can sense and respond to environmental cues.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Humans are the only organisms aware of themselves."
-},
-{
-"id": "nex5_013",
-"section": "Biology",
-"topic": "Organisms and Populations",
-"type": "MCQ",
-"q": "MacArthur's warblers coexisted on the same tree by:",
-"o": [
-"Eating different insects only",
-"Feeding at night",
-"Feeding in different parts of the tree (resource partitioning)",
-"Migrating"
-],
-"a": 2,
-"ex": "Their foraging behaviour differed."
-},
-{
-"id": "nex5_014",
-"section": "Biology",
-"topic": "Principles of Inheritance and Variation",
-"type": "MCQ",
-"q": "Polyploidy is commonly seen in:",
-"o": [
-"Bacteria",
-"Plants",
-"Viruses",
-"Animals"
-],
-"a": 1,
-"ex": "Failure of cytokinesis after telophase gives a whole extra set of chromosomes."
-},
-{
-"id": "nex5_015",
-"section": "Biology",
-"topic": "Chemical Coordination and Integration",
-"type": "MCQ",
-"q": "Glucagon raises blood glucose mainly by:",
-"o": [
-"Glycogenolysis and gluconeogenesis",
-"Glycogenesis",
-"Lipogenesis",
-"Increasing insulin"
-],
-"a": 0,
-"ex": "It acts mainly on liver cells."
-},
-{
-"id": "nex5_016",
-"section": "Biology",
-"topic": "Ecosystem",
-"type": "MCQ",
-"q": "Ecological services of forests include:",
-"o": [
-"Only timber",
-"Only fuel",
-"Purifying air and water, pollination, nutrient cycling",
-"Only food"
-],
-"a": 2,
-"ex": "Robert Constanza estimated them at about US$ 33 trillion a year."
-},
-{
-"id": "nex5_017",
-"section": "Biology",
-"topic": "Anatomy of Flowering Plants",
-"type": "MCQ",
-"q": "Heartwood:<br>A. Is dark due to tannins, resins, oils<br>B. Does not conduct water<br>C. Is resistant to microbes and insects<br>D. Is the living, conducting wood<br>Choose the correct answer.",
-"o": [
-"A, B and C only",
-"A and D only",
-"B, C and D only",
-"A, B, C and D"
-],
-"a": 0,
-"ex": "Sapwood is the conducting wood."
-},
-{
-"id": "nex5_018",
-"section": "Biology",
-"topic": "Plant Kingdom",
-"type": "MCQ",
-"q": "Agar, used in culture media, comes from:",
-"o": [
-"Funaria",
-"Spirogyra",
-"Chlorella",
-"Gelidium and Gracilaria"
-],
-"a": 3,
-"ex": "These are red algae."
-},
-{
-"id": "nex5_019",
-"section": "Biology",
-"topic": "Human Health and Disease",
-"type": "MCQ",
-"q": "Sexual reproduction of Plasmodium takes place in the:",
-"o": [
-"Mosquito salivary gland",
-"Human RBCs",
-"Mosquito's stomach (gut)",
-"Human liver"
-],
-"a": 2,
-"ex": "Sporozoites then move to the salivary glands."
-},
-{
-"id": "nex5_020",
-"section": "Biology",
-"topic": "Reproductive Health",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> Amniocentesis is banned for sex determination in India.<br><b>Reason (R):</b> It was being misused for female foeticide.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "It is meant to detect genetic disorders."
-},
-{
-"id": "nex5_021",
-"section": "Biology",
-"topic": "Human Health and Disease",
-"type": "MCQ",
-"q": "Which disease is caused by Streptococcus pneumoniae and Haemophilus influenzae?",
-"o": [
-"Malaria",
-"Pneumonia",
-"Amoebiasis",
-"Typhoid"
-],
-"a": 1,
-"ex": "Alveoli fill with fluid."
-},
-{
-"id": "nex5_022",
-"section": "Biology",
-"topic": "Excretory Products and their Elimination",
-"type": "MCQ",
-"q": "Each human kidney has about how many nephrons?",
-"o": [
-"10 million",
-"1 million",
-"1 lakh",
-"10,000"
-],
-"a": 1,
-"ex": "Nephrons are the functional units."
-},
-{
-"id": "nex5_023",
-"section": "Biology",
-"topic": "Principles of Inheritance and Variation",
-"type": "MCQ",
-"q": "Which are autosomal recessive disorders?<br>A. Sickle-cell anaemia<br>B. Phenylketonuria<br>C. Haemophilia<br>D. Thalassaemia<br>Choose the correct answer.",
-"o": [
-"A, B, C and D",
-"B, C and D only",
-"A and C only",
-"A, B and D only"
-],
-"a": 3,
-"ex": "Haemophilia is X-linked recessive."
-},
-{
-"id": "nex5_024",
-"section": "Biology",
-"topic": "Principles of Inheritance and Variation",
-"type": "MCQ",
-"q": "Myotonic dystrophy is inherited as:",
-"o": [
-"Y-linked",
-"Autosomal recessive",
-"X-linked recessive",
-"Autosomal dominant"
-],
-"a": 3,
-"ex": "One copy is enough to show the disorder."
-},
-{
-"id": "nex5_025",
-"section": "Biology",
-"topic": "Human Reproduction",
-"type": "MCQ",
-"q": "The mammary gland's milk passes from alveoli through:",
-"o": [
-"Mammary tubules → mammary duct → ampulla → lactiferous duct",
-"Lactiferous duct → alveoli → ampulla",
-"Ampulla → alveoli → tubules",
-"Directly out from alveoli"
-],
-"a": 0,
-"ex": "Milk is stored in the lumen of alveoli."
-},
-{
-"id": "nex5_026",
-"section": "Biology",
-"topic": "Cell Cycle and Cell Division",
-"type": "MCQ",
-"q": "A syncytium (multinucleate cell) forms when:",
-"o": [
-"Cells fuse",
-"Meiosis occurs",
-"Karyokinesis is not followed by cytokinesis",
-"Cytokinesis happens twice"
-],
-"a": 2,
-"ex": "Example: liquid endosperm of coconut."
-},
-{
-"id": "nex5_027",
-"section": "Biology",
-"topic": "Ecosystem",
-"type": "MCQ",
-"q": "The 10 per cent law of energy transfer was given by:",
-"o": [
-"Odum",
-"Lindeman",
-"Tansley",
-"Elton"
-],
-"a": 1,
-"ex": "Only about 10% passes to the next level."
-},
-{
-"id": "nex5_028",
-"section": "Biology",
-"topic": "Biodiversity and Conservation",
-"type": "MCQ",
-"q": "Rauwolfia vomitoria in the Himalaya shows genetic diversity in the chemical:",
-"o": [
-"Caffeine",
-"Penicillin",
-"Reserpine",
-"Insulin"
-],
-"a": 2,
-"ex": "Potency and concentration vary between populations."
-},
-{
-"id": "nex5_029",
-"section": "Biology",
-"topic": "Chemical Coordination and Integration",
-"type": "MCQ",
-"q": "Iodine deficiency in the diet commonly causes:",
-"o": [
-"Simple goitre (enlarged thyroid)",
-"Acromegaly",
-"Exophthalmic goitre",
-"Addison's disease"
-],
-"a": 0,
-"ex": "Hypothyroidism in pregnancy can cause cretinism."
-},
-{
-"id": "nex5_030",
-"section": "Biology",
-"topic": "Biological Classification",
-"type": "MCQ",
-"q": "Heterocysts in cyanobacteria like Nostoc and Anabaena are for:",
-"o": [
-"Reproduction",
-"Photosynthesis",
-"Nitrogen fixation",
-"Movement"
-],
-"a": 2,
-"ex": "They are specialised cells."
-},
-{
-"id": "nex5_031",
-"section": "Biology",
-"topic": "Biodiversity and Conservation",
-"type": "MCQ",
-"q": "Cryopreservation of gametes is an example of:",
-"o": [
-"Ex situ conservation",
-"Habitat restoration",
-"Co-extinction",
-"In situ conservation"
-],
-"a": 0,
-"ex": "Zoos and seed banks are also ex situ."
-},
-{
-"id": "nex5_032",
-"section": "Biology",
-"topic": "Plant Growth and Development",
-"type": "MCQ",
-"q": "Senescence of leaves can be delayed by:",
-"o": [
-"Cytokinins",
-"Auxin at high dose",
-"Ethylene",
-"ABA"
-],
-"a": 0,
-"ex": "They promote nutrient mobilisation."
-},
-{
-"id": "nex5_033",
-"section": "Biology",
-"topic": "Excretory Products and their Elimination",
-"type": "MCQ",
-"q": "The counter-current mechanism keeps the medullary interstitium:",
-"o": [
-"Full of glucose",
-"Dilute",
-"Increasingly concentrated towards the inner medulla (300 to 1200 mOsmol/L)",
-"Neutral"
-],
-"a": 2,
-"ex": "NaCl and urea help make the gradient."
-},
-{
-"id": "nex5_034",
-"section": "Biology",
-"topic": "Reproductive Health",
-"type": "MCQ",
-"q": "Implants and injectables contain:",
-"o": [
-"Insulin",
-"Copper",
-"Antibiotics",
-"Progestogens alone or with oestrogen"
-],
-"a": 3,
-"ex": "They work for long periods."
-},
-{
-"id": "nex5_035",
-"section": "Biology",
-"topic": "Cell: The Unit of Life",
-"type": "MCQ",
-"q": "Movement of water by diffusion across a membrane is:",
-"o": [
-"Osmosis",
-"Phagocytosis",
-"Exocytosis",
-"Active transport"
-],
-"a": 0,
-"ex": "It needs no energy."
-},
-{
-"id": "nex5_036",
-"section": "Biology",
-"topic": "Biotechnology: Principles and Processes",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> EcoRI cuts DNA leaving sticky ends.<br><b>Reason (R):</b> It cuts both strands a little away from the centre of the palindrome.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Sticky ends form hydrogen bonds with complementary ends."
-},
-{
-"id": "nex5_037",
-"section": "Biology",
-"topic": "Animal Kingdom",
-"type": "MCQ",
-"q": "Features common to all chordates at some stage:<br>A. Notochord<br>B. Dorsal hollow nerve cord<br>C. Paired pharyngeal gill slits<br>D. Ventral solid nerve cord<br>Choose the correct answer.",
-"o": [
-"A, B and C only",
-"A and D only",
-"A, B, C and D",
-"B, C and D only"
-],
-"a": 0,
-"ex": "Non-chordates have a ventral solid nerve cord."
-},
-{
-"id": "nex5_038",
-"section": "Biology",
-"topic": "Reproductive Health",
-"type": "MCQ",
-"q": "Which STIs are caused by bacteria?<br>A. Gonorrhoea<br>B. Syphilis<br>C. Chlamydiasis<br>D. Genital herpes<br>Choose the correct answer.",
-"o": [
-"A, B, C and D",
-"A and D only",
-"A, B and C only",
-"B, C and D only"
-],
-"a": 2,
-"ex": "Genital herpes is viral."
-},
-{
-"id": "nex5_039",
-"section": "Biology",
-"topic": "Molecular Basis of Inheritance",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> In the lac operon, lactose is the inducer.<br><b>Reason (R):</b> Lactose binds the repressor and changes its shape so it cannot bind the operator.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "Then RNA polymerase transcribes z, y and a."
-},
-{
-"id": "nex5_040",
-"section": "Biology",
-"topic": "Body Fluids and Circulation",
-"type": "MCQ",
-"q": "Thrombokinase converts:",
-"o": [
-"Fibrinogen to fibrin",
-"Prothrombin to thrombin",
-"Thrombin to fibrin",
-"Plasma to serum"
-],
-"a": 1,
-"ex": "Thrombin then converts fibrinogen to fibrin."
-},
-{
-"id": "nex5_041",
-"section": "Biology",
-"topic": "Body Fluids and Circulation",
-"type": "MCQ",
-"q": "Erythroblastosis foetalis can be prevented by giving the Rh⁻ mother:",
-"o": [
-"Anti-Rh antibodies immediately after delivery of the first child",
-"Rh antigen",
-"Blood transfusion",
-"Vitamin K"
-],
-"a": 0,
-"ex": "This destroys foetal Rh⁺ cells before the mother makes antibodies."
-},
-{
-"id": "nex5_042",
-"section": "Biology",
-"topic": "Photosynthesis in Higher Plants",
-"type": "MCQ",
-"q": "Accessory pigments help photosynthesis by:",
-"o": [
-"Splitting water",
-"Absorbing a wider range of wavelengths and protecting chlorophyll a from photo-oxidation",
-"Fixing CO₂",
-"Making ATP directly"
-],
-"a": 1,
-"ex": "Chlorophyll a is the chief pigment."
-},
-{
-"id": "nex5_043",
-"section": "Biology",
-"topic": "Reproductive Health",
-"type": "MCQ",
-"q": "The statutory marriageable age in India is:",
-"o": [
-"18 years for females and 21 for males",
-"21 and 25",
-"16 and 18",
-"15 and 18"
-],
-"a": 0,
-"ex": "This helps control population growth."
-},
-{
-"id": "nex5_044",
-"section": "Biology",
-"topic": "Anatomy of Flowering Plants",
-"type": "MCQ",
-"q": "Lateral roots arise from the:",
-"o": [
-"Cortex",
-"Endodermis",
-"Epidermis",
-"Pericycle"
-],
-"a": 3,
-"ex": "They are endogenous."
-},
-{
-"id": "nex5_045",
-"section": "Biology",
-"topic": "The Living World",
-"type": "MCQ",
-"q": "Wheat (Triticum aestivum) belongs to the family:",
-"o": [
-"Muscidae",
-"Solanaceae",
-"Poaceae",
-"Anacardiaceae"
-],
-"a": 2,
-"ex": "Mango belongs to Anacardiaceae."
-},
-{
-"id": "nex5_046",
-"section": "Biology",
-"topic": "Biotechnology: Principles and Processes",
-"type": "MCQ",
-"q": "Stirred-tank bioreactors are used because they:",
-"o": [
-"Need no oxygen",
-"Mix and give oxygen evenly",
-"Are small",
-"Need no temperature control"
-],
-"a": 1,
-"ex": "They are usually cylindrical with a curved base."
-},
-{
-"id": "nex5_047",
-"section": "Biology",
-"topic": "Organisms and Populations",
-"type": "MCQ",
-"q": "Behavioural adaptations to temperature:<br>A. Desert lizards bask in the sun when cold<br>B. Bears hibernate in winter<br>C. Snails aestivate in summer<br>D. Kangaroo rat makes water from fat oxidation<br>Choose the correct answer.",
-"o": [
-"A and D only",
-"B, C and D only",
-"A, B, C and D",
-"A, B and C only"
-],
-"a": 3,
-"ex": "The kangaroo rat's water from fat is a physiological adaptation."
-},
-{
-"id": "nex5_048",
-"section": "Biology",
-"topic": "Cell: The Unit of Life",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> The quasi-fluid nature of lipids lets proteins move laterally in the membrane.<br><b>Reason (R):</b> This fluidity is important for cell growth, endocytosis and secretion.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 1,
-"ex": "Both are true; the reason does not explain why proteins move."
-},
-{
-"id": "nex5_049",
-"section": "Biology",
-"topic": "Morphology of Flowering Plants",
-"type": "MCQ",
-"q": "A flower with the ovary at the highest position and other parts below it is:",
-"o": [
-"Hypogynous",
-"Inferior",
-"Perigynous",
-"Epigynous"
-],
-"a": 0,
-"ex": "Examples: mustard, China rose, brinjal."
-},
-{
-"id": "nex5_050",
-"section": "Biology",
-"topic": "Human Health and Disease",
-"type": "MCQ",
-"q": "Smack (heroin) is chemically:",
-"o": [
-"Cannabinoid",
-"Cocaine",
-"Nicotine",
-"Diacetylmorphine"
-],
-"a": 3,
-"ex": "It is a depressant from the poppy plant."
-},
-{
-"id": "nex5_051",
-"section": "Biology",
-"topic": "Human Health and Disease",
-"type": "MCQ",
-"q": "Cannabinoids mainly affect the:",
-"o": [
-"Liver",
-"Cardiovascular system",
-"Bones",
-"Kidney"
-],
-"a": 1,
-"ex": "They come from Cannabis sativa."
-},
-{
-"id": "nex5_052",
-"section": "Biology",
-"topic": "Respiration in Plants",
-"type": "MCQ",
-"q": "The respiratory pathway is called amphibolic because:<br>A. It breaks down substrates.<br>B. Its intermediates are used to make fats and proteins.<br>C. Fatty acids enter as acetyl CoA.<br>D. It needs no enzymes.<br>Choose the correct answer.",
-"o": [
-"A, B and C only",
-"B, C and D only",
-"A and D only",
-"A, B, C and D"
-],
-"a": 0,
-"ex": "It is both catabolic and anabolic."
-},
-{
-"id": "nex5_053",
-"section": "Biology",
-"topic": "Plant Growth and Development",
-"type": "MCQ",
-"q": "<b>Assertion (A):</b> Abscisic acid is called the stress hormone.<br><b>Reason (R):</b> It increases the tolerance of plants to various kinds of stress, e.g. by closing stomata.<br>Choose the correct answer.",
-"o": [
-"Both A and R are true and R is the correct explanation of A",
-"Both A and R are true but R is NOT the correct explanation of A",
-"A is true but R is false",
-"A is false but R is true"
-],
-"a": 0,
-"ex": "It also induces seed dormancy."
-},
-{
-"id": "nex5_054",
-"section": "Biology",
-"topic": "Evolution",
-"type": "MCQ",
-"q": "The Big Bang theory explains the origin of:",
-"o": [
-"Life",
-"The Earth's oceans",
-"The universe",
-"Cells"
-],
-"a": 2,
-"ex": "The Earth formed about 4.5 billion years ago."
-},
-{
-"id": "nex5_055",
-"section": "Biology",
-"topic": "Molecular Basis of Inheritance",
-"type": "MCQ",
-"q": "The Human Genome Project found that the human genome has about:",
-"o": [
-"About 3 × 10⁹ bp and an estimated 30,000 genes",
-"3 × 10⁶ bp and 3,000 genes",
-"6 × 10⁹ bp and 1,00,000 genes",
-"1 × 10⁹ bp and 5,000 genes"
-],
-"a": 0,
-"ex": "As per NCERT; less than 2% of the genome codes for proteins."
-},
-{
-"id": "nex5_056",
-"section": "Biology",
-"topic": "Respiration in Plants",
-"type": "MCQ",
-"q": "The F₀ part of ATP synthase:",
-"o": [
-"Binds oxygen",
-"Forms a proton channel in the membrane",
-"Is the catalytic site",
-"Is in the matrix"
-],
-"a": 1,
-"ex": "F₁ is the headpiece where ATP is made."
-},
-{
-"id": "nex5_057",
 "section": "Biology",
 "topic": "Structural Organisation in Animals",
 "type": "MCQ",
@@ -862,307 +142,142 @@ const NEET_EXP_TEST_5 = {
 "ex": "Most cartilage in embryos is replaced by bone."
 },
 {
-"id": "nex5_058",
-"section": "Biology",
-"topic": "Principles of Inheritance and Variation",
-"type": "MCQ",
-"q": "If a gene has 4 alleles, the number of possible genotypes is:",
-"o": [
-"4",
-"16",
-"10",
-"8"
-],
-"a": 2,
-"ex": "n(n + 1)/2 = 4 × 5 / 2."
-},
-{
-"id": "nex5_059",
-"section": "Biology",
-"topic": "Plant Kingdom",
-"type": "MCQ",
-"q": "Red algae store food as:",
-"o": [
-"Floridean starch",
-"Starch",
-"Mannitol",
-"Laminarin"
-],
-"a": 0,
-"ex": "Brown algae store laminarin or mannitol."
-},
-{
-"id": "nex5_060",
-"section": "Biology",
-"topic": "Excretory Products and their Elimination",
-"type": "MCQ",
-"q": "Antennal (green) glands are excretory organs of:",
-"o": [
-"Prawn (crustaceans)",
-"Cockroach",
-"Earthworm",
-"Planaria"
-],
-"a": 0,
-"ex": "They are also called green glands."
-},
-{
-"id": "nex5_061",
+"id": "nex5_010",
 "section": "Biology",
 "topic": "Cell: The Unit of Life",
 "type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Mitochondria divide by fission.<br><b>Statement II:</b> Mitochondria have 80S ribosomes.<br>Choose the correct answer.",
+"q": "Bacterial cells may carry small, circular, extra-chromosomal DNA called:",
 "o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 2,
-"ex": "They have 70S ribosomes and circular DNA."
-},
-{
-"id": "nex5_062",
-"section": "Biology",
-"topic": "Evolution",
-"type": "MCQ",
-"q": "Industrial melanism in England showed that:",
-"o": [
-"Mutations happen only in factories",
-"Natural selection favours forms that blend with the background",
-"Moths changed colour by use",
-"Lichens grew faster"
-],
-"a": 1,
-"ex": "Dark moths increased on soot-covered trees."
-},
-{
-"id": "nex5_063",
-"section": "Biology",
-"topic": "Human Health and Disease",
-"type": "MCQ",
-"q": "An antibody molecule is shown as:",
-"o": [
-"HL",
-"H₄L₄",
-"H₂L",
-"H₂L₂"
-],
-"a": 3,
-"ex": "Two heavy and two light chains."
-},
-{
-"id": "nex5_064",
-"section": "Biology",
-"topic": "Microbes in Human Welfare",
-"type": "MCQ",
-"q": "Bacillus thuringiensis is used to control:",
-"o": [
-"Butterfly caterpillars",
-"Fungi",
-"Viruses",
-"Weeds"
+"Plasmids",
+"Mesosomes",
+"Pili",
+"Nucleoids"
 ],
 "a": 0,
-"ex": "Its spores release a toxin in the insect gut."
+"ex": "Plasmids can give antibiotic resistance."
 },
 {
-"id": "nex5_065",
-"section": "Biology",
-"topic": "Molecular Basis of Inheritance",
-"type": "MCQ",
-"q": "The enzyme that unwinds DNA at the replication fork is:",
-"o": [
-"DNA ligase",
-"Topoisomerase only",
-"Primase",
-"Helicase"
-],
-"a": 3,
-"ex": "The main polymerase in E. coli is DNA polymerase III."
-},
-{
-"id": "nex5_066",
-"section": "Biology",
-"topic": "Breathing and Exchange of Gases",
-"type": "MCQ",
-"q": "The minute ventilation for TV = 500 mL and rate = 12/min is:",
-"o": [
-"1200 mL/min",
-"60 mL/min",
-"600 mL/min",
-"6000 mL/min"
-],
-"a": 3,
-"ex": "500 × 12."
-},
-{
-"id": "nex5_067",
+"id": "nex5_011",
 "section": "Biology",
 "topic": "Respiration in Plants",
 "type": "MCQ",
-"q": "Oxidation of one NADH in the ETS gives about:",
+"q": "RQ of carbohydrates is:",
 "o": [
-"3 ATP",
-"1 ATP",
-"4 ATP",
-"2 ATP"
+"1",
+"0.7",
+"0",
+"1.3"
 ],
 "a": 0,
-"ex": "One FADH₂ gives about 2 ATP."
+"ex": "CO₂ released equals O₂ consumed."
 },
 {
-"id": "nex5_068",
-"section": "Biology",
-"topic": "Principles of Inheritance and Variation",
-"type": "MCQ",
-"q": "In pedigree symbols, a shaded square represents:",
-"o": [
-"Affected male",
-"Death",
-"Unaffected female",
-"Carrier female"
-],
-"a": 0,
-"ex": "Circles are females; squares are males; shading means affected."
-},
-{
-"id": "nex5_069",
-"section": "Biology",
-"topic": "Molecular Basis of Inheritance",
-"type": "MCQ",
-"q": "The enzyme that forms peptide bonds on the ribosome is:",
-"o": [
-"Aminoacyl tRNA synthetase",
-"Peptidyl transferase (a ribozyme, 23S rRNA)",
-"Ligase",
-"RNA polymerase"
-],
-"a": 1,
-"ex": "rRNA acts as a catalyst."
-},
-{
-"id": "nex5_070",
-"section": "Biology",
-"topic": "Breathing and Exchange of Gases",
-"type": "MCQ",
-"q": "About what percentage of CO₂ is carried as bicarbonate?",
-"o": [
-"20–25%",
-"7%",
-"70%",
-"97%"
-],
-"a": 2,
-"ex": "20–25% as carbamino-haemoglobin and 7% dissolved in plasma."
-},
-{
-"id": "nex5_071",
-"section": "Biology",
-"topic": "Breathing and Exchange of Gases",
-"type": "MCQ",
-"q": "A healthy person breathes about how many times a minute?",
-"o": [
-"60–70",
-"30–40",
-"12–16",
-"4–6"
-],
-"a": 2,
-"ex": "Each breath moves about 500 mL (tidal volume)."
-},
-{
-"id": "nex5_072",
-"section": "Biology",
-"topic": "Evolution",
-"type": "MCQ",
-"q": "Which is the correct order of plant evolution?",
-"o": [
-"Psilophyton → ferns, seed ferns, conifers",
-"Conifers → ferns → algae",
-"Angiosperms → gymnosperms",
-"Mosses → algae"
-],
-"a": 0,
-"ex": "Sea weeds were the earliest plants; Psilophyton was an early vascular plant."
-},
-{
-"id": "nex5_073",
-"section": "Biology",
-"topic": "Animal Kingdom",
-"type": "MCQ",
-"q": "Given below are two statements:<br><b>Statement I:</b> Metagenesis is seen in cnidarians like Obelia.<br><b>Statement II:</b> In metagenesis, polyps produce medusae asexually and medusae form polyps sexually.<br>Choose the correct answer.",
-"o": [
-"Both Statement I and Statement II are correct",
-"Both Statement I and Statement II are incorrect",
-"Statement I is correct but Statement II is incorrect",
-"Statement I is incorrect but Statement II is correct"
-],
-"a": 0,
-"ex": "Polyp and medusa alternate."
-},
-{
-"id": "nex5_074",
-"section": "Biology",
-"topic": "Biological Classification",
-"type": "MCQ",
-"q": "Puccinia (wheat rust) belongs to:",
-"o": [
-"Phycomycetes",
-"Ascomycetes",
-"Deuteromycetes",
-"Basidiomycetes"
-],
-"a": 3,
-"ex": "Ustilago (smut) is also a basidiomycete."
-},
-{
-"id": "nex5_075",
+"id": "nex5_012",
 "section": "Biology",
 "topic": "Sexual Reproduction in Flowering Plants",
 "type": "MCQ",
-"q": "Pollen grains of many species remain viable for months. Which group is an example?",
+"q": "Polyembryony is seen in:",
 "o": [
-"Rice and wheat",
-"Rosaceae, Leguminosae and Solanaceae",
-"Water plants",
-"All grasses"
-],
-"a": 1,
-"ex": "In rice and wheat, pollen loses viability within 30 minutes."
-},
-{
-"id": "nex5_076",
-"section": "Biology",
-"topic": "Animal Kingdom",
-"type": "MCQ",
-"q": "In Urochordata, the notochord is present:",
-"o": [
-"Never",
-"Only in the head",
-"Only in the larval tail",
-"Throughout life"
+"Pea",
+"Wheat",
+"Citrus and mango",
+"Maize"
 ],
 "a": 2,
-"ex": "In Cephalochordata it runs head to tail throughout life."
+"ex": "Nucellar cells can form extra embryos."
 },
 {
-"id": "nex5_077",
+"id": "nex5_013",
 "section": "Biology",
-"topic": "Organisms and Populations",
+"topic": "Principles of Inheritance and Variation",
 "type": "MCQ",
-"q": "Very small animals like shrews and hummingbirds are rare in polar regions because:",
+"q": "Which statements about sex determination are correct?<br>A. Grasshoppers show XO type.<br>B. Birds show ZW type with heterogametic females.<br>C. In humans, 50% of sperms carry X.<br>D. Drosophila shows XO type.<br>Choose the correct answer.",
 "o": [
-"They cannot fly",
-"They lose body heat very fast (large surface area to volume ratio)",
-"They need water",
-"Predators eat them"
+"A, B and C only",
+"A, B, C and D",
+"A and D only",
+"B and D only"
 ],
-"a": 1,
-"ex": "They need much energy to generate heat."
+"a": 0,
+"ex": "Drosophila has XX/XY."
 },
 {
-"id": "nex5_078",
+"id": "nex5_014",
+"section": "Biology",
+"topic": "Cell: The Unit of Life",
+"type": "MCQ",
+"q": "The '9 + 2' arrangement is seen in:",
+"o": [
+"Basal body",
+"Ribosome",
+"Centriole",
+"Axoneme of cilia and flagella"
+],
+"a": 3,
+"ex": "Centriole has 9 + 0 triplets."
+},
+{
+"id": "nex5_015",
+"section": "Biology",
+"topic": "Biotechnology and its Applications",
+"type": "MCQ",
+"q": "RNA interference used to protect tobacco against Meloidogyne incognita works by:",
+"o": [
+"Silencing a specific mRNA of the nematode using dsRNA",
+"Making the root hard",
+"Producing antibiotics",
+"Killing the plant"
+],
+"a": 0,
+"ex": "Agrobacterium vectors introduced nematode-specific genes."
+},
+{
+"id": "nex5_016",
+"section": "Biology",
+"topic": "Excretory Products and their Elimination",
+"type": "MCQ",
+"q": "Protonephridia (flame cells) are found in:",
+"o": [
+"Platyhelminthes, rotifers and Amphioxus",
+"Insects",
+"Crustaceans",
+"Annelids"
+],
+"a": 0,
+"ex": "Earthworms have nephridia; insects have Malpighian tubules."
+},
+{
+"id": "nex5_017",
+"section": "Biology",
+"topic": "Cell: The Unit of Life",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> RBCs of mammals cannot divide.<br><b>Reason (R):</b> They lack a nucleus.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Mature RBCs are enucleated."
+},
+{
+"id": "nex5_018",
+"section": "Biology",
+"topic": "Sexual Reproduction in Flowering Plants",
+"type": "MCQ",
+"q": "The integuments of the ovule develop into the:",
+"o": [
+"Seed coat",
+"Fruit wall",
+"Embryo",
+"Endosperm"
+],
+"a": 0,
+"ex": "The ovary wall forms the pericarp."
+},
+{
+"id": "nex5_019",
 "section": "Biology",
 "topic": "Structural Organisation in Animals",
 "type": "MCQ",
@@ -1177,184 +292,1069 @@ const NEET_EXP_TEST_5 = {
 "ex": "Microvilli increase absorptive surface."
 },
 {
-"id": "nex5_079",
+"id": "nex5_020",
+"section": "Biology",
+"topic": "Biotechnology and its Applications",
+"type": "MCQ",
+"q": "GEAC in India decides on:",
+"o": [
+"Prices of seeds",
+"Validity of GM research and safety of releasing GM organisms",
+"Patents abroad",
+"School syllabus"
+],
+"a": 1,
+"ex": "GEAC is the Genetic Engineering Appraisal Committee."
+},
+{
+"id": "nex5_021",
+"section": "Biology",
+"topic": "Neural Control and Coordination",
+"type": "MCQ",
+"q": "Fovea has densely packed:",
+"o": [
+"Rods",
+"Neither",
+"Both equally",
+"Cones"
+],
+"a": 3,
+"ex": "Point of greatest visual acuity."
+},
+{
+"id": "nex5_022",
+"section": "Biology",
+"topic": "Molecular Basis of Inheritance",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> DNA replication is discontinuous on the lagging strand.<br><b>Statement II:</b> Okazaki fragments are joined by DNA ligase.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 0,
+"ex": "Replication fork moves in one direction; polymerase works only 5′→3′."
+},
+{
+"id": "nex5_023",
+"section": "Biology",
+"topic": "Chemical Coordination and Integration",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Insulin is a hypoglycaemic hormone.<br><b>Reason (R):</b> It increases uptake and use of glucose by hepatocytes and adipocytes.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "It also promotes glycogenesis."
+},
+{
+"id": "nex5_024",
+"section": "Biology",
+"topic": "Ecosystem",
+"type": "MCQ",
+"q": "Productivity of an ecosystem is measured in:",
+"o": [
+"Number of species",
+"Area only",
+"g m⁻² yr⁻¹ or kcal m⁻² yr⁻¹",
+"Temperature"
+],
+"a": 2,
+"ex": "Rate of biomass production."
+},
+{
+"id": "nex5_025",
+"section": "Biology",
+"topic": "Neural Control and Coordination",
+"type": "MCQ",
+"q": "Corpus callosum connects:",
+"o": [
+"Spinal cord and brain",
+"Two cerebral hemispheres",
+"Cerebrum and cerebellum",
+"Pons and medulla"
+],
+"a": 1,
+"ex": "A tract of nerve fibres."
+},
+{
+"id": "nex5_026",
+"section": "Biology",
+"topic": "Organisms and Populations",
+"type": "MCQ",
+"q": "Behavioural adaptations to temperature:<br>A. Desert lizards bask in the sun when cold<br>B. Bears hibernate in winter<br>C. Snails aestivate in summer<br>D. Kangaroo rat makes water from fat oxidation<br>Choose the correct answer.",
+"o": [
+"A and D only",
+"B, C and D only",
+"A, B, C and D",
+"A, B and C only"
+],
+"a": 3,
+"ex": "The kangaroo rat's water from fat is a physiological adaptation."
+},
+{
+"id": "nex5_027",
+"section": "Biology",
+"topic": "Organisms and Populations",
+"type": "MCQ",
+"q": "Organisms that maintain constant internal environment are:",
+"o": [
+"Migrants",
+"Partial regulators",
+"Conformers",
+"Regulators"
+],
+"a": 3,
+"ex": "Birds and mammals regulate temperature."
+},
+{
+"id": "nex5_028",
+"section": "Biology",
+"topic": "Evolution",
+"type": "MCQ",
+"q": "In a population at Hardy–Weinberg equilibrium, if q² = 0.16, the frequency of heterozygotes is:",
+"o": [
+"0.36",
+"0.24",
+"0.16",
+"0.48"
+],
+"a": 3,
+"ex": "q = 0.4, p = 0.6, 2pq = 0.48."
+},
+{
+"id": "nex5_029",
+"section": "Biology",
+"topic": "Sexual Reproduction in Flowering Plants",
+"type": "MCQ",
+"q": "The number of meiotic divisions needed to form 100 pollen grains is:",
+"o": [
+"50",
+"100",
+"25",
+"75"
+],
+"a": 2,
+"ex": "Each meiosis gives 4 pollen grains."
+},
+{
+"id": "nex5_030",
+"section": "Biology",
+"topic": "Organisms and Populations",
+"type": "MCQ",
+"q": "Ophrys (an orchid) uses which strategy for pollination?",
+"o": [
+"Nectar reward",
+"Scent of rotting meat",
+"Water",
+"Sexual deceit – a petal resembles a female bee"
+],
+"a": 3,
+"ex": "This is an example of co-evolution."
+},
+{
+"id": "nex5_031",
+"section": "Biology",
+"topic": "Respiration in Plants",
+"type": "MCQ",
+"q": "Net ATP gain in glycolysis per glucose is:",
+"o": [
+"8",
+"4",
+"36",
+"2"
+],
+"a": 3,
+"ex": "4 made, 2 used."
+},
+{
+"id": "nex5_032",
+"section": "Biology",
+"topic": "Molecular Basis of Inheritance",
+"type": "MCQ",
+"q": "In the Meselson–Stahl experiment, after two generations in ¹⁴N, the DNA bands seen are:",
+"o": [
+"Only hybrid",
+"Only light",
+"Only heavy",
+"Equal hybrid and light"
+],
+"a": 3,
+"ex": "Generation 1: all hybrid; generation 2: 50% hybrid, 50% light."
+},
+{
+"id": "nex5_033",
+"section": "Biology",
+"topic": "Principles of Inheritance and Variation",
+"type": "MCQ",
+"q": "Individuals heterozygous for sickle-cell (HbᴬHbˢ) are:",
+"o": [
+"Apparently unaffected carriers",
+"Unable to pass the gene",
+"Always severely ill",
+"Haemophilic"
+],
+"a": 0,
+"ex": "They have a 50% chance of passing Hbˢ to each child."
+},
+{
+"id": "nex5_034",
+"section": "Biology",
+"topic": "Organisms and Populations",
+"type": "MCQ",
+"q": "Mycorrhizae are associations between:",
+"o": [
+"Fungi and animals",
+"Algae and fungi",
+"Fungi and roots of higher plants",
+"Bacteria and roots"
+],
+"a": 2,
+"ex": "Mutualism."
+},
+{
+"id": "nex5_035",
+"section": "Biology",
+"topic": "Plant Growth and Development",
+"type": "MCQ",
+"q": "Parthenocarpic tomatoes can be produced using:",
+"o": [
+"Ethylene",
+"Cytokinin",
+"ABA",
+"Auxins"
+],
+"a": 3,
+"ex": "Fruits form without fertilisation."
+},
+{
+"id": "nex5_036",
+"section": "Biology",
+"topic": "Organisms and Populations",
+"type": "MCQ",
+"q": "Monarch butterfly is distasteful to predators because of:",
+"o": [
+"Its size",
+"A chemical acquired from a poisonous weed it feeds on as caterpillar",
+"Its colour only",
+"Spines"
+],
+"a": 1,
+"ex": "Chemical defence."
+},
+{
+"id": "nex5_037",
+"section": "Biology",
+"topic": "Breathing and Exchange of Gases",
+"type": "MCQ",
+"q": "About what percentage of CO₂ is carried as bicarbonate?",
+"o": [
+"20–25%",
+"7%",
+"70%",
+"97%"
+],
+"a": 2,
+"ex": "20–25% as carbamino-haemoglobin and 7% dissolved in plasma."
+},
+{
+"id": "nex5_038",
+"section": "Biology",
+"topic": "Molecular Basis of Inheritance",
+"type": "MCQ",
+"q": "The enzyme that unwinds DNA at the replication fork is:",
+"o": [
+"DNA ligase",
+"Topoisomerase only",
+"Primase",
+"Helicase"
+],
+"a": 3,
+"ex": "The main polymerase in E. coli is DNA polymerase III."
+},
+{
+"id": "nex5_039",
+"section": "Biology",
+"topic": "Molecular Basis of Inheritance",
+"type": "MCQ",
+"q": "In a transcription unit, the strand with polarity 3′→5′ that acts as template is the:",
+"o": [
+"Template strand",
+"Primer",
+"Sense strand",
+"Coding strand"
+],
+"a": 0,
+"ex": "The coding strand has the same sequence as the RNA (T for U)."
+},
+{
+"id": "nex5_040",
+"section": "Biology",
+"topic": "Body Fluids and Circulation",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Ventricular walls are thicker than atrial walls.<br><b>Reason (R):</b> Ventricles pump blood to longer distances.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Left ventricle is thickest."
+},
+{
+"id": "nex5_041",
+"section": "Biology",
+"topic": "Structural Organisation in Animals",
+"type": "MCQ",
+"q": "Simple squamous epithelium forming walls of blood vessels is called:",
+"o": [
+"Epidermis",
+"Mesothelium",
+"Endothelium",
+"Germinal epithelium"
+],
+"a": 2,
+"ex": "One layer of flat cells."
+},
+{
+"id": "nex5_042",
+"section": "Biology",
+"topic": "Biomolecules",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Starch forms helical secondary structures.<br><b>Statement II:</b> Cellulose holds iodine in its helices and gives a blue colour.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "Cellulose does not form such helices."
+},
+{
+"id": "nex5_043",
+"section": "Biology",
+"topic": "Plant Kingdom",
+"type": "MCQ",
+"q": "Agar, used in culture media, comes from:",
+"o": [
+"Funaria",
+"Spirogyra",
+"Chlorella",
+"Gelidium and Gracilaria"
+],
+"a": 3,
+"ex": "These are red algae."
+},
+{
+"id": "nex5_044",
+"section": "Biology",
+"topic": "Structural Organisation in Animals",
+"type": "MCQ",
+"q": "Compound epithelium mainly provides:",
+"o": [
+"Protection against chemical and mechanical stress",
+"Absorption",
+"Secretion",
+"Filtration"
+],
+"a": 0,
+"ex": "It covers the skin, buccal cavity and pharynx."
+},
+{
+"id": "nex5_045",
+"section": "Biology",
+"topic": "Evolution",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> The eye of the octopus and of mammals are analogous.<br><b>Statement II:</b> Sweet potato (root) and potato (stem) are homologous.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "Sweet potato and potato are analogous."
+},
+{
+"id": "nex5_046",
+"section": "Biology",
+"topic": "Sexual Reproduction in Flowering Plants",
+"type": "MCQ",
+"q": "Endosperm in most angiosperms is:",
+"o": [
+"Tetraploid",
+"Triploid",
+"Diploid",
+"Haploid"
+],
+"a": 1,
+"ex": "Product of triple fusion."
+},
+{
+"id": "nex5_047",
+"section": "Biology",
+"topic": "Human Reproduction",
+"type": "MCQ",
+"q": "The fimbriae of the fallopian tube help to:",
+"o": [
+"Fertilise the ovum",
+"Make sperm",
+"Collect the ovum after ovulation",
+"Secrete hormones"
+],
+"a": 2,
+"ex": "The infundibulum ends in finger-like fimbriae."
+},
+{
+"id": "nex5_048",
+"section": "Biology",
+"topic": "Plant Growth and Development",
+"type": "MCQ",
+"q": "Senescence of leaves can be delayed by:",
+"o": [
+"Cytokinins",
+"Auxin at high dose",
+"Ethylene",
+"ABA"
+],
+"a": 0,
+"ex": "They promote nutrient mobilisation."
+},
+{
+"id": "nex5_049",
 "section": "Biology",
 "topic": "Human Health and Disease",
 "type": "MCQ",
-"q": "Allergic reactions involve the release of:",
+"q": "Barriers of innate immunity:<br>A. Skin (physical)<br>B. Acid in the stomach (physiological)<br>C. Neutrophils and macrophages (cellular)<br>D. Antibodies<br>Choose the correct answer.",
 "o": [
-"Insulin",
-"Antibodies of IgG class only",
-"Thyroxine",
-"Histamine and serotonin from mast cells"
+"A and D only",
+"A, B, C and D",
+"B, C and D only",
+"A, B and C only"
 ],
 "a": 3,
-"ex": "IgE antibodies are produced."
+"ex": "Interferons are cytokine barriers; antibodies are acquired immunity."
+},
+{
+"id": "nex5_050",
+"section": "Biology",
+"topic": "Respiration in Plants",
+"type": "MCQ",
+"q": "Glycolysis was described by:",
+"o": [
+"Embden, Meyerhof and Parnas",
+"Krebs",
+"Calvin",
+"Mitchell"
+],
+"a": 0,
+"ex": "EMP pathway."
+},
+{
+"id": "nex5_051",
+"section": "Biology",
+"topic": "Respiration in Plants",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Mitochondria are called the powerhouse of the cell.<br><b>Reason (R):</b> Most ATP is made there by oxidative phosphorylation.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "ETS and ATP synthase are in the inner membrane."
+},
+{
+"id": "nex5_052",
+"section": "Biology",
+"topic": "Microbes in Human Welfare",
+"type": "MCQ",
+"q": "Dough for dosa and idli is fermented by:",
+"o": [
+"Bacteria",
+"Protozoa",
+"Algae",
+"Viruses"
+],
+"a": 0,
+"ex": "CO₂ makes it puffy."
+},
+{
+"id": "nex5_053",
+"section": "Biology",
+"topic": "Human Reproduction",
+"type": "MCQ",
+"q": "The stem cells that can give rise to all tissues are found in the:",
+"o": [
+"Trophoblast",
+"Inner cell mass",
+"Zona pellucida",
+"Corona radiata"
+],
+"a": 1,
+"ex": "They are pluripotent."
+},
+{
+"id": "nex5_054",
+"section": "Biology",
+"topic": "Chemical Coordination and Integration",
+"type": "MCQ",
+"q": "Hormone acting as a 'stress' (glucocorticoid) hormone is:",
+"o": [
+"Cortisol",
+"Insulin",
+"TSH",
+"Oxytocin"
+],
+"a": 0,
+"ex": "Anti-inflammatory too."
+},
+{
+"id": "nex5_055",
+"section": "Biology",
+"topic": "Ecosystem",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Decomposition is faster if detritus is rich in lignin and chitin.<br><b>Statement II:</b> Warm and moist conditions favour decomposition.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 3,
+"ex": "Lignin and chitin slow decomposition."
+},
+{
+"id": "nex5_056",
+"section": "Biology",
+"topic": "Photosynthesis in Higher Plants",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Bundle sheath cells of C4 plants have many chloroplasts and thick walls impervious to gas exchange.<br><b>Statement II:</b> Mesophyll cells of C4 plants lack PEP carboxylase.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "Mesophyll cells have PEPcase but lack RuBisCO."
+},
+{
+"id": "nex5_057",
+"section": "Biology",
+"topic": "Structural Organisation in Animals",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Cardiac muscle does not fatigue easily.<br><b>Reason (R):</b> It has many mitochondria and rich blood supply.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Works continuously."
+},
+{
+"id": "nex5_058",
+"section": "Biology",
+"topic": "Morphology of Flowering Plants",
+"type": "MCQ",
+"q": "Tap roots develop from the:",
+"o": [
+"Leaves",
+"Stem nodes",
+"Plumule",
+"Radicle"
+],
+"a": 3,
+"ex": "Dicots usually."
+},
+{
+"id": "nex5_059",
+"section": "Biology",
+"topic": "Chemical Coordination and Integration",
+"type": "MCQ",
+"q": "Thymosins help in:",
+"o": [
+"Differentiation of T-lymphocytes",
+"Sugar regulation",
+"Calcium regulation",
+"Milk production"
+],
+"a": 0,
+"ex": "Thymus degenerates with age."
+},
+{
+"id": "nex5_060",
+"section": "Biology",
+"topic": "Cell Cycle and Cell Division",
+"type": "MCQ",
+"q": "The nuclear envelope disappears at the end of:",
+"o": [
+"Telophase",
+"Anaphase",
+"Prophase",
+"Metaphase"
+],
+"a": 2,
+"ex": "It reforms at telophase."
+},
+{
+"id": "nex5_061",
+"section": "Biology",
+"topic": "Reproductive Health",
+"type": "MCQ",
+"q": "Given below are two statements:<br><b>Statement I:</b> Tubectomy and vasectomy are highly effective but poorly reversible.<br><b>Statement II:</b> In vasectomy, a small part of the fallopian tube is removed.<br>Choose the correct answer.",
+"o": [
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+"a": 2,
+"ex": "Vasectomy removes a part of the vas deferens."
+},
+{
+"id": "nex5_062",
+"section": "Biology",
+"topic": "Morphology of Flowering Plants",
+"type": "MCQ",
+"q": "Pulvinus (swollen leaf base) is found in:",
+"o": [
+"Grasses",
+"Leguminous plants",
+"Ferns",
+"Pines"
+],
+"a": 1,
+"ex": "Helps movement."
+},
+{
+"id": "nex5_063",
+"section": "Biology",
+"topic": "Neural Control and Coordination",
+"type": "MCQ",
+"q": "Organ of Corti is located on the:",
+"o": [
+"Reissner's membrane",
+"Tympanic membrane",
+"Ear ossicles",
+"Basilar membrane"
+],
+"a": 3,
+"ex": "It has hair cells."
+},
+{
+"id": "nex5_064",
+"section": "Biology",
+"topic": "Photosynthesis in Higher Plants",
+"type": "MCQ",
+"q": "C4 plants include:",
+"o": [
+"Pea",
+"Wheat and rice",
+"Mango",
+"Maize and sugarcane"
+],
+"a": 3,
+"ex": "Tropical grasses mostly."
+},
+{
+"id": "nex5_065",
+"section": "Biology",
+"topic": "Cell Cycle and Cell Division",
+"type": "MCQ",
+"q": "Mitosis helps in:",
+"o": [
+"Formation of gametes",
+"Crossing over",
+"Growth, repair and keeping the nucleo-cytoplasmic ratio",
+"Reduction of chromosomes"
+],
+"a": 2,
+"ex": "Cells in the upper epidermis and gut lining are replaced constantly."
+},
+{
+"id": "nex5_066",
+"section": "Biology",
+"topic": "Chemical Coordination and Integration",
+"type": "MCQ",
+"q": "cAMP acts as:",
+"o": [
+"Hormone receptor",
+"Enzyme substrate only",
+"First messenger",
+"Second messenger"
+],
+"a": 3,
+"ex": "For protein hormones."
+},
+{
+"id": "nex5_067",
+"section": "Biology",
+"topic": "Biodiversity and Conservation",
+"type": "MCQ",
+"q": "Cryopreservation of gametes is an example of:",
+"o": [
+"Ex situ conservation",
+"Habitat restoration",
+"Co-extinction",
+"In situ conservation"
+],
+"a": 0,
+"ex": "Zoos and seed banks are also ex situ."
+},
+{
+"id": "nex5_068",
+"section": "Biology",
+"topic": "Respiration in Plants",
+"type": "MCQ",
+"q": "In yeast fermentation, pyruvic acid is converted to:",
+"o": [
+"Lactic acid",
+"Citric acid",
+"Acetyl CoA",
+"Ethanol and CO₂"
+],
+"a": 3,
+"ex": "Enzymes: pyruvic acid decarboxylase and alcohol dehydrogenase."
+},
+{
+"id": "nex5_069",
+"section": "Biology",
+"topic": "Biological Classification",
+"type": "MCQ",
+"q": "Prions are infectious agents made of:",
+"o": [
+"RNA",
+"Lipid",
+"Abnormally folded protein",
+"DNA"
+],
+"a": 2,
+"ex": "They cause BSE (mad cow disease) and CJD."
+},
+{
+"id": "nex5_070",
+"section": "Biology",
+"topic": "Chemical Coordination and Integration",
+"type": "MCQ",
+"q": "Hormones of the adrenal medulla are:",
+"o": [
+"Adrenaline and noradrenaline",
+"Cortisol and aldosterone",
+"Insulin and glucagon",
+"FSH and LH"
+],
+"a": 0,
+"ex": "Emergency (fight-or-flight) hormones."
+},
+{
+"id": "nex5_071",
+"section": "Biology",
+"topic": "Excretory Products and their Elimination",
+"type": "MCQ",
+"q": "The glomerular filter has filtration slits formed by:",
+"o": [
+"Endothelium only",
+"Podocytes of Bowman's capsule",
+"Collecting duct",
+"Smooth muscle"
+],
+"a": 1,
+"ex": "Three layers: endothelium, basement membrane, epithelium of Bowman's capsule."
+},
+{
+"id": "nex5_072",
+"section": "Biology",
+"topic": "Evolution",
+"type": "MCQ",
+"q": "Lamarck's theory is based on:",
+"o": [
+"Natural selection",
+"Mutation",
+"Use and disuse of organs, inheritance of acquired characters",
+"Genetic drift"
+],
+"a": 2,
+"ex": "Giraffe neck example."
+},
+{
+"id": "nex5_073",
+"section": "Biology",
+"topic": "Locomotion and Movement",
+"type": "MCQ",
+"q": "<b>Assertion (A):</b> Ca²⁺ is needed for muscle contraction.<br><b>Reason (R):</b> Ca²⁺ binds troponin, exposing active sites on actin for myosin.<br>Choose the correct answer.",
+"o": [
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+"a": 0,
+"ex": "Cross-bridges form."
+},
+{
+"id": "nex5_074",
+"section": "Biology",
+"topic": "Neural Control and Coordination",
+"type": "MCQ",
+"q": "Which are parts of the hindbrain?<br>A. Pons<br>B. Cerebellum<br>C. Medulla oblongata<br>D. Hypothalamus<br>Choose the correct answer.",
+"o": [
+"B and D only",
+"A, B and C only",
+"A, B, C and D",
+"A and D only"
+],
+"a": 1,
+"ex": "The hypothalamus is part of the forebrain."
+},
+{
+"id": "nex5_075",
+"section": "Biology",
+"topic": "Photosynthesis in Higher Plants",
+"type": "MCQ",
+"q": "The action spectrum of photosynthesis closely matches the absorption spectrum of:",
+"o": [
+"Xanthophyll",
+"Chlorophyll a",
+"Carotenoids",
+"Anthocyanin"
+],
+"a": 1,
+"ex": "Peaks are in the blue and red regions."
+},
+{
+"id": "nex5_076",
+"section": "Biology",
+"topic": "Organisms and Populations",
+"type": "MCQ",
+"q": "The cuckoo laying eggs in the crow's nest is an example of:",
+"o": [
+"Brood parasitism",
+"Mutualism",
+"Competition",
+"Commensalism"
+],
+"a": 0,
+"ex": "Cuckoo eggs resemble crow eggs."
+},
+{
+"id": "nex5_077",
+"section": "Biology",
+"topic": "Human Reproduction",
+"type": "MCQ",
+"q": "Each testis has about how many testicular lobules?",
+"o": [
+"2500",
+"25",
+"250",
+"10"
+],
+"a": 2,
+"ex": "Each lobule has 1–3 seminiferous tubules."
+},
+{
+"id": "nex5_078",
+"section": "Biology",
+"topic": "Cell Cycle and Cell Division",
+"type": "MCQ",
+"q": "Which events occur in meiosis I?<br>A. Pairing of homologues<br>B. Crossing over<br>C. Separation of homologous chromosomes<br>D. Splitting of centromeres<br>Choose the correct answer.",
+"o": [
+"A and D only",
+"A, B, C and D",
+"B, C and D only",
+"A, B and C only"
+],
+"a": 3,
+"ex": "Centromeres split in anaphase II."
+},
+{
+"id": "nex5_079",
+"section": "Biology",
+"topic": "Morphology of Flowering Plants",
+"type": "MCQ",
+"q": "Root cap protects:",
+"o": [
+"Root hairs",
+"The tender root apex",
+"Stem",
+"Leaf base"
+],
+"a": 1,
+"ex": "As it pushes through soil."
 },
 {
 "id": "nex5_080",
 "section": "Biology",
-"topic": "Sexual Reproduction in Flowering Plants",
+"topic": "Principles of Inheritance and Variation",
 "type": "MCQ",
-"q": "A typical angiosperm ovule is:",
+"q": "Parents with blood groups A and B have a child with group O. The probability that their next child has group AB is:",
 "o": [
-"Anatropous",
-"Orthotropous",
-"Circinotropous",
-"Amphitropous"
+"3/4",
+"0",
+"1/2",
+"1/4"
 ],
-"a": 0,
-"ex": "The micropyle faces the funicle."
+"a": 3,
+"ex": "Both parents must be Iᴬi and Iᴮi; AB = 1/2 × 1/2."
 },
 {
 "id": "nex5_081",
 "section": "Biology",
-"topic": "Chemical Coordination and Integration",
+"topic": "Body Fluids and Circulation",
 "type": "MCQ",
-"q": "Excess GH before puberty causes:",
+"q": "Haemoglobin content in healthy adult is about:",
 "o": [
-"Cretinism",
-"Acromegaly",
-"Dwarfism",
-"Gigantism"
+"5 g/100 mL",
+"1–2 g/100 mL",
+"30 g/100 mL",
+"12–16 g/100 mL"
 ],
 "a": 3,
-"ex": "In adults it causes acromegaly."
+"ex": "In RBCs."
 },
 {
 "id": "nex5_082",
 "section": "Biology",
-"topic": "Principles of Inheritance and Variation",
+"topic": "Biomolecules",
 "type": "MCQ",
-"q": "Haemophilia is X-linked recessive. A carrier woman marries a haemophilic man. The probability that their daughter is haemophilic is:",
+"q": "Enzymes that join two compounds together with the help of ATP are:",
 "o": [
-"1/4",
-"0",
-"1/2",
-"1"
+"Ligases",
+"Isomerases",
+"Hydrolases",
+"Lyases"
 ],
-"a": 2,
-"ex": "Daughters get Xʰ from the father; from the mother, Xʰ or X with equal chance."
+"a": 0,
+"ex": "They form C–O, C–S, C–N or P–O bonds."
 },
 {
 "id": "nex5_083",
 "section": "Biology",
-"topic": "Biotechnology: Principles and Processes",
+"topic": "Human Health and Disease",
 "type": "MCQ",
-"q": "PCR needs a thermostable DNA polymerase from:",
+"q": "<b>Assertion (A):</b> Vaccination produces memory cells.<br><b>Reason (R):</b> Antigens in vaccines generate primary immune response.<br>Choose the correct answer.",
 "o": [
-"E. coli",
-"Agrobacterium",
-"Yeast",
-"Thermus aquaticus"
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
 ],
-"a": 3,
-"ex": "It stays active at high denaturation temperature."
+"a": 0,
+"ex": "Faster secondary response follows."
 },
 {
 "id": "nex5_084",
 "section": "Biology",
-"topic": "Plant Growth and Development",
+"topic": "Locomotion and Movement",
 "type": "MCQ",
-"q": "Auxins were first isolated from:",
+"q": "Floating ribs are pairs:",
 "o": [
-"Coconut milk",
-"Fungi",
-"Human urine",
-"Unripe fruits"
+"1st and 2nd",
+"1st to 7th",
+"8th to 10th",
+"11th and 12th"
 ],
-"a": 2,
-"ex": "Natural auxins: IAA and IBA; synthetic: NAA, 2,4-D."
+"a": 3,
+"ex": "Not connected ventrally."
 },
 {
 "id": "nex5_085",
 "section": "Biology",
-"topic": "Reproductive Health",
+"topic": "Excretory Products and their Elimination",
 "type": "MCQ",
-"q": "Artificial insemination (AI/IUI) is used when the male partner:",
+"q": "Given below are two statements:<br><b>Statement I:</b> Glomerular filtration rate in a healthy person is about 125 mL/min.<br><b>Statement II:</b> About 99% of the filtrate is reabsorbed by the renal tubules.<br>Choose the correct answer.",
 "o": [
-"Has no testes",
-"Is vasectomised",
-"Cannot inseminate or has a low sperm count",
-"Has a high sperm count"
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
 ],
-"a": 2,
-"ex": "Semen is introduced into the vagina or uterus."
+"a": 0,
+"ex": "This is about 180 L/day of filtrate."
 },
 {
 "id": "nex5_086",
 "section": "Biology",
-"topic": "The Living World",
+"topic": "Human Health and Disease",
 "type": "MCQ",
-"q": "ICBN stands for:",
+"q": "An antibody molecule is shown as:",
 "o": [
-"International Code for Botanical Nomenclature",
-"Indian Council of Botanical Names",
-"International Committee for Biology",
-"International Code for Biological Nomenclature"
+"HL",
+"H₄L₄",
+"H₂L",
+"H₂L₂"
 ],
-"a": 0,
-"ex": "Animals follow ICZN."
+"a": 3,
+"ex": "Two heavy and two light chains."
 },
 {
 "id": "nex5_087",
 "section": "Biology",
-"topic": "Biomolecules",
+"topic": "Chemical Coordination and Integration",
 "type": "MCQ",
-"q": "The zwitterionic form of amino acids exists at:",
+"q": "Aldosterone is a:",
 "o": [
-"Isoelectric (a particular) pH",
-"Very low pH",
-"Very high pH only",
-"Any temperature only"
+"Glucocorticoid",
+"Catecholamine",
+"Mineralocorticoid",
+"Peptide"
 ],
-"a": 0,
-"ex": "The molecule carries both + and − charges."
+"a": 2,
+"ex": "It regulates water and electrolyte balance."
 },
 {
 "id": "nex5_088",
 "section": "Biology",
-"topic": "Biotechnology: Principles and Processes",
+"topic": "Ecosystem",
 "type": "MCQ",
-"q": "DNA fragments in gel electrophoresis move towards the:",
+"q": "The 10 per cent law of energy transfer was given by:",
 "o": [
-"Cathode",
-"No movement",
-"Anode",
-"Middle"
+"Odum",
+"Lindeman",
+"Tansley",
+"Elton"
 ],
-"a": 2,
-"ex": "DNA is negatively charged."
+"a": 1,
+"ex": "Only about 10% passes to the next level."
 },
 {
 "id": "nex5_089",
 "section": "Biology",
-"topic": "Principles of Inheritance and Variation",
+"topic": "Microbes in Human Welfare",
 "type": "MCQ",
-"q": "Two genes are 20 map units apart. In a test cross of the double heterozygote, the percentage of recombinant offspring expected is:",
+"q": "Cyclosporin A, an immunosuppressant, comes from:",
 "o": [
-"10%",
-"40%",
-"80%",
-"20%"
+"Monascus purpureus",
+"Penicillium",
+"Aspergillus",
+"Trichoderma polysporum"
 ],
 "a": 3,
-"ex": "Map distance = % recombinants."
+"ex": "Statins come from Monascus purpureus."
 },
 {
 "id": "nex5_090",
 "section": "Biology",
-"topic": "Breathing and Exchange of Gases",
+"topic": "Plant Kingdom",
 "type": "MCQ",
-"q": "A chemosensitive area next to the rhythm centre responds mainly to:",
+"q": "Gemmae in liverworts are for:",
 "o": [
-"Temperature",
-"Glucose",
-"CO₂ and H⁺",
-"O₂ alone"
+"Sexual reproduction",
+"Asexual reproduction",
+"Water absorption",
+"Photosynthesis"
 ],
-"a": 2,
-"ex": "Receptors in the aortic arch and carotid artery also sense CO₂ and H⁺."
+"a": 1,
+"ex": "Formed in gemma cups."
 },
 {
 "id": "nex5_091",
