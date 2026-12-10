@@ -1,1 +1,0 @@
-(window.PWPYQ=window.PWPYQ||{})["motion1d"]=[["data/neet-pyq/hire2026/q151.webp","",3,"RE-NEET 2026","D"],["data/neet-pyq/en2024/q167.webp","data/neet-pyq/hi2024/q167.webp",3,"NEET 2024","D"],["data/neet-pyq/hi2023/q139.webp","",1,"NEET 2023","B"]];
