@@ -69,7 +69,8 @@ footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;colo
 <section id="view" aria-live="polite"></section>
 </main>
 <footer>All questions are original practice material written for Saurabh Eduverse, with worked answers that were checked by computation where they involve numbers. Teacher review is in progress, so please report any slip. <a href="../exam-library/">Exam Library</a> · <a href="../">Back to Saurabh Eduverse</a></footer>
-<script src="data/cbse10-index.js?v=1"></script>
+<script src="data/cbse10-index.js?v=2"></script>
+<script src="data/exam-index.js?v=1"></script>
 <script>
 (function(){
 const V=document.getElementById('view'),TB=document.getElementById('tabs');
@@ -77,7 +78,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const IDX=window.WS_CBSE10||{chapters:[]};
 const SRC=`<div class="src"><b>Pattern and references.</b> Question types, sections and marking follow the CBSE Sample Question Papers 2026-27 for Class X (<a href="https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/Science-SQP.pdf" rel="noopener">Science 086</a>, <a href="https://cbseacademic.nic.in/web_material/SQP/ClassX_2026_27/MathsStandard-SQP.pdf" rel="noopener">Mathematics Standard 041</a>), scaled to one chapter. Chapter topics and difficulty were guided by Kendriya Vidyalaya Sangathan study material: <a href="https://cdnbbsr.s3waas.gov.in/s3kv0172cc68f8c6297abfb8c3c9e575b8/uploads/2025/12/2025121339.pdf" rel="noopener">Class X Mathematics Student Support Material 2025-26 (ZIET Mysuru)</a>, <a href="https://cdnbbsr.s3waas.gov.in/s3kv0107cbe72d57e72df0262295fc8407/uploads/2025/08/2025080427.pdf" rel="noopener">Class X Science Study Capsule 2025-26 (KVS Raipur Region)</a> and the KVS Ahmedabad Region Class X worksheets. Syllabus: NCERT rationalised 2026-27. All questions here are newly written; none is copied from those documents.</div>`;
 let cache={},state={ans:false};
-function loadData(key){return new Promise((ok,no)=>{if(window.WS_DATA&&window.WS_DATA[key])return ok(window.WS_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v=1';s.onload=()=>ok((window.WS_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
+function loadData(key){return new Promise((ok,no)=>{if(window.WS_DATA&&window.WS_DATA[key])return ok(window.WS_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v='+(window.WS_EXAM&&WS_EXAM.updated||1);s.onload=()=>ok((window.WS_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
 function tabs(cur){const T=[['cbse10','CBSE Class 10'],['jee','JEE Main'],['neet','NEET UG']];TB.innerHTML=T.map(([k,t])=>`<a class="tab" role="tab" href="#${k}" aria-selected="${k===cur}">${t}</a>`).join('')}
 function home(){tabs('cbse10');const by={Science:[],Mathematics:[]};IDX.chapters.forEach(c=>(by[c.subject]=by[c.subject]||[]).push(c));
  const nq=IDX.chapters.reduce((a,c)=>a+c.nq,0);
@@ -89,13 +90,36 @@ function home(){tabs('cbse10');const by={Science:[],Mathematics:[]};IDX.chapters
  <div class="wsn" aria-label="Worksheets">${Array.from({length:20},(_,i)=>`<a class="${i<7?'l1':i<14?'l2':'l3'}" href="#cbse10/${c.slug}/w${i+1}" aria-label="Worksheet ${i+1}">${i+1}</a>`).join('')}</div>
  <p class="small" style="margin:8px 0 0">Worksheets 1–20</p></div>`).join('')}</div>`).join('')}${SRC}`;
  document.title='Worksheets and Chapter Pre-Board Papers: CBSE Class 10, JEE Main, NEET · Saurabh Eduverse'}
-function later(k){tabs(k);V.innerHTML=`<div class="card"><h2>${k==='jee'?'JEE Main':'NEET UG'} worksheets</h2><p>Chapter worksheets for ${k==='jee'?'JEE Main (every unit of the official NTA syllabus)':'NEET UG (every unit of the official NTA syllabus)'} are being written and checked now and will appear here unit by unit. Until then, practise unit-wise in the <a href="../exam-library/">Exam Library</a>.</p></div>`}
+const EX=window.WS_EXAM||{jee:[],neet:[]};
+const EXN={jee:'JEE Main',neet:'NEET UG'},EXS={jee:['Physics','Chemistry','Mathematics'],neet:['Physics','Chemistry','Biology']};
+function exHome(k){tabs(k);const U=EX[k]||[];const nws=U.reduce((a,u)=>a+u.nws,0),nq=U.reduce((a,u)=>a+u.nq,0);
+ V.innerHTML=`<div class="card"><h2>${EXN[k]} unit worksheets</h2><p class="small">${U.length} units ready · ${nws.toLocaleString('en-IN')} worksheets · ${nq.toLocaleString('en-IN')} questions with worked solutions. Units follow the official NTA syllabus (${k==='jee'?'JEE Main 2027':'NEET UG 2026'}).</p>
+ <p class="small">Each worksheet has 10 questions${k==='jee'?' (8 multiple choice and 2 numerical value questions in most units)':' (multiple choice)'}. Worksheets 1–15 are Foundation, 16–35 Standard and 36–50 Advanced. Marking as in the exam: +4 for a correct answer, −1 for a wrong one.</p></div>
+ ${EXS[k].map(s=>{const us=U.filter(u=>u.subject===s);return `<h2 style="margin:18px 0 10px">${s}</h2>`+(us.length?`<div class="grid">${us.map(u=>`<div class="card ch"><span class="sec">Unit ${u.unit}</span><h3 style="margin-top:6px">${esc(u.title)}</h3>
+ <div class="wsn" aria-label="Worksheets">${Array.from({length:u.nws},(_,i)=>`<a class="${i<15?'l1':i<35?'l2':'l3'}" href="#${k}/${u.key}/w${i+1}" aria-label="Worksheet ${i+1}">${i+1}</a>`).join('')}</div>
+ <p class="small" style="margin:8px 0 0">${u.nws<50?`${u.nws} of 50 worksheets ready, more being added`:'Worksheets 1–50'}</p></div>`).join('')}</div>`:`<div class="card"><p class="small" style="margin:0">${s} units are being written and checked now and will appear here unit by unit.</p></div>`)}).join('')}`;
+ document.title=EXN[k]+' Worksheets · Saurabh Eduverse'}
+function exPaper(k,key,wn){tabs(k);V.innerHTML='<p>Loading…</p>';loadData(k+'-'+key).then(D=>{if(!D||!D.ws[wn-1]){V.innerHTML='<p>Not found.</p>';return}
+ const W=D.ws[wn-1];let n=0;const its=W.qs.map(id=>D.items[id]);const nm=its.filter(x=>x.t==='mcq').length,nn=its.length-nm;
+ let html=`<div class="ph"><div>SAURABH EDUVERSE</div><b>${EXN[k]} Practice Worksheet ${wn} of ${D.ws.length} · ${esc(W.level)}</b><div>${esc(D.subject)} · Unit ${D.unit}: ${esc(D.title)}</div><div class="meta"><span>Time: ${k==='jee'?'25':'12'} minutes</span><span>Maximum marks: 40</span></div></div>
+ <div class="gi">${nm} multiple choice question${nm>1?'s':''}${nn?` (Section A) and ${nn} numerical value question${nn>1?'s':''} (Section B, write the answer as a number)`:''}. Each correct answer earns +4 marks and each wrong answer −1 mark.</div>`;
+ if(nn)html+='<h3>Section A</h3>';
+ its.forEach((x,i)=>{if(x.t==='num'&&(i===0||its[i-1].t!=='num'))html+='<h3>Section B</h3>';n++;
+  const body=x.t==='mcq'?`<div class="tx">${esc(x.q)}</div>${opts(x)}<div class="ans"><b>Answer:</b> (${L4[x.a]}) ${esc(x.o[x.a])}${x.s?'\n'+esc(x.s.replace(/^Answer:\s*[A-D]?\.?\s*/,'')):''}</div>`:`<div class="tx">${esc(x.q)}</div><div class="small" style="margin-top:6px">Answer: ____________</div><div class="ans"><b>Answer:</b> ${esc(x.ans)}${x.s?'\n'+esc(x.s):''}</div>`;
+  html+=`<div class="q"><div class="no">${n}.</div><div>${body}</div><div class="mk">4</div></div>`});
+ const prev=wn>1?`#${k}/${key}/w${wn-1}`:null,next=wn<D.ws.length?`#${k}/${key}/w${wn+1}`:null;
+ V.innerHTML=`<div class="bar noprint"><a class="btn ghost" href="#${k}">← All units</a>${prev?`<a class="btn ghost" href="${prev}">‹ Previous</a>`:''}${next?`<a class="btn ghost" href="${next}">Next ›</a>`:''}<span class="sp"></span><label class="tg"><input type="checkbox" id="sa" ${state.ans?'checked':''}> Show answers</label><button class="btn" id="pr">🖨 Print / save PDF</button></div>
+ <article class="paper ${state.ans?'show':''}" id="pp">${html}<p style="text-align:center;margin-top:18px">*** End of worksheet ***</p></article>
+ <div class="src">Unit list from the official NTA syllabus (${k==='jee'?'JEE Main 2027':'NEET UG 2026'}). Questions are original practice material by Saurabh Eduverse: numericals and options are worked out by computer so every key is checked; questions marked from the site bank were written for this site earlier. Teacher review is in progress.</div>`;
+ document.getElementById('sa').onchange=e=>{state.ans=e.target.checked;document.getElementById('pp').classList.toggle('show',state.ans)};
+ document.getElementById('pr').onclick=()=>window.print();
+ document.title=EXN[k]+' Worksheet '+wn+': '+D.title+' · Saurabh Eduverse';window.scrollTo(0,0)}).catch(()=>{V.innerHTML='<p>Could not load this worksheet. Please check your connection and try again.</p>'})}
 const L4='abcd';
 function opts(x){const long=x.o.some(o=>String(o).length>38);return `<div class="opts ${long?'one':''}">${x.o.map((o,i)=>`<div>(${L4[i]}) ${esc(o)}</div>`).join('')}</div>`}
 function ansObj(x){return `<div class="ans"><b>Answer:</b> (${L4[x.a]}) ${esc(x.o[x.a])}${x.ans?'\n'+esc(x.ans.replace(/^Answer:\s*[A-D]?\.?\s*/,'')):''}</div>`}
 function body(x){let h=`<div class="tx">${esc(x.q)}</div>`;
  if(x.t==='mcq'||x.t==='ar')return h+opts(x)+ansObj(x);
- if(x.t==='case'){return h+x.parts.map(p=>`<div class="part"><div class="tx">${esc(p.q)} <b>[${p.m||p.marks}]</b></div>${p.or_q?`<div class="or">OR</div><div class="tx">${esc(p.or_q)} <b>[${p.marks}]</b></div>`:''}<div class="ans">${esc(p.ans)}${p.or_ans?'\nOR: '+esc(p.or_ans):''}</div></div>`).join('')}
+ if(x.t==='case'){return h+x.parts.map(p=>`<div class="part"><div class="tx">${esc(p.q)} <b>[${p.m||p.marks}]</b></div>${p.or_q?`<div class="or">OR</div><div class="tx">${esc(p.or_q.replace(/^\((iii|iv|3)\)\s*OR[:\s]*/i,'($1) '))} <b>[${p.marks}]</b></div>`:''}<div class="ans">${esc(p.ans)}${p.or_ans?'\nOR: '+esc(p.or_ans):''}</div></div>`).join('')}
  return h+`<div class="ans"><b>Marking scheme</b>\n${esc(x.ans)}</div>`}
 function qhtml(n,ids,D){const xs=ids.map(id=>D.items[id]);const m=xs[0].m;
  return `<div class="q"><div class="no">${n}.</div><div>${xs.map(body).join('<div class="or">OR</div>')}</div><div class="mk">${m}</div></div>`}
@@ -118,7 +142,8 @@ function paper(key,slug,which){tabs('cbse10');V.innerHTML='<p>Loading…</p>';lo
  document.title=(isPre?'Chapter Pre-Board Paper':'Worksheet '+wn)+': '+D.chapter+' · Class 10 '+D.subject+' · Saurabh Eduverse';
  window.scrollTo(0,0)}).catch(()=>{V.innerHTML='<p>Could not load this paper. Please check your connection and try again.</p>'})}
 function route(){const h=decodeURIComponent(location.hash.slice(1));const p=h.split('/');
- if(p[0]==='jee'||p[0]==='neet')return later(p[0]);
+ if((p[0]==='jee'||p[0]==='neet')&&p[1]&&/^w\d+$/.test(p[2]||'')&&(EX[p[0]]||[]).some(u=>u.key===p[1]))return exPaper(p[0],p[1],+p[2].slice(1));
+ if(p[0]==='jee'||p[0]==='neet')return exHome(p[0]);
  if(p[0]==='cbse10'&&p[1]&&p[2]&&/^(pre|w([1-9]|1\d|20))$/.test(p[2])&&IDX.chapters.some(c=>c.slug===p[1]))return paper('cbse10-'+p[1],p[1],p[2]);
  home()}
 addEventListener('hashchange',route);route();
