@@ -138,9 +138,9 @@ RUN.boss = me => {
   let pool = shuf(words(me.pack, 3, 12)), pi = 0;
   const nextIt = () => {if (pi >= pool.length) {pool = shuf(pool); pi = 0} return pool[pi++]};
   const BOSSES = [
-    {n: 'Slime King', hp: 3, rate: 11, body: ['#D9F99D', '#22C55E', '#14532D'], eye: '#FDE047', sky: ['#020D07', '#0F3D22', '#041A0E'], glow: '#4ADE80', crown: 1},
-    {n: 'Fire Drake', hp: 4, rate: 9.5, body: ['#FED7AA', '#F97316', '#7C2D12'], eye: '#FEF08A', sky: ['#120400', '#5C1A04', '#1A0600'], glow: '#FB923C', horns: '#FDE68A'},
-    {n: 'Shadow Titan', hp: 5, rate: 8, body: ['#E9D5FF', '#8B5CF6', '#2E1065'], eye: '#F0ABFC', sky: ['#060111', '#2E0B57', '#09011A'], glow: '#C084FC', horns: '#F5D0FE', spikes: 1}
+    {n: 'Slime King', hp: 3, rate: 14, body: ['#D9F99D', '#22C55E', '#14532D'], eye: '#FDE047', sky: ['#020D07', '#0F3D22', '#041A0E'], glow: '#4ADE80', crown: 1},
+    {n: 'Fire Drake', hp: 4, rate: 11.5, body: ['#FED7AA', '#F97316', '#7C2D12'], eye: '#FEF08A', sky: ['#120400', '#5C1A04', '#1A0600'], glow: '#FB923C', horns: '#FDE68A'},
+    {n: 'Shadow Titan', hp: 5, rate: 9.5, body: ['#E9D5FF', '#8B5CF6', '#2E1065'], eye: '#F0ABFC', sky: ['#060111', '#2E0B57', '#09011A'], glow: '#C084FC', horns: '#F5D0FE', spikes: 1}
   ];
   let bi = 0, B = BOSSES[0], hpMax = B.hp * 100, hp = hpMax, hearts = 5, it, word = '', k = 0, busy = true, wordMist = 0, hints = 0, beaten = 0, per = 0;
   const sc = {t: 0, hit: 0, cast: 0, hurt: 0, enter: 1, dying: 0, bolt: 0, charge: 0, hpShow: hpMax, proj: [], orb: {x: 0, y: 0}, bc: {x: 0, y: 0}, mouth: {x: 0, y: 0},
@@ -213,8 +213,8 @@ RUN.boss = me => {
   /* ---- drawing ---- */
   function scene(x, W, H, a, gy, t) {
     let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, B.sky[0]); g.addColorStop(.55, B.sky[1]); g.addColorStop(1, B.sky[2]); x.fillStyle = g; x.fillRect(0, 0, W, H);
-    glow(x, W * .78, a.y + a.h * .12, Math.max(W, H) * .5, B.glow, .22);
-    x.fillStyle = rgba('#FFFFFF', .85); x.beginPath(); x.arc(W * .78, a.y + a.h * .12, clamp(W * .05, 16, 40), 0, 6.283); x.fill();
+    glow(x, W * .45, a.y + a.h * .2, Math.max(W, H) * .5, B.glow, .22);
+    x.fillStyle = rgba('#FFFFFF', .85); x.beginPath(); x.arc(W * .45, a.y + a.h * .2, clamp(W * .05, 16, 40), 0, 6.283); x.fill();
     sc.mts.forEach((m, l) => {
       const top = l ? a.h * .38 : a.h * .62; x.fillStyle = l ? 'rgba(0,0,0,.55)' : 'rgba(0,0,0,.3)'; x.beginPath(); x.moveTo(0, gy);
       m.forEach((v, i) => x.lineTo(i / (m.length - 1) * W, gy - top * (.35 + v * .65) * (i % 2 ? .75 : 1))); x.lineTo(W, gy); x.closePath(); x.fill();
@@ -524,7 +524,7 @@ RUN.rescue = me => {
     if (sc.fall) ty = seaY + s * .9; if (state === 'wait') ty = hy0;
     if (sc.lift) {sc.vy -= 900 * dt; sc.y += sc.vy * dt} else sc.y = lerp(sc.y, ty, Math.min(1, dt * (sc.fall ? 2.4 : 3.5)));
     if (sc.fall && !sc.splash && sc.y + s * 1.05 > seaY) {sc.splash = 1; me.fx.burst(W / 2, seaY, ['#BAE6FD', '#fff', '#38BDF8'], 44, 1.3); me.fx.ring(W / 2, seaY, '#BAE6FD', 260); SFX.boom(); shout(me, 'SPLASH! 🌊')}
-    g = x.createLinearGradient(0, seaY, 0, H); g.addColorStop(0, '#0EA5E9'); g.addColorStop(1, '#0C4A6E'); x.fillStyle = g; x.fillRect(0, seaY, W, H - seaY);
+    g = x.createLinearGradient(0, seaY, 0, H); g.addColorStop(0, '#0284C7'); g.addColorStop(.35, '#075985'); g.addColorStop(1, '#082F49'); x.fillStyle = g; x.fillRect(0, seaY, W, H - seaY);
     const fx2 = sc.fall ? W / 2 + Math.sin(t * 3) * 30 : W * .5 + Math.sin(t * .45) * W * .38, fd = Math.cos(t * .45) > 0 ? -1 : 1;
     x.fillStyle = '#334155'; x.beginPath(); x.moveTo(fx2 - 22 * fd, seaY + 6); x.quadraticCurveTo(fx2 - 4 * fd, seaY - 30, fx2 + 14 * fd, seaY - 34); x.quadraticCurveTo(fx2 + 6 * fd, seaY - 14, fx2 + 18 * fd, seaY + 6); x.closePath(); x.fill();
     x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 2; x.beginPath(); x.arc(fx2, seaY + 6, 26, Math.PI * 1.1, Math.PI * 1.9); x.stroke();
@@ -553,7 +553,7 @@ RUN.snake = me => {
 <div class="gx-pad"><button class="u" data-d="0,-1">▲</button><button class="l" data-d="-1,0">◀</button><button class="d" data-d="0,1">▼</button><button class="r" data-d="1,0">▶</button></div></div>`;
   const C = canvas(me, 'xcv'), area = document.getElementById('xar'), gp = document.getElementById('gp'), sl = document.getElementById('xsl');
   me.onResize = () => C.size();
-  const a0 = box(me, area); const cols = W0 < 500 ? 13 : 19; const rows = clamp(Math.floor(a0.h / (a0.w / cols)), 7, 30);
+  const a0 = box(me, area), c0 = clamp(Math.min(a0.w / 12, a0.h / 9), 24, 48), cols = clamp(Math.floor(a0.w / c0), 8, 26), rows = clamp(Math.floor(a0.h / c0), 7, 22);
   let body = [], prev = [], dir = {x: 1, y: 0}, queue = [], acc = 0, wi = -1, it, word, k = 0, lives = 3, orbs = [], paused = 1.2, started = 0, inv = 0, done = 0, slot = () => null;
   const pills = () => {document.getElementById('xl').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives); document.getElementById('xw').textContent = `🐍 ${Math.min(wi + 1, GOAL)} / ${GOAL}`};
   const speed = () => Math.max(.09, (kids ? .23 : .2) - wi * .015);
@@ -711,5 +711,5 @@ RUN.hunt = me => {
 };
 
 /* refresh the counts that games.js already drew ("… · 15 games") */
-if (window.S && (S.v === 'home' || S.v === 'games')) render();
+if (typeof S !== 'undefined' && (S.v === 'home' || S.v === 'games')) render();
 })();
