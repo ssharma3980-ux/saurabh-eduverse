@@ -352,7 +352,7 @@ function quizList(lv) {
 let G = null; // running game
 V.gplay = () => {
   const g = GAMES.find(x => x.id === S.g) || GAMES[0];
-  return topbar() + `<div class="ga-stage fade" id="gst" style="--g0:${shade(g.c1)};--g1:${g.c1};--g2:${g.c2}"><canvas class="ga-fx" id="gbg"></canvas><canvas class="ga-fx top" id="gfx"></canvas><div class="ga-prog"><i id="gprog" style="width:0"></i></div><div id="gin"></div></div>`;
+  return topbar() + `<div class="ga-stage fade" id="gst" style="--g0:${g.g0 || shade(g.c1)};--g1:${g.c1};--g2:${g.c2}"><canvas class="ga-fx" id="gbg"></canvas><canvas class="ga-fx top" id="gfx"></canvas><div class="ga-prog"><i id="gprog" style="width:0"></i></div><div id="gin"></div></div>`;
 };
 function shade(c) {return {'#7C3AED': '#1E1150', '#0EA5E9': '#062A44', '#F97316': '#120A2A', '#F43F5E': '#3B0A1E', '#1D4ED8': '#070F2E', '#16A34A': '#052E1C'}[c] || '#0B1530'}
 
@@ -937,6 +937,9 @@ RUN.qtower = me => {
 document.addEventListener('pointerdown', e => {const b = e.target.closest && e.target.closest('.ga-qo,.ga-tools button,.ga-tile,.ga-tf button,.ga-hud button'); if (!b || RM) return; const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height); const d = document.createElement('span'); d.className = 'ga-rip'; d.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left - s / 2}px;top:${e.clientY - r.top - s / 2}px`; b.appendChild(d); setTimeout(() => d.remove(), 600)}, true);
 document.addEventListener('pointermove', e => {const c = e.target.closest && e.target.closest('.ga-card'); if (!c || RM || e.pointerType !== 'mouse') return; const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${px * 14}deg) rotateX(${-py * 14}deg) translateY(-6px)`});
 document.addEventListener('pointerout', e => {const c = e.target.closest && e.target.closest('.ga-card'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''});
+
+/* games2.js adds more games through this kit */
+EAG.kit = {GAMES, RUN, SCENE, SFX, tone, FX, hud, setScore, prog, rel, pick, promptHTML, learn, finish, hitFx, shake, comboFx, flash, on, letters, star};
 
 /* ---------------- entry points across the Academy ---------------- */
 const NB = NAV.findIndex(n => n[0] === 'vocab'); NAV.splice(NB + 1, 0, ['games', '🎮 Games']);
