@@ -39,10 +39,13 @@ window.EDU_GAMES = [
   { cls: 3,  path: 'class-3/haris-zero-waste-village', title: "Hari's Zero Waste Village", ch: 12, topicText: "Taking Charge of Waste", emoji: '♻️' },
   { cls: 3,  path: 'class-3/bubbly-healthy-island-3d',title: "Bubbly's Healthy Happy Island 3D", ch: 9, topic: 'health', emoji: '🫧' },
   { cls: 3,  path: 'class-3/birbal-crow-count',       title: "Birbal's Crow Count",           ch: 0,  topic: 'hund',    emoji: '🐦' },
+  { cls: 4,  path: 'class-4/jungle-gyaan-quest', title: 'Jungle Gyaan Quest', ch: 0, topicText: 'Maths, English, Hindi & EVS quiz adventure', emoji: '🐒' },
+  { cls: 5,  path: 'class-5/patang-sky-quest', title: 'Patang Sky Quest', ch: 0, topicText: 'Maths, English, Hindi & EVS quiz adventure', emoji: '🪁' },
   { cls: 6,  path: 'class-6/bharat-ki-yatra-3d',      title: 'Bharat ki Yatra 3D',            ch: 9,  topic: 'sep',     emoji: '🚂' },
   { cls: 6,  path: 'class-6/boondi-water-journey-3d', title: "Boondi's Water Journey 3D",     ch: 8,  topic: 'water',   emoji: '💧' },
   { cls: 6,  path: 'class-6/separation-island-3d',    title: 'Separation Island 3D',          ch: 9,  topic: 'sep',     emoji: '🏝️' },
   { cls: 6,  path: 'class-6/taapu-temperature-trek',  title: "Taapu's Temperature Trek",      ch: 7,  topic: 'temp',    emoji: '🌡️' },
+  { cls: 7,  path: 'class-7/ocean-explorer-quest', title: 'Ocean Explorer Quest', ch: 0, topicText: 'Maths, Science, Social Science, English & Hindi quiz adventure', emoji: '🐠' },
   { cls: 8,  path: 'class-8/microverse',             title: 'Microverse: Agents of the Invisible World', ch: 2, topicText: 'The Invisible Living World: Beyond Our Naked Eye', emoji: '🦠' },
   { cls: 8,  path: 'class-8/kaushal-bodh-world',      title: 'Kaushal Bodh World',            topicText: 'Skills: hydroponics, smart home, ads', emoji: '🛠️' },
   { cls: 9,  path: 'class-9/newton-games-3d',         title: 'Newton Games 3D',               ch: 6,  topic: 'force',   emoji: '🏆' },
@@ -68,6 +71,8 @@ window.EDU_GAMES = [
   { cls: 10, path: 'class-10/volt-city-3d',           title: 'Volt City 3D',                  ch: 11, topic: 'elec',    emoji: '⚡' },
   { cls: 10, path: 'class-10/magnet-quest-3d',        title: 'Magnet Quest 3D',               ch: 13, topic: 'magnet',  emoji: '🧲' },
   { cls: 10, path: 'class-10/magnet-heredity-quiz',   title: 'Magnet & Heredity MCQ Quiz',    ch: 0,  topic: 'quiz',    emoji: '📝' },
+  { cls: 11, path: 'class-11/orbit-quest-11', title: 'Orbit Quest 11', ch: 0, topicText: 'Physics & Biology quiz adventure (NCERT, JEE & NEET)', emoji: '🚀' },
+  { cls: 12, path: 'class-12/quantum-quest-12', title: 'Quantum Quest 12', ch: 0, topicText: 'Physics & Biology quiz adventure (NCERT, JEE & NEET)', emoji: '🛸' },
 
   /* Fun & Skills (not tied to a class) */
   { cls: 0, fun: true, path: 'fun/india-run',               title: 'INDIA RUN: Legends of Bharat', topicText: '15 Indian cities, monuments, festivals and multiplayer', emoji: '🏃' },

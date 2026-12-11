@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Saurabh's EDUVERSE — Learning Games</title>
-<meta name="description" content="Free 3D learning games for CBSE / NCERT Class 1 to 10, in English and all 22 Indian languages.">
+<meta name="description" content="Free 3D learning games for CBSE / NCERT Class 1 to 12, in English and all 22 Indian languages.">
 <meta name="theme-color" content="#060c18">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="../app/icons/icon-96.png">
@@ -179,8 +179,8 @@ const EX={
 const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const jget=(k,d)=>{try{return JSON.parse(store.get(k)||'')||d}catch(e){return d}};
-const CLASSES=[1,2,3,4,5,6,7,8,9,10];
-const ACC={1:'#ff7eb6',2:'#ff7eb6',3:'#ffb86b',4:'#ffb86b',5:'#ffd166',6:'#7dff6a',7:'#7dff6a',8:'#5aa8ff',9:'#22e4ff',10:'#b18cff',fun:'#ff4fa3',app:'#7dffd4'};
+const CLASSES=[1,2,3,4,5,6,7,8,9,10,11,12];
+const ACC={1:'#ff7eb6',2:'#ff7eb6',3:'#ffb86b',4:'#ffb86b',5:'#ffd166',6:'#7dff6a',7:'#7dff6a',8:'#5aa8ff',9:'#22e4ff',10:'#b18cff',11:'#b18cff',12:'#22e4ff',fun:'#ff4fa3',app:'#7dffd4'};
 let lang=store.get('eduLang')||pickLang(),cls=store.get('eduCls')||'0',query='';
 const savedSet=new Set(jget('eduSaved',[]));
 let favs=new Set(jget('eduFavs',[])),plays=jget('eduPlays',{}),recent=jget('eduRecent',[]);
