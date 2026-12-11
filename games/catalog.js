@@ -49,6 +49,7 @@ window.EDU_GAMES = [
   { cls: 8,  path: 'class-8/microverse',             title: 'Microverse: Agents of the Invisible World', ch: 2, topicText: 'The Invisible Living World: Beyond Our Naked Eye', emoji: '🦠' },
   { cls: 8,  path: 'class-8/arogyam',                title: 'Arogyam: Guardians of the Ultimate Treasure', ch: 3, topicText: 'Health: The Ultimate Treasure', emoji: '🩺' },
   { cls: 8,  path: 'class-8/voltagarh',              title: 'Voltagarh: The City of Currents', ch: 4, topicText: 'Electricity: Magnetic and Heating Effects', emoji: '⚡' },
+  { cls: 8,  path: 'class-8/forcefield',             title: 'Forcefield: The Push and Pull Arena', ch: 5, topicText: 'Exploring Forces', emoji: '💪' },
   { cls: 8,  path: 'class-8/kaushal-bodh-world',      title: 'Kaushal Bodh World',            topicText: 'Skills: hydroponics, smart home, ads', emoji: '🛠️' },
   { cls: 9,  path: 'class-9/newton-games-3d',         title: 'Newton Games 3D',               ch: 6,  topic: 'force',   emoji: '🏆' },
   { cls: 9,  path: 'class-9/atom-lab-quest-3d',       title: 'Atom Lab Quest 3D',             ch: 9,  topic: 'atom',    emoji: '⚛️' },
