@@ -1,1 +1,6 @@
 __pycache__/
+
+# Chatbot secrets: never commit keys
+*.key
+private/
+.env
