@@ -4527,7 +4527,7 @@ V.exams=function(){
  const qq=(xf.q||'').toLowerCase(),hit=e=>!qq||e.toLowerCase().includes(qq);
  const cats=xf.cat?[xf.cat]:xf.grp?GRP[xf.grp].cats:Object.keys(XCAT);
  const showBoard=!xf.cat&&(!xf.grp||GRP[xf.grp].board)&&hit('CBSE Class 10 Science');
- const card=(e,c,url)=>{const n=qCount(q=>q.cls===e);const syl=sylFor(e);const mock=typeof EXPAT!=='undefined'&&EXPAT[e];
+ const card=(e,c,url)=>{const _x=typeof EXAMS!=='undefined'&&EXAMS.find(x=>x.name===e);if(_x&&_x.url)url=_x.url;const n=qCount(q=>q.cls===e);const syl=sylFor(e);const mock=typeof EXPAT!=='undefined'&&EXPAT[e];
   return `<article class="xcard" style="--c:${c.col}"><div class="xc-top"><div><h3>${esc(e)}</h3><p>${esc(c.body)}</p></div><span class="xc-ico">${EXI[e]||c.ico}</span></div>
   <div class="xc-chips">${syl?`<button class="xchip" onclick="showSyl(this.dataset.e);scrollTo(0,0)" data-e="${esc(e)}">📋 Syllabus</button>`:''}<span class="xchip ${n?'ok':''}">${n?'🗂️ '+n+' questions':(url?'🔗 Official notices & pattern':'📘 Exam overview')}</span></div>
   ${mock?`<button class="xbtn pri" onclick="openExMock('${esc(e)}')">▶ Mock test <i>→</i></button>`:''}
