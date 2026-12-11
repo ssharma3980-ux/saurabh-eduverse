@@ -4472,6 +4472,45 @@ V.tseries=()=>`<button class="btn ghost sm" style="flex:0;margin-bottom:12px" on
 function nvSave(){const q=quiz.items[quiz.i],el=document.getElementById('nvIn');const x=parseFloat(el&&el.value);quiz.nv=quiz.nv||{};
  if(isNaN(x)){nvClear();return}quiz.nv[q.id]=x;const ok=[q.nans,...(q.alts||[])].some(v=>Math.abs(x-v)<=Math.max(0.01,Math.abs(v)*0.01));quiz.ans[q.id]=ok?q.a:-1;render()}
 function nvClear(){const q=quiz.items[quiz.i];if(quiz.nv)delete quiz.nv[q.id];delete quiz.ans[q.id];render()}
+/* EXAM MODE: NEET Expert full mocks use an exam-style layout (question palette with status, sections, timer, Save & Next, Mark for Review, summary on submit). Original design; not a copy of any official interface. */
+{const st=document.createElement('style');
+ st.textContent='.exm{display:grid;grid-template-columns:1fr 300px;gap:14px;max-width:1200px;margin:0 auto}@media(max-width:860px){.exm{grid-template-columns:1fr}}.exm .xt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#1d2f55,#2b4c86);color:#fff;padding:10px 14px;border-radius:14px;margin-bottom:10px}.exm .xtab{border:1px solid var(--line);background:#fff;color:#1d2f55;padding:6px 12px;border-radius:10px;cursor:pointer;font:600 13px system-ui;white-space:nowrap}.exm .xtab.on{background:#2f8fe0;color:#fff;border-color:#2f8fe0}.exm .xpal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.exm .xp{height:40px;border-radius:10px;border:1px solid var(--line);background:#f3f7fc;font:700 13px system-ui;cursor:pointer;color:#1d2f55}.exm .xp.na{background:#ef5b4c;color:#fff;border-color:#ef5b4c}.exm .xp.ans{background:#22a06b;color:#fff;border-color:#22a06b}.exm .xp.rev{background:#7c5cff;color:#fff;border-color:#7c5cff;border-radius:50%}.exm .xp.arv{background:#7c5cff;color:#fff;border-color:#14b8a6;box-shadow:inset 0 0 0 3px #22a06b;border-radius:50%}.exm .xp.cur{outline:3px solid #2f8fe0;outline-offset:2px}.exm .xb{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.exm .xb button{border:0;padding:10px 14px;border-radius:10px;font:600 14px system-ui;cursor:pointer;color:#fff}.exm .xb button:disabled{opacity:.4;cursor:not-allowed}@media (prefers-reduced-motion:reduce){.exm *{transition:none!important}}';
+ document.head.appendChild(st);}
+{const SW={new:'Not visited',na:'Not answered',ans:'Answered',rev:'Marked for review',arv:'Answered & marked'};
+ const isExam=()=>quiz&&!quiz.done&&quiz.items&&quiz.items[0]&&String(quiz.items[0].id).startsWith('ts_NEET_EXP_TEST_');
+ const xstat=i=>{const q=quiz.items[i];if(!(quiz.vis&&quiz.vis[q.id]))return 'new';const a=q.id in quiz.ans,m=!!quiz.marked[q.id];return a&&m?'arv':m?'rev':a?'ans':'na'};
+ window.examGo=k=>{quiz.i=Math.max(0,Math.min(quiz.items.length-1,k));render()};
+ window.examSaveNext=()=>{if(quiz.i<quiz.items.length-1)mv(1);else render()};
+ window.examClear=()=>{delete quiz.ans[quiz.items[quiz.i].id];render()};
+ window.examMarkNext=()=>{quiz.marked[quiz.items[quiz.i].id]=true;if(quiz.i<quiz.items.length-1)mv(1);else render()};
+ function examView(){
+   const N=quiz.items.length,i=quiz.i,q=quiz.items[i];
+   quiz.vis=quiz.vis||{};quiz.vis[q.id]=true;
+   const key=x=>x.sec||x.subj||'';
+   const secs=[...new Set(quiz.items.map(key))];
+   const cnt={new:0,na:0,ans:0,rev:0,arv:0};quiz.items.forEach((_,k)=>cnt[xstat(k)]++);
+   return `<div class="exm"><div class="card">
+    <div class="xt"><div><div class="small" style="color:#cfe6ff">${esc(quiz.label)}</div><b>Question ${i+1} / ${N}</b></div>${quiz.end?'<span class="timer" id="timer">⏱</span>':''}</div>
+    <div class="row" style="gap:6px;overflow-x:auto;margin-bottom:10px">${secs.map(s=>`<button class="xtab ${key(q)===s?'on':''}" onclick="examGo(${quiz.items.findIndex(x=>key(x)===s)})">${esc(s)}</button>`).join('')}</div>
+    <div class="small"><span class="pill">${esc(key(q))}</span>${q.topic?` <span class="pill">${esc(q.topic)}</span>`:''}</div>
+    <div class="qq" style="margin-top:10px">${String(q.q).replace(/&lt;br\s*\/?&gt;/gi,'<br>')}</div>
+    ${q.o.map((o,k)=>`<button class="opt ${quiz.ans[q.id]===k?'sel':''}" onclick="pick(${k})"><span class="L">${'ABCD'[k]}</span><span>${o}</span></button>`).join('')}
+    <div class="xb">
+      <button style="background:#22a06b" onclick="examSaveNext()">Save &amp; Next</button>
+      <button style="background:#fff;color:#1d2f55;border:1px solid var(--line)" onclick="examClear()">Clear Response</button>
+      <button style="background:#7c5cff" onclick="examMarkNext()">Mark for Review &amp; Next</button>
+    </div>
+    <div class="xb" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:12px">
+      <div class="row" style="gap:8px"><button style="background:#fff;color:#1d2f55;border:1px solid var(--line)" onclick="mv(-1)" ${i?'':'disabled'}>&lt;&lt; Back</button><button style="background:#2f8fe0" onclick="mv(1)" ${i<N-1?'':'disabled'}>Next &gt;&gt;</button></div>
+      <button style="background:#1d2f55" onclick="finish()">Submit</button>
+    </div>
+   </div>
+   <div class="card"><div class="xpal">${quiz.items.map((x,k)=>`<button class="xp ${xstat(k)} ${k===i?'cur':''}" onclick="examGo(${k})" title="${SW[xstat(k)]}">${k+1}</button>`).join('')}</div>
+    <div class="small" style="margin-top:12px;line-height:1.9">${['new','na','ans','rev','arv'].map(k=>`<div>${SW[k]}: <b>${cnt[k]}</b></div>`).join('')}</div>
+    <button style="width:100%;margin-top:12px;background:#1d2f55;color:#fff;border:0;padding:10px;border-radius:10px;font:600 14px system-ui;cursor:pointer" onclick="finish()">Submit test</button>
+   </div></div>`;}
+ const _xq=V.quiz;V.quiz=function(){if(isExam())return examView();return _xq.apply(this,arguments)};
+}
 /* Mistake practice for test-series questions */
 {const _r=V.result;V.result=function(){let h=_r.apply(this,arguments);if(quiz&&quiz.items[0]&&String(quiz.items[0].id).startsWith('ts_'))h=h.split('db.qs().filter(').join('tsAll().filter(');return h}}
 /* Exams page — glass theme: banner, search + category, group tabs, exam cards */
