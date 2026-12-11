@@ -108,7 +108,7 @@ const keys=Object.keys(EX);let cur=(location.hash||'').slice(1);if(!EX[cur])cur=
 function show(k){cur=k;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));document.getElementById('panel').innerHTML=EX[k].html();try{history.replaceState(null,'','#'+k)}catch(e){}}
 document.getElementById('tabs').innerHTML=keys.map(k=>`<button class="tab" role="tab" data-k="${k}" aria-selected="false">${EX[k].tab}</button>`).join('');
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.k));
-show(cur);
+show(cur);addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(EX[k]&&k!==cur)show(k)});
 })();
 </script>
 </body>
