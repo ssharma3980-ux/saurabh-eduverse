@@ -78,7 +78,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const IDX=window.WS_CBSE10||{chapters:[]};
 const SRC='';
 let cache={},state={ans:false};
-function loadData(key){return new Promise((ok,no)=>{if(window.WS_DATA&&window.WS_DATA[key])return ok(window.WS_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v=80'+(window.WS_EXAM&&WS_EXAM.updated||1);s.onload=()=>ok((window.WS_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
+function loadData(key){return new Promise((ok,no)=>{if(window.WS_DATA&&window.WS_DATA[key])return ok(window.WS_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v=81'+(window.WS_EXAM&&WS_EXAM.updated||1);s.onload=()=>ok((window.WS_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
 function tabs(cur){const T=[['cbse10','CBSE Class 10'],['jee','JEE Main'],['neet','NEET UG']];TB.innerHTML=T.map(([k,t])=>`<a class="tab" role="tab" href="#${k}" aria-selected="${k===cur}">${t}</a>`).join('')}
 function home(){tabs('cbse10');const by={Science:[],Mathematics:[]};IDX.chapters.forEach(c=>(by[c.subject]=by[c.subject]||[]).push(c));
  const nq=IDX.chapters.reduce((a,c)=>a+c.nq,0);
