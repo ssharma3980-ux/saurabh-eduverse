@@ -49,6 +49,7 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .fig{margin:8px 0;text-align:center}.fig svg{max-width:100%;height:auto;width:auto;max-height:340px}
 .vi{margin-top:8px;font-size:15px;border:1px dashed #999;padding:6px 8px;border-radius:6px}.vi i{display:block;font-size:13.5px;margin-bottom:2px}
 .ms{white-space:pre-wrap}
+.dt{border-collapse:collapse;margin:6px 0;font-size:15px;white-space:normal}.dt td,.dt th{border:1px solid #333;padding:3px 8px;text-align:left;vertical-align:top}.dt th{background:#f1f1f1}
 .msq{display:grid;grid-template-columns:44px 1fr 34px;gap:4px;margin:10px 0;padding:8px 0;border-bottom:1px solid #ddd;break-inside:avoid}
 .msq .no{font-weight:700}.msq .mk{text-align:right;font-weight:700}
 .msq .qq{font-size:14px;color:#444;white-space:pre-wrap;margin-bottom:4px}
@@ -86,14 +87,16 @@ const SUB={
   gi:['This question paper contains 38 questions. All questions are compulsory.','The paper is divided into four sections: History, Geography, Political Science and Economics, of 20 marks each.','Very short answer questions carry 2 marks each; answer each in about 40 words.','Short answer questions carry 3 marks each; answer each in about 60 words.','Long answer questions carry 5 marks each; answer each in about 120 words.','Source-based questions carry 4 marks each, with three sub-questions.','Map questions carry 5 marks in two parts: Q9 from History (2 marks) and Q19 from Geography (3 marks). Attach the map to your answer book.','There is no overall choice. An internal choice is given in some questions; attempt only one of the alternatives.','Separate questions are given for visually impaired candidates in place of questions with a map, to be attempted by them only.']}
 };
 const ORDER=['science','maths','sst'];
-function load(key){return new Promise((ok,no)=>{if(window.PB_DATA&&PB_DATA[key])return ok(PB_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v=1';s.onload=()=>ok((window.PB_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
+function load(key){return new Promise((ok,no)=>{if(window.PB_DATA&&PB_DATA[key])return ok(PB_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v=2';s.onload=()=>ok((window.PB_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
 function loadMap(){return new Promise((ok,no)=>{if(window.PB_MAP)return ok(PB_MAP);const s=document.createElement('script');s.src='data/india-map.js?v=1';s.onload=()=>ok(window.PB_MAP);s.onerror=no;document.head.appendChild(s)})}
 function tabs(cur){TB.innerHTML=[['','All subjects'],...ORDER.map(k=>[k,SUB[k].name])].map(([k,t])=>`<a class="tab" role="tab" href="#${k}" aria-selected="${k===cur}">${esc(t)}</a>`).join('')}
 function home(only){tabs(only||'');V.innerHTML=(only?[only]:ORDER).map(k=>`<div class="card"><h2>${esc(SUB[k].name)} (${SUB[k].code})</h2><p class="small">80 marks · 3 hours · full syllabus · CBSE 2026-27 pattern</p><div class="plist">${[1,2,3,4,5].map(n=>`<div class="pitem"><b>Pre-Board Paper ${n}</b><a class="btn" href="#${k}/${n}">Question paper</a><a class="btn ghost" href="#${k}/${n}/ms">Marking scheme</a></div>`).join('')}</div></div>`).join('');window.scrollTo(0,0)}
+function txt(t){const L=String(t==null?'':t).split('\n');let out=[],tb=[];const flush=()=>{if(!tb.length)return;out.push('<table class="dt">'+tb.map((r,i)=>'<tr>'+r.split(' | ').map(c=>i?`<td>${esc(c.trim())}</td>`:`<th>${esc(c.trim())}</th>`).join('')+'</tr>').join('')+'</table>');tb=[]};
+ L.forEach(l=>{if(l.includes(' | '))tb.push(l);else{flush();out.push(esc(l)+'\n')}});flush();return out.join('').replace(/\n$/,'')}
 function opts(o){const long=o.some(x=>String(x).length>40);return `<div class="opts ${long?'one':''}">${o.map((x,i)=>`<div>(${L4[i]}) ${esc(x)}</div>`).join('')}</div>`}
 function fig(q){return q.fig?`<div class="fig">${q.fig}</div>`:''}
-function qBody(q){let h=`<div class="tx">${esc(q.q)}</div>`+fig(q);if(q.o)h+=opts(q.o);
- if(q.parts)h+=q.parts.map(p=>`<div class="part"><div class="tx">${esc(p.q)} <b>[${p.marks}]</b></div>${p.or?`<div class="or">OR</div><div class="tx">${esc(p.or.q)} <b>[${p.marks}]</b></div>`:''}</div>`).join('');
+function qBody(q){let h=`<div class="tx">${txt(q.q)}</div>`+fig(q);if(q.o)h+=opts(q.o);
+ if(q.parts)h+=q.parts.map(p=>`<div class="part"><div class="tx">${txt(p.q)} <b>[${p.marks}]</b></div>${p.or?`<div class="or">OR</div><div class="tx">${esc(p.or.q)} <b>[${p.marks}]</b></div>`:''}</div>`).join('');
  return h}
 function qHtml(q){let h=qBody(q);
  if(q.or){h+=`<div class="or">OR</div>`+qBody(q.or)}
