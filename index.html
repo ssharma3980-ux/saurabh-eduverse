@@ -4453,7 +4453,7 @@ const TS_LOADED={},TSQ={};const tsAll=()=>Object.values(TSQ);
 function tsLoad(t){if(TS_LOADED[t.v])return Promise.resolve(TS_LOADED[t.v]);
  return new Promise((ok,bad)=>{const s=document.createElement('script');s.src='data/'+t.file+'?v='+TS_VER;
   s.onload=()=>{try{TS_LOADED[t.v]=(0,eval)(t.v);ok(TS_LOADED[t.v])}catch(e){bad(e)}};s.onerror=()=>bad(new Error('load'));document.head.appendChild(s)})}
-const tsTxt=s=>esc(s).replace(/\n/g,'<br>');
+const tsTxt=s=>esc(s).replace(/\n( *)/g,(m,sp)=>'<br>'+'&nbsp;'.repeat(sp.length));
 function tsItems(t,obj){const r=obj.questions.map((q,k)=>{const sec=q.section&&q.section.length>1?q.section:(q.type==='NVT'?'Numerical':'Physics');
  const nv=q.type==='NVT';const base={id:'ts_'+t.v+'_'+(q.id||k),q:(q.img?`<img src="${esc(q.img)}" alt="" loading="lazy" style="max-width:100%;border-radius:10px">`:'')+tsTxt(q.q||'')+((q.year||q.freq)?`<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${q.year?`<span class="pill">📅 Year ${q.year}</span>`:''}${q.freq?`<span class="pill t">★ Frequently asked · similar question in ${q.freq} shifts</span>`:''}</div>`:''),chap:q.chapter||q.topic||sec,subj:sec,sec:sec,diff:'std',
   type:nv?'Numerical':(q.format&&q.format!=='MCQ'?q.format:''),status:obj.status||'Approved – checked by Saurabh Sir',src:obj.title};
