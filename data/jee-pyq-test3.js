@@ -3,9 +3,24 @@ const JEE_PYQ_TEST_3 = {
  "status": "Original – Saurabh Eduverse practice questions with worked answers; teacher review pending",
  "title": "JEE Main Physics · Chapter Test 3 · Rotational Motion (original)",
  "exam": "JEE Main – Physics, chapter practice",
- "structure": "39 MCQs (+4/−1), single correct answer. Suggested time about 94 min (JEE pace, 2.4 min per question).",
+ "structure": "66 MCQs (+4/−1), single correct answer. Suggested time about 158 min (JEE pace, 2.4 min per question).",
  "note": "Every question here is original and fully solved by Saurabh Eduverse on a JEE Main 2027 syllabus skill. For the official previous-year papers, use the NTA links in the Exam Library.",
  "questions": [
+  {
+   "id": "jeeorig_p711",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "Torque is the rotational counterpart of:",
+   "o": [
+    "force",
+    "momentum",
+    "mass",
+    "energy"
+   ],
+   "a": 0,
+   "ex": "Answer: force. τ = Iα, just as F = ma."
+  },
   {
    "id": "jeeorig_p050",
    "type": "MCQ",
@@ -20,6 +35,21 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 0,
    "ex": "Answer: 3g/(2L). τ = Mg(L/2) = (ML²/3)α, so α = 3g/(2L)."
+  },
+  {
+   "id": "jeeorig_p715",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A particle's angular momentum about a point stays constant when:",
+   "o": [
+    "the net torque about that point is zero",
+    "the net force on it is zero",
+    "it moves in a circle",
+    "its speed is constant"
+   ],
+   "a": 0,
+   "ex": "Answer: the net torque about that point is zero. dL/dt = τ, so L is conserved when τ = 0."
   },
   {
    "id": "jeeorig_p123",
@@ -97,6 +127,21 @@ const JEE_PYQ_TEST_3 = {
    "ex": "Answer: 3 : 5. L = Iω, with I_solid = 2MR²/5 and I_hollow = 2MR²/3. Ratio = (2/5)/(2/3) = 3/5."
   },
   {
+   "id": "jeeorig_p718",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A wheel of moment of inertia 2 kg m² speeds up from rest to 20 rad/s in 5 s. The constant torque on it is:",
+   "o": [
+    "4 N m",
+    "8 N m",
+    "20 N m",
+    "40 N m"
+   ],
+   "a": 1,
+   "ex": "Answer: 8 N m. α = 20/5 = 4 rad/s², τ = Iα = 8 N m."
+  },
+  {
    "id": "jeeorig_p104",
    "type": "MCQ",
    "section": "Physics",
@@ -112,6 +157,21 @@ const JEE_PYQ_TEST_3 = {
    "ex": "Answer: 24 kg m²/s. L = mvd = 2 × 3 × 4 = 24 kg m²/s."
   },
   {
+   "id": "jeeorig_p705",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "The moment of inertia of a uniform rod (mass M, length L) about an axis through its centre, perpendicular to it, is:",
+   "o": [
+    "ML²/2",
+    "ML²/3",
+    "ML²/12",
+    "ML²/6"
+   ],
+   "a": 2,
+   "ex": "Answer: ML²/12. Standard result: I = ML²/12 about the centre."
+  },
+  {
    "id": "jeeorig_p115",
    "type": "MCQ",
    "section": "Physics",
@@ -125,6 +185,21 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 1,
    "ex": "Answer: 400 N. Moments about the right end: R_L × 4 = 400 × 3 + 200 × 2 = 1600, so R_L = 400 N."
+  },
+  {
+   "id": "jeeorig_p723",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A solid sphere rolls without slipping down an incline with sin θ = 0.6 (g = 10 m/s²). Its acceleration is:",
+   "o": [
+    "30/7 m/s²",
+    "6 m/s²",
+    "3 m/s²",
+    "4 m/s²"
+   ],
+   "a": 0,
+   "ex": "Answer: 30/7 m/s². a = g sin θ/(1 + k²/R²) = 6/(1 + 2/5) = 30/7 ≈ 4.29 m/s²."
   },
   {
    "id": "jeeorig_p111",
@@ -155,6 +230,21 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 0,
    "ex": "Answer: 6.32 m/s. mgh = ¾mv², so v = √(4gh/3) = √40 ≈ 6.32 m/s."
+  },
+  {
+   "id": "jeeorig_p731",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "Two bodies have equal angular momenta, and the moment of inertia of the first is twice that of the second. The ratio of their rotational kinetic energies (first : second) is:",
+   "o": [
+    "1 : 2",
+    "2 : 1",
+    "1 : 4",
+    "1 : 1"
+   ],
+   "a": 0,
+   "ex": "Answer: 1 : 2. K = L²/2I, so K ∝ 1/I."
   },
   {
    "id": "jeeorig_p122",
@@ -202,6 +292,21 @@ const JEE_PYQ_TEST_3 = {
    "ex": "Answer: 4 rev/s. Angular momentum is conserved: Iω = (I/2)ω′, so ω′ = 2ω = 4 rev/s."
   },
   {
+   "id": "jeeorig_p720",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A wheel slows uniformly from 40 rad/s to rest in 8 s. The number of radians it turns through is:",
+   "o": [
+    "40 rad",
+    "320 rad",
+    "80 rad",
+    "160 rad"
+   ],
+   "a": 3,
+   "ex": "Answer: 160 rad. θ = average ω × t = 20 × 8 = 160 rad."
+  },
+  {
    "id": "jeeorig_p049",
    "type": "MCQ",
    "section": "Physics",
@@ -215,6 +320,36 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 0,
    "ex": "Answer: −1k N m. τ = r × F = (1·3 − 2·2)k = −1k N m."
+  },
+  {
+   "id": "jeeorig_p724",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A body rolls down an incline without slipping. The friction force on it:",
+   "o": [
+    "is always zero",
+    "does negative work equal to the rotational KE",
+    "does positive work",
+    "does no work, since the contact point does not slide"
+   ],
+   "a": 3,
+   "ex": "Answer: does no work, since the contact point does not slide. Static friction acts at a point with zero velocity, so it does no work; it only shares energy between translation and rotation."
+  },
+  {
+   "id": "jeeorig_p729",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "The angular momentum of a rigid body about a fixed axis equals:",
+   "o": [
+    "its torque times time only when at rest",
+    "its mass times its linear velocity",
+    "its moment of inertia about the axis times its angular velocity",
+    "its kinetic energy divided by its angular velocity"
+   ],
+   "a": 2,
+   "ex": "Answer: its moment of inertia about the axis times its angular velocity. L = Iω."
   },
   {
    "id": "jeeorig_p121",
@@ -292,6 +427,21 @@ const JEE_PYQ_TEST_3 = {
    "ex": "Answer: 10 N m. α = 10/5 = 2 rad/s², so τ = Iα = 5 × 2 = 10 N m."
   },
   {
+   "id": "jeeorig_p713",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A 2 m see-saw is pivoted at its centre. A 30 kg child sits 0.8 m from the pivot. To balance, a 40 kg child should sit on the other side at:",
+   "o": [
+    "1.0 m",
+    "0.8 m",
+    "0.6 m",
+    "0.4 m"
+   ],
+   "a": 2,
+   "ex": "Answer: 0.6 m. 30 × 0.8 = 40 × x, so x = 0.6 m."
+  },
+  {
    "id": "jeeorig_p109",
    "type": "MCQ",
    "section": "Physics",
@@ -320,6 +470,36 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 3,
    "ex": "Answer: 10 rad/s². τ = mgL/2 and I = mL²/3, so α = 3g/(2L) = 30/3 = 10 rad/s²."
+  },
+  {
+   "id": "jeeorig_p716",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A planet moves in an ellipse around the Sun. Its angular momentum about the Sun stays constant because:",
+   "o": [
+    "the Sun's mass is very large",
+    "its speed is constant",
+    "its distance is constant",
+    "gravity on it points towards the Sun, giving no torque about the Sun"
+   ],
+   "a": 3,
+   "ex": "Answer: gravity on it points towards the Sun, giving no torque about the Sun. A central force has zero moment arm about the centre."
+  },
+  {
+   "id": "jeeorig_p726",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A body slides without friction down a smooth incline while an identical-shaped body rolls down a rough one from the same height. Comparing their speeds at the bottom:",
+   "o": [
+    "the rolling body is faster",
+    "the sliding body is faster",
+    "both are equal",
+    "it depends on the mass"
+   ],
+   "a": 1,
+   "ex": "Answer: the sliding body is faster. The rolling body stores part of its energy as rotation, so its translational speed is smaller."
   },
   {
    "id": "jeeorig_p118",
@@ -367,6 +547,66 @@ const JEE_PYQ_TEST_3 = {
    "ex": "Answer: 100 kg m²/s. Torque = dL/dt, so L = τt = 20 × 5 = 100 kg m²/s. The moment of inertia isn't needed."
   },
   {
+   "id": "jeeorig_p728",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A 2 kg block hangs from a string wound on a pulley (a uniform disc of mass 4 kg) that turns freely (g = 10 m/s²). The block's acceleration is:",
+   "o": [
+    "3.33 m/s²",
+    "10 m/s²",
+    "6.67 m/s²",
+    "5 m/s²"
+   ],
+   "a": 3,
+   "ex": "Answer: 5 m/s². a = mg/(m + M/2) = 20/(2 + 2) = 5 m/s²."
+  },
+  {
+   "id": "jeeorig_p708",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "The perpendicular-axis theorem applies to:",
+   "o": [
+    "only rods",
+    "any three-dimensional body",
+    "only spheres",
+    "plane (flat) bodies only"
+   ],
+   "a": 3,
+   "ex": "Answer: plane (flat) bodies only. I_z = I_x + I_y holds for a lamina, with x and y in its plane."
+  },
+  {
+   "id": "jeeorig_p721",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "For a body rolling without slipping, the speed of the point of contact with the ground is:",
+   "o": [
+    "2v",
+    "v",
+    "zero",
+    "v/2"
+   ],
+   "a": 2,
+   "ex": "Answer: zero. Rolling without slipping means the contact point is momentarily at rest."
+  },
+  {
+   "id": "jeeorig_p727",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A thread is wound round a disc of mass 2 kg and radius 0.1 m, free to turn about its fixed axis. The thread is pulled with 4 N. The angular acceleration is:",
+   "o": [
+    "40 rad/s²",
+    "20 rad/s²",
+    "80 rad/s²",
+    "4 rad/s²"
+   ],
+   "a": 0,
+   "ex": "Answer: 40 rad/s². I = ½ × 2 × 0.01 = 0.01 kg m². τ = 4 × 0.1 = 0.4 N m. α = 40 rad/s²."
+  },
+  {
    "id": "jeeorig_p106",
    "type": "MCQ",
    "section": "Physics",
@@ -412,6 +652,21 @@ const JEE_PYQ_TEST_3 = {
    "ex": "Answer: 2/7. Rotational = ½(2/5)mv² = (1/5)mv², total = (7/10)mv². Ratio = 2/7."
   },
   {
+   "id": "jeeorig_p717",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A diver goes from a straight position into a tight tuck in mid-air. Her angular speed:",
+   "o": [
+    "stays the same",
+    "decreases",
+    "increases",
+    "becomes zero"
+   ],
+   "a": 2,
+   "ex": "Answer: increases. Angular momentum Iω is conserved and I falls in the tuck, so ω rises."
+  },
+  {
    "id": "jeeorig_p045",
    "type": "MCQ",
    "section": "Physics",
@@ -440,6 +695,21 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 3,
    "ex": "Answer: 24 J. KE = ½mv² + ½(½mR²)(v/R)² = ¾mv² = ¾ × 2 × 16 = 24 J."
+  },
+  {
+   "id": "jeeorig_p706",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "The moment of inertia of a uniform disc (mass M, radius R) about a diameter is:",
+   "o": [
+    "MR²/2",
+    "MR²/4",
+    "MR²",
+    "3MR²/2"
+   ],
+   "a": 1,
+   "ex": "Answer: MR²/4. By the perpendicular-axis theorem, two equal diameters add to MR²/2, so each is MR²/4."
   },
   {
    "id": "jeeorig_p042",
@@ -472,6 +742,21 @@ const JEE_PYQ_TEST_3 = {
    "ex": "Answer: 1/2. For a ring I = MR², so rotational KE ½Iω² = ½Mv² equals translational KE. The fraction is 1/2."
   },
   {
+   "id": "jeeorig_p719",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A disc spins at 600 rpm. Its angular speed is:",
+   "o": [
+    "20π rad/s",
+    "10π rad/s",
+    "600π rad/s",
+    "60π rad/s"
+   ],
+   "a": 0,
+   "ex": "Answer: 20π rad/s. 600 rev/min = 10 rev/s = 20π rad/s."
+  },
+  {
    "id": "jeeorig_p110",
    "type": "MCQ",
    "section": "Physics",
@@ -485,6 +770,36 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 2,
    "ex": "Answer: 2R/π. y_cm = (1/πR)∫ R sin θ · R dθ from 0 to π = 2R/π."
+  },
+  {
+   "id": "jeeorig_p714",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "The SI unit of angular momentum is:",
+   "o": [
+    "kg m s⁻¹",
+    "kg m² s⁻¹",
+    "N m",
+    "kg m² s⁻²"
+   ],
+   "a": 1,
+   "ex": "Answer: kg m² s⁻¹. L = Iω: kg m² × s⁻¹ (also J s)."
+  },
+  {
+   "id": "jeeorig_p730",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "The rotational kinetic energy of a body with angular momentum L and moment of inertia I is:",
+   "o": [
+    "L²I/2",
+    "L²/2I",
+    "2L/I",
+    "LI²"
+   ],
+   "a": 1,
+   "ex": "Answer: L²/2I. K = ½Iω² and L = Iω give K = L²/2I."
   },
   {
    "id": "jeeorig_p101",
@@ -515,6 +830,66 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 2,
    "ex": "Answer: 20 N m. τ = rF sin θ = 0.8 × 50 × sin 30° = 20 N m."
+  },
+  {
+   "id": "jeeorig_p722",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A disc rolls without slipping. The ratio of its rotational kinetic energy to its total kinetic energy is:",
+   "o": [
+    "1/2",
+    "1/3",
+    "2/3",
+    "2/7"
+   ],
+   "a": 1,
+   "ex": "Answer: 1/3. Rotational = ¼mv², total = ¾mv², ratio 1/3."
+  },
+  {
+   "id": "jeeorig_p710",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "Two particles of 1 kg and 2 kg are joined by a light rod 3 m long. The moment of inertia about an axis through their centre of mass, perpendicular to the rod, is:",
+   "o": [
+    "9 kg m²",
+    "6 kg m²",
+    "3 kg m²",
+    "18 kg m²"
+   ],
+   "a": 1,
+   "ex": "Answer: 6 kg m². Reduced mass = 2/3 kg. I = μd² = (2/3) × 9 = 6 kg m²."
+  },
+  {
+   "id": "jeeorig_p712",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A body is in rotational equilibrium when:",
+   "o": [
+    "its moment of inertia is zero",
+    "the net force on it is zero",
+    "it is at rest",
+    "the net torque on it is zero"
+   ],
+   "a": 3,
+   "ex": "Answer: the net torque on it is zero. Zero net torque means no angular acceleration."
+  },
+  {
+   "id": "jeeorig_p707",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "The moment of inertia of a hollow sphere (mass M, radius R) about a diameter is:",
+   "o": [
+    "2MR²/3",
+    "2MR²/5",
+    "MR²",
+    "MR²/2"
+   ],
+   "a": 0,
+   "ex": "Answer: 2MR²/3. For a thin spherical shell, I = (2/3)MR²."
   },
   {
    "id": "jeeorig_p103",
@@ -562,6 +937,21 @@ const JEE_PYQ_TEST_3 = {
    "ex": "Answer: L/√3. I = ML²/3 = Mk², so k = L/√3."
   },
   {
+   "id": "jeeorig_p725",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A ring, a disc and a solid sphere of equal mass and radius roll from rest down the same incline. The order in which they reach the bottom is:",
+   "o": [
+    "disc, sphere, ring",
+    "ring, disc, sphere",
+    "sphere, disc, ring",
+    "all together"
+   ],
+   "a": 2,
+   "ex": "Answer: sphere, disc, ring. The smaller k²/R², the larger the acceleration: sphere 2/5, disc 1/2, ring 1."
+  },
+  {
    "id": "jeeorig_p127",
    "type": "MCQ",
    "section": "Physics",
@@ -590,6 +980,21 @@ const JEE_PYQ_TEST_3 = {
    ],
    "a": 2,
    "ex": "Answer: 7MR²/5. Parallel axis theorem: I = 2MR²/5 + MR² = 7MR²/5."
+  },
+  {
+   "id": "jeeorig_p709",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Rotational Motion",
+   "q": "A thin uniform ring of mass 2 kg and radius 0.5 m. Its moment of inertia about a tangent in its plane is:",
+   "o": [
+    "1 kg m²",
+    "0.5 kg m²",
+    "0.75 kg m²",
+    "0.25 kg m²"
+   ],
+   "a": 2,
+   "ex": "Answer: 0.75 kg m². About a diameter: MR²/2 = 0.25. Parallel axis: 0.25 + MR² = 0.25 + 0.5 = 0.75 kg m²."
   }
  ]
 };

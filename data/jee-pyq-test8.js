@@ -3,9 +3,24 @@ const JEE_PYQ_TEST_8 = {
  "status": "Original – Saurabh Eduverse practice questions with worked answers; teacher review pending",
  "title": "JEE Main Physics · Chapter Test 8 · Oscillations (SHM) & Waves (original)",
  "exam": "JEE Main – Physics, chapter practice",
- "structure": "45 MCQs (+4/−1), single correct answer. Suggested time about 108 min (JEE pace, 2.4 min per question).",
+ "structure": "66 MCQs (+4/−1), single correct answer. Suggested time about 158 min (JEE pace, 2.4 min per question).",
  "note": "Every question here is original and fully solved by Saurabh Eduverse on a JEE Main 2027 syllabus skill. For the official previous-year papers, use the NTA links in the Exam Library.",
  "questions": [
+  {
+   "id": "jeeorig_p733",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "In SHM, the speed is greatest at:",
+   "o": [
+    "the extreme positions",
+    "the mean position",
+    "halfway to the extreme",
+    "all points equally"
+   ],
+   "a": 1,
+   "ex": "Answer: the mean position. v = ω√(A² − x²) is largest at x = 0."
+  },
   {
    "id": "jeeorig_p158",
    "type": "MCQ",
@@ -20,6 +35,21 @@ const JEE_PYQ_TEST_8 = {
    ],
    "a": 3,
    "ex": "Answer: the same. Gravity only shifts the equilibrium position. The restoring force is still −kx, so T = 2π√(m/k) as before."
+  },
+  {
+   "id": "jeeorig_p749",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "Two sound waves of frequencies 400 Hz and 404 Hz are heard together. The time between two loudest sounds is:",
+   "o": [
+    "4 s",
+    "0.25 s",
+    "0.5 s",
+    "1 s"
+   ],
+   "a": 1,
+   "ex": "Answer: 0.25 s. Beat frequency = 4 Hz, so the beat period is 1/4 s."
   },
   {
    "id": "jeeorig_p168",
@@ -82,6 +112,21 @@ const JEE_PYQ_TEST_8 = {
    "ex": "Answer: twice. v = √(γRT/M) ∝ √T, so 4T doubles the speed."
   },
   {
+   "id": "jeeorig_p740",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "Springs of constants 200 N/m and 300 N/m are joined end to end (in series). Their combined spring constant is:",
+   "o": [
+    "250 N/m",
+    "500 N/m",
+    "120 N/m",
+    "100 N/m"
+   ],
+   "a": 2,
+   "ex": "Answer: 120 N/m. 1/k = 1/200 + 1/300 = 5/600, so k = 120 N/m."
+  },
+  {
    "id": "jeeorig_p096",
    "type": "MCQ",
    "section": "Physics",
@@ -125,6 +170,21 @@ const JEE_PYQ_TEST_8 = {
    ],
    "a": 3,
    "ex": "Answer: A. R = √(A² + A² + 2A² cos 120°) = √(2A² − A²) = A."
+  },
+  {
+   "id": "jeeorig_p742",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The equation of a progressive wave is y = A sin(ωt − kx). Its wavelength is:",
+   "o": [
+    "2π/k",
+    "k/2π",
+    "2πk",
+    "ω/k"
+   ],
+   "a": 0,
+   "ex": "Answer: 2π/k. k = 2π/λ."
   },
   {
    "id": "jeeorig_p100",
@@ -187,6 +247,21 @@ const JEE_PYQ_TEST_8 = {
    "ex": "Answer: twice. f = (1/2L)√(T/μ) ∝ √T, so 4T doubles the frequency."
   },
   {
+   "id": "jeeorig_p745",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The speed of sound in a gas is proportional to:",
+   "o": [
+    "T",
+    "√T (absolute temperature)",
+    "1/T",
+    "T²"
+   ],
+   "a": 1,
+   "ex": "Answer: √T (absolute temperature). v = √(γRT/M)."
+  },
+  {
    "id": "jeeorig_p094",
    "type": "MCQ",
    "section": "Physics",
@@ -200,6 +275,51 @@ const JEE_PYQ_TEST_8 = {
    ],
    "a": 0,
    "ex": "Answer: 4 s. T ∝ √L, so T = 2 × √4 = 4 s."
+  },
+  {
+   "id": "jeeorig_p738",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A seconds pendulum has a period of:",
+   "o": [
+    "2 s",
+    "1 s",
+    "0.5 s",
+    "4 s"
+   ],
+   "a": 0,
+   "ex": "Answer: 2 s. It ticks once every second, so a full swing (period) takes 2 s."
+  },
+  {
+   "id": "jeeorig_p739",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The length of a seconds pendulum where g = 9.8 m/s² is about:",
+   "o": [
+    "9.8 m",
+    "1.98 m",
+    "0.5 m",
+    "0.99 m"
+   ],
+   "a": 3,
+   "ex": "Answer: 0.99 m. L = gT²/4π² = 9.8 × 4/39.48 ≈ 0.993 m."
+  },
+  {
+   "id": "jeeorig_p732",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "In SHM, the acceleration of the particle is:",
+   "o": [
+    "proportional to velocity",
+    "constant",
+    "proportional to displacement and directed towards the mean position",
+    "greatest at the mean position"
+   ],
+   "a": 2,
+   "ex": "Answer: proportional to displacement and directed towards the mean position. a = −ω²x."
   },
   {
    "id": "jeeorig_p157",
@@ -262,6 +382,21 @@ const JEE_PYQ_TEST_8 = {
    "ex": "Answer: 50 Hz. v = √(T/μ) = √2500 = 50 m/s, and f = v/2L = 50/1 = 50 Hz."
   },
   {
+   "id": "jeeorig_p744",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A wave of frequency 500 Hz travels at 340 m/s. Its wavelength is:",
+   "o": [
+    "170 m",
+    "1.47 m",
+    "0.68 m",
+    "0.34 m"
+   ],
+   "a": 2,
+   "ex": "Answer: 0.68 m. λ = v/f = 340/500 = 0.68 m."
+  },
+  {
    "id": "jeeorig_p147",
    "type": "MCQ",
    "section": "Physics",
@@ -275,6 +410,21 @@ const JEE_PYQ_TEST_8 = {
    ],
    "a": 2,
    "ex": "Answer: 1.63 s. The effective gravity is 3g/2, so T′ = T√(g/(3g/2)) = 2√(2/3) ≈ 1.63 s."
+  },
+  {
+   "id": "jeeorig_p746",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The speed of sound in air does not change when:",
+   "o": [
+    "the pressure changes at constant temperature",
+    "the temperature rises",
+    "the humidity rises",
+    "the gas is replaced by helium"
+   ],
+   "a": 0,
+   "ex": "Answer: the pressure changes at constant temperature. At constant T, P/ρ stays the same, so v = √(γP/ρ) is unchanged."
   },
   {
    "id": "jeeorig_p092",
@@ -337,6 +487,21 @@ const JEE_PYQ_TEST_8 = {
    "ex": "Answer: π/2. x = A sin ωt and v = Aω cos ωt = Aω sin(ωt + π/2), so velocity leads by π/2."
   },
   {
+   "id": "jeeorig_p751",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "Two identical strings give 5 beats per second when sounded together. Increasing the tension slightly in the lower-frequency string will first make the beats:",
+   "o": [
+    "stop completely and then remain zero",
+    "more",
+    "stay the same",
+    "fewer"
+   ],
+   "a": 3,
+   "ex": "Answer: fewer. Raising its tension raises its frequency towards the other, so the beat frequency falls (and would pass through zero if raised further)."
+  },
+  {
    "id": "jeeorig_p163",
    "type": "MCQ",
    "section": "Physics",
@@ -367,6 +532,36 @@ const JEE_PYQ_TEST_8 = {
    "ex": "Answer: 4 s. ω = π/2 rad/s, so T = 2π/ω = 4 s."
   },
   {
+   "id": "jeeorig_p743",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "Sound waves in air are:",
+   "o": [
+    "neither longitudinal nor transverse",
+    "transverse",
+    "electromagnetic",
+    "longitudinal"
+   ],
+   "a": 3,
+   "ex": "Answer: longitudinal. Air particles move back and forth along the direction the sound travels."
+  },
+  {
+   "id": "jeeorig_p735",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A particle in SHM has amplitude 5 cm and angular frequency 2 rad/s. Its speed at x = 3 cm is:",
+   "o": [
+    "4 cm/s",
+    "10 cm/s",
+    "6 cm/s",
+    "8 cm/s"
+   ],
+   "a": 3,
+   "ex": "Answer: 8 cm/s. v = ω√(A² − x²) = 2 × 4 = 8 cm/s."
+  },
+  {
    "id": "jeeorig_p149",
    "type": "MCQ",
    "section": "Physics",
@@ -395,6 +590,51 @@ const JEE_PYQ_TEST_8 = {
    ],
    "a": 0,
    "ex": "Answer: 100 m/s. v = √(T/μ) = √(100/0.01) = √10⁴ = 100 m/s."
+  },
+  {
+   "id": "jeeorig_p741",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A body hangs from a spring and stretches it by 2.5 cm (g = 10 m/s², π² ≈ 10). Its period of vertical oscillation is about:",
+   "o": [
+    "π s",
+    "π/10 s",
+    "2π s",
+    "π/20 s"
+   ],
+   "a": 1,
+   "ex": "Answer: π/10 s. T = 2π√(x/g) = 2π√(0.0025) = 2π × 0.05 = π/10 ≈ 0.31 s."
+  },
+  {
+   "id": "jeeorig_p737",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A simple pendulum's period does not depend on:",
+   "o": [
+    "its length",
+    "the mass of its bob",
+    "the value of g",
+    "its effective length in a lift"
+   ],
+   "a": 1,
+   "ex": "Answer: the mass of its bob. T = 2π√(L/g) has no mass term (for small swings)."
+  },
+  {
+   "id": "jeeorig_p748",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "For a pipe closed at one end, the frequencies present are in the ratio:",
+   "o": [
+    "2 : 4 : 6 : …",
+    "1 : 2 : 3 : …",
+    "1 : 3 : 5 : …",
+    "1 : 4 : 9 : …"
+   ],
+   "a": 2,
+   "ex": "Answer: 1 : 3 : 5 : …. Only odd harmonics occur: fₙ = (2n − 1)v/4L."
   },
   {
    "id": "jeeorig_p145",
@@ -502,6 +742,21 @@ const JEE_PYQ_TEST_8 = {
    "ex": "Answer: 2π cm/s. v_max = Aω = 4 × π/2 = 2π cm/s."
   },
   {
+   "id": "jeeorig_p750",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A train blows a 400 Hz whistle and moves away from a listener at 20 m/s (speed of sound 340 m/s). The listener hears about:",
+   "o": [
+    "378 Hz",
+    "425 Hz",
+    "400 Hz",
+    "360 Hz"
+   ],
+   "a": 0,
+   "ex": "Answer: 378 Hz. f' = f v/(v + vs) = 400 × 340/360 ≈ 377.8 Hz."
+  },
+  {
    "id": "jeeorig_p153",
    "type": "MCQ",
    "section": "Physics",
@@ -530,6 +785,21 @@ const JEE_PYQ_TEST_8 = {
    ],
    "a": 0,
    "ex": "Answer: 340 m away. The sound travels to the cliff and back: 2d = 340 × 2, so d = 340 m."
+  },
+  {
+   "id": "jeeorig_p747",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "For a string fixed at both ends, the frequencies of the allowed modes are in the ratio:",
+   "o": [
+    "2 : 4 : 6 : … with no fundamental",
+    "1 : 3 : 5 : …",
+    "1 : 4 : 9 : …",
+    "1 : 2 : 3 : …"
+   ],
+   "a": 3,
+   "ex": "Answer: 1 : 2 : 3 : …. All harmonics are present: fₙ = nv/2L."
   },
   {
    "id": "jeeorig_p159",
@@ -607,6 +877,36 @@ const JEE_PYQ_TEST_8 = {
    "ex": "Answer: 20 m/s. f = 10 Hz and 1/λ = 0.5 m⁻¹, so λ = 2 m and v = fλ = 20 m/s."
   },
   {
+   "id": "jeeorig_p734",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The total energy of a body in SHM is proportional to:",
+   "o": [
+    "the square of the amplitude",
+    "the amplitude",
+    "the square root of the amplitude",
+    "the period"
+   ],
+   "a": 0,
+   "ex": "Answer: the square of the amplitude. E = ½mω²A²."
+  },
+  {
+   "id": "jeeorig_p752",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The ratio of the speeds of sound in hydrogen and oxygen at the same temperature (both diatomic) is:",
+   "o": [
+    "16 : 1",
+    "1 : 4",
+    "4 : 1",
+    "1 : 16"
+   ],
+   "a": 2,
+   "ex": "Answer: 4 : 1. v ∝ 1/√M: √(32/2) = 4."
+  },
+  {
    "id": "jeeorig_p171",
    "type": "MCQ",
    "section": "Physics",
@@ -665,6 +965,21 @@ const JEE_PYQ_TEST_8 = {
    ],
    "a": 0,
    "ex": "Answer: π/5 s. T = 2π√(m/k) = 2π√(0.01) = 0.2π = π/5 s ≈ 0.63 s."
+  },
+  {
+   "id": "jeeorig_p736",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The time period of a spring–mass system is 2 s. If the mass is made 4 times, the period becomes:",
+   "o": [
+    "8 s",
+    "2 s",
+    "4 s",
+    "1 s"
+   ],
+   "a": 2,
+   "ex": "Answer: 4 s. T ∝ √m, so the period doubles."
   },
   {
    "id": "jeeorig_p164",
