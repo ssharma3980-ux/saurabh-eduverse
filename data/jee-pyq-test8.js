@@ -1,110 +1,685 @@
-/* Source: JEE Main (Online) previous-year questions, Set 2, Worksheet 3. Answers as per the source answer key. */
+/* Original JEE Main Physics chapter test (Saurabh Eduverse). Replaces the earlier test made from worksheet pictures (11 Dec 2026). */
 const JEE_PYQ_TEST_8 = {
- "status": "Source-based – answers as per the source key; not an official NTA paper",
- "title": "JEE Main PYQ · Test 8 · Oscillations (SHM) & Waves",
- "exam": "JEE Main (Online) – Physics",
- "structure": "100 questions: MCQ (+4/−1) and numerical value (+4/−1), single correct answer. Suggested time 180 min.",
- "note": "Previous-year questions from JEE Main (2019–2024) as printed in the source worksheets. The source gives no solutions; the question card shows the exam year. ★ Frequently asked = a similar question appeared in other shifts.",
+ "status": "Original – Saurabh Eduverse practice questions with worked answers; teacher review pending",
+ "title": "JEE Main Physics · Chapter Test 8 · Oscillations (SHM) & Waves (original)",
+ "exam": "JEE Main – Physics, chapter practice",
+ "structure": "45 MCQs (+4/−1), single correct answer. Suggested time about 108 min (JEE pace, 2.4 min per question).",
+ "note": "Every question here is original and fully solved by Saurabh Eduverse on a JEE Main 2027 syllabus skill. For the official previous-year papers, use the NTA links in the Exam Library.",
  "questions": [
-  {"id": "pyqB3_001", "type": "NVT", "img": "data/jee-pyq/t08/q001.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "12", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_002", "type": "NVT", "img": "data/jee-pyq/t08/q002.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "2", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_003", "type": "NVT", "img": "data/jee-pyq/t08/q003.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "7", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_004", "type": "NVT", "img": "data/jee-pyq/t08/q004.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "3", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_005", "type": "NVT", "img": "data/jee-pyq/t08/q005.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "10", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_006", "type": "NVT", "img": "data/jee-pyq/t08/q006.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "2", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_007", "type": "NVT", "img": "data/jee-pyq/t08/q007.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "17", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_008", "type": "NVT", "img": "data/jee-pyq/t08/q008.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "22", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_009", "type": "MCQ", "img": "data/jee-pyq/t08/q009.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_010", "type": "MCQ", "img": "data/jee-pyq/t08/q010.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_011", "type": "MCQ", "img": "data/jee-pyq/t08/q011.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_012", "type": "MCQ", "img": "data/jee-pyq/t08/q012.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 3, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (d). The source gives no solution."},
-  {"id": "pyqB3_013", "type": "MCQ", "img": "data/jee-pyq/t08/q013.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_014", "type": "MCQ", "img": "data/jee-pyq/t08/q014.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_015", "type": "NVT", "img": "data/jee-pyq/t08/q015.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "120", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_016", "type": "NVT", "img": "data/jee-pyq/t08/q016.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "88", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_017", "type": "NVT", "img": "data/jee-pyq/t08/q017.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "40", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_018", "type": "MCQ", "img": "data/jee-pyq/t08/q018.webp", "year": 2022, "freq": 3, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_019", "type": "MCQ", "img": "data/jee-pyq/t08/q019.webp", "year": 2022, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 3, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (d). The source gives no solution."},
-  {"id": "pyqB3_020", "type": "NVT", "img": "data/jee-pyq/t08/q020.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "1", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_021", "type": "NVT", "img": "data/jee-pyq/t08/q021.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "700", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_022", "type": "MCQ", "img": "data/jee-pyq/t08/q022.webp", "year": 2021, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_023", "type": "MCQ", "img": "data/jee-pyq/t08/q023.webp", "year": 2021, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_024", "type": "MCQ", "img": "data/jee-pyq/t08/q024.webp", "year": 2021, "freq": 3, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_025", "type": "MCQ", "img": "data/jee-pyq/t08/q025.webp", "year": 2021, "freq": 3, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 3, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (d). The source gives no solution."},
-  {"id": "pyqB3_026", "type": "MCQ", "img": "data/jee-pyq/t08/q026.webp", "year": 2021, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_027", "type": "MCQ", "img": "data/jee-pyq/t08/q027.webp", "year": 2021, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_028", "type": "MCQ", "img": "data/jee-pyq/t08/q028.webp", "year": 2021, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_029", "type": "NVT", "img": "data/jee-pyq/t08/q029.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "9", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_030", "type": "NVT", "img": "data/jee-pyq/t08/q030.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "6", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_031", "type": "MCQ", "img": "data/jee-pyq/t08/q031.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_032", "type": "MCQ", "img": "data/jee-pyq/t08/q032.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_033", "type": "MCQ", "img": "data/jee-pyq/t08/q033.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 3, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (d). The source gives no solution."},
-  {"id": "pyqB3_034", "type": "MCQ", "img": "data/jee-pyq/t08/q034.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 3, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (d). The source gives no solution."},
-  {"id": "pyqB3_035", "type": "MCQ", "img": "data/jee-pyq/t08/q035.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 3, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (d). The source gives no solution."},
-  {"id": "pyqB3_036", "type": "NVT", "img": "data/jee-pyq/t08/q036.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "8", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_037", "type": "NVT", "img": "data/jee-pyq/t08/q037.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "4", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_038", "type": "NVT", "img": "data/jee-pyq/t08/q038.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "2", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_039", "type": "NVT", "img": "data/jee-pyq/t08/q039.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "12", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_040", "type": "MCQ", "img": "data/jee-pyq/t08/q040.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_041", "type": "MCQ", "img": "data/jee-pyq/t08/q041.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_042", "type": "NVT", "img": "data/jee-pyq/t08/q042.webp", "year": 2023, "freq": 2, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "5", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_043", "type": "NVT", "img": "data/jee-pyq/t08/q043.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "1", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_044", "type": "NVT", "img": "data/jee-pyq/t08/q044.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "20", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_045", "type": "NVT", "img": "data/jee-pyq/t08/q045.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "20", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_046", "type": "NVT", "img": "data/jee-pyq/t08/q046.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "67", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_047", "type": "MCQ", "img": "data/jee-pyq/t08/q047.webp", "year": 2022, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_048", "type": "NVT", "img": "data/jee-pyq/t08/q048.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "2", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_049", "type": "MCQ", "img": "data/jee-pyq/t08/q049.webp", "year": 2021, "freq": 2, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_050", "type": "MCQ", "img": "data/jee-pyq/t08/q050.webp", "year": 2024, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_051", "type": "MCQ", "img": "data/jee-pyq/t08/q051.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_052", "type": "NVT", "img": "data/jee-pyq/t08/q052.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "99", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_053", "type": "MCQ", "img": "data/jee-pyq/t08/q053.webp", "year": 2022, "freq": 2, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_054", "type": "MCQ", "img": "data/jee-pyq/t08/q054.webp", "year": 2022, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_055", "type": "MCQ", "img": "data/jee-pyq/t08/q055.webp", "year": 2022, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_056", "type": "NVT", "img": "data/jee-pyq/t08/q056.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "5", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_057", "type": "NVT", "img": "data/jee-pyq/t08/q057.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "5", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_058", "type": "MCQ", "img": "data/jee-pyq/t08/q058.webp", "year": 2021, "freq": 2, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_059", "type": "MCQ", "img": "data/jee-pyq/t08/q059.webp", "year": 2024, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_060", "type": "NVT", "img": "data/jee-pyq/t08/q060.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "1152", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_061", "type": "NVT", "img": "data/jee-pyq/t08/q061.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "20", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_062", "type": "MCQ", "img": "data/jee-pyq/t08/q062.webp", "year": 2022, "freq": 2, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_063", "type": "MCQ", "img": "data/jee-pyq/t08/q063.webp", "year": 2021, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_064", "type": "NVT", "img": "data/jee-pyq/t08/q064.webp", "year": 2021, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "7", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_065", "type": "MCQ", "img": "data/jee-pyq/t08/q065.webp", "year": 2023, "freq": 2, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 1, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (b). The source gives no solution."},
-  {"id": "pyqB3_066", "type": "MCQ", "img": "data/jee-pyq/t08/q066.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_067", "type": "NVT", "img": "data/jee-pyq/t08/q067.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "90", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_068", "type": "MCQ", "img": "data/jee-pyq/t08/q068.webp", "year": 2022, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_069", "type": "MCQ", "img": "data/jee-pyq/t08/q069.webp", "year": 2022, "freq": 2, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_070", "type": "NVT", "img": "data/jee-pyq/t08/q070.webp", "year": 2021, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "1215", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_071", "type": "NVT", "img": "data/jee-pyq/t08/q071.webp", "year": 2021, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "1", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_072", "type": "NVT", "img": "data/jee-pyq/t08/q072.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "13", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_073", "type": "MCQ", "img": "data/jee-pyq/t08/q073.webp", "year": 2022, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_074", "type": "NVT", "img": "data/jee-pyq/t08/q074.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "5", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_075", "type": "MCQ", "img": "data/jee-pyq/t08/q075.webp", "year": 2020, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_076", "type": "NVT", "img": "data/jee-pyq/t08/q076.webp", "year": 2024, "freq": 2, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "400", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_077", "type": "MCQ", "img": "data/jee-pyq/t08/q077.webp", "year": 2024, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_078", "type": "NVT", "img": "data/jee-pyq/t08/q078.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "60", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_079", "type": "NVT", "img": "data/jee-pyq/t08/q079.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "80", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_080", "type": "NVT", "img": "data/jee-pyq/t08/q080.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "60", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_081", "type": "NVT", "img": "data/jee-pyq/t08/q081.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "500", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_082", "type": "NVT", "img": "data/jee-pyq/t08/q082.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "3", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_083", "type": "NVT", "img": "data/jee-pyq/t08/q083.webp", "year": 2021, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "2", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_084", "type": "NVT", "img": "data/jee-pyq/t08/q084.webp", "year": 2021, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "10", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_085", "type": "NVT", "img": "data/jee-pyq/t08/q085.webp", "year": 2021, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "1", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_086", "type": "MCQ", "img": "data/jee-pyq/t08/q086.webp", "year": 2020, "freq": 2, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."},
-  {"id": "pyqB3_087", "type": "MCQ", "img": "data/jee-pyq/t08/q087.webp", "year": 2024, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_088", "type": "NVT", "img": "data/jee-pyq/t08/q088.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "740", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_089", "type": "MCQ", "img": "data/jee-pyq/t08/q089.webp", "year": 2023, "freq": 0, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 0, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (a). The source gives no solution."},
-  {"id": "pyqB3_090", "type": "NVT", "img": "data/jee-pyq/t08/q090.webp", "year": 2024, "freq": 3, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "294.00", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_091", "type": "MCQ", "img": "data/jee-pyq/t08/q091.webp", "year": 2024, "freq": 4, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 3, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (d). The source gives no solution."},
-  {"id": "pyqB3_092", "type": "NVT", "img": "data/jee-pyq/t08/q092.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "6", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_093", "type": "NVT", "img": "data/jee-pyq/t08/q093.webp", "year": 2024, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "16", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_094", "type": "NVT", "img": "data/jee-pyq/t08/q094.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "1", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_095", "type": "NVT", "img": "data/jee-pyq/t08/q095.webp", "year": 2023, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "900", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_096", "type": "NVT", "img": "data/jee-pyq/t08/q096.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "104", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_097", "type": "NVT", "img": "data/jee-pyq/t08/q097.webp", "year": 2022, "freq": 6, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "80", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_098", "type": "NVT", "img": "data/jee-pyq/t08/q098.webp", "year": 2022, "freq": 0, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "50", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_099", "type": "NVT", "img": "data/jee-pyq/t08/q099.webp", "year": 2021, "freq": 3, "section": "Numerical", "chapter": "Oscillations (SHM) & Waves", "ans": "4", "ex": "Answer as per the source key."},
-  {"id": "pyqB3_100", "type": "MCQ", "img": "data/jee-pyq/t08/q100.webp", "year": 2019, "freq": 2, "section": "Physics", "chapter": "Oscillations (SHM) & Waves", "a": 2, "o": ["(a)", "(b)", "(c)", "(d)"], "ex": "Correct option: (c). The source gives no solution."}
+  {
+   "id": "jeeorig_p158",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A block on a smooth incline is attached to a spring along the incline. Compared with the same block and spring on a horizontal surface, its period is:",
+   "o": [
+    "larger",
+    "smaller",
+    "zero",
+    "the same"
+   ],
+   "a": 3,
+   "ex": "Answer: the same. Gravity only shifts the equilibrium position. The restoring force is still −kx, so T = 2π√(m/k) as before."
+  },
+  {
+   "id": "jeeorig_p168",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "Fork A gives 4 beats per second with a 256 Hz fork. When A is loaded with a little wax, the beats rise to 6 per second. The original frequency of A was:",
+   "o": [
+    "260 Hz",
+    "252 Hz",
+    "250 Hz",
+    "262 Hz"
+   ],
+   "a": 1,
+   "ex": "Answer: 252 Hz. A is 252 or 260 Hz. Wax lowers A's frequency. If A were 260 Hz the beats would fall, so A = 252 Hz (it moves further from 256)."
+  },
+  {
+   "id": "jeeorig_p098",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "Two tuning forks of 256 Hz and 260 Hz are sounded together. The number of beats heard per second is:",
+   "o": [
+    "4",
+    "516",
+    "2",
+    "258"
+   ],
+   "a": 0,
+   "ex": "Answer: 4. Beat frequency = |f₁ − f₂| = 4 Hz."
+  },
+  {
+   "id": "jeeorig_p161",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "For the wave y = 0.02 sin 2π(10t − 0.5x) (SI), the maximum speed of a particle of the medium is about:",
+   "o": [
+    "1.26 m/s",
+    "20 m/s",
+    "0.4 m/s",
+    "0.2 m/s"
+   ],
+   "a": 0,
+   "ex": "Answer: 1.26 m/s. v_max = Aω = 0.02 × 20π = 0.4π ≈ 1.26 m/s."
+  },
+  {
+   "id": "jeeorig_p162",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The absolute temperature of a gas is made four times. The speed of sound in it becomes:",
+   "o": [
+    "four times",
+    "unchanged",
+    "half",
+    "twice"
+   ],
+   "a": 3,
+   "ex": "Answer: twice. v = √(γRT/M) ∝ √T, so 4T doubles the speed."
+  },
+  {
+   "id": "jeeorig_p096",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A string fixed at both ends, 1 m long, carries waves at 200 m/s. Its fundamental frequency is:",
+   "o": [
+    "100 Hz",
+    "200 Hz",
+    "50 Hz",
+    "400 Hz"
+   ],
+   "a": 0,
+   "ex": "Answer: 100 Hz. f₁ = v/(2L) = 200/2 = 100 Hz."
+  },
+  {
+   "id": "jeeorig_p097",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "An organ pipe closed at one end has a fundamental of 100 Hz. The next higher frequency it can produce is:",
+   "o": [
+    "300 Hz",
+    "200 Hz",
+    "150 Hz",
+    "400 Hz"
+   ],
+   "a": 0,
+   "ex": "Answer: 300 Hz. A closed pipe gives only odd harmonics: 100, 300, 500 Hz, and so on."
+  },
+  {
+   "id": "jeeorig_p174",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "Two waves of equal amplitude A and the same frequency superpose with a phase difference of 2π/3. The resultant amplitude is:",
+   "o": [
+    "2A",
+    "√3 A",
+    "0",
+    "A"
+   ],
+   "a": 3,
+   "ex": "Answer: A. R = √(A² + A² + 2A² cos 120°) = √(2A² − A²) = A."
+  },
+  {
+   "id": "jeeorig_p100",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A source of 500 Hz moves towards a stationary observer at 30 m/s (speed of sound 330 m/s). The observed frequency is:",
+   "o": [
+    "550 Hz",
+    "545 Hz",
+    "458 Hz",
+    "500 Hz"
+   ],
+   "a": 0,
+   "ex": "Answer: 550 Hz. f′ = f v/(v − v_s) = 500 × 330/300 = 550 Hz."
+  },
+  {
+   "id": "jeeorig_p152",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A pendulum has a period of 2 s where g = π² m/s². Its length is:",
+   "o": [
+    "2 m",
+    "1 m",
+    "0.5 m",
+    "π m"
+   ],
+   "a": 1,
+   "ex": "Answer: 1 m. L = gT²/4π² = π² × 4/(4π²) = 1 m."
+  },
+  {
+   "id": "jeeorig_p165",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "In a stationary wave, the distance between a node and the nearest antinode is:",
+   "o": [
+    "λ/4",
+    "λ/2",
+    "λ",
+    "2λ"
+   ],
+   "a": 0,
+   "ex": "Answer: λ/4. Nodes are λ/2 apart and antinodes lie midway between them, so a node and its nearest antinode are λ/4 apart."
+  },
+  {
+   "id": "jeeorig_p166",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "In a sonometer, the tension in the wire is made four times. Its fundamental frequency becomes:",
+   "o": [
+    "four times",
+    "unchanged",
+    "half",
+    "twice"
+   ],
+   "a": 3,
+   "ex": "Answer: twice. f = (1/2L)√(T/μ) ∝ √T, so 4T doubles the frequency."
+  },
+  {
+   "id": "jeeorig_p094",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A simple pendulum has period 2 s. If its length is made four times, its period becomes:",
+   "o": [
+    "4 s",
+    "8 s",
+    "2 s",
+    "1 s"
+   ],
+   "a": 0,
+   "ex": "Answer: 4 s. T ∝ √L, so T = 2 × √4 = 4 s."
+  },
+  {
+   "id": "jeeorig_p157",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The amplitude of the motion x = 3 sin ωt + 4 cos ωt is:",
+   "o": [
+    "5",
+    "7",
+    "1",
+    "12"
+   ],
+   "a": 0,
+   "ex": "Answer: 5. a sin ωt + b cos ωt has amplitude √(a² + b²) = √(9 + 16) = 5."
+  },
+  {
+   "id": "jeeorig_p142",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "For x = 4 sin(πt/2) cm, the maximum acceleration is:",
+   "o": [
+    "4π cm/s²",
+    "2π² cm/s²",
+    "π²/2 cm/s²",
+    "π² cm/s²"
+   ],
+   "a": 3,
+   "ex": "Answer: π² cm/s². a_max = Aω² = 4 × π²/4 = π² cm/s²."
+  },
+  {
+   "id": "jeeorig_p169",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The intensity of a sound is increased 100 times. Its sound level rises by:",
+   "o": [
+    "20 dB",
+    "100 dB",
+    "2 dB",
+    "10 dB"
+   ],
+   "a": 0,
+   "ex": "Answer: 20 dB. Δβ = 10 log₁₀(100) = 20 dB."
+  },
+  {
+   "id": "jeeorig_p172",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A string 0.5 m long, fixed at both ends, has tension 25 N and linear mass density 0.01 kg/m. Its fundamental frequency is:",
+   "o": [
+    "25 Hz",
+    "50 Hz",
+    "100 Hz",
+    "500 Hz"
+   ],
+   "a": 1,
+   "ex": "Answer: 50 Hz. v = √(T/μ) = √2500 = 50 m/s, and f = v/2L = 50/1 = 50 Hz."
+  },
+  {
+   "id": "jeeorig_p147",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A pendulum has a period of 2 s on the ground. In a lift accelerating upwards at g/2, its period is about:",
+   "o": [
+    "1.41 s",
+    "2.45 s",
+    "1.63 s",
+    "2 s"
+   ],
+   "a": 2,
+   "ex": "Answer: 1.63 s. The effective gravity is 3g/2, so T′ = T√(g/(3g/2)) = 2√(2/3) ≈ 1.63 s."
+  },
+  {
+   "id": "jeeorig_p092",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "In SHM with amplitude A, the speed is half its maximum value at a displacement of:",
+   "o": [
+    "(√3/2) A",
+    "A/2",
+    "A/√2",
+    "A/4"
+   ],
+   "a": 0,
+   "ex": "Answer: (√3/2) A. v = ω√(A² − x²) = ωA/2 gives A² − x² = A²/4, so x = (√3/2)A."
+  },
+  {
+   "id": "jeeorig_p093",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "At what displacement in SHM are the kinetic and potential energies equal?",
+   "o": [
+    "A/√2",
+    "A/2",
+    "(√3/2) A",
+    "A"
+   ],
+   "a": 0,
+   "ex": "Answer: A/√2. ½kx² = ½k(A² − x²) gives x² = A²/2, so x = A/√2."
+  },
+  {
+   "id": "jeeorig_p144",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The amplitude of a simple harmonic oscillator is doubled, with everything else the same. Its total energy becomes:",
+   "o": [
+    "2 times",
+    "4 times",
+    "√2 times",
+    "unchanged"
+   ],
+   "a": 1,
+   "ex": "Answer: 4 times. E = ½kA², so doubling A multiplies E by 4."
+  },
+  {
+   "id": "jeeorig_p143",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "In SHM, the phase difference between displacement and velocity is:",
+   "o": [
+    "0",
+    "π",
+    "π/2",
+    "π/4"
+   ],
+   "a": 2,
+   "ex": "Answer: π/2. x = A sin ωt and v = Aω cos ωt = Aω sin(ωt + π/2), so velocity leads by π/2."
+  },
+  {
+   "id": "jeeorig_p163",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A pipe open at both ends is 0.5 m long. Taking the speed of sound as 340 m/s, its fundamental frequency is:",
+   "o": [
+    "170 Hz",
+    "680 Hz",
+    "340 Hz",
+    "85 Hz"
+   ],
+   "a": 2,
+   "ex": "Answer: 340 Hz. Open pipe: f = v/2L = 340/1 = 340 Hz."
+  },
+  {
+   "id": "jeeorig_p140",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A particle moves as x = 4 sin(πt/2) cm (t in seconds). Its period is:",
+   "o": [
+    "2 s",
+    "4 s",
+    "π s",
+    "8 s"
+   ],
+   "a": 1,
+   "ex": "Answer: 4 s. ω = π/2 rad/s, so T = 2π/ω = 4 s."
+  },
+  {
+   "id": "jeeorig_p149",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A spring of constant k is cut into two equal halves, and a mass m is hung from one half. Its period compared with the whole spring is:",
+   "o": [
+    "T/2",
+    "T/√2",
+    "√2 T",
+    "2T"
+   ],
+   "a": 1,
+   "ex": "Answer: T/√2. Each half has constant 2k. T ∝ 1/√k, so the period becomes T/√2."
+  },
+  {
+   "id": "jeeorig_p099",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The speed of a transverse wave on a string with tension 100 N and linear density 0.01 kg/m is:",
+   "o": [
+    "100 m/s",
+    "10 m/s",
+    "1000 m/s",
+    "10⁴ m/s"
+   ],
+   "a": 0,
+   "ex": "Answer: 100 m/s. v = √(T/μ) = √(100/0.01) = √10⁴ = 100 m/s."
+  },
+  {
+   "id": "jeeorig_p145",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A particle in SHM has speed 3 cm/s at x = 4 cm and 4 cm/s at x = 3 cm. Its amplitude is:",
+   "o": [
+    "5 cm",
+    "7 cm",
+    "6 cm",
+    "4 cm"
+   ],
+   "a": 0,
+   "ex": "Answer: 5 cm. v² = ω²(A² − x²): 9 = ω²(A² − 16) and 16 = ω²(A² − 9). Subtracting gives 7 = 7ω², so ω = 1 rad/s and A² = 25, A = 5 cm."
+  },
+  {
+   "id": "jeeorig_p150",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A 1 kg mass on a spring of constant 100 N/m oscillates with amplitude 0.1 m. Its total energy is:",
+   "o": [
+    "0.05 J",
+    "1 J",
+    "5 J",
+    "0.5 J"
+   ],
+   "a": 3,
+   "ex": "Answer: 0.5 J. E = ½kA² = ½ × 100 × 0.01 = 0.5 J."
+  },
+  {
+   "id": "jeeorig_p154",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A liquid column of total length L in a U-tube is displaced and released. Its period of oscillation is:",
+   "o": [
+    "2π√(L/g)",
+    "2π√(2L/g)",
+    "π√(L/g)",
+    "2π√(L/2g)"
+   ],
+   "a": 3,
+   "ex": "Answer: 2π√(L/2g). The restoring force on displacement x is 2ρAgx, and the mass is ρAL, so ω² = 2g/L and T = 2π√(L/2g)."
+  },
+  {
+   "id": "jeeorig_p156",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A driven oscillator with little damping has its largest amplitude when the driving frequency:",
+   "o": [
+    "is very low",
+    "equals its natural frequency",
+    "is twice its natural frequency",
+    "is very high"
+   ],
+   "a": 1,
+   "ex": "Answer: equals its natural frequency. This is resonance: the response peaks when the driving frequency equals the natural frequency."
+  },
+  {
+   "id": "jeeorig_p170",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A path difference of λ/4 between two waves corresponds to a phase difference of:",
+   "o": [
+    "π/4",
+    "2π",
+    "π",
+    "π/2"
+   ],
+   "a": 3,
+   "ex": "Answer: π/2. Phase difference = (2π/λ) × path difference = (2π/λ)(λ/4) = π/2."
+  },
+  {
+   "id": "jeeorig_p151",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A particle in SHM (period T) starts at the mean position. The least time to reach x = A/2 is:",
+   "o": [
+    "T/4",
+    "T/6",
+    "T/12",
+    "T/8"
+   ],
+   "a": 2,
+   "ex": "Answer: T/12. x = A sin(2πt/T) = A/2 when 2πt/T = π/6, so t = T/12."
+  },
+  {
+   "id": "jeeorig_p141",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "For x = 4 sin(πt/2) cm, the maximum speed of the particle is:",
+   "o": [
+    "2π cm/s",
+    "4 cm/s",
+    "π cm/s",
+    "8 cm/s"
+   ],
+   "a": 0,
+   "ex": "Answer: 2π cm/s. v_max = Aω = 4 × π/2 = 2π cm/s."
+  },
+  {
+   "id": "jeeorig_p153",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A uniform rod of length L swings about a horizontal axis through one end. Its period of small oscillation is:",
+   "o": [
+    "2π√(2L/3g)",
+    "2π√(L/g)",
+    "2π√(L/2g)",
+    "2π√(3L/2g)"
+   ],
+   "a": 0,
+   "ex": "Answer: 2π√(2L/3g). T = 2π√(I/(mgd)) with I = mL²/3 and d = L/2, so T = 2π√(2L/3g)."
+  },
+  {
+   "id": "jeeorig_p173",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A person hears the echo of a clap from a cliff 2 s later. With the speed of sound 340 m/s, the cliff is:",
+   "o": [
+    "340 m away",
+    "680 m away",
+    "170 m away",
+    "1360 m away"
+   ],
+   "a": 0,
+   "ex": "Answer: 340 m away. The sound travels to the cliff and back: 2d = 340 × 2, so d = 340 m."
+  },
+  {
+   "id": "jeeorig_p159",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A 1 kg mass is attached to two springs of constants 100 N/m and 300 N/m acting in parallel. Its period is:",
+   "o": [
+    "π/20 s",
+    "π/5 s",
+    "π/10 s",
+    "2π s"
+   ],
+   "a": 2,
+   "ex": "Answer: π/10 s. k = 400 N/m, ω = √(400/1) = 20 rad/s, T = 2π/20 = π/10 s."
+  },
+  {
+   "id": "jeeorig_p146",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A particle in SHM has speed 3 cm/s at x = 4 cm and 4 cm/s at x = 3 cm. Its period is:",
+   "o": [
+    "π s",
+    "2 s",
+    "4π s",
+    "2π s"
+   ],
+   "a": 3,
+   "ex": "Answer: 2π s. From v² = ω²(A² − x²) at the two points, 16 − 9 = ω²(16 − 9), so ω = 1 rad/s and T = 2π/ω = 2π s."
+  },
+  {
+   "id": "jeeorig_p148",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A pendulum is taken to the Moon, where g is one-sixth of Earth's. Its period becomes:",
+   "o": [
+    "T/6",
+    "√6 T",
+    "6T",
+    "T/√6"
+   ],
+   "a": 1,
+   "ex": "Answer: √6 T. T ∝ 1/√g, so T′ = T√6."
+  },
+  {
+   "id": "jeeorig_p095",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "Two springs of constants k each are joined in series and carry a mass m. The time period is:",
+   "o": [
+    "2π√(2m/k)",
+    "2π√(m/2k)",
+    "2π√(m/k)",
+    "π√(m/k)"
+   ],
+   "a": 0,
+   "ex": "Answer: 2π√(2m/k). In series, k_eff = k/2, so T = 2π√(m/(k/2)) = 2π√(2m/k)."
+  },
+  {
+   "id": "jeeorig_p160",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A wave is y = 0.02 sin 2π(10t − 0.5x) in SI units. Its speed is:",
+   "o": [
+    "5 m/s",
+    "20 m/s",
+    "10 m/s",
+    "0.5 m/s"
+   ],
+   "a": 1,
+   "ex": "Answer: 20 m/s. f = 10 Hz and 1/λ = 0.5 m⁻¹, so λ = 2 m and v = fλ = 20 m/s."
+  },
+  {
+   "id": "jeeorig_p171",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A string fixed at both ends vibrates in its 3rd harmonic. The number of nodes, counting the two ends, is:",
+   "o": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ],
+   "a": 2,
+   "ex": "Answer: 4. The nth harmonic has n loops and n + 1 nodes, so the 3rd harmonic has 4 nodes."
+  },
+  {
+   "id": "jeeorig_p167",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "An observer moves at 33 m/s towards a stationary 500 Hz source (speed of sound 330 m/s). The frequency heard is:",
+   "o": [
+    "450 Hz",
+    "555 Hz",
+    "550 Hz",
+    "500 Hz"
+   ],
+   "a": 2,
+   "ex": "Answer: 550 Hz. f′ = f(v + v₀)/v = 500 × 363/330 = 550 Hz."
+  },
+  {
+   "id": "jeeorig_p155",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "The amplitude of a damped oscillator falls to half its initial value in 10 s. After 30 s it is:",
+   "o": [
+    "1/6 of the initial value",
+    "1/3 of the initial value",
+    "1/8 of the initial value",
+    "1/9 of the initial value"
+   ],
+   "a": 2,
+   "ex": "Answer: 1/8 of the initial value. Amplitude decays exponentially, halving every 10 s: (1/2)³ = 1/8 after 30 s."
+  },
+  {
+   "id": "jeeorig_p091",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A 0.5 kg mass on a spring of constant 50 N/m oscillates. Its time period is:",
+   "o": [
+    "π/5 s",
+    "2π s",
+    "π s",
+    "π/10 s"
+   ],
+   "a": 0,
+   "ex": "Answer: π/5 s. T = 2π√(m/k) = 2π√(0.01) = 0.2π = π/5 s ≈ 0.63 s."
+  },
+  {
+   "id": "jeeorig_p164",
+   "type": "MCQ",
+   "section": "Physics",
+   "chapter": "Oscillations (SHM) & Waves",
+   "q": "A pipe closed at one end has a fundamental frequency of 85 Hz. With the speed of sound 340 m/s, its length is:",
+   "o": [
+    "0.5 m",
+    "1 m",
+    "2 m",
+    "4 m"
+   ],
+   "a": 1,
+   "ex": "Answer: 1 m. Closed pipe: f = v/4L, so L = 340/(4 × 85) = 1 m."
+  }
  ]
 };

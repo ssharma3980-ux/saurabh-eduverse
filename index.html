@@ -4425,7 +4425,7 @@ V.nios=()=>{const T=NIOS[NIOS_TAB],qs=niosQs();
 
 <script>
 /* ============ TEST SERIES (NEET / JEE full mocks, loaded on demand) ============ */
-const TS_VER='f1orig01';
+const TS_VER='chorig01';
 const TS=[
  {key:'neet-model',icon:'🩺',title:'NEET UG Model Papers',sub:'Full paper · Physics, Chemistry, Botany, Zoology',mins:200,
   tests:[1,2,3].map(n=>({n,file:'neet-model-paper'+n+'.js',v:'NEET_MODEL_PAPER_'+n,name:'NEET Model Paper '+n}))},
@@ -4440,8 +4440,8 @@ const TS=[
  {key:'jee-full',icon:'🏁',title:'JEE Main · Full Tests (2026 pattern)',sub:'75 Q · Physics, Chemistry, Maths · 20 MCQ + 5 numerical each · both original papers on the 2026 pattern',mins:180,
   tests:[{n:1,file:'jee-full-test1.js',v:'JEE_FULL_TEST_1',name:'JEE Main Full Test 1 · Original'},{n:2,file:'jee-full-test2.js',v:'JEE_FULL_TEST_2',name:'JEE Main Full Test 2 · Original'}]},
  {key:'jee-phy',icon:'🎯',title:'JEE Main Physics · Mocks',sub:'25 Q · 20 MCQ + 5 numerical',mins:60,
-  tests:Array.from({length:10},(_,i)=>i+1).map(n=>({n,file:'jee-physics-mock'+n+'.js',v:'JEE_PHY_MOCK_'+n,name:'JEE Main Physics Mock '+n}))}, {key:'jee-pyq',icon:'📜',title:'JEE Main · Previous Year Questions (PYQ)',sub:'100 Q per test · JEE Main PYQs 2019–2024 · year and ★ frequently-asked tags',mins:180,
-  tests:Array.from({length:10},(_,i)=>i+1).map(n=>({n,file:'jee-pyq-test'+n+'.js',v:'JEE_PYQ_TEST_'+n,name:'JEE Main PYQ Test '+n}))},
+  tests:Array.from({length:10},(_,i)=>i+1).map(n=>({n,file:'jee-physics-mock'+n+'.js',v:'JEE_PHY_MOCK_'+n,name:'JEE Main Physics Mock '+n}))}, {key:'jee-pyq',icon:'📜',title:'JEE Main Physics · Chapter Tests (original)',sub:'One chapter per test · 39 to 94 Q · original questions with worked answers · official past papers are linked in the Exam Library',mins:180,
+  tests:Array.from({length:10},(_,i)=>i+1).map(n=>({n,file:'jee-pyq-test'+n+'.js',v:'JEE_PYQ_TEST_'+n,name:'JEE Main Physics Chapter Test '+n}))},
  {key:'ca-p3',icon:'📐',title:'CA Foundation Paper 3 · Quantitative Aptitude',sub:'100 MCQ · Maths 40 + Reasoning 20 + Statistics 40',mins:120,mk:[1,0.25],
   tests:Array.from({length:10},(_,i)=>i+1).map(n=>({n,file:'ca-foundation-p3-model'+n+'.js',v:'CAF_P3_MODEL_'+n,name:'CA Foundation Paper 3 · Model Paper '+n}))},
  {key:'ca-p4',icon:'📈',title:'CA Foundation Paper 4 · Business Economics',sub:'100 MCQ · all 10 chapters',mins:120,mk:[1,0.25],
