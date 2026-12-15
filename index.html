@@ -964,13 +964,17 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
   else if(c&&c.url)info=`<div class="notice t small" style="margin-top:12px">${c.ico} <b>${esc(c.body)}</b> · <a href="${c.url}" target="_blank" rel="noopener">Official site ↗</a>${c.note?'<br>'+c.note:''}</div>`;
  }
  const n=pool().length,ready=pf.mode==='exam'?!!pf.exam:true;
+ const sizes=[5,10,20,50,100].filter(size=>size<=n);
+ if(n && n<100 && !sizes.includes(n))sizes.push(n);
+ const effectiveSize=Math.min(pf.num,n);
+ if(effectiveSize>0 && !sizes.includes(effectiveSize)){sizes.push(effectiveSize);sizes.sort((a,b)=>a-b)}
  return `<div class="sechead"><div><p class="eye">Build your quiz</p><h2>${t('practice')}</h2></div></div>
  <div class="qwrap"><div class="card">
   <div class="chips" style="margin-bottom:6px">${chip('mode','school','🏫 School (Class 1–12)')}${chip('mode','exam','🎯 Exam preparation')}</div>
   ${sel}${info}<br>
   <div class="fld"><b>${t('diff')}</b><div class="chips">${chip('diff','',t('any'))}${chip('diff','easy','🟢 '+t('easy'))}${chip('diff','std','🟡 '+t('std'))}${chip('diff','adv','🔴 '+t('adv'))}</div></div>
   <div class="fld"><b>Question type</b><div class="chips">${chip('qt','','All types')}${chip('qt','board','📘 Board / exam pattern')}${chip('qt','ar','🔁 Assertion–Reason')}${chip('qt','case','📖 Case / source-based')}</div></div>
-  <div class="fld"><b>${t('num')}</b><div class="chips">${[5,10,20,50,100].map(x=>chip('num',x,x)).join('')}</div></div>
+  <div class="fld"><b>${t('num')}</b><div class="chips">${sizes.map(x=>`<button class="chip ${effectiveSize===x?'on':''}" aria-pressed="${effectiveSize===x}" onclick="setPf('num',${x})">${x}</button>`).join('') || '—'}</div></div>
   <div class="fld" style="margin:0"><b>${t('timed')}</b><div class="chips">${chip('time',0,'∞ '+t('untimed'))}${[10,20,30].map(x=>chip('time',x,'⏱ '+x+' '+t('min'))).join('')}</div></div>
  </div>
  <div class="card" style="position:sticky;top:130px;display:flex;flex-direction:column;gap:12px">
@@ -3967,6 +3971,7 @@ V.practice=function(){let h=_pv.apply(this,arguments);if(!/<p class="eye">Build 
  h=h.replace(/(<div class="pv-modes">[\s\S]*?<\/div>)<div class="qwrap">/,'<div class="qwrap"><div class="pv-left">$1');
  h=h.replace(/\n?\s*<div class="card" style="position:sticky;top:130px;/,'</div><div class="card pv-sum" style="position:sticky;top:130px;');
  h=h.replace(/<div><label( for="dd_chap"|>Chapter<\/label)/,'<div class="pv-wide"><label$1');
+ const availableCount=Math.min(pf.num,pool().length);
  const ex=pf.mode==='exam',dl={'':hi?'मिश्रित':'Mixed',easy:t('easy'),std:t('std'),adv:t('adv')}[pf.diff||''];
  const row=(ic,k,v)=>`<div class="pv-r"><span class="pv-ri" aria-hidden="true">${ic}</span><b>${k}</b><span>${v}</span></div>`;
  const sum=`<div class="pv-sumd"><div class="pv-sh"><span aria-hidden="true">📋</span>${hi?'आपका अभ्यास':'Your practice'}</div><div class="pv-sb">`+
@@ -3974,7 +3979,7 @@ V.practice=function(){let h=_pv.apply(this,arguments);if(!/<p class="eye">Build 
   row('📖',hi?'विषय':'Subject',esc(pf.subj||(hi?'सभी':'All subjects')))+
   (ex?'':row('🔖',hi?'अध्याय':'Chapter',esc(pf.chap||(hi?'सभी':'All chapters'))))+
   `<div class="pv-hr"></div>`+
-  row('☰',hi?'प्रश्न':'Questions',`<em class="pv-pill">${pf.num} ${hi?'प्रश्न':'questions'}</em>`)+
+  row('☰',hi?'प्रश्न':'Questions',`<em class="pv-pill">${availableCount} ${hi?'प्रश्न':availableCount===1?'question':'questions'}</em>`)+
   row('⭐',t('diff'),`<em class="pv-pill on">${pf.diff==='std'?'⭐ ':''}${dl}</em>`)+
   row('⏱️',t('timed'),`<em class="pv-pill o">${pf.time?'⏱ '+pf.time+' '+t('min'):'∞ '+t('untimed')}</em>`)+`</div></div>`;
  h=h.replace(/(<div class="card pv-sum"[^>]*>)/,'$1'+sum);
