@@ -16,6 +16,7 @@
   f.innerHTML='<div class="se-in"><div class="se-top"><a class="se-brand" href="'+root+'"><img src="'+root+'app/icons/logo-icon.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Saurabh Eduverse</b><small>Practice smarter · Learn better</small></span></a><a class="se-home" href="'+root+'">Back to home →</a></div>'+
    '<nav class="se-cols" aria-label="All sections">'+G.map(function(g){return '<div><h4>'+g[0].replace(/&/g,'&amp;')+'</h4>'+g[1].map(function(l){return a(l[0],l[1])}).join('')+'</div>'}).join('')+'</nav>'+
    '<div class="se-bot"><span>© '+new Date().getFullYear()+' Saurabh Eduverse · Made by Saurabh Sharma, PGT Physics</span><span><a href="mailto:ssharma3980@gmail.com">'+mail+'ssharma3980@gmail.com</a> &nbsp; <a href="https://www.youtube.com/@saurabhsEduverse" target="_blank" rel="noopener">'+yt+'YouTube</a></span></div></div>';
-  function put(){document.body.appendChild(f)}
+  function fit(){f.style.marginLeft='0';f.style.width='';var r=f.getBoundingClientRect(),W=document.documentElement.clientWidth;if(Math.abs(r.left)>1||Math.abs(r.width-W)>1){f.style.marginLeft=(-r.left)+'px';f.style.width=W+'px'}}
+  function put(){document.body.appendChild(f);fit();addEventListener('resize',fit)}
   if(document.body)put();else document.addEventListener('DOMContentLoaded',put);
 })();
