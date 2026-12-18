@@ -29,7 +29,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../">← All tests</a><b>🧭 Career Interest Test</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=1"></script>
+<script src="../pt.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -80,8 +80,9 @@ function report(nm,age,J,items,ans){var max=J?2:4,s={},n={};TK.forEach(function(
  var p={};TK.forEach(function(k){p[k]=Math.round(s[k]/n[k]*100)});var ord=TK.slice().sort(function(a,b){return p[b]-p[a]}),code=ord.slice(0,3).join('');
  var spread=p[ord[0]]-p[ord[5]],flat=spread<20;
  var h=PT.get('se_car_hist',[]);h.push({d:new Date().toLocaleDateString('en-IN'),n:nm,age:age,code:code});PT.set('se_car_hist',h.slice(-20));
+ var STY=PT.style(ans,null,max);PT.save({test:'career',v:1,age:age,form:J?'J':'S',secs:Math.round((Date.now()-(PT.t0||Date.now()))/1000),valid:STY.ok,flags:STY.why,scores:(function(){var o={code:0};TK.forEach(function(k){o[k]=p[k]});delete o.code;return o})(),metrics:[],items:items.map(function(it,i){return{id:PT.hid(it.q),s:it.grp,v:ans[i],q:it.q}})});
  var html='<div class="hero"><p class="eye">Career interest report · Saurabh Eduverse</p><h1>'+esc(nm||'Your')+(nm?'\'s':'')+' career compass</h1><p>Age '+age+' · '+(J?'Junior':'Senior')+' form · '+PT.date()+'</p></div>'+
- '<div class="card" style="text-align:center"><p class="eye">Your Holland code</p><div class="code">'+ord.slice(0,3).map(function(k){return '<b style="--c:'+T[k].c+'">'+k+'</b>'}).join('')+'</div><h2 style="margin:8px 0 4px">'+ord.slice(0,3).map(function(k){return T[k].nick}).join(' · ')+'</h2><p class="dim small">Your three strongest interest areas, in order.</p>'+hexSvg(p)+
+ PT.styleNote(STY)+'<div class="card" style="text-align:center"><p class="eye">Your Holland code</p><div class="code">'+ord.slice(0,3).map(function(k){return '<b style="--c:'+T[k].c+'">'+k+'</b>'}).join('')+'</div><h2 style="margin:8px 0 4px">'+ord.slice(0,3).map(function(k){return T[k].nick}).join(' · ')+'</h2><p class="dim small">'+(flat?'No single interest stands out yet, so treat these three letters as a first guess.':'Your three strongest interest areas, in order.')+'</p>'+(p[ord[0]]<30?'<div class="note">You rated most activities low. That is fine: it often means you have not tried many of them yet. Try a few new activities, clubs or projects, and take the test again later.</div>':'')+''+hexSvg(p)+
  (flat?'<div class="note">Your interests are quite balanced (the gap between your highest and lowest is small). That often means broad interests: explore widely, try internships, clubs and projects, and take the test again in a year.</div>':'')+'</div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">All six interests</h3>'+ord.map(function(k){return '<div class="rowbar" style="--c:'+T[k].c+'"><span><b>'+T[k].ico+' '+T[k].n+'</b></span><div class="t"><i data-w="'+p[k]+'"></i></div><b style="text-align:right">'+p[k]+'%</b></div>'}).join('')+'</div>'+
  ord.slice(0,3).map(function(k,i){var t=T[k];return '<div class="typ" style="--c:'+t.c+'"><h3>'+['🥇','🥈','🥉'][i]+' '+t.ico+' '+t.n+' · '+t.nick+'<em>'+p[k]+'%</em></h3><p style="margin:6px 0">'+t.m+'</p><p class="small dim" style="margin:0">Stream that often fits: <b style="color:var(--ink)">'+t.stream+'</b></p><div class="jobs">'+t.jobs.map(function(j){return '<div><b>'+esc(j[0])+'</b><span class="dim">'+esc(j[1])+'</span></div>'}).join('')+'</div></div>'}).join('')+

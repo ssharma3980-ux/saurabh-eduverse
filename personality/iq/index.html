@@ -33,7 +33,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../" id="back">← All tests</a><b id="ttl">🧠 IQ Test · Ages 6–25</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=1"></script>
+<script src="../pt.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -232,7 +232,7 @@ function memItem(pic,len0,back){var len=len0+(back?-1:0),pool=pic?shuf(EMO):shuf
 var BASE={P:1,A:2,E:4,B:6,C:9,G:11,D:13};
 function pickHand(pool,sec,bo,n){var all=[];for(var k in pool)pool[k].forEach(function(x,i){all.push({x:x,lv:BASE[k]+(i%2),k:k})});
  all=all.filter(function(o){return bo.L===1?o.k==='P':o.k!=='P'});all.forEach(function(o){o.s=Math.abs(o.lv-bo.L)+Math.random()*1.4});
- all.sort(function(a,b){return a.s-b.s});return all.slice(0,n).map(function(o){var x=o.x;return mk(sec,x[0],x[1],x[2],x[3])})}
+ all.sort(function(a,b){return a.s-b.s});return all.slice(0,n).map(function(o){var x=o.x;return mk(sec,x[0],x[1],x[2],x[3],'',{h:1})})}
 var NUMK={1:['P'],2:['A'],3:['A'],4:['A','B'],5:['A','B'],6:['B'],7:['B'],8:['C'],9:['C'],10:['C'],11:['C','D'],12:['C','D'],13:['D'],14:['D']};
 var SPAN=[0,3,4,4,5,5,5,6,6,6,6,7,7,7,8];
 function build(bo){var L=bo.L,items=[],c=COUNTS(L);
@@ -260,9 +260,9 @@ function home(){clearInterval(tick);clearInterval(memTimer);T=null;var last=lsGe
  app.innerHTML='<div class="hero">'+ART+'<p class="eye">Personality Test · Mental ability</p><h1>Age-wise IQ Test</h1><p>For ages 6 to 25. Five areas, the same ones that standard intelligence scales measure, with a question set made for your exact age and a detailed report at the end.</p><div class="stats"><span>5 sections</span><span>22–28 questions</span><span>20–30 minutes</span><span>Detailed report</span></div></div>'+
  '<div class="card"><h2 style="font-size:1.2rem">Start your test</h2>'+
  '<label class="l" for="nm">Student\'s name</label><input class="in" id="nm" maxlength="40" placeholder="Type your name" value="'+esc(lsGet('se_iq_name',''))+'">'+
- '<label class="l" for="ag">Age</label><select class="in" id="ag"><option value="">Select age (6–25)</option>'+ages+'</select>'+
+ '<label class="l" for="ag">Age</label><select class="in" id="ag"><option value="">Select age (6–25)</option>'+ages+'</select>'+PT.clsField()+
  '<p class="dim small" id="bandInfo" style="margin:10px 0 0">Choose an age to see your question set.</p>'+
- '<div class="row"><button class="btn" id="go" disabled>Start IQ test →</button></div></div>'+
+ '<div class="row"><button class="btn" id="go" disabled>Start IQ test →</button></div>'+PT.privacy()+'</div>'+
  '<div class="card" style="margin-top:14px"><h3>What the test covers</h3><div class="secs">'+ORDER.map(function(k){return '<div><b>'+SECS[k].ico+' '+SECS[k].n+'</b>'+SECS[k].m+'</div>'}).join('')+'</div>'+
  '<h3 style="margin-top:12px">Before you begin</h3><ul class="tips"><li>Sit somewhere quiet. Keep no calculator, phone or book open.</li><li>Answer every question; there is no negative marking. If you are unsure, make your best guess.</li><li>In the memory section you can see the numbers only once.</li><li>Ages 6–7: a parent or teacher may read each question aloud; the child chooses the answer. Age 6 uses picture questions.</li><li>The questions change on every attempt, so you can take it again later.</li></ul>'+
  '<div class="note"><b>Please note:</b> this is a practice estimate, not a certified IQ. In India, an IQ for school, medical or disability purposes is given only by a qualified clinical psychologist (RCI-registered) using standardised tests such as MISIC, Binet-Kamat or WISC, administered one-to-one.</div></div>'+
@@ -271,7 +271,7 @@ function home(){clearInterval(tick);clearInterval(memTimer);T=null;var last=lsGe
  var la=lsGet('se_iq_age','');if(la)ag.value=la;
  function upd(){var a=+ag.value;go.disabled=!a;if(!a){bi.textContent='Choose an age to see your question set.';return}var b=bandFor(a),c=COUNTS(b.L),n=0;for(var k in c)n+=c[k];bi.innerHTML='Question set: <b>'+b.name+'</b> · '+n+' questions · '+b.min+' minutes'+(b.read?' · <b>read aloud by an adult</b>':'')}
  ag.onchange=upd;upd();
- go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_iq_name',nm);lsSet('se_iq_age',a);start(nm,a)}}
+ go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_iq_name',nm);lsSet('se_iq_age',a);PT.clsVal();PT.norms(function(){});start(nm,a)}}
 
 function start(nm,age){var b=bandFor(age);T={name:nm,age:age,band:b,items:build(b),ans:[],seen:{},i:0,t0:Date.now(),end:Date.now()+b.min*60000};
  clearInterval(tick);tick=setInterval(function(){var el=document.getElementById('tm');var left=Math.max(0,T.end-Date.now());if(el){var s=Math.round(left/1000);el.textContent='⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2);el.className='tm'+(s<120?' low':'')}if(left<=0)finish(true)},1000);show()}
@@ -306,16 +306,21 @@ function bell(iq){var W=600,H=170,x0=30,x1=W-30,f=function(v){return x0+(v-55)/(
 
 function finish(timeUp){clearInterval(tick);clearInterval(memTimer);var b=T.band,N=T.items.length,per={},tot=0;
  ORDER.forEach(function(k){per[k]={c:0,n:0}});T.items.forEach(function(it,i){per[it.sec].n++;if(T.ans[i]===it.a){per[it.sec].c++;tot++}});
- var p=tot/N,mu=expected(b),sd=b.sd,z=(p-mu)/sd,iq=Math.round(Math.max(55,Math.min(145,100+15*z))),pct=Math.round(ncdf((iq-100)/15)*100),c=cls(iq);
+ var nmL=PT._nm&&PT._nm.tests&&PT._nm.tests.iq&&PT._nm.tests.iq['age:'+T.age],p=tot/N,mu=nmL&&nmL.p?nmL.p.mu:expected(b),sd=nmL&&nmL.p?nmL.p.sd:b.sd,mu0=expected(b),sd0=b.sd,z=(p-mu)/sd,iq=Math.round(Math.max(55,Math.min(145,100+15*z))),pct=Math.round(ncdf((iq-100)/15)*100),c=cls(iq);
  var mins=Math.round((Date.now()-T.t0)/60000);var date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+ var answered=T.items.filter(function(_,i){return T.ans[i]!=null}).length,secs=Math.round((Date.now()-T.t0)/1000),V=PT.validity({n:N,answered:answered,correct:tot,k:4,secs:secs});
+ var otx=function(o){return o&&o.indexOf('<svg')<0?String(o).replace(/<[^>]+>/g,'').slice(0,40):''};
+ PT.save({test:'iq',v:1,age:T.age,form:'L'+b.L,secs:secs,valid:V.ok,flags:V.why,scores:{iq:iq,p:Math.round(p*1000)/1000,correct:tot,n:N},
+  metrics:[{k:'age:'+T.age,m:'p',v:p,mu:mu0,sd:sd0}],
+  items:T.items.map(function(it,i){var a=T.ans[i];return{id:PT.hid(it.q+(it.h?'|'+it.opts.slice().sort().join('|'):''),!it.h),s:it.sec,h:it.h?1:0,ok:a===it.a?1:0,r:a==null?0:1,q:String(it.q).replace(/<[^>]+>/g,'').slice(0,160),c:a==null?'':otx(it.opts[a]),ac:otx(it.opts[it.a])}})});
  var hist=lsGet('se_iq_hist',[]);hist.push({d:date,n:T.name,age:T.age,iq:iq,pc:Math.round(p*100)});lsSet('se_iq_hist',hist.slice(-20));
  var rows=ORDER.map(function(k){var s=per[k],sp=s.n?s.c/s.n:0,lv=sp>=mu+.67*sd?['s','Strong']:sp<=mu-.67*sd?['d','Needs practice']:['a','Age-typical'];return{k:k,c:s.c,n:s.n,p:sp,lv:lv}});
  var sorted=rows.slice().sort(function(x,y){return y.p-x.p});var strong=sorted.filter(function(r){return r.lv[0]==='s'}),weak=sorted.filter(function(r){return r.lv[0]==='d'}).reverse();
  if(!strong.length)strong=[sorted[0]];if(!weak.length)weak=[sorted[sorted.length-1]];
  var who=esc(T.name||'The student');
  var h='<div class="rep"><div class="hero">'+ART+'<p class="eye">IQ test report · Saurabh Eduverse</p><h1>'+esc(T.name||'Student')+'</h1><p>Age '+T.age+' · '+esc(b.name)+' question set · '+date+'</p></div>'+
- (timeUp?'<div class="note" style="margin-bottom:12px">⏰ Time was up, so the test was submitted automatically. Unanswered questions count as not correct.</div>':'')+
- '<div class="card" style="text-align:center"><p class="eye">Estimated IQ score</p><div class="big">'+iq+'</div><p style="margin:6px 0"><span class="pill">'+c[0]+'</span></p><p class="dim small">Likely range '+Math.max(55,iq-8)+' to '+Math.min(145,iq+8)+' · '+c[1]+'</p>'+bell(iq)+
+ PT.validNote(V)+(timeUp?'<div class="note" style="margin-bottom:12px">⏰ Time was up, so the test was submitted automatically. Unanswered questions count as not correct.</div>':'')+
+ '<div class="card" style="text-align:center"><p class="eye">Estimated IQ score</p><div class="big">'+iq+'</div><p style="margin:6px 0"><span class="pill">'+c[0]+(V.ok?'':' · not reliable')+'</span></p><p class="dim small">Likely range '+Math.max(55,iq-8)+' to '+Math.min(145,iq+8)+' · '+c[1]+'</p>'+bell(iq)+
  '<p class="small">'+who+' scored higher than about <b>'+Math.max(1,Math.min(99,pct))+'%</b> of people of the same age on this kind of test (estimate).</p>'+
  '<div class="kv"><div><b>'+tot+' / '+N+'</b>correct answers</div><div><b>'+Math.round(p*100)+'%</b>overall</div><div><b>'+Math.round(mu*100)+'%</b>typical score at age '+T.age+'</div><div><b>'+mins+' min</b>time taken (limit '+b.min+')</div></div></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Section-wise scores</h3><div style="overflow-x:auto"><table class="st"><tr><th>Section</th><th>Score</th><th>Level for age</th><th>What it measures</th></tr>'+
@@ -336,7 +341,7 @@ function finish(timeUp){clearInterval(tick);clearInterval(memTimer);var b=T.band
  '<li><b>Age-matched question sets</b>: every age from 6 to 25 gets its own difficulty level (14 levels; ages 18–19 share level 13 and 20–25 share level 14, because reasoning ability levels off in early adulthood). Number series, word problems, matrices, rotations and memory span all grow harder with age, as in age-graded scales like Binet-Kamat.</li>'+
  '<li><b>Score bands</b> follow the Wechsler descriptive classification. The cut-off of 70 and the mild/moderate/severe bands used in India come from ICD-10, as applied in the Government of India 2018 disability assessment guidelines; this practice test does not use them for any diagnosis.</li></ul>'+
  '<div class="note"><b>Important:</b> this is a practice estimate based on a short online test with age-based expected scores, not a certified IQ. Tiredness, reading level, language and screen familiarity can change the result. A low score here does not mean any disability. For an official assessment, meet an RCI-registered clinical psychologist.</div></div>'+
- '<div class="row noprint"><a class="btn s" href="../eq/">💛 Try the EQ test</a><a class="btn s" href="../aptitude/">🎯 Eduverse Aptitude Test</a></div></div>'+PT.actions();
+ '<div class="row noprint"><a class="btn s" href="../eq/">💛 Try the EQ test</a><a class="btn s" href="../aptitude/">🎯 Eduverse Aptitude Test</a></div></div>'+PT.actions({noCert:!V.ok});
  app.innerHTML=h;scrollTo(0,0);
  PT.bind({cert:{test:'Age-wise IQ Test',name:T.name||'Student',age:T.age,label:'Estimated IQ',result:String(iq),sub:c[0]+' · higher than about '+Math.max(1,Math.min(99,pct))+'% of same-age peers',icon:'🧠',a1:'#7C5CFF',a2:'#22D3EE'},
   wa:'🧠 IQ test report\n\nStudent: '+(T.name||'Student')+' (age '+T.age+')\nEstimated IQ: '+iq+' ('+c[0]+')\nCorrect answers: '+tot+' / '+N+'\n\n'+rows.map(function(r){return SECS[r.k].ico+' '+SECS[r.k].n+': '+r.c+'/'+r.n+' ('+r.lv[1]+')'}).join('\n')+'\n\nThis is a practice estimate, not a certified IQ.\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/iq/',

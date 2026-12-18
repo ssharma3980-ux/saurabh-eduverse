@@ -35,7 +35,7 @@ function draw(o,logo){var W=1080,H=1350,c=document.createElement('canvas');c.wid
  x.fillStyle='#fff';x.font='800 64px Outfit, Nunito, sans-serif';x.fillText(o.title||'Certificate of Achievement',W/2,450);
  x.fillStyle='rgba(255,255,255,.8)';x.font='600 28px Nunito, sans-serif';x.fillText('This certificate is proudly presented to',W/2,515);
  var ng=x.createLinearGradient(200,0,880,0);ng.addColorStop(0,'#FDE68A');ng.addColorStop(.5,'#ffffff');ng.addColorStop(1,'#FDE68A');x.fillStyle=ng;
- var nm=o.name||'Student';var fs=nm.length>18?64:84;x.font='800 '+fs+'px Outfit, Nunito, sans-serif';x.fillText(nm,W/2,620);
+ var nm=o.name||'Student';var fs=84;x.font='800 '+fs+'px Outfit, Nunito, sans-serif';while(fs>34&&x.measureText(nm).width>880){fs-=4;x.font='800 '+fs+'px Outfit, Nunito, sans-serif'}x.fillText(nm,W/2,620);
  x.strokeStyle=gold;x.lineWidth=2;x.beginPath();x.moveTo(250,650);x.lineTo(830,650);x.stroke();
  x.fillStyle='rgba(255,255,255,.85)';x.font='600 30px Nunito, sans-serif';wrap(x,'for completing the '+(o.test||'test')+(o.age?' (age '+o.age+')':''),W/2,710,860,42);
  var bx=170,by=790,bw=W-340,bh=210;var bg=x.createLinearGradient(bx,by,bx+bw,by+bh);bg.addColorStop(0,a1+'cc');bg.addColorStop(1,a2+'cc');x.fillStyle=bg;
@@ -62,7 +62,7 @@ PT.cert=function(o){var go=function(logo){var c=draw(o,logo);var url=c.toDataURL
 
 /* standard action bar for a report: print, certificate, WhatsApp to parents, share, retake */
 PT.actions=function(o){return '<div class="card noprint" style="margin-top:14px;text-align:center"><p class="eye">Save and share</p><h3 style="margin:6px 0 12px">Keep this report</h3><div class="row" style="margin-top:0">'+
- '<button class="btn" id="ptCert">🏅 Get certificate</button><button class="btn s" id="ptWa" style="background:#128C7E;border-color:#128C7E">💬 Send to parents</button><button class="btn s" id="ptPr">🖨️ Print / PDF</button><button class="btn s" id="ptSh">📤 Share</button><button class="btn s" id="ptRe">↻ Retake</button></div>'+
+ (o&&o.noCert?'':'<button class="btn" id="ptCert">🏅 Get certificate</button>')+'<button class="btn s" id="ptWa" style="background:#128C7E;border-color:#128C7E">💬 Send to parents</button><button class="btn s" id="ptPr">🖨️ Print / PDF</button><button class="btn s" id="ptSh">📤 Share</button><button class="btn s" id="ptRe">↻ Retake</button></div>'+
  '<p class="dim small" style="margin:10px 0 0">"Send to parents" opens WhatsApp with a short report; choose your parent\'s chat and press send.</p></div>'};
 PT.bind=function(o){var $=function(i){return document.getElementById(i)};
  if($('ptCert'))$('ptCert').onclick=function(){PT.cert(o.cert)};if($('ptWa'))$('ptWa').onclick=function(){PT.wa(o.wa)};
@@ -86,7 +86,39 @@ PT.ages=function(lo,hi,sel){var h='';for(var a=lo;a<=hi;a++)h+='<option value="'
 PT.get=function(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};PT.set=function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 PT.shuf=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a};
 /* standard start card: name + age dropdown */
-PT.startCard=function(o){return '<div class="card"><h2 style="font-size:1.2rem">'+(o.title||'Let\'s begin')+'</h2><label class="l" for="ptNm">Your name</label><input class="in" id="ptNm" maxlength="40" placeholder="Type your name" value="'+esc(PT.get('se_pt_name',''))+'"><label class="l" for="ptAg">Age</label><select class="in" id="ptAg"><option value="">Select age ('+o.lo+'–'+o.hi+')</option>'+PT.ages(o.lo,o.hi,PT.get('se_pt_age',''))+'</select><p class="dim small" id="ptInfo" style="margin:10px 0 0"></p><div class="row"><button class="btn" id="ptGo" disabled>'+(o.btn||'Start')+'</button></div></div>'};
+PT.startCard=function(o){return '<div class="card"><h2 style="font-size:1.2rem">'+(o.title||'Let\'s begin')+'</h2><label class="l" for="ptNm">Your name</label><input class="in" id="ptNm" maxlength="40" placeholder="Type your name" value="'+esc(PT.get('se_pt_name',''))+'"><label class="l" for="ptAg">Age</label><select class="in" id="ptAg"><option value="">Select age ('+o.lo+'–'+o.hi+')</option>'+PT.ages(o.lo,o.hi,PT.get('se_pt_age',''))+'</select>'+PT.clsField()+'<p class="dim small" id="ptInfo" style="margin:10px 0 0"></p><div class="row"><button class="btn" id="ptGo" disabled>'+(o.btn||'Start')+'</button></div>'+PT.privacy()+'</div>'};
+/* optional class / grade field, shared by every test */
+PT.CLS=['1','2','3','4','5','6','7','8','9','10','11','12','College','Working','Other'];
+PT.clsField=function(id){id=id||'ptCl';var v=PT.get('se_pt_cls','');return '<label class="l" for="'+id+'">Class <span class="dim" style="font-weight:600">(optional)</span></label><select class="in" id="'+id+'"><option value="">Prefer not to say</option>'+PT.CLS.map(function(c){var t=/^\d+$/.test(c)?'Class '+c:c;return '<option value="'+c+'"'+(v===c?' selected':'')+'>'+t+'</option>'}).join('')+'</select>'};
+PT.clsVal=function(id){var e=document.getElementById(id||'ptCl');var v=e&&e.value?String(e.value):'';PT.set('se_pt_cls',v);return v};
+PT.privacy=function(){return '<p class="dim small" style="margin:12px 0 0;line-height:1.5">🔒 To make these tests better for Indian students, your answers are saved <b>anonymously</b> (age, class and answers only). Your name stays on this device and is never sent.</p>'};
 PT.bindStart=function(info,go){var ag=document.getElementById('ptAg'),b=document.getElementById('ptGo'),inf=document.getElementById('ptInfo');function u(){var a=+ag.value;b.disabled=!a;inf.innerHTML=a?info(a):'Choose your age to begin.'}ag.onchange=u;u();
- b.onclick=function(){var a=+ag.value;if(!a)return;var n=document.getElementById('ptNm').value.trim();PT.set('se_pt_name',n);PT.set('se_pt_age',a);go(n,a)}};
+ b.onclick=function(){var a=+ag.value;if(!a)return;var n=document.getElementById('ptNm').value.trim();PT.set('se_pt_name',n);PT.set('se_pt_age',a);PT.clsVal();PT.t0=Date.now();go(n,a)}};
+/* ---------- quality checks shared by all tests ---------- */
+/* ability tests: o={n:items,answered,correct,k:options per item,secs:time used} -> {ok,why:[...]} */
+PT.validity=function(o){var why=[],chance=1/(o.k||4);
+ if(o.answered<o.n*0.5)why.push('Only '+o.answered+' of '+o.n+' questions were answered, so there is not enough to score reliably.');
+ else{var p=o.correct/Math.max(1,o.answered),sd=Math.sqrt(chance*(1-chance)/o.answered);if(p<=chance+0.9*sd)why.push('The score is close to what random guessing gives ('+Math.round(chance*100)+'% correct), so the questions may have been rushed, guessed or too hard today.')}
+ if(o.secs&&o.answered>=5&&o.secs/o.answered<2.5)why.push('The questions were answered very fast (about '+(Math.round(o.secs/o.answered*10)/10)+' seconds each), faster than careful reading allows.');
+ return{ok:!why.length,why:why}};
+PT.validNote=function(v,retake){return v.ok?'':'<div class="note" style="border-color:#F59E0B;background:rgba(245,158,11,.14)"><b>⚠️ This result may not be reliable.</b><ul class="tips small" style="margin:6px 0">'+v.why.map(function(w){return '<li>'+esc(w)+'</li>'}).join('')+'</ul>'+esc(retake||'Please retake the test calmly when fresh, reading every question. The numbers below are shown only for reference.')+'</div>'};
+/* questionnaires: answers as 0..top, items with r (reverse) flags -> style check */
+PT.style=function(ans,items,top){var n=ans.length,cnt={},mx=0,why=[];ans.forEach(function(a){cnt[a]=(cnt[a]||0)+1;if(cnt[a]>mx)mx=cnt[a]});
+ if(n>=8&&mx/n>=0.85)why.push(items?'Almost every statement got the same answer, even statements that say opposite things.':'Almost every activity got the same answer, so the profile cannot show what you prefer.');
+ else if(items){var hiF=0,hiR=0,nf=0,nr=0;items.forEach(function(it,i){if(ans[i]==null)return;var hi=ans[i]>=top*0.75;if(it.r){nr++;if(hi)hiR++}else{nf++;if(hi)hiF++}});
+  if(nr>=3&&nf>=3&&hiF/nf>=0.8&&hiR/nr>=0.8)why.push('You agreed with most statements and also with most of their opposites, which makes the profile hard to read.');
+  if(nr>=3&&nf>=3&&hiF/nf<=0.2&&hiR/nr<=0.2&&ans.filter(function(a){return a<=top*0.25}).length/n>=0.8)why.push('You disagreed with most statements and also with most of their opposites, which makes the profile hard to read.')}
+ return{ok:!why.length,why:why}};
+PT.styleNote=function(v){return v.ok?'':'<div class="note" style="border-color:#F59E0B;background:rgba(245,158,11,.14)"><b>⚠️ Read this profile with care.</b> '+esc(v.why.join(' '))+' Take the test again when you have time, and answer each statement as you really are.</div>'};
+/* ---------- anonymous results, saved to help recalibrate the tests (no name ever sent) ---------- */
+PT.hid=function(t,gen){t=String(t||'').replace(/<svg[\s\S]*?<\/svg>/g,'[fig]').replace(/<[^>]+>/g,'').replace(gen?/\d+(\.\d+)?/g:/$^/,'#').replace(gen?/\b[A-Z]{2,}\b/g:/$^/,'W').toLowerCase().replace(/\s+/g,' ').trim();var h=5381;for(var i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36)};
+PT.save=function(rec){try{rec.cls=rec.cls!=null?rec.cls:PT.get('se_pt_cls','');rec.tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,40);
+ var url=(document.querySelector('script[src*="pt.js"]')||{}).src||'';url=url?url.replace(/personality\/pt\.js.*$/,'api/test-results.php'):'../../api/test-results.php';
+ var body=JSON.stringify(rec);if(body.length>60000)return;
+ if(window.fetch)fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:body.length<60000}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)PT.lastSave=j}).catch(function(){})}catch(e){}};
+/* server-learned norms (blended with built-in ones on the server); tests call PT.norms(cb) and fall back to built-ins */
+PT.norms=function(cb){if(PT._nm!==undefined){cb(PT._nm);return}var url=((document.querySelector('script[src*="pt.js"]')||{}).src||'').replace(/personality\/pt\.js.*$/,'api/norms.php')||'../../api/norms.php';
+ var done=false,fin=function(v){if(done)return;done=true;PT._nm=v;cb(v)};setTimeout(function(){fin(null)},2500);
+ if(!window.fetch)return fin(null);fetch(url).then(function(r){return r.json()}).then(function(j){fin(j&&j.tests?j:null)}).catch(function(){fin(null)})};
+if(window.fetch&&window.location&&!/schools/.test(window.location.pathname||''))setTimeout(function(){PT.norms(function(){})},300);
 })();

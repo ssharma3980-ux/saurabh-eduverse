@@ -32,7 +32,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../">← All tests</a><b>⚡ Memory & Attention</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=1"></script>
+<script src="../pt.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -78,14 +78,17 @@ function attnNext(){var A=S.at,w=R(0,3),c=R(0,3);if(Math.random()<.25)c=w;A.ans=
  app.innerHTML='<div class="card"><div class="qhead"><span class="eye">🎯 Focus game</span><span class="pill" id="tl">40s</span></div><p style="text-align:center;margin:6px 0" class="dim">Tap the <b>colour</b> you see'+(A.shapes?'':', not the word')+'</p><div class="stage">'+(A.shapes?'<svg width="120" height="120"><circle cx="60" cy="60" r="50" fill="'+COLS[c][1]+'"/></svg>':'<span class="word" style="color:'+COLS[c][1]+'">'+COLS[w][0]+'</span>')+'</div><div class="cols">'+COLS.map(function(x,i){return '<button data-i="'+i+'" style="background:'+x[1]+'">'+x[0]+'</button>'}).join('')+'</div><p class="dim small" style="text-align:center">✅ '+A.ok+' · ❌ '+A.bad+'</p></div>';
  var l=Math.max(0,Math.ceil((A.end-Date.now())/1000));document.getElementById('tl').textContent=l+'s';
  [].forEach.call(app.querySelectorAll('.cols button'),function(b){b.onclick=function(){if(Date.now()>A.end)return;if(+b.dataset.i===A.ans)A.ok++;else A.bad++;attnNext()}})}
-function report(){clear();var n=norm(S.age),r=S.res;var pc=function(k,v){return Math.max(1,Math.min(99,Math.round(PT.ncdf((v-n[k][0])/n[k][1])*100)))};
+function report(){clear();var n=norm(S.age),n0=norm(S.age),r=S.res,nm=PT._nm&&PT._nm.tests&&PT._nm.tests.mem&&PT._nm.tests.mem['age:'+S.age];if(nm)['ds','cb','at'].forEach(function(k){if(nm[k])n[k]=[nm[k].mu,nm[k].sd]});
+ var memOk=!((r.ds||0)===0&&(r.cb||0)===0)&&!((r.at||0)+(r.atBad||0)>=8&&(r.atBad||0)>(r.at||0));
+ PT.save({test:'mem',v:1,age:S.age,form:'all',secs:Math.round((Date.now()-(PT.t0||Date.now()))/1000),valid:memOk,flags:memOk?[]:['zero spans or more wrong than right in the focus game'],scores:{ds:r.ds||0,cb:r.cb||0,at:r.at||0,atBad:r.atBad||0},
+  metrics:['ds','cb','at'].map(function(k){return{k:'age:'+S.age,m:k,v:r[k]||0,mu:n0[k][0],sd:n0[k][1]}}),items:[]});var pc=function(k,v){return Math.max(1,Math.min(99,Math.round(PT.ncdf((v-n[k][0])/n[k][1])*100)))};
  var P={ds:pc('ds',r.ds),cb:pc('cb',r.cb),at:pc('at',r.at)},idx=Math.round((P.ds+P.cb+P.at)/3);
  var lab=idx>=75?'Excellent':idx>=55?'Above average':idx>=35?'Average':idx>=20?'Below average today':'Needs practice';
  var acc=r.at+r.atBad?Math.round(r.at/(r.at+r.atBad)*100):0;
  var H=PT.get('se_mem_hist',[]);H.push({d:new Date().toLocaleDateString('en-IN'),n:S.name,age:S.age,ds:r.ds,cb:r.cb,at:r.at});PT.set('se_mem_hist',H.slice(-20));
  var tips={ds:['Chunk numbers: remember 9-8-7-6-5-4 as 98-76-54.','Practise reading phone numbers once and saying them back.','Play "I went to the market and bought…" with family.'],cb:['Play memory card (pairs) games.','Draw a map of your route to school from memory.','Try pattern games like Simon or block-tapping apps.'],at:['Study in 25-minute focus blocks with the phone in another room.','Practise mindful breathing for 3 minutes before study.','Get enough sleep: attention drops sharply when tired.']};
  var weak=['ds','cb','at'].sort(function(a,b){return P[a]-P[b]})[0];var gi=function(k){return G.filter(function(g){return g.k===k})[0]};
- var html='<div class="hero"><p class="eye">Brain games report · Saurabh Eduverse</p><h1>'+esc(S.name||'Your')+(S.name?'\'s':'')+' memory and focus</h1><p>Age '+S.age+' · '+PT.date()+'</p></div>'+
+ var html='<div class="hero"><p class="eye">Brain games report · Saurabh Eduverse</p><h1>'+esc(S.name||'Your')+(S.name?'\'s':'')+' memory and focus</h1><p>Age '+S.age+' · '+PT.date()+'</p></div>'+(memOk?'':PT.validNote({ok:false,why:['The games ended with almost no correct answers, which usually means they were skipped or misunderstood.']},'Try the games again with an adult nearby to explain them.'))+
  '<div class="card" style="text-align:center"><p class="eye">Memory & attention index</p><div class="ring" style="--p:'+idx+'"><div><div class="big">'+idx+'</div><span class="dim small">percentile</span></div></div><p><span class="pill">'+lab+'</span></p><p class="dim small">Compared with typical scores at age '+S.age+'. 50 is exactly average.</p></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Your three scores</h3><div class="res">'+
  '<div style="--c:#A855F7">🔢 Number memory<b>'+r.ds+'</b><span class="small dim">digits in a row (typical at your age: '+n.ds[0]+')<br>'+PT.ord(P.ds)+' percentile</span></div>'+

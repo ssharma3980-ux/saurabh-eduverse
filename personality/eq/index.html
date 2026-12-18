@@ -38,7 +38,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../">← All tests</a><b>💛 EQ Test · Ages 6–25</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=1"></script>
+<script src="../pt.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -146,15 +146,15 @@ var T=null;
 function home(){T=null;var ages='';for(var a=6;a<=25;a++)ages+='<option value="'+a+'">'+a+' years</option>';var last=lsGet('se_eq_hist',[]);
  app.innerHTML='<div class="hero">'+ART+'<p class="eye">Personality Test · Emotional intelligence</p><h1>EQ Test</h1><p>How well do you understand and manage feelings, yours and other people\'s? Find out your EQ profile across five life skills, with a report made for you.</p><div class="stats"><span>Ages 6–25</span><span>4 age forms</span><span>32 questions</span><span>8–12 minutes</span></div></div>'+
  '<div class="card"><h2 style="font-size:1.2rem">Let\'s begin</h2><label class="l" for="nm">Your name</label><input class="in" id="nm" maxlength="40" placeholder="Type your name" value="'+esc(lsGet('se_eq_name',''))+'">'+
- '<label class="l" for="ag">Age</label><select class="in" id="ag"><option value="">Select age (6–25)</option>'+ages+'</select><p class="dim small" id="fi" style="margin:10px 0 0"></p>'+
- '<div class="row"><button class="btn" id="go" disabled>Start EQ test 💛</button></div></div>'+
+ '<label class="l" for="ag">Age</label><select class="in" id="ag"><option value="">Select age (6–25)</option>'+ages+'</select>'+PT.clsField()+'<p class="dim small" id="fi" style="margin:10px 0 0"></p>'+
+ '<div class="row"><button class="btn" id="go" disabled>Start EQ test 💛</button></div>'+PT.privacy()+'</div>'+
  '<div class="card" style="margin-top:14px"><h3>The five EQ skills</h3><div class="secs">'+DK.map(function(k){return '<div><b>'+DOM[k].ico+' '+DOM[k].n+'</b>'+DOM[k].m+'</div>'}).join('')+'</div>'+
  '<h3 style="margin-top:10px">How to answer</h3><ul class="tips"><li>There are no right or wrong answers in Part A. Answer how you really are, not how you wish to be.</li><li>Part B gives real-life situations. Choose what you would most likely do.</li><li>Ages 6–8: an adult can read each sentence aloud; the child chooses the face.</li></ul>'+
  '<div class="note">This is a self-report practice tool for growth, not a clinical or certified assessment. If you often feel very sad, worried or angry, please talk to a parent, teacher, school counsellor or call Tele-MANAS (14416), the Government of India\'s free mental health helpline.</div></div>'+
  (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · EQ estimate <b>'+h.eq+'</b></p>'}).join('')+'</div>':'');
  var ag=document.getElementById('ag'),go=document.getElementById('go'),fi=document.getElementById('fi');var la=lsGet('se_eq_age','');if(la)ag.value=la;
  function upd(){var a=+ag.value;go.disabled=!a;fi.innerHTML=a?'You will get the <b>'+FORMS[formFor(a)].name+'</b>'+(FORMS[formFor(a)].read?' · an adult can read it aloud':''):'Choose an age to see your form.'}ag.onchange=upd;upd();
- go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_eq_name',nm);lsSet('se_eq_age',a);start(nm,a)}}
+ go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_eq_name',nm);lsSet('se_eq_age',a);PT.clsVal();start(nm,a)}}
 
 function start(nm,age){var fk=formFor(age),F=FORMS[fk],A=[],B=[];
  DK.forEach(function(d){F[d].L.forEach(function(x){A.push({t:'L',d:d,q:x[0],r:!!x[1]})});F[d].S.forEach(function(x){B.push({t:'S',d:d,q:x[0],o:shuf(x[1])})})});
@@ -187,14 +187,19 @@ function finish(){var F=T.F,sum={},mx={},val=0;DK.forEach(function(k){sum[k]=0;m
   else if(it.t==='S'){sum[it.d]+=it.o[a][1];mx[it.d]+=4}
   else{var top=F.scale===3?a===2:a>=3;if(top)val++}});
  var sc={},tot=0,tmx=0;DK.forEach(function(k){sc[k]=mx[k]?Math.round(sum[k]/mx[k]*100):0;tot+=sum[k];tmx+=mx[k]});
- var p=tot/tmx,eq=Math.round(Math.max(60,Math.min(140,100+15*(p-.66)/.12)));
+ var nmE=PT._nm&&PT._nm.tests&&PT._nm.tests.eq&&PT._nm.tests.eq['form:'+T.fk],eMu=nmE&&nmE.p?nmE.p.mu:.66,eSd=nmE&&nmE.p?nmE.p.sd:.12;
+ var p=tot/tmx,eq=Math.round(Math.max(60,Math.min(140,100+15*(p-eMu)/eSd)));
+ var lk=[],lkI=[];T.items.forEach(function(it,i){if(it.t==='L'&&T.ans[i]!=null){lk.push(T.ans[i]);lkI.push(it)}});var STY=PT.style(lk,lkI,F.scale-1),EV={ok:STY.ok&&val<2,why:STY.why.concat(val>=2?['Both honesty-check statements were answered as "always".']:[])};
+ PT.save({test:'eq',v:1,age:T.age,form:T.fk,secs:Math.round((Date.now()-T.t0)/1000),valid:EV.ok,flags:EV.why,scores:(function(){var o={eq:eq,p:Math.round(p*1000)/1000,val:val};DK.forEach(function(k){o[k]=sc[k]});return o})(),
+  metrics:[{k:'form:'+T.fk,m:'p',v:p,mu:.66,sd:.12}],
+  items:T.items.map(function(it,i){var a=T.ans[i];if(a==null)return null;if(it.t==='L'){var v=F.scale===3?[0,2,4][a]:a;return{id:PT.hid(it.q),s:it.d,v:it.r?4-v:v,rev:it.r?1:0,q:it.q}}if(it.t==='S')return{id:PT.hid(it.q),s:it.d+'S',ok:it.o[a][1]===4?1:0,q:it.q,c:String(it.o[a][0]).slice(0,40),ac:String((it.o.filter(function(o){return o[1]===4})[0]||[''])[0]).slice(0,40)};return{id:PT.hid(it.q),s:'val',v:a}}).filter(Boolean)});
  var band=eq>=130?'Exceptional':eq>=115?'High':eq>=85?'Healthy average':eq>=70?'Developing':'Needs support';
  var date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});var hist=lsGet('se_eq_hist',[]);hist.push({d:date,n:T.name,age:T.age,eq:eq});lsSet('se_eq_hist',hist.slice(-20));
  var order=DK.slice().sort(function(a,b){return sc[b]-sc[a]}),best=order[0],grow=order[4],who=esc(T.name||'You'),tips=T.age<=12?TIPS.young:TIPS.older;
  var plan=[DOM[grow].n+': '+tips[grow][0],DOM[grow].n+': '+tips[grow][1],DOM[order[3]].n+': '+tips[order[3]][0],'Notice and name your feelings three times today.',DOM[grow].n+': '+tips[grow][2],DOM[best].n+': use your strength to help a friend or family member today.','Look back: what felt easier this week? Retake the test in a month to see your growth.'];
  var h='<div class="hero">'+ART+'<p class="eye">EQ report · Saurabh Eduverse</p><h1>'+esc(T.name||'Your')+(T.name?'\'s':'')+' EQ profile</h1><p>Age '+T.age+' · '+F.name+' · '+date+'</p></div>'+
  '<div class="card" style="text-align:center"><div class="heart">💛</div><p class="eye">Estimated EQ</p><div class="big grad">'+eq+'</div><p style="margin:8px 0"><span class="pill">'+band+'</span></p><p class="dim small">Average EQ is 100 (most people score between 85 and 115). Overall '+Math.round(p*100)+'% of the highest possible score.</p>'+radar(sc)+
- (val>=2?'<div class="note">🔎 <b>Honesty check:</b> a couple of answers were "perfect" (for example never feeling angry). Everyone has these feelings sometimes, so this report may look a little higher than real life. That is normal; next time, answer as you really are.</div>':'')+'</div>'+
+ PT.styleNote(STY)+(val>=2?'<div class="note">🔎 <b>Honesty check:</b> a couple of answers were "perfect" (for example never feeling angry). Everyone has these feelings sometimes, so this report may look a little higher than real life. That is normal; next time, answer as you really are.</div>':'')+'</div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Your five EQ skills</h3><div class="dm">'+order.map(function(k){var L=lvl(sc[k]),d=DOM[k];return '<div class="dmc" style="--c:'+d.c+'"><h3>'+d.ico+' '+d.n+'<span class="sc">'+sc[k]+'%</span></h3><span class="lvl">'+L[0]+'</span><div class="bar" style="height:8px;margin:6px 0 8px"><i style="width:'+sc[k]+'%;background:'+d.c+'"></i></div><p class="small" style="margin:0 0 6px">'+d.m+'</p><p class="small dim" style="margin:0"><b style="color:var(--ink)">Try:</b> '+esc(tips[k][0])+'</p></div>'}).join('')+'</div></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">🌟 Your superpower and 🌱 your next step</h3><p><b>Strongest skill: '+DOM[best].n+'.</b> '+who+' '+(T.name?'shows':'show')+' real strength in '+DOM[best].m.charAt(0).toLowerCase()+DOM[best].m.slice(1)+' This helps with friendships, studies and handling pressure.</p><p><b>Grow next: '+DOM[grow].n+'.</b> Building this skill will lift the whole EQ profile the most.</p><ul class="tips">'+tips[grow].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">📅 Your 7-day EQ plan</h3><ol class="plan">'+plan.map(function(t){return '<li class="small">'+esc(t)+'</li>'}).join('')+'</ol></div>'+
