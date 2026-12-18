@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Study Skills and Exam Stress Check · Classes 5–12 · Saurabh Eduverse</title>
+<meta name="description" content="A free study skills and exam stress self-check for Classes 5 to 12: planning, focus, notes and revision, class and homework habits, exam preparation and exam calm, with a personal action plan. In English and Hindi.">
+<meta name="theme-color" content="#071A2E">
+<meta property="og:title" content="Free Study Skills and Exam Stress Check · Saurabh Eduverse">
+<meta property="og:description" content="See your study habits in six areas and get a personal action plan. Free, in English and Hindi.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="canonical" href="https://saurbheduverse.in/tests/study-skills/">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../personality/pt.css?v=2">
+<link rel="stylesheet" href="../tt.css?v=1">
+<style>
+:root{--a1:#0EA5E9;--a2:#34D399;--a3:#F472B6;--bg:#071A2E}
+.hero{background:linear-gradient(135deg,#0C4A6E,#0EA5E9 50%,#34D399)}
+.ar{border-radius:18px;padding:14px;margin-top:10px;border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 18%,transparent),rgba(255,255,255,.03))}
+.ar h4{margin:0 0 6px;font:800 1rem var(--d);display:flex;align-items:center;gap:8px}.ar h4 em{margin-left:auto;font-style:normal;color:var(--c);font-size:1.2rem}
+</style>
+<link rel="stylesheet" href="../../assets/brand.css?v=2">
+<script src="../../assets/brand.js?v=2" defer></script>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../" id="backA">← All tests</a><b id="topT">📚 Study Skills</b><span id="langSlot"></span></div>
+<div class="wrap" id="app"></div>
+<script src="../../personality/pt.js?v=3"></script>
+<script src="../tt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),t=TT.t,esc=TT.esc;
+document.getElementById('langSlot').innerHTML=TT.langBtn();TT.bindLang();
+document.getElementById('backA').textContent='← '+t('All tests','सभी टेस्ट');document.getElementById('topT').textContent='📚 '+t('Study Skills','अध्ययन कौशल');
+var A={
+ T:{n:t('Planning and time','योजना और समय'),en:'Planning and time',ico:'🗓️',c:'#38BDF8',tips:[t('Make a simple weekly timetable on Sunday evening: subject, time, and one small goal for each slot.','रविवार शाम एक सरल साप्ताहिक समय-सारणी बनाएँ: विषय, समय और हर समय के लिए एक छोटा लक्ष्य।'),t('Start revision for a test at least 5 days before, a little each day.','किसी टेस्ट की तैयारी कम से कम 5 दिन पहले शुरू करें, रोज़ थोड़ा-थोड़ा।'),t('Keep fixed times for sleep and play too. A rested brain learns faster.','सोने और खेलने का भी तय समय रखें। आराम किया हुआ दिमाग़ जल्दी सीखता है।')]},
+ F:{n:t('Focus','एकाग्रता'),en:'Focus',ico:'🎯',c:'#A78BFA',tips:[t('Keep the phone in another room while studying, or switch it to silent and face down.','पढ़ते समय फ़ोन दूसरे कमरे में रखें, या साइलेंट करके उल्टा रख दें।'),t('Study in blocks of 25 minutes with a 5-minute break.','25 मिनट पढ़ें, फिर 5 मिनट का ब्रेक लें।'),t('Before each block, write one line: "In this block I will finish…".','हर बार पढ़ने से पहले एक पंक्ति लिखें: "इस बार मैं यह पूरा करूँगा/करूँगी…"।')]},
+ R:{n:t('Notes and revision','नोट्स और दोहराव'),en:'Notes and revision',ico:'📝',c:'#34D399',tips:[t('After reading a page, close the book and write what you remember. Then check.','एक पन्ना पढ़कर किताब बंद करें और जो याद है वह लिखें। फिर मिलान करें।'),t('Revise on a schedule: the next day, after 3 days and after a week.','एक क्रम से दोहराएँ: अगले दिन, 3 दिन बाद और एक हफ़्ते बाद।'),t('Turn each chapter into one page of short notes or a mind map.','हर अध्याय को एक पन्ने के छोटे नोट्स या माइंड मैप में बदलें।')]},
+ H:{n:t('Class and homework habits','कक्षा और गृहकार्य की आदतें'),en:'Class and homework habits',ico:'🏫',c:'#FBBF24',tips:[t('Read today\'s lesson again the same evening, even for 10 minutes.','आज का पाठ उसी शाम दोबारा पढ़ें, चाहे 10 मिनट ही सही।'),t('Keep a "doubts" page and ask the teacher about one doubt every day.','एक "शंकाएँ" वाला पन्ना रखें और रोज़ एक शंका शिक्षक से पूछें।'),t('Check every homework answer once before handing it in.','गृहकार्य जमा करने से पहले हर उत्तर एक बार जाँच लें।')]},
+ E:{n:t('Exam preparation','परीक्षा की तैयारी'),en:'Exam preparation',ico:'📋',c:'#F472B6',tips:[t('Solve at least one full sample paper in the real time limit before each exam.','हर परीक्षा से पहले कम से कम एक पूरा सैंपल पेपर असली समय-सीमा में हल करें।'),t('In the exam, spend the first 5 minutes reading the whole paper and planning time.','परीक्षा में पहले 5 मिनट पूरा पेपर पढ़ने और समय बाँटने में लगाएँ।'),t('Sleep 8 hours the night before. Last-night cramming lowers marks.','परीक्षा से पहले की रात 8 घंटे सोएँ। आख़िरी रात रटने से अंक घटते हैं।')]},
+ C:{n:t('Exam calm','परीक्षा में शांति'),en:'Exam calm',ico:'🌿',c:'#2DD4BF',tips:[t('When nervous, breathe in for 4 counts, hold for 4, breathe out for 6. Repeat 5 times.','घबराहट हो तो 4 गिनती तक साँस लें, 4 तक रोकें, 6 तक छोड़ें। 5 बार दोहराएँ।'),t('Practice papers at home make the real exam feel familiar and less scary.','घर पर अभ्यास पेपर देने से असली परीक्षा जानी-पहचानी और कम डरावनी लगती है।'),t('Marks are feedback, not a label. Talk about worries with a parent, teacher or school counsellor.','अंक केवल सीखने का संकेत हैं, आपकी पहचान नहीं। अपनी चिंताएँ माता-पिता, शिक्षक या स्कूल काउंसलर से साझा करें।')]}};
+var KEYS=['T','F','R','H','E','C'];
+/* original statements; [area, English, Hindi, reverse?] (Hindi kept gender-neutral) */
+var ITEMS=[
+ ['T','I have a plan for what to study each week.','हर हफ़्ते क्या पढ़ना है, इसकी मेरी एक योजना होती है।'],
+ ['T','I start my homework at a fixed time on most days.','ज़्यादातर दिन मेरा गृहकार्य एक तय समय पर शुरू होता है।'],
+ ['T','I leave studying for a test until the last night.','टेस्ट की पढ़ाई मेरे लिए आख़िरी रात तक टल जाती है।',1],
+ ['T','I finish assignments before the deadline.','मेरे असाइनमेंट समय-सीमा से पहले पूरे हो जाते हैं।'],
+ ['T','My day has time for play, rest and sleep as well as study.','मेरी दिनचर्या में पढ़ाई के साथ खेल, आराम और नींद का भी समय होता है।'],
+ ['F','I study in a quiet place without TV or a phone nearby.','मेरी पढ़ाई ऐसी शांत जगह होती है जहाँ पास में टीवी या फ़ोन न हो।'],
+ ['F','My mind wanders while I study.','पढ़ते समय मेरा मन भटक जाता है।',1],
+ ['F','I stop studying to check my phone or messages.','पढ़ाई के बीच में मेरा ध्यान फ़ोन या मैसेज देखने में चला जाता है।',1],
+ ['F','I can study for 25 to 30 minutes without stopping.','बिना रुके 25 से 30 मिनट तक पढ़ना मेरे लिए आसान होता है।'],
+ ['F','After a short break, I get back to work easily.','छोटे ब्रेक के बाद फिर से पढ़ाई शुरू करना मेरे लिए आसान होता है।'],
+ ['R','I make my own short notes or mind maps.','अपने छोटे नोट्स या माइंड मैप बनाना मेरी आदत है।'],
+ ['R','I revise a chapter again a few days after learning it.','कोई अध्याय सीखने के कुछ दिन बाद उसे दोहराना मेरी आदत है।'],
+ ['R','I test myself with questions instead of only re-reading.','केवल दोबारा पढ़ने के बजाय खुद से प्रश्न पूछकर अपनी जाँच करना मेरी आदत है।'],
+ ['R','My studying is only reading the chapter, without writing or practising.','मेरी पढ़ाई में बस अध्याय पढ़ना होता है, लिखना या अभ्यास करना नहीं।',1],
+ ['R','I mark the parts I find difficult and go back to them later.','कठिन लगने वाले हिस्सों पर निशान लगाकर बाद में उन पर लौटना मेरी आदत है।'],
+ ['H','I read the lesson again on the day it is taught in class.','जिस दिन कक्षा में पाठ पढ़ाया जाता है, उसी दिन उसे दोबारा पढ़ना मेरी आदत है।'],
+ ['H','I ask the teacher or a friend when I don\'t understand something.','कोई बात समझ न आए तो शिक्षक या दोस्त से पूछना मेरी आदत है।'],
+ ['H','I copy homework answers from others without understanding them.','मेरा गृहकार्य बिना समझे दूसरों के उत्तर उतारकर पूरा होता है।',1],
+ ['H','I check my work for mistakes before handing it in.','जमा करने से पहले अपने काम में गलतियाँ जाँचना मेरी आदत है।'],
+ ['H','I read books, magazines or news apart from my textbooks.','पाठ्यपुस्तकों के अलावा किताबें, पत्रिकाएँ या समाचार पढ़ना मेरी आदत है।'],
+ ['E','I practise with old question papers or sample papers.','पुराने प्रश्नपत्रों या सैंपल पेपर से अभ्यास करना मेरी तैयारी का हिस्सा है।'],
+ ['E','I know the exam syllabus and plan my revision around it.','परीक्षा का पाठ्यक्रम मुझे पता होता है और मेरी दोहराई की योजना उसी के हिसाब से बनती है।'],
+ ['E','In an exam, I read every question carefully before answering.','परीक्षा में उत्तर लिखने से पहले हर प्रश्न ध्यान से पढ़ना मेरी आदत है।'],
+ ['E','I divide my time in the exam so that I finish the whole paper.','परीक्षा में मेरा समय ऐसे बँटता है कि पूरा पेपर हो जाए।'],
+ ['E','I get very little sleep the night before an exam.','परीक्षा से पहले की रात मेरी नींद बहुत कम होती है।',1],
+ ['C','I feel very nervous before a test.','टेस्ट से पहले मुझे बहुत घबराहट होती है।',1],
+ ['C','During an exam, my mind goes blank even on things I know.','परीक्षा के दौरान जानी हुई बातें भी मेरे दिमाग़ से निकल जाती हैं।',1],
+ ['C','I worry a lot about what others will think of my marks.','मेरे अंकों के बारे में दूसरे क्या सोचेंगे, इसकी मुझे बहुत चिंता रहती है।',1],
+ ['C','When I feel tense, I know how to calm myself, for example with slow breathing.','तनाव होने पर खुद को शांत करना मुझे आता है, जैसे धीरे-धीरे साँस लेकर।'],
+ ['C','After a bad test, I can move on and plan to do better.','कोई टेस्ट खराब जाने के बाद भी आगे बढ़कर बेहतर करने की योजना बनाना मुझे आता है।']];
+var SC=[['⚪',t('Never','कभी नहीं')],['🔹',t('Rarely','बहुत कम')],['🔷',t('Sometimes','कभी-कभी')],['💠',t('Often','अक्सर')],['🌟',t('Always','हमेशा')]];
+var CLS=['5','6','7','8','9','10','11','12','College'],S={cls:TT.get('se_ss_cls',null)};
+
+function home(){var h=TT.get('se_ss_hist',[]);
+ app.innerHTML='<div class="hero"><p class="eye">'+t('Free self-check · Classes 5–12','निःशुल्क स्व-जाँच · कक्षा 5–12')+'</p><h1>'+t('Study Skills and Exam Stress Check','अध्ययन कौशल और परीक्षा तनाव जाँच')+'</h1><p>'+t('How do you plan, focus, revise and handle exams? Answer 30 quick statements honestly and get a personal action plan.','आप कैसे योजना बनाते हैं, ध्यान लगाते हैं, दोहराते हैं और परीक्षा संभालते हैं? 30 छोटे कथनों का ईमानदारी से उत्तर दें और अपनी व्यक्तिगत कार्य-योजना पाएँ।')+'</p><div class="stats"><span>'+t('30 statements','30 कथन')+'</span><span>'+t('6 areas','6 क्षेत्र')+'</span><span>'+t('5 minutes','5 मिनट')+'</span><span>'+t('Action plan','कार्य-योजना')+'</span></div></div>'+
+ '<div class="card"><h2 style="font-size:1.2rem">'+t('Let\'s begin','शुरू करें')+'</h2>'+TT.nameField()+
+ '<label class="l">'+t('Your class','आपकी कक्षा')+'</label><div class="pick" id="pkC">'+CLS.map(function(c){return '<button data-c="'+c+'" class="'+(S.cls===c?'on':'')+'"><span>🎓</span>'+(c==='College'?t('College','कॉलेज'):t('Class ','कक्षा ')+c)+'</button>'}).join('')+'</div>'+
+ '<p class="dim small" style="margin:10px 0 0">'+t('There are no right or wrong answers. Think about the last two months.','कोई उत्तर सही या गलत नहीं है। पिछले दो महीनों के बारे में सोचकर उत्तर दें।')+'</p>'+
+ '<div class="row"><button class="btn" id="go" '+(S.cls?'':'disabled')+'>'+t('Start','शुरू करें')+' 📚</button></div>'+TT.privacy()+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3>'+t('Six areas','छह क्षेत्र')+'</h3><div class="secs">'+KEYS.map(function(k){return '<div><b>'+A[k].ico+' '+A[k].n+'</b></div>'}).join('')+'</div>'+
+ '<div class="note">'+t('A self-reflection tool written for Saurabh Eduverse, with original statements. It is not a standardised study-habits inventory or a clinical test of anxiety. Learning-style labels such as "visual learner" are left out on purpose, because research does not support teaching to a learning style.','यह सौरभ एडुवर्स के लिए मौलिक कथनों से बनाया गया स्व-चिंतन साधन है। यह कोई मानकीकृत अध्ययन-आदत परीक्षण या चिंता का क्लिनिकल टेस्ट नहीं है। "दृश्य शिक्षार्थी" जैसे सीखने की शैली वाले लेबल जानबूझकर नहीं रखे गए हैं, क्योंकि शोध सीखने की शैली के अनुसार पढ़ाने का समर्थन नहीं करता।')+'</div></div>'+
+ (h.length?'<div class="card" style="margin-top:14px"><h3>'+t('Recent checks','हाल की जाँचें')+'</h3>'+h.slice(-6).reverse().map(function(r){return '<p class="small" style="margin:6px 0">'+esc(r.d)+' · '+t('study skills','अध्ययन कौशल')+' <b>'+r.idx+'%</b> · '+t('exam calm','परीक्षा में शांति')+' <b>'+r.calm+'%</b></p>'}).join('')+'</div>':'');
+ [].forEach.call(document.querySelectorAll('#pkC button'),function(b){b.onclick=function(){S.cls=b.dataset.c;TT.set('se_ss_cls',S.cls);[].forEach.call(document.querySelectorAll('#pkC button'),function(x){x.classList.toggle('on',x===b)});document.getElementById('go').disabled=false}});
+ document.getElementById('go').onclick=start}
+
+function start(){S.name=TT.nameVal();var items=TT.shuf(ITEMS.map(function(x){return{k:x[0],q:TT.hi?x[2]:x[1],r:!!x[3]}}));
+ TT.likert({app:app,items:items,scale:SC,color:function(it){return A[it.k].c},groupName:function(){return t('Study skills','अध्ययन कौशल')},onDone:function(ans){report(items,ans)}})}
+
+function report(items,ans){var s={},n={};KEYS.forEach(function(k){s[k]=0;n[k]=0});
+ items.forEach(function(it,i){var v=ans[i];if(it.r)v=4-v;s[it.k]+=v;n[it.k]+=4});
+ var p={};KEYS.forEach(function(k){p[k]=Math.round(s[k]/n[k]*100)});
+ var five=['T','F','R','H','E'],idx=Math.round(five.reduce(function(a,k){return a+p[k]},0)/5),calm=p.C;
+ var ord=five.slice().sort(function(a,b){return p[a]-p[b]}),best=ord[4],grow=ord.slice(0,2);
+ function band(v){return v>=75?['s',t('Strong habit','मज़बूत आदत')]:v>=50?['d',t('Good base','अच्छी नींव')]:['w',t('Grow this','इसे बढ़ाएँ')]}
+ var who=S.name||t('Student','विद्यार्थी');TT.hist('se_ss_hist',{cls:S.cls,idx:idx,calm:calm});
+ var plan=[A[grow[0]].tips[0],A[grow[0]].tips[1],A[grow[1]].tips[0],calm<60?A.C.tips[0]:A[grow[1]].tips[1],A[grow[0]].tips[2]];
+ var h='<div class="hero"><p class="eye">'+t('Study skills report','अध्ययन कौशल रिपोर्ट')+' · Saurabh Eduverse</p><h1>'+esc(who)+'</h1><p>'+(S.cls==='College'?t('College','कॉलेज'):t('Class ','कक्षा ')+S.cls)+' · '+TT.date()+'</p></div>'+
+ '<div class="card" style="text-align:center">'+TT.ring(idx,t('study skills','अध्ययन कौशल'))+'<p><span class="pill">'+band(idx)[1]+'</span></p><p class="dim small">'+t('Average of the five study areas. Exam calm is shown separately.','पाँच अध्ययन क्षेत्रों का औसत। परीक्षा में शांति अलग से दिखाई गई है।')+'</p></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+t('Your six areas','आपके छह क्षेत्र')+'</h3>'+KEYS.map(function(k){var b=band(p[k]);return '<div class="ar" style="--c:'+A[k].c+'"><h4>'+A[k].ico+' '+A[k].n+'<em>'+p[k]+'%</em></h4><div class="bar"><i style="width:'+p[k]+'%;background:'+A[k].c+'"></i></div><p class="small" style="margin:8px 0 0"><span class="chip '+b[0]+'">'+b[1]+'</span></p></div>'}).join('')+'</div>'+
+ (calm<40?'<div class="card" style="margin-top:14px;border-color:#FBBF24"><h3 style="margin-top:0">🌿 '+t('About exam worry','परीक्षा की चिंता के बारे में')+'</h3><p>'+t('Your answers show a lot of worry around exams. That is very common, and it can get better with practice and support. Please talk about it with a parent, a teacher you trust or the school counsellor. The breathing tip below helps many students.','आपके उत्तरों से पता चलता है कि परीक्षा को लेकर काफ़ी चिंता है। ऐसा बहुत आम है, और अभ्यास व सहयोग से यह कम हो सकती है। कृपया इसके बारे में माता-पिता, किसी भरोसेमंद शिक्षक या स्कूल काउंसलर से बात करें। नीचे दिया साँस वाला सुझाव बहुत-से विद्यार्थियों की मदद करता है।')+'</p></div>':'')+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+t('Your 5-step action plan','आपकी 5-चरण कार्य-योजना')+'</h3><p>'+t('Strongest area','सबसे मज़बूत क्षेत्र')+': <b>'+A[best].n+'</b>. '+t('Grow next','आगे बढ़ाएँ')+': <b>'+A[grow[0]].n+'</b> '+t('and','और')+' <b>'+A[grow[1]].n+'</b>.</p><ol class="tips">'+plan.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+ '<p class="dim small">'+t('Try the plan for three weeks, then take this check again to see what changed.','तीन हफ़्ते यह योजना अपनाएँ, फिर यह जाँच दोबारा करके देखें कि क्या बदला।')+'</p></div>'+TT.actions();
+ app.innerHTML=h;window.scrollTo(0,0);TT.confetti(['#0EA5E9','#34D399','#F472B6','#fff']);
+ TT.bindActions({cert:{test:'Study Skills Check',name:who,label:'Study skills',result:idx+'%',sub:'Strongest: '+A[best].en,icon:'📚',a1:'#0EA5E9',a2:'#34D399',logo:'../../app/icons/icon-512.png'},
+  wa:t('📚 Study skills report','📚 अध्ययन कौशल रिपोर्ट')+'\n\n'+t('Student','विद्यार्थी')+': '+who+'\n'+t('Study skills','अध्ययन कौशल')+': '+idx+'%\n'+KEYS.map(function(k){return A[k].n+': '+p[k]+'%'}).join('\n')+'\n\n'+t('Grow next','आगे बढ़ाएँ')+': '+A[grow[0]].n+'\n\n'+t('Free check','निःशुल्क जाँच')+': https://saurbheduverse.in/tests/study-skills/',
+  share:t('I checked my study skills for free and got an action plan. Try it:','मैंने निःशुल्क अपने अध्ययन कौशल जाँचे और कार्य-योजना पाई। आप भी आज़माएँ:'),url:'https://saurbheduverse.in/tests/study-skills/',retake:home})}
+home();
+})();
+</script>
+</body>
+</html>

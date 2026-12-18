@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Olympiad Practice Papers · Maths, Science, English · Classes 3–10 · Saurabh Eduverse</title>
+<meta name="description" content="Free timed olympiad-pattern practice papers for Classes 3 to 10 in Maths, Science and English, with logical reasoning and achievers sections, a detailed report and answer explanations. In English and Hindi.">
+<meta name="theme-color" content="#0B1030">
+<meta property="og:title" content="Free Olympiad Practice Papers · Saurabh Eduverse">
+<meta property="og:description" content="Timed olympiad-pattern papers for Classes 3–10 with a detailed report. Free, in English and Hindi.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="canonical" href="https://saurbheduverse.in/tests/olympiad/">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../personality/pt.css?v=2">
+<link rel="stylesheet" href="../tt.css?v=1">
+<style>
+:root{--a1:#F59E0B;--a2:#38BDF8;--a3:#A78BFA;--bg:#0B1030}
+.hero{background:linear-gradient(135deg,#7C2D12,#F59E0B 45%,#38BDF8 90%)}
+.medal{font-size:3.6rem;display:block;text-align:center;filter:drop-shadow(0 0 20px #F59E0B);animation:bob 2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px) rotate(4deg)}}
+</style>
+<link rel="stylesheet" href="../../assets/brand.css?v=2">
+<script src="../../assets/brand.js?v=2" defer></script>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../" id="backA">← All tests</a><b id="topT">🏅 Olympiad Practice</b><span id="langSlot"></span></div>
+<div class="wrap" id="app"></div>
+<script src="../../personality/pt.js?v=3"></script>
+<script src="../tt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),t=TT.t,esc=TT.esc;
+document.getElementById('langSlot').innerHTML=TT.langBtn();TT.bindLang();
+document.getElementById('backA').textContent='← '+t('All tests','सभी टेस्ट');document.getElementById('topT').textContent='🏅 '+t('Olympiad Practice','ओलंपियाड अभ्यास');
+var SUBJ={maths:{n:t('Mathematics','गणित'),en:'Mathematics',ico:'🔢'},science:{n:t('Science','विज्ञान'),en:'Science',ico:'🔬'},english:{n:t('English','अंग्रेज़ी'),en:'English',ico:'📘'}};
+var SECS={A:{n:t('Section A · Logical reasoning','खंड A · तार्किक विवेचन'),ico:'🧩'},B:{n:t('Section B · Subject','खंड B · विषय'),ico:'📚'},C:{n:t('Section C · Achievers','खंड C · अचीवर्स'),ico:'🚀'}};
+var S={cls:TT.get('se_oly_cls',null),subj:TT.get('se_oly_subj','maths')};
+
+function home(){var h=TT.get('se_oly_hist',[]);
+ app.innerHTML='<div class="hero"><p class="eye">'+t('Free practice · Classes 3–10','निःशुल्क अभ्यास · कक्षा 3–10')+'</p><h1>'+t('Olympiad Practice Papers','ओलंपियाड अभ्यास पेपर')+'</h1><p>'+t('Timed papers in the common olympiad pattern: logical reasoning, your subject and a harder achievers section. Detailed report and explanations at the end.','सामान्य ओलंपियाड पैटर्न पर समयबद्ध पेपर: तार्किक विवेचन, आपका विषय और एक कठिन अचीवर्स खंड। अंत में विस्तृत रिपोर्ट और हर उत्तर की व्याख्या।')+'</p><div class="stats"><span>'+t('30 questions','30 प्रश्न')+'</span><span>'+t('40 minutes','40 मिनट')+'</span><span>'+t('40 marks','40 अंक')+'</span><span>'+t('No negative marking','कोई ऋणात्मक अंकन नहीं')+'</span></div></div>'+
+ '<div class="card"><h2 style="font-size:1.2rem">'+t('Choose your paper','अपना पेपर चुनें')+'</h2>'+TT.nameField()+
+ '<label class="l">'+t('Class','कक्षा')+'</label><div class="pick" id="pkC">'+[3,4,5,6,7,8,9,10].map(function(c){return '<button data-c="'+c+'" class="'+(S.cls==c?'on':'')+'"><span>🎓</span>'+t('Class ','कक्षा ')+c+'</button>'}).join('')+'</div>'+
+ '<label class="l">'+t('Subject','विषय')+'</label><div class="pick" id="pkS">'+Object.keys(SUBJ).map(function(k){return '<button data-s="'+k+'" class="'+(S.subj===k?'on':'')+'"><span>'+SUBJ[k].ico+'</span>'+SUBJ[k].n+'</button>'}).join('')+'</div>'+
+ (TT.hi?'<p class="dim small" id="enNote" style="margin:10px 0 0;'+(S.subj==='english'?'':'display:none')+'">'+'अंग्रेज़ी पेपर के प्रश्न अंग्रेज़ी में ही रहेंगे, क्योंकि यही भाषा जाँची जा रही है। व्याख्याएँ हिन्दी में मिलेंगी।'+'</p>':'')+
+ '<div class="row"><button class="btn" id="go" '+(S.cls?'':'disabled')+'>'+t('Start the paper','पेपर शुरू करें')+' ⏱</button></div>'+TT.privacy()+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3>'+t('Paper pattern','पेपर का पैटर्न')+'</h3><div class="secs"><div><b>🧩 '+t('Section A','खंड A')+'</b>'+t('Logical reasoning · 10 questions × 1 mark','तार्किक विवेचन · 10 प्रश्न × 1 अंक')+'</div><div><b>📚 '+t('Section B','खंड B')+'</b>'+t('Subject · 15 questions × 1 mark','विषय · 15 प्रश्न × 1 अंक')+'</div><div><b>🚀 '+t('Section C','खंड C')+'</b>'+t('Achievers · 5 harder questions × 2 marks','अचीवर्स · 5 कठिन प्रश्न × 2 अंक')+'</div></div>'+
+ '<div class="note">'+t('These are free practice papers written for Saurabh Eduverse in the common olympiad pattern. Every question is original. They are not linked to any olympiad organiser, and the result is a practice score, not a rank.','ये निःशुल्क अभ्यास पेपर सौरभ एडुवर्स के लिए सामान्य ओलंपियाड पैटर्न पर बनाए गए हैं। हर प्रश्न मौलिक है। इनका किसी ओलंपियाड आयोजक से कोई संबंध नहीं है, और परिणाम केवल अभ्यास स्कोर है, कोई रैंक नहीं।')+'</div></div>'+
+ (h.length?'<div class="card" style="margin-top:14px"><h3>'+t('Your recent papers','आपके हाल के पेपर')+'</h3>'+h.slice(-6).reverse().map(function(r){return '<p class="small" style="margin:6px 0">'+esc(r.d)+' · '+t('Class ','कक्षा ')+r.cls+' · '+esc(SUBJ[r.subj]?SUBJ[r.subj].n:r.subj)+' · <b>'+r.m+' / 40</b></p>'}).join('')+'</div>':'');
+ [].forEach.call(document.querySelectorAll('#pkC button'),function(b){b.onclick=function(){S.cls=+b.dataset.c;TT.set('se_oly_cls',S.cls);[].forEach.call(document.querySelectorAll('#pkC button'),function(x){x.classList.toggle('on',x===b)});document.getElementById('go').disabled=false}});
+ [].forEach.call(document.querySelectorAll('#pkS button'),function(b){b.onclick=function(){S.subj=b.dataset.s;TT.set('se_oly_subj',S.subj);[].forEach.call(document.querySelectorAll('#pkS button'),function(x){x.classList.toggle('on',x===b)});var en=document.getElementById('enNote');if(en)en.style.display=S.subj==='english'?'':'none'}});
+ document.getElementById('go').onclick=start}
+
+function start(){S.name=TT.nameVal();app.innerHTML='<div class="card"><p>'+t('Preparing your paper…','आपका पेपर तैयार हो रहा है…')+'</p></div>';
+ var sfx=TT.hi?'.hi.js':'.js',G=TT.hi?'OLYB_HI':'OLYB';
+ Promise.all([TT.load('data/'+S.subj+sfx+'?v=1'),TT.load('data/reasoning'+sfx+'?v=1')]).then(function(){
+  var B=window[G],R=B.reasoning[S.cls],X=B[S.subj][S.cls];
+  var a=TT.shuf(R).slice(0,10).map(function(x){x=Object.assign({},x);x.sec='A';x.mk=1;return x});
+  var b=TT.shuf(X.filter(function(x){return !x.h})).slice(0,15).map(function(x){x=Object.assign({},x);x.sec='B';x.mk=1;return x});
+  var c=TT.shuf(X.filter(function(x){return x.h===1})).slice(0,5).map(function(x){x=Object.assign({},x);x.sec='C';x.mk=2;return x});
+  TT.paper({app:app,items:a.concat(b,c),secs:SECS,order:['A','B','C'],minutes:40,onDone:report})}).catch(function(){TT.err(app)})}
+
+function report(res){var it=res.items,ans=res.ans,m=0,sec={A:[0,0,0,0],B:[0,0,0,0],C:[0,0,0,0]},top={};
+ it.forEach(function(x,i){var ok=ans[i]===x.a,s=sec[x.sec];s[1]++;s[3]+=x.mk;if(ok){s[0]++;s[2]+=x.mk;m+=x.mk}var k=x.t;top[k]=top[k]||[0,0];top[k][1]++;if(ok)top[k][0]++});
+ var p=Math.round(m/40*100),lv=p>=85?t('Outstanding','उत्कृष्ट'):p>=70?t('Very good','बहुत अच्छा'):p>=50?t('Good','अच्छा'):p>=35?t('Keep practising','अभ्यास जारी रखें'):t('Build the basics first','पहले बुनियाद मज़बूत करें');
+ var tops=Object.keys(top).map(function(k){return{k:k,c:top[k][0],n:top[k][1]}});
+ var strong=tops.filter(function(x){return x.c===x.n}),weak=tops.filter(function(x){return x.c<x.n}).sort(function(a,b){return a.c/a.n-b.c/b.n});
+ TT.hist('se_oly_hist',{cls:S.cls,subj:S.subj,m:m});
+ var who=S.name||t('Student','विद्यार्थी'),subj=SUBJ[S.subj];
+ var h='<div class="hero"><p class="eye">'+t('Olympiad practice report','ओलंपियाड अभ्यास रिपोर्ट')+' · Saurabh Eduverse</p><h1>'+esc(who)+'</h1><p>'+t('Class ','कक्षा ')+S.cls+' · '+subj.n+' · '+TT.date()+'</p></div>'+
+ '<div class="card" style="text-align:center"><span class="medal">🏅</span><p class="eye">'+t('Marks','अंक')+'</p><div class="big grad">'+m+' <span style="font-size:1.6rem">/ 40</span></div><p><span class="pill">'+lv+'</span></p>'+
+ '<div class="kv"><div><b>'+p+'%</b>'+t('score','स्कोर')+'</div><div><b>'+it.filter(function(x,i){return ans[i]===x.a}).length+' / 30</b>'+t('correct answers','सही उत्तर')+'</div><div><b>'+TT.fmt(res.secs)+'</b>'+t('time taken (limit 40:00)','लगा समय (सीमा 40:00)')+'</div></div>'+(res.timeUp?'<p class="dim small">'+t('Time ran out before you submitted.','जमा करने से पहले समय समाप्त हो गया।')+'</p>':'')+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+t('Section-wise marks','खंड-वार अंक')+'</h3>'+TT.bars(['A','B','C'].map(function(k){var s=sec[k];return{n:SECS[k].n.split('·')[1]?SECS[k].n.split('·')[1].trim():SECS[k].n,p:TT.pct(s[2],s[3]),v:s[2]+'/'+s[3]}}))+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+t('Topic check','विषय-वार जाँच')+'</h3>'+
+ (strong.length?'<p><b>'+t('Strong','मज़बूत')+':</b> '+strong.map(function(x){return '<span class="chip s">'+esc(x.k)+'</span>'}).join('')+'</p>':'')+
+ (weak.length?'<p><b>'+t('Practise next','आगे अभ्यास करें')+':</b> '+weak.slice(0,8).map(function(x){return '<span class="chip '+(x.c?'d':'w')+'">'+esc(x.k)+' '+x.c+'/'+x.n+'</span>'}).join('')+'</p>':'')+
+ '<ul class="tips">'+(sec.A[0]<7?'<li>'+t('Reasoning: solve 5 puzzles a day (series, codes, directions). Speed comes from spotting the rule quickly.','विवेचन: रोज़ 5 पहेलियाँ हल करें (श्रेणी, कूट, दिशा)। नियम जल्दी पहचानने से गति बढ़ती है।')+'</li>':'')+
+ (sec.C[0]<3?'<li>'+t('Achievers: read the question twice, write the given facts, then solve step by step.','अचीवर्स: प्रश्न दो बार पढ़ें, दी गई बातें लिखें, फिर चरण-दर-चरण हल करें।')+'</li>':'')+
+ '<li>'+t('Go through every wrong answer below and read the explanation. Then try a fresh paper in a few days.','नीचे हर गलत उत्तर की व्याख्या पढ़ें। कुछ दिन बाद एक नया पेपर दें।')+'</li></ul>'+
+ '<div class="note">'+t('This is a practice score from 30 questions. It does not predict an olympiad rank.','यह 30 प्रश्नों का अभ्यास स्कोर है। इससे किसी ओलंपियाड की रैंक का अनुमान नहीं लगाया जा सकता।')+'</div></div>'+
+ '<div class="card" style="margin-top:14px"><details><summary style="cursor:pointer;font:800 1.05rem var(--d)">'+t('Answer review with explanations','व्याख्या सहित उत्तर समीक्षा')+'</summary>'+TT.review(it,ans)+'</details></div>'+TT.actions();
+ app.innerHTML=h;window.scrollTo(0,0);TT.confetti(['#F59E0B','#38BDF8','#A78BFA','#fff']);
+ TT.bindActions({cert:{test:'Olympiad Practice Paper · '+subj.en+' · Class '+S.cls,name:who,label:'Marks',result:m+' / 40',sub:p+'%',icon:'🏅',a1:'#F59E0B',a2:'#38BDF8',logo:'../../app/icons/icon-512.png'},
+  wa:t('🏅 Olympiad practice paper report','🏅 ओलंपियाड अभ्यास पेपर रिपोर्ट')+'\n\n'+t('Student','विद्यार्थी')+': '+who+'\n'+t('Class','कक्षा')+': '+S.cls+' · '+subj.n+'\n'+t('Marks','अंक')+': '+m+'/40 ('+p+'%)\n'+t('Reasoning','विवेचन')+': '+sec.A[2]+'/10 · '+t('Subject','विषय')+': '+sec.B[2]+'/15 · '+t('Achievers','अचीवर्स')+': '+sec.C[2]+'/10\n\n'+t('Free practice papers','निःशुल्क अभ्यास पेपर')+': https://saurbheduverse.in/tests/olympiad/',
+  share:t('I scored '+m+'/40 on a free olympiad practice paper. Try one:','मैंने निःशुल्क ओलंपियाड अभ्यास पेपर में '+m+'/40 अंक पाए। आप भी आज़माएँ:'),url:'https://saurbheduverse.in/tests/olympiad/',retake:home})}
+home();
+})();
+</script>
+</body>
+</html>

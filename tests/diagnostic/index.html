@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Skills Diagnostic Test · Maths, Science, English · Classes 3–10 · Saurabh Eduverse</title>
+<meta name="description" content="A free skills diagnostic for Classes 3 to 10 in Maths, Science and English. Questions test real understanding, and the report names the misconception behind each wrong answer, skill by skill. In English and Hindi.">
+<meta name="theme-color" content="#06201C">
+<meta property="og:title" content="Free Skills Diagnostic · Saurabh Eduverse">
+<meta property="og:description" content="Find the exact concepts a child has misunderstood, skill by skill. Free, in English and Hindi.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="canonical" href="https://saurbheduverse.in/tests/diagnostic/">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../personality/pt.css?v=2">
+<link rel="stylesheet" href="../tt.css?v=1">
+<style>
+:root{--a1:#10B981;--a2:#22D3EE;--a3:#FBBF24;--bg:#06201C}
+.hero{background:linear-gradient(135deg,#064E3B,#10B981 50%,#22D3EE)}
+.sk{border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:10px;background:rgba(255,255,255,.04)}
+.sk h4{margin:0 0 4px;font:800 1rem var(--d);display:flex;gap:8px;align-items:center}.sk h4 .chip{margin-left:auto}
+</style>
+<link rel="stylesheet" href="../../assets/brand.css?v=2">
+<script src="../../assets/brand.js?v=2" defer></script>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../" id="backA">← All tests</a><b id="topT">🩺 Skills Diagnostic</b><span id="langSlot"></span></div>
+<div class="wrap" id="app"></div>
+<script src="../../personality/pt.js?v=3"></script>
+<script src="../tt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),t=TT.t,esc=TT.esc;
+document.getElementById('langSlot').innerHTML=TT.langBtn();TT.bindLang();
+document.getElementById('backA').textContent='← '+t('All tests','सभी टेस्ट');document.getElementById('topT').textContent='🩺 '+t('Skills Diagnostic','कौशल निदान टेस्ट');
+var SUBJ={maths:{n:t('Mathematics','गणित'),en:'Mathematics',ico:'🔢'},science:{n:t('Science','विज्ञान'),en:'Science',ico:'🔬'},english:{n:t('English','अंग्रेज़ी'),en:'English',ico:'📘'}};
+var BANDS=['3-4','5-6','7-8','9-10'];
+var S={band:TT.get('se_dg_band',null),subj:TT.get('se_dg_subj','maths')};
+
+function home(){var h=TT.get('se_dg_hist',[]);
+ app.innerHTML='<div class="hero"><p class="eye">'+t('Free diagnostic · Classes 3–10','निःशुल्क निदान · कक्षा 3–10')+'</p><h1>'+t('Skills Diagnostic Test','कौशल निदान टेस्ट')+'</h1><p>'+t('Not a marks test. Each question checks whether a core idea is really understood, and each wrong option points to a common misunderstanding. The report shows exactly what to fix.','यह अंकों का टेस्ट नहीं है। हर प्रश्न जाँचता है कि कोई मूल अवधारणा सच में समझी गई है या नहीं, और हर गलत विकल्प किसी आम भ्रांति की ओर इशारा करता है। रिपोर्ट बताती है कि ठीक क्या सुधारना है।')+'</p><div class="stats"><span>'+t('18 questions','18 प्रश्न')+'</span><span>'+t('6 skills','6 कौशल')+'</span><span>'+t('No time limit','कोई समय-सीमा नहीं')+'</span><span>'+t('Misconception report','भ्रांति रिपोर्ट')+'</span></div></div>'+
+ '<div class="card"><h2 style="font-size:1.2rem">'+t('Choose the test','टेस्ट चुनें')+'</h2>'+TT.nameField()+
+ '<label class="l">'+t('Class group','कक्षा समूह')+'</label><div class="pick" id="pkB">'+BANDS.map(function(b){return '<button data-b="'+b+'" class="'+(S.band===b?'on':'')+'"><span>🎓</span>'+t('Classes ','कक्षा ')+b.replace('-','–')+'</button>'}).join('')+'</div>'+
+ '<label class="l">'+t('Subject','विषय')+'</label><div class="pick" id="pkS">'+Object.keys(SUBJ).map(function(k){return '<button data-s="'+k+'" class="'+(S.subj===k?'on':'')+'"><span>'+SUBJ[k].ico+'</span>'+SUBJ[k].n+'</button>'}).join('')+'</div>'+
+ (TT.hi?'<p class="dim small" id="enNote" style="margin:10px 0 0;'+(S.subj==='english'?'':'display:none')+'">अंग्रेज़ी टेस्ट के प्रश्न अंग्रेज़ी में ही रहेंगे, क्योंकि यही भाषा जाँची जा रही है। भ्रांति और व्याख्या हिन्दी में मिलेंगी।</p>':'')+
+ '<p class="dim small" style="margin:10px 0 0">'+t('Tip: choose the group for the class just finished, so the test checks what should already be learnt.','सुझाव: पिछली पूरी की गई कक्षा वाला समूह चुनें, ताकि टेस्ट वह जाँचे जो अब तक सीख लिया जाना चाहिए।')+'</p>'+
+ '<div class="row"><button class="btn" id="go" '+(S.band?'':'disabled')+'>'+t('Start the diagnostic','निदान शुरू करें')+' 🩺</button></div>'+TT.privacy()+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3>'+t('How the report works','रिपोर्ट कैसे काम करती है')+'</h3><div class="secs"><div><b>✅ '+t('Secure','पक्का')+'</b>'+t('3 out of 3 right on a skill','किसी कौशल में 3 में से 3 सही')+'</div><div><b>🟡 '+t('Developing','विकसित हो रहा')+'</b>'+t('2 out of 3 right','3 में से 2 सही')+'</div><div><b>🔴 '+t('Needs work','मेहनत चाहिए')+'</b>'+t('0 or 1 right','0 या 1 सही')+'</div><div><b>💡 '+t('Misconceptions','भ्रांतियाँ')+'</b>'+t('Each wrong choice is explained: what idea led to it and what is true.','हर गलत चुनाव समझाया जाता है: किस सोच से वह चुना गया और सही क्या है।')+'</div></div>'+
+ '<div class="note">'+t('With only 3 questions per skill, treat the result as a starting point for a conversation with the teacher, not a final judgement. All questions are original and written for Saurabh Eduverse.','हर कौशल पर केवल 3 प्रश्न हैं, इसलिए परिणाम को शिक्षक से बातचीत की शुरुआत मानें, अंतिम निर्णय नहीं। सभी प्रश्न मौलिक हैं और सौरभ एडुवर्स के लिए लिखे गए हैं।')+'</div></div>'+
+ (h.length?'<div class="card" style="margin-top:14px"><h3>'+t('Recent diagnostics','हाल के निदान')+'</h3>'+h.slice(-6).reverse().map(function(r){return '<p class="small" style="margin:6px 0">'+esc(r.d)+' · '+t('Classes ','कक्षा ')+esc(r.band)+' · '+esc(SUBJ[r.subj]?SUBJ[r.subj].n:r.subj)+' · '+t('secure skills','पक्के कौशल')+' <b>'+r.sec+' / 6</b></p>'}).join('')+'</div>':'');
+ [].forEach.call(document.querySelectorAll('#pkB button'),function(b){b.onclick=function(){S.band=b.dataset.b;TT.set('se_dg_band',S.band);[].forEach.call(document.querySelectorAll('#pkB button'),function(x){x.classList.toggle('on',x===b)});document.getElementById('go').disabled=false}});
+ [].forEach.call(document.querySelectorAll('#pkS button'),function(b){b.onclick=function(){S.subj=b.dataset.s;TT.set('se_dg_subj',S.subj);[].forEach.call(document.querySelectorAll('#pkS button'),function(x){x.classList.toggle('on',x===b)});var en=document.getElementById('enNote');if(en)en.style.display=S.subj==='english'?'':'none'}});
+ document.getElementById('go').onclick=start}
+
+function start(){S.name=TT.nameVal();app.innerHTML='<div class="card"><p>'+t('Loading questions…','प्रश्न लोड हो रहे हैं…')+'</p></div>';
+ TT.load('data/'+S.subj+(TT.hi?'.hi.js':'.js')+'?v=1').then(function(){var D=window[TT.hi?'DIAGB_HI':'DIAGB'][S.subj][S.band];
+  /* keep the 3 items of a skill apart so the test does not feel repetitive */
+  var items=TT.shuf(D).map(function(x){x=Object.assign({},x);x.sec='D';return x});
+  TT.paper({app:app,items:items,secs:{D:{n:SUBJ[S.subj].n+' · '+t('Classes ','कक्षा ')+S.band.replace('-','–'),ico:SUBJ[S.subj].ico}},minutes:0,onDone:report})}).catch(function(){TT.err(app)})}
+
+function report(res){var it=res.items,ans=res.ans,sk={},order=[],mis=[],tot=0;
+ it.forEach(function(x,i){if(!sk[x.t]){sk[x.t]={c:0,n:0,wrong:[]};order.push(x.t)}var s=sk[x.t];s.n++;if(ans[i]===x.a){s.c++;tot++}else{s.wrong.push(i);if(ans[i]!=null&&x.m&&x.m[ans[i]])mis.push({t:x.t,q:x.q,m:x.m[ans[i]],r:x.o[x.a]})}});
+ function lvl(s){var r=s.c/s.n;return r===1?['s','✅ '+t('Secure','पक्का')]:r>=.6?['d','🟡 '+t('Developing','विकसित हो रहा')]:['w','🔴 '+t('Needs work','मेहनत चाहिए')]}
+ order.sort(function(a,b){return sk[a].c/sk[a].n-sk[b].c/sk[b].n});
+ var secure=order.filter(function(k){return sk[k].c===sk[k].n}).length,who=S.name||t('Student','विद्यार्थी'),subj=SUBJ[S.subj],p=TT.pct(tot,it.length);
+ TT.hist('se_dg_hist',{band:S.band,subj:S.subj,sec:secure,c:tot});
+ var h='<div class="hero"><p class="eye">'+t('Skills diagnostic report','कौशल निदान रिपोर्ट')+' · Saurabh Eduverse</p><h1>'+esc(who)+'</h1><p>'+subj.n+' · '+t('Classes ','कक्षा ')+S.band.replace('-','–')+' · '+TT.date()+'</p></div>'+
+ '<div class="card" style="text-align:center">'+TT.ring(p,t('correct','सही'))+'<div class="kv"><div><b>'+tot+' / '+it.length+'</b>'+t('questions right','प्रश्न सही')+'</div><div><b>'+secure+' / '+order.length+'</b>'+t('skills secure','कौशल पक्के')+'</div><div><b>'+mis.length+'</b>'+t('misconceptions found','भ्रांतियाँ मिलीं')+'</div></div></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+t('Skill by skill','कौशल-वार')+'</h3>'+order.map(function(k){var s=sk[k],L=lvl(s);return '<div class="sk"><h4>'+esc(k)+'<span class="chip '+L[0]+'">'+L[1]+' · '+s.c+'/'+s.n+'</span></h4><div class="bar"><i style="width:'+TT.pct(s.c,s.n)+'%"></i></div></div>'}).join('')+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">💡 '+t('Misconceptions to fix','सुधारने योग्य भ्रांतियाँ')+'</h3>'+(mis.length?mis.map(function(x){return '<div class="mis"><b>'+esc(x.t)+'</b><br>'+esc(x.m)+'<br><span class="dim small">'+t('Correct idea','सही बात')+': '+esc(x.r)+'</span></div>'}).join(''):'<p>'+t('No misconceptions showed up in this test. Well done!','इस टेस्ट में कोई भ्रांति नहीं दिखी। शाबाश!')+'</p>')+
+ '<ul class="tips" style="margin-top:12px"><li>'+t('Start with the skill marked "Needs work". Ask the teacher to explain it again with a different example.','"मेहनत चाहिए" वाले कौशल से शुरू करें। शिक्षक से किसी दूसरे उदाहरण से दोबारा समझाने को कहें।')+'</li><li>'+t('For each misconception above, say the correct idea in your own words and make up one new example.','ऊपर हर भ्रांति के लिए सही बात अपने शब्दों में कहें और एक नया उदाहरण खुद बनाएँ।')+'</li><li>'+t('Take the diagnostic again after two to three weeks to see what has become secure.','दो-तीन हफ़्ते बाद निदान फिर से दें और देखें कि क्या पक्का हुआ।')+'</li></ul></div>'+
+ '<div class="card" style="margin-top:14px"><details><summary style="cursor:pointer;font:800 1.05rem var(--d)">'+t('Answer review','उत्तर समीक्षा')+'</summary>'+TT.review(it,ans)+'</details></div>'+TT.actions();
+ app.innerHTML=h;window.scrollTo(0,0);TT.confetti(['#10B981','#22D3EE','#FBBF24','#fff']);
+ var weak=order.filter(function(k){return sk[k].c<sk[k].n});
+ TT.bindActions({cert:{test:'Skills Diagnostic · '+subj.en+' · Classes '+S.band.replace('-','–'),name:who,label:'Skills secure',result:secure+' / '+order.length,sub:tot+' of '+it.length+' questions right',icon:'🩺',a1:'#10B981',a2:'#22D3EE',logo:'../../app/icons/icon-512.png'},
+  wa:t('🩺 Skills diagnostic report','🩺 कौशल निदान रिपोर्ट')+'\n\n'+t('Student','विद्यार्थी')+': '+who+'\n'+subj.n+' · '+t('Classes ','कक्षा ')+S.band+'\n'+t('Correct','सही')+': '+tot+'/'+it.length+' · '+t('Skills secure','पक्के कौशल')+': '+secure+'/'+order.length+'\n'+(weak.length?t('Work on','इन पर काम करें')+': '+weak.slice(0,3).join(', ')+'\n':'')+'\n'+t('Free diagnostic','निःशुल्क निदान')+': https://saurbheduverse.in/tests/diagnostic/',
+  share:t('I took a free skills diagnostic and found what to fix next. Try it:','मैंने निःशुल्क कौशल निदान दिया और जाना कि आगे क्या सुधारना है। आप भी आज़माएँ:'),url:'https://saurbheduverse.in/tests/diagnostic/',retake:home})}
+home();
+})();
+</script>
+</body>
+</html>

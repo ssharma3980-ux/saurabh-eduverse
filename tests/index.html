@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free School Tests · Olympiad Practice, Skills Diagnostic, Reading Level, Study Skills · Saurabh Eduverse</title>
+<meta name="description" content="Free versions of the tests schools usually pay for: olympiad practice papers, a skills diagnostic with misconception reports, an English reading level check and a study skills and exam stress check. Classes 2 to 12, in English and Hindi.">
+<meta name="theme-color" content="#070B1F">
+<meta property="og:title" content="Free School Tests · Saurabh Eduverse">
+<meta property="og:description" content="Olympiad practice, skills diagnostic, reading level and study skills checks, free for every student.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="canonical" href="https://saurbheduverse.in/tests/">
+<link rel="icon" href="../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../personality/pt.css?v=2">
+<link rel="stylesheet" href="tt.css?v=1">
+<style>
+:root{--a1:#F59E0B;--a2:#22D3EE;--a3:#A78BFA}
+.mega{text-align:center;padding:30px 16px 20px}.mega h1{font-size:clamp(2rem,7.5vw,3.3rem);margin:10px 0}.mega p{max-width:640px;margin:0 auto;color:var(--dim);font-size:1.05rem}
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.tc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 30%,transparent),rgba(255,255,255,.03) 70%);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.tc:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c1) 70%,transparent)}
+.tc .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.tc h3{font-size:1.22rem}.tc p{margin:0;color:var(--dim);font-size:.9rem}
+.tc .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}.tc .meta span{font:800 .72rem var(--b);padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.tc .go{font:800 .9rem var(--b);color:#fff}
+.free{display:inline-block;font:800 .72rem var(--b);letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:linear-gradient(90deg,#FDE68A,#F59E0B);color:#3b2600}
+</style>
+<link rel="stylesheet" href="../assets/brand.css?v=2">
+<script src="../assets/brand.js?v=2" defer></script>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../?go=more" id="backA">← Home</a><b id="topT">🎒 Free School Tests</b><span id="langSlot"></span></div>
+<div class="wrap" id="app"></div>
+<script src="tt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var t=TT.t;document.getElementById('langSlot').innerHTML=TT.langBtn();TT.bindLang();
+document.getElementById('backA').textContent='← '+t('Home','होम');document.getElementById('topT').textContent='🎒 '+t('Free School Tests','निःशुल्क स्कूल टेस्ट');
+var T=[
+ {u:'olympiad/',ic:'🏅',c1:'#F59E0B',c2:'#38BDF8',h:t('Olympiad Practice Papers','ओलंपियाड अभ्यास पेपर'),p:t('Timed papers in the common olympiad pattern for Maths, Science and English, with reasoning and achievers sections.','गणित, विज्ञान और अंग्रेज़ी के लिए सामान्य ओलंपियाड पैटर्न पर समयबद्ध पेपर, विवेचन और अचीवर्स खंड के साथ।'),m:[t('Classes 3–10','कक्षा 3–10'),t('30 questions','30 प्रश्न'),t('40 minutes','40 मिनट')]},
+ {u:'diagnostic/',ic:'🩺',c1:'#10B981',c2:'#22D3EE',h:t('Skills Diagnostic','कौशल निदान टेस्ट'),p:t('Finds the exact ideas a child has misunderstood in Maths, Science or English, skill by skill, and explains each one.','गणित, विज्ञान या अंग्रेज़ी में बच्चे की ठीक-ठीक भ्रांतियाँ कौशल-वार पहचानता है और हर एक को समझाता है।'),m:[t('Classes 3–10','कक्षा 3–10'),t('18 questions','18 प्रश्न'),t('Misconception report','भ्रांति रिपोर्ट')]},
+ {u:'reading/',ic:'📖',c1:'#8B5CF6',c2:'#EC4899',h:t('English Reading Level','अंग्रेज़ी पठन स्तर'),p:t('Original passages that move up or down with each answer, ending with a reading band and tips.','मौलिक अंश जो हर उत्तर के साथ स्तर बदलते हैं, और अंत में पठन स्तर व सुझाव।'),m:[t('Classes 2–12','कक्षा 2–12'),t('2–3 passages','2–3 अंश'),t('5 bands','5 स्तर')]},
+ {u:'study-skills/',ic:'📚',c1:'#0EA5E9',c2:'#34D399',h:t('Study Skills and Exam Stress','अध्ययन कौशल और परीक्षा तनाव'),p:t('Planning, focus, revision, homework habits, exam preparation and exam calm, with a personal action plan.','योजना, एकाग्रता, दोहराव, गृहकार्य की आदतें, परीक्षा की तैयारी और परीक्षा में शांति, व्यक्तिगत कार्य-योजना के साथ।'),m:[t('Classes 5–12','कक्षा 5–12'),t('30 statements','30 कथन'),t('5 minutes','5 मिनट')]}];
+document.getElementById('app').innerHTML='<section class="mega"><span class="free">'+t('Free for every student','हर विद्यार्थी के लिए निःशुल्क')+'</span><h1><span class="grad">'+t('Tests schools pay for, free','जिन टेस्ट के लिए स्कूल पैसे देते हैं, अब निःशुल्क')+'</span></h1><p>'+t('Practice olympiad papers, a skills diagnostic, a reading level check and a study skills check. Every question is original, every report is detailed, and everything works in English and Hindi.','ओलंपियाड अभ्यास पेपर, कौशल निदान, पठन स्तर जाँच और अध्ययन कौशल जाँच। हर प्रश्न मौलिक है, हर रिपोर्ट विस्तृत है, और सब कुछ अंग्रेज़ी और हिन्दी में चलता है।')+'</p></section>'+
+ '<div class="tests">'+T.map(function(x){return '<a class="tc" href="'+x.u+'" style="--c1:'+x.c1+';--c2:'+x.c2+'"><span class="ic">'+x.ic+'</span><h3>'+x.h+'</h3><p>'+x.p+'</p><div class="meta">'+x.m.map(function(s){return '<span>'+s+'</span>'}).join('')+'</div><span class="go">'+t('Start','शुरू करें')+' →</span></a>'}).join('')+'</div>'+
+ '<a class="card" href="../personality/" style="display:flex;align-items:center;gap:14px;margin-top:18px;text-decoration:none;color:var(--ink)"><span style="font-size:2.2rem">✨</span><span><b style="font-family:var(--d);font-size:1.1rem">'+t('Looking for aptitude, IQ, EQ, personality or career tests?','एप्टीट्यूड, IQ, EQ, व्यक्तित्व या करियर टेस्ट चाहिए?')+'</b><br><span class="dim small">'+t('They are in the Personality Tests section.','वे व्यक्तित्व टेस्ट वाले भाग में हैं।')+' →</span></span></a>'+
+ '<div class="card" style="margin-top:14px"><h3>'+t('Good to know','जानने योग्य बातें')+'</h3><ul class="tips">'+
+ '<li>'+t('These are free practice and self-check tools written for Saurabh Eduverse. They are not linked to any olympiad organiser, testing company or board, and the results are not official scores or ranks.','ये सौरभ एडुवर्स के लिए बनाए गए निःशुल्क अभ्यास और स्व-जाँच साधन हैं। इनका किसी ओलंपियाड आयोजक, टेस्टिंग कंपनी या बोर्ड से कोई संबंध नहीं है, और परिणाम कोई आधिकारिक स्कोर या रैंक नहीं हैं।')+'</li>'+
+ '<li>'+t('Results stay in your own browser. Nothing is sent anywhere.','परिणाम आपके ही ब्राउज़र में रहते हैं। कुछ भी कहीं नहीं भेजा जाता।')+'</li>'+
+ '<li>'+t('Beware of fingerprint "DMIT" tests that claim to read a child\'s talents or intelligence. The Indian Psychiatric Society has said they have no scientific basis.','उन "DMIT" फ़िंगरप्रिंट टेस्ट से सावधान रहें जो बच्चे की प्रतिभा या बुद्धि पढ़ने का दावा करते हैं। इंडियन साइकियाट्रिक सोसाइटी के अनुसार इनका कोई वैज्ञानिक आधार नहीं है।')+'</li></ul></div>'+
+ '<p class="foot">© 2026 Saurabh Eduverse · '+t('Made by Saurabh Sharma, PGT Physics','सौरभ शर्मा, PGT भौतिकी द्वारा निर्मित')+'</p>';
+})();
+</script>
+</body>
+</html>
