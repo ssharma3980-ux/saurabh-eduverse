@@ -3,7 +3,8 @@
 // Not a page: direct web requests get 403.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === realpath(__FILE__)) { http_response_code(403); exit; }
 
-const PT_TESTS = ['iq', 'eq', 'apt', 'b5', 'career', 'grit', 'mindset', 'mem'];
+const PT_TESTS = ['iq', 'eq', 'apt', 'b5', 'career', 'grit', 'mindset', 'mem', 'oly', 'diag', 'read', 'study'];
+const PT_CLASS_TESTS = ['oly', 'diag', 'read', 'study']; // class-based school tests: age may be left out (0)
 const PT_MIN_N = 30;      // children needed in a group before its norm may move at all
 const PT_PRIOR_K = 200;   // weight of the built-in norm, counted as this many "virtual" children
 const PT_MAX_W = 0.85;    // the data never replaces the built-in norm completely

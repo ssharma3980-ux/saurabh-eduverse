@@ -20,14 +20,14 @@
 .medal{font-size:3.6rem;display:block;text-align:center;filter:drop-shadow(0 0 20px #F59E0B);animation:bob 2s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-6px) rotate(4deg)}}
 </style>
 <link rel="stylesheet" href="../../assets/brand.css?v=2">
-<script src="../../assets/brand.js?v=2" defer></script>
+<script src="../../assets/brand.js?v=4" defer></script>
 </head>
 <body>
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../" id="backA">← All tests</a><b id="topT">🏅 Olympiad Practice</b><span id="langSlot"></span></div>
 <div class="wrap" id="app"></div>
-<script src="../../personality/pt.js?v=3"></script>
-<script src="../tt.js?v=1"></script>
+<script src="../../personality/pt.js?v=8"></script>
+<script src="../tt.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -66,7 +66,7 @@ function report(res){var it=res.items,ans=res.ans,m=0,sec={A:[0,0,0,0],B:[0,0,0,
  var p=Math.round(m/40*100),lv=p>=85?t('Outstanding','उत्कृष्ट'):p>=70?t('Very good','बहुत अच्छा'):p>=50?t('Good','अच्छा'):p>=35?t('Keep practising','अभ्यास जारी रखें'):t('Build the basics first','पहले बुनियाद मज़बूत करें');
  var tops=Object.keys(top).map(function(k){return{k:k,c:top[k][0],n:top[k][1]}});
  var strong=tops.filter(function(x){return x.c===x.n}),weak=tops.filter(function(x){return x.c<x.n}).sort(function(a,b){return a.c/a.n-b.c/b.n});
- TT.hist('se_oly_hist',{cls:S.cls,subj:S.subj,m:m});
+ TT.hist('se_oly_hist',{cls:S.cls,subj:S.subj,m:m});TT.saveMC('oly',res,{cls:S.cls,form:S.subj,s:S.subj,scores:{marks:m},metrics:[{k:'c'+S.cls+':'+S.subj,m:'p',v:m/40,mu:.5,sd:.2}]});
  var who=S.name||t('Student','विद्यार्थी'),subj=SUBJ[S.subj];
  var h='<div class="hero"><p class="eye">'+t('Olympiad practice report','ओलंपियाड अभ्यास रिपोर्ट')+' · Saurabh Eduverse</p><h1>'+esc(who)+'</h1><p>'+t('Class ','कक्षा ')+S.cls+' · '+subj.n+' · '+TT.date()+'</p></div>'+
  '<div class="card" style="text-align:center"><span class="medal">🏅</span><p class="eye">'+t('Marks','अंक')+'</p><div class="big grad">'+m+' <span style="font-size:1.6rem">/ 40</span></div><p><span class="pill">'+lv+'</span></p>'+

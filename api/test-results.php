@@ -30,7 +30,7 @@ $rh = fopen($rf, 'c+'); if ($rh) { flock($rh, LOCK_EX); $d = json_decode((string
 
 // validate and keep only known, non-identifying fields
 $t = (string)($in['test'] ?? ''); if (!in_array($t, PT_TESTS, true)) pt_json(['ok' => false, 'error' => 'Unknown test'], 422);
-$age = (int)($in['age'] ?? 0); if ($age < 5 || $age > 30) pt_json(['ok' => false, 'error' => 'Bad age'], 422);
+$age = (int)($in['age'] ?? 0); if (!($age === 0 && in_array($t, PT_CLASS_TESTS, true)) && ($age < 5 || $age > 30)) pt_json(['ok' => false, 'error' => 'Bad age'], 422);
 $cls = (string)($in['cls'] ?? ''); $allowed = ['', '1','2','3','4','5','6','7','8','9','10','11','12','College','Working','Other']; if (!in_array($cls, $allowed, true)) $cls = '';
 $str = function ($v, $n) { return mb_substr(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$v), 0, $n); };
 $num = function ($v) { return is_numeric($v) ? round((float)$v, 4) : null; };
@@ -47,7 +47,7 @@ $scores = []; foreach (array_slice((array)($in['scores'] ?? []), 0, 20, true) as
 $id = bin2hex(random_bytes(8));
 $rec = ['id' => $id, 'at' => gmdate('c'), 'test' => $t, 'v' => (int)($in['v'] ?? 1), 'age' => $age, 'cls' => $cls, 'form' => $str($in['form'] ?? '', 12),
   'secs' => $num($in['secs'] ?? null), 'valid' => !isset($in['valid']) || (bool)$in['valid'], 'flags' => array_map(function ($x) use ($str) { return $str($x, 60); }, array_slice((array)($in['flags'] ?? []), 0, 5)),
-  'scores' => $scores, 'metrics' => $metrics, 'items' => $items, 'tz' => $str($in['tz'] ?? '', 40)];
+  'scores' => $scores, 'metrics' => $metrics, 'items' => $items, 'lang' => in_array(($in['lang'] ?? ''), ['en', 'hi'], true) ? $in['lang'] : '', 'tz' => $str($in['tz'] ?? '', 40)];
 if (!empty($in['bot'])) $rec['bot'] = 1;
 $line = json_encode($rec, JSON_UNESCAPED_UNICODE) . "\n";
 if (@file_put_contents($file, $line, FILE_APPEND | LOCK_EX) === false) pt_json(['ok' => false, 'error' => 'Could not save'], 500);

@@ -21,14 +21,14 @@
 .sk h4{margin:0 0 4px;font:800 1rem var(--d);display:flex;gap:8px;align-items:center}.sk h4 .chip{margin-left:auto}
 </style>
 <link rel="stylesheet" href="../../assets/brand.css?v=2">
-<script src="../../assets/brand.js?v=2" defer></script>
+<script src="../../assets/brand.js?v=4" defer></script>
 </head>
 <body>
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../" id="backA">← All tests</a><b id="topT">🩺 Skills Diagnostic</b><span id="langSlot"></span></div>
 <div class="wrap" id="app"></div>
-<script src="../../personality/pt.js?v=3"></script>
-<script src="../tt.js?v=1"></script>
+<script src="../../personality/pt.js?v=8"></script>
+<script src="../tt.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -65,7 +65,7 @@ function report(res){var it=res.items,ans=res.ans,sk={},order=[],mis=[],tot=0;
  function lvl(s){var r=s.c/s.n;return r===1?['s','✅ '+t('Secure','पक्का')]:r>=.6?['d','🟡 '+t('Developing','विकसित हो रहा')]:['w','🔴 '+t('Needs work','मेहनत चाहिए')]}
  order.sort(function(a,b){return sk[a].c/sk[a].n-sk[b].c/sk[b].n});
  var secure=order.filter(function(k){return sk[k].c===sk[k].n}).length,who=S.name||t('Student','विद्यार्थी'),subj=SUBJ[S.subj],p=TT.pct(tot,it.length);
- TT.hist('se_dg_hist',{band:S.band,subj:S.subj,sec:secure,c:tot});
+ TT.hist('se_dg_hist',{band:S.band,subj:S.subj,sec:secure,c:tot});TT.saveMC('diag',res,{form:S.band+':'+S.subj.slice(0,3),s:S.subj,scores:{correct:tot,secure:secure},metrics:[{k:'b'+S.band+':'+S.subj,m:'p',v:tot/it.length,mu:.6,sd:.2}]});
  var h='<div class="hero"><p class="eye">'+t('Skills diagnostic report','कौशल निदान रिपोर्ट')+' · Saurabh Eduverse</p><h1>'+esc(who)+'</h1><p>'+subj.n+' · '+t('Classes ','कक्षा ')+S.band.replace('-','–')+' · '+TT.date()+'</p></div>'+
  '<div class="card" style="text-align:center">'+TT.ring(p,t('correct','सही'))+'<div class="kv"><div><b>'+tot+' / '+it.length+'</b>'+t('questions right','प्रश्न सही')+'</div><div><b>'+secure+' / '+order.length+'</b>'+t('skills secure','कौशल पक्के')+'</div><div><b>'+mis.length+'</b>'+t('misconceptions found','भ्रांतियाँ मिलीं')+'</div></div></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">'+t('Skill by skill','कौशल-वार')+'</h3>'+order.map(function(k){var s=sk[k],L=lvl(s);return '<div class="sk"><h4>'+esc(k)+'<span class="chip '+L[0]+'">'+L[1]+' · '+s.c+'/'+s.n+'</span></h4><div class="bar"><i style="width:'+TT.pct(s.c,s.n)+'%"></i></div></div>'}).join('')+'</div>'+

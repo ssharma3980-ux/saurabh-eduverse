@@ -35,7 +35,17 @@ TT.err=function(app){app.innerHTML='<div class="card"><h3>'+TT.t('Could not load
 /* ---------- name field (kept on this device only) ---------- */
 TT.nameField=function(){return '<label class="l" for="ttNm">'+TT.t('Your name','आपका नाम')+'</label><input class="in" id="ttNm" maxlength="40" placeholder="'+TT.t('Type your name','अपना नाम लिखें')+'" value="'+esc(TT.get('se_pt_name',''))+'">'};
 TT.nameVal=function(){var e=document.getElementById('ttNm');var n=e?e.value.trim():'';TT.set('se_pt_name',n);return n};
-TT.privacy=function(){return '<p class="dim small" style="margin:12px 0 0">🔒 '+TT.t('Your name and results stay in this browser only. Nothing is sent anywhere.','आपका नाम और परिणाम केवल इसी ब्राउज़र में रहते हैं। कुछ भी कहीं नहीं भेजा जाता।')+'</p>'};
+TT.privacy=function(){return '<p class="dim small" style="margin:12px 0 0">🔒 '+TT.t('Your name stays on this device and is never sent. To make these tests better for Indian students, your answers are saved anonymously (class and answers only).','आपका नाम इसी डिवाइस पर रहता है और कभी भेजा नहीं जाता। भारतीय विद्यार्थियों के लिए इन टेस्टों को बेहतर बनाने हेतु आपके उत्तर बिना नाम के सेव किए जाते हैं (केवल कक्षा और उत्तर)।')+'</p>'};
+/* ---------- anonymous result saving (same server store as the personality tests; never the name) ---------- */
+TT.saveMC=function(test,res,o){try{if(!window.PT||!PT.save||!PT.hid)return;var its=res.items||[],ans=res.ans||[],ok=0,an=0;
+ var items=its.map(function(x,i){var a=ans[i],r={id:PT.hid((x.q||'')+'|'+(x.o||[]).slice().sort().join('|')),s:String(o.s||x.sec||'').slice(0,12),ok:a===x.a?1:0,q:String(x.q||'').slice(0,160),ac:String((x.o||[])[x.a]||'').slice(0,40)};
+  if(a!=null){an++;r.c=String(x.o[a]).slice(0,40)}if(a===x.a)ok++;return r});
+ var V=PT.validity?PT.validity({n:its.length,answered:an,correct:ok,k:4,secs:res.secs}):{ok:true,why:[]};
+ PT.save({test:test,v:1,age:0,cls:o.cls==null?'':String(o.cls),form:String(o.form||'').slice(0,12),lang:TT.lang,secs:res.secs,valid:V.ok,flags:V.why||[],scores:o.scores||{},metrics:o.metrics||[],items:items})}catch(e){}};
+TT.saveLik=function(test,items,ans,o){try{if(!window.PT||!PT.save||!PT.hid)return;var top=(o.top==null?4:o.top);
+ var V=PT.style?PT.style(ans,null,top):{ok:true,why:[]};
+ PT.save({test:test,v:1,age:0,cls:o.cls==null?'':String(o.cls),form:String(o.form||'').slice(0,12),lang:TT.lang,secs:o.secs,valid:V.ok,flags:V.why||[],scores:o.scores||{},metrics:o.metrics||[],
+  items:items.map(function(it,i){var v=ans[i];return{id:PT.hid(it.q||''),s:String(it.k||'').slice(0,12),v:it.r?top-v:v,rev:it.r?1:0,q:String(it.q||'').slice(0,160)}})})}catch(e){}};
 
 /* ---------- multiple-choice paper runner ----------
    o = {app, items:[{q,o,a,ex,t,m?,sec,mk?,passage?}], secs:{key:{n,ico}}, order:[sec keys], minutes, onDone(res)}

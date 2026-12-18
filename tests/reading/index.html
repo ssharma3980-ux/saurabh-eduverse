@@ -23,14 +23,14 @@
 .ladder div.pass{border-color:rgba(52,211,153,.5)}
 </style>
 <link rel="stylesheet" href="../../assets/brand.css?v=2">
-<script src="../../assets/brand.js?v=2" defer></script>
+<script src="../../assets/brand.js?v=4" defer></script>
 </head>
 <body>
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../" id="backA">← All tests</a><b id="topT">📖 Reading Level</b><span id="langSlot"></span></div>
 <div class="wrap" id="app"></div>
-<script src="../../personality/pt.js?v=3"></script>
-<script src="../tt.js?v=1"></script>
+<script src="../../personality/pt.js?v=8"></script>
+<script src="../tt.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -73,7 +73,7 @@ function report(){var pass=S.stages.filter(function(s){return s.c>=6}).map(funct
  var sk={};all.forEach(function(x,i){sk[x.t]=sk[x.t]||[0,0];sk[x.t][1]++;if(ans[i]===x.a)sk[x.t][0]++});
  var who=S.name||t('Student','विद्यार्थी'),exp=startBand(S.cls);
  var name=lv?bn(lv):t('Pre-starter','आरंभ से पहले');
- TT.hist('se_rd_hist',{cls:S.cls,lv:lv?lv+' · '+name:name});
+ TT.hist('se_rd_hist',{cls:S.cls,lv:lv?lv+' · '+name:name});TT.saveMC('read',{items:all,ans:ans,secs:S.stages.reduce(function(a,s){return a+(s.res.secs||0)},0)},{cls:S.cls,form:'L'+lv,s:'read',scores:{level:lv},metrics:[{k:'c'+S.cls,m:'lv',v:lv,mu:exp,sd:1}]});
  var msg=lv===0?t('Reading English is still at an early stage. Short picture books read aloud every day with an adult will help a lot.','अंग्रेज़ी पढ़ना अभी शुरुआती चरण में है। रोज़ किसी बड़े के साथ ज़ोर से पढ़ी गई छोटी चित्र-पुस्तकें बहुत मदद करेंगी।'):lv>exp?t('Reading is ahead of the usual level for this class. Keep stretching with longer books and newspapers.','पठन इस कक्षा के सामान्य स्तर से आगे है। लंबी किताबों और अख़बार से आगे बढ़ते रहें।'):lv===exp?t('Reading matches the usual level for this class. Read a little every day to move up.','पठन इस कक्षा के सामान्य स्तर के बराबर है। आगे बढ़ने के लिए रोज़ थोड़ा पढ़ें।'):t('Reading is a little below the usual level for this class. Daily reading at a comfortable level will close the gap.','पठन इस कक्षा के सामान्य स्तर से थोड़ा नीचे है। आरामदायक स्तर पर रोज़ पढ़ने से यह अंतर भर जाएगा।');
  var h='<div class="hero"><p class="eye">'+t('Reading level report','पठन स्तर रिपोर्ट')+' · Saurabh Eduverse</p><h1>'+esc(who)+'</h1><p>'+t('Class ','कक्षा ')+S.cls+' · '+TT.date()+'</p></div>'+
  '<div class="card"><div style="text-align:center"><p class="eye">'+t('Reading band','पठन स्तर')+'</p><div class="big grad">'+(lv||'–')+'</div><p><span class="pill">'+esc(name)+'</span></p></div>'+

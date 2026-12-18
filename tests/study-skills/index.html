@@ -21,14 +21,14 @@
 .ar h4{margin:0 0 6px;font:800 1rem var(--d);display:flex;align-items:center;gap:8px}.ar h4 em{margin-left:auto;font-style:normal;color:var(--c);font-size:1.2rem}
 </style>
 <link rel="stylesheet" href="../../assets/brand.css?v=2">
-<script src="../../assets/brand.js?v=2" defer></script>
+<script src="../../assets/brand.js?v=4" defer></script>
 </head>
 <body>
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../" id="backA">← All tests</a><b id="topT">📚 Study Skills</b><span id="langSlot"></span></div>
 <div class="wrap" id="app"></div>
-<script src="../../personality/pt.js?v=3"></script>
-<script src="../tt.js?v=1"></script>
+<script src="../../personality/pt.js?v=8"></script>
+<script src="../tt.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -99,7 +99,7 @@ function report(items,ans){var s={},n={};KEYS.forEach(function(k){s[k]=0;n[k]=0}
  var five=['T','F','R','H','E'],idx=Math.round(five.reduce(function(a,k){return a+p[k]},0)/5),calm=p.C;
  var ord=five.slice().sort(function(a,b){return p[a]-p[b]}),best=ord[4],grow=ord.slice(0,2);
  function band(v){return v>=75?['s',t('Strong habit','मज़बूत आदत')]:v>=50?['d',t('Good base','अच्छी नींव')]:['w',t('Grow this','इसे बढ़ाएँ')]}
- var who=S.name||t('Student','विद्यार्थी');TT.hist('se_ss_hist',{cls:S.cls,idx:idx,calm:calm});
+ var who=S.name||t('Student','विद्यार्थी');TT.hist('se_ss_hist',{cls:S.cls,idx:idx,calm:calm});TT.saveLik('study',items,ans,{cls:S.cls,form:'S',top:4,scores:{index:idx,calm:calm},metrics:[{k:'c'+S.cls,m:'idx',v:idx/100,mu:.6,sd:.15},{k:'c'+S.cls,m:'calm',v:calm/100,mu:.55,sd:.18}]});
  var plan=[A[grow[0]].tips[0],A[grow[0]].tips[1],A[grow[1]].tips[0],calm<60?A.C.tips[0]:A[grow[1]].tips[1],A[grow[0]].tips[2]];
  var h='<div class="hero"><p class="eye">'+t('Study skills report','अध्ययन कौशल रिपोर्ट')+' · Saurabh Eduverse</p><h1>'+esc(who)+'</h1><p>'+(S.cls==='College'?t('College','कॉलेज'):t('Class ','कक्षा ')+S.cls)+' · '+TT.date()+'</p></div>'+
  '<div class="card" style="text-align:center">'+TT.ring(idx,t('study skills','अध्ययन कौशल'))+'<p><span class="pill">'+band(idx)[1]+'</span></p><p class="dim small">'+t('Average of the five study areas. Exam calm is shown separately.','पाँच अध्ययन क्षेत्रों का औसत। परीक्षा में शांति अलग से दिखाई गई है।')+'</p></div>'+
