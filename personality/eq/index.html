@@ -38,7 +38,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../">← All tests</a><b>💛 Emotional Skills Test · Ages 6–25</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=4"></script>
+<script src="../pt.js?v=5"></script>
 <script>
 (function(){
 'use strict';
@@ -154,7 +154,7 @@ function home(){T=null;var ages='';for(var a=6;a<=25;a++)ages+='<option value="'
  (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · <b>'+esc(h.bd||'')+'</b></p>'}).join('')+'</div>':'');
  var ag=document.getElementById('ag'),go=document.getElementById('go'),fi=document.getElementById('fi');var la=lsGet('se_eq_age','');if(la)ag.value=la;
  function upd(){var a=+ag.value;go.disabled=!a;fi.innerHTML=a?'You will get the <b>'+FORMS[formFor(a)].name+'</b>'+(FORMS[formFor(a)].read?' · an adult can read it aloud':''):'Choose an age to see your form.'}ag.onchange=upd;upd();
- go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_eq_name',nm);lsSet('se_eq_age',a);PT.clsVal();start(nm,a)}}
+ go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_eq_name',nm);PT.curName=nm;lsSet('se_eq_age',a);PT.clsVal();start(nm,a)}}
 
 function start(nm,age){var fk=formFor(age),F=FORMS[fk],A=[],B=[];
  DK.forEach(function(d){F[d].L.forEach(function(x){A.push({t:'L',d:d,q:x[0],r:!!x[1]})});F[d].S.forEach(function(x){B.push({t:'S',d:d,q:x[0],o:shuf(x[1])})})});
@@ -218,6 +218,7 @@ function finish(){var F=T.F,sum={},mx={},val=0;DK.forEach(function(k){sum[k]=0;m
   wa:'💛 Emotional skills report\n\nStudent: '+(T.name||'Student')+' (age '+T.age+')\nEstimated EQ: '+eq+' ('+band+')\n\n'+order.map(function(k){return DOM[k].ico+' '+DOM[k].n+': '+sc[k]+'%'}).join('\n')+'\n\nStrongest skill: '+DOM[best].n+'\nGrow next: '+DOM[grow].n+'\n\nThis is a practice profile, not a certified score.\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/eq/',
   share:'My emotional skills profile on Saurabh Eduverse: '+EB.n+'. My strongest skill is '+DOM[best].n+'! Check yours:',url:'https://saurbheduverse.in/personality/eq/',retake:home})}
 window.__eqForms=FORMS;window.__eqStart=start;window.__eqT=function(){return T};window.__eqFinish=finish;
+window.__ui={show:show,home:home};
 home();
 })();
 </script>

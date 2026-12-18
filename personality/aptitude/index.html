@@ -48,7 +48,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../">← All tests</a><b>🎯 Eduverse Aptitude Test</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=4"></script>
+<script src="../pt.js?v=5"></script>
 <script>
 (function(){
 'use strict';
@@ -274,7 +274,7 @@ function home(){clearInterval(tick);S=null;var ages='';for(var a=10;a<=25;a++)ag
  (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · Overall <b>'+esc(h.bd||'')+'</b> · top: '+esc(h.top)+'</p>'}).join('')+'</div>':'');
  var ag=document.getElementById('ag'),go=document.getElementById('go'),lv=document.getElementById('lvi');var la=lsGet('se_apt_age','');if(la)ag.value=la;
  function upd(){var a=+ag.value;go.disabled=!a;lv.innerHTML=a?'Your level: <b>'+LVN[levelFor(a)]+'</b>':'Choose an age to see your level.'}ag.onchange=upd;upd();
- go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_apt_name',nm);lsSet('se_apt_age',a);PT.clsVal();var L=levelFor(a);S={name:nm,age:a,L:L,B:PT.seeded(9000+L,function(){return build(L)}),paper:'P1-L'+L,sec:0,i:0,ans:{},t0:Date.now(),used:{}};AK.forEach(function(k){S.ans[k]=[]});brief()}}
+ go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_apt_name',nm);PT.curName=nm;lsSet('se_apt_age',a);PT.clsVal();var L=levelFor(a);S={name:nm,age:a,L:L,B:PT.seeded(9000+L,function(){return build(L)}),paper:'P1-L'+L,sec:0,i:0,ans:{},t0:Date.now(),used:{}};AK.forEach(function(k){S.ans[k]=[]});brief()}}
 
 function ringSvg(frac,col){var r=22,c=2*Math.PI*r;return '<svg class="tring" viewBox="0 0 54 54"><circle cx="27" cy="27" r="'+r+'" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="5"/><circle id="rg" cx="27" cy="27" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="5" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-frac))+'" transform="rotate(-90 27 27)"/><text id="rt" x="27" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor" style="color:var(--ink)"></text></svg>'}
 function brief(){clearInterval(tick);var a=AREAS[S.sec];
@@ -346,6 +346,7 @@ function report(){clearInterval(tick);var sc={},raw={},tot=0,max=0;
   share:'I took the Eduverse Aptitude Test! My top aptitude is '+topN+' ('+BD[top3[0]].n+'). Find yours free:',url:'https://saurbheduverse.in/personality/aptitude/',retake:home})}
 
 window.__apt={build:build,levelFor:levelFor,stenOf:stenOf,set:function(o){S=o},report:report,AK:AK};
+window.__ui={show:show,brief:brief,home:home};
 home();
 })();
 </script>

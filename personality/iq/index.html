@@ -33,7 +33,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../" id="back">← All tests</a><b id="ttl">🧠 Reasoning Test · Ages 6–25</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=4"></script>
+<script src="../pt.js?v=5"></script>
 <script>
 (function(){
 'use strict';
@@ -271,7 +271,7 @@ function home(){clearInterval(tick);clearInterval(memTimer);T=null;var last=lsGe
  var la=lsGet('se_iq_age','');if(la)ag.value=la;
  function upd(){var a=+ag.value;go.disabled=!a;if(!a){bi.textContent='Choose an age to see your question set.';return}var b=bandFor(a),c=COUNTS(b.L),n=0;for(var k in c)n+=c[k];bi.innerHTML='Question set: <b>'+b.name+'</b> · '+n+' questions · '+b.min+' minutes'+(b.read?' · <b>read aloud by an adult</b>':'')}
  ag.onchange=upd;upd();
- go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_iq_name',nm);lsSet('se_iq_age',a);PT.clsVal();PT.norms(function(){});start(nm,a)}}
+ go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_iq_name',nm);PT.curName=nm;lsSet('se_iq_age',a);PT.clsVal();PT.norms(function(){});start(nm,a)}}
 
 function start(nm,age){var b=bandFor(age);T={name:nm,age:age,band:b,items:PT.seeded(7000+age,function(){return build(b)}),paper:'P1-'+age,ans:[],seen:{},i:0,t0:Date.now(),end:Date.now()+b.min*60000};
  clearInterval(tick);tick=setInterval(function(){var el=document.getElementById('tm');var left=Math.max(0,T.end-Date.now());if(el){var s=Math.round(left/1000);el.textContent='⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2);el.className='tm'+(s<120?' low':'')}if(left<=0)finish(true)},1000);show()}
@@ -325,8 +325,8 @@ function finish(timeUp){clearInterval(tick);clearInterval(memTimer);var b=T.band
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Section-wise scores</h3><div style="overflow-x:auto"><table class="st"><tr><th>Section</th><th>Score</th><th>Level for age</th><th>What it measures</th></tr>'+
  rows.map(function(r){var s=SECS[r.k];return '<tr><td><b>'+s.ico+' '+s.n+'</b><div class="bar" style="margin-top:6px;height:8px"><i style="width:'+Math.round(r.p*100)+'%"></i></div></td><td>'+r.c+' / '+r.n+'<br><span class="dim small">'+Math.round(r.p*100)+'%</span></td><td class="lv '+r.lv[0]+'">'+r.lv[1]+'</td><td class="small">'+s.m+'<br><span class="dim">Similar to: '+s.eq+'</span></td></tr>'}).join('')+'</table></div></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">What this means</h3>'+
- '<p><b>Strengths:</b> '+strong.map(function(r){return SECS[r.k].n}).join(', ')+'. '+who+' did best here, which shows good '+strong.map(function(r){return SECS[r.k].m.charAt(0).toLowerCase()+SECS[r.k].m.slice(1,-1)}).join('; ')+'.</p>'+
- '<p><b>Areas to work on:</b> '+weak.map(function(r){return SECS[r.k].n}).join(', ')+'. A little regular practice here will lift the overall score the most.</p>'+
+ '<p><b>Strengths:</b> '+who+' did best in these areas.</p><ul class="small">'+strong.map(function(r){return '<li><b>'+SECS[r.k].n+'</b>: '+SECS[r.k].m+'</li>'}).join('')+'</ul>'+
+ '<p><b>Areas to work on:</b> '+weak.map(function(r){return '<b>'+SECS[r.k].n+'</b>'}).join(', ')+'. A little regular practice here will lift the overall score the most.</p>'+
  '<p><b>Age comparison:</b> at age '+T.age+', a typical score on this question set is about '+Math.round(mu*100)+'% correct. '+who+' scored '+Math.round(p*100)+'%, which is '+(Math.abs(p-mu)<.05?'very close to':p>mu?'above':'below')+' the typical score.</p></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Tips to improve</h3>'+weak.concat(sorted.slice(0,0)).map(function(r){var s=SECS[r.k];return '<p style="margin:10px 0 2px"><b>'+s.ico+' '+s.n+'</b></p><ul class="tips">'+s.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'}).join('')+
  '<p class="small dim" style="margin-top:10px">For everyone: sleep well, eat breakfast, play outdoors, and keep a curious mind. Intelligence grows with learning and practice.</p></div>'+
@@ -349,6 +349,7 @@ function share(t,u){if(navigator.share){navigator.share({title:'Saurabh Eduverse
 function optTxt(o){if(o.indexOf('<svg')===0)return '<span style="display:inline-block;vertical-align:middle">'+o.replace(/width="\d+" height="\d+"/,'width="40" height="40"')+'</span>';return esc(o)}
 
 window.__iqBuild=function(age){return build(bandFor(age))};window.__iqStart=start;window.__iqT=function(){return T};window.__iqFinish=finish;
+window.__ui={show:show,home:home};
 home();
 })();
 </script>

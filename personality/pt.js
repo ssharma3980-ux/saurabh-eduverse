@@ -8,8 +8,8 @@ PT.toast=function(m){var t=document.createElement('div');t.className='toast';t.t
 PT.date=function(){return new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'})};
 
 /* WhatsApp: opens WhatsApp with a ready report; the student chooses the parent's chat */
-PT.wa=function(text){window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
-PT.share=function(text,url){if(navigator.share){navigator.share({title:'Saurabh Eduverse',text:text,url:url}).catch(function(){})}else{PT.wa(text+' '+url)}};
+PT.wa=function(text){text=PT.txLines(text);window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')};
+PT.share=function(text,url){text=PT.tx(text);if(navigator.share){navigator.share({title:'Saurabh Eduverse',text:text,url:url}).catch(function(){})}else{PT.wa(text+' '+url)}};
 
 /* confetti burst */
 PT.confetti=function(colors){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);var x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,P=[],cols=colors||['#F59E0B','#F43F5E','#22D3EE','#A855F7','#34D399','#FDE68A'];
@@ -30,27 +30,27 @@ function draw(o,logo){var W=1080,H=1350,c=document.createElement('canvas');c.wid
  [[54,54],[W-54,54],[54,H-54],[W-54,H-54]].forEach(function(p){x.fillStyle=gold;x.beginPath();x.arc(p[0],p[1],10,0,7);x.fill()});
  x.textAlign='center';
  if(logo){x.save();x.beginPath();x.arc(W/2,190,74,0,7);x.closePath();x.clip();x.drawImage(logo,W/2-74,116,148,148);x.restore();x.strokeStyle=gold;x.lineWidth=4;x.beginPath();x.arc(W/2,190,76,0,7);x.stroke()}
- x.fillStyle='#FDE68A';x.font='800 30px Outfit, Nunito, sans-serif';x.fillText('SAURABH EDUVERSE',W/2,310);
- x.fillStyle='rgba(255,255,255,.75)';x.font='700 22px Nunito, sans-serif';x.fillText('Practice Smarter · Learn Better · Achieve More',W/2,348);
- x.fillStyle='#fff';x.font='800 64px Outfit, Nunito, sans-serif';x.fillText(o.title||'Certificate of Achievement',W/2,450);
- x.fillStyle='rgba(255,255,255,.8)';x.font='600 28px Nunito, sans-serif';x.fillText('This certificate is proudly presented to',W/2,515);
+ x.fillStyle='#FDE68A';x.font='800 30px Outfit, Nunito, "Noto Sans Devanagari", sans-serif';x.fillText('SAURABH EDUVERSE',W/2,310);
+ x.fillStyle='rgba(255,255,255,.75)';x.font='700 22px Nunito, "Noto Sans Devanagari", sans-serif';x.fillText(PT.tx('Practice Smarter · Learn Better · Achieve More'),W/2,348,960);
+ x.fillStyle='#fff';x.font='800 64px Outfit, Nunito, "Noto Sans Devanagari", sans-serif';x.fillText(o.title||'Certificate of Achievement',W/2,450);
+ x.fillStyle='rgba(255,255,255,.8)';x.font='600 28px Nunito, "Noto Sans Devanagari", sans-serif';x.fillText(PT.tx('This certificate is proudly presented to'),W/2,515,960);
  var ng=x.createLinearGradient(200,0,880,0);ng.addColorStop(0,'#FDE68A');ng.addColorStop(.5,'#ffffff');ng.addColorStop(1,'#FDE68A');x.fillStyle=ng;
- var nm=o.name||'Student';var fs=84;x.font='800 '+fs+'px Outfit, Nunito, sans-serif';while(fs>34&&x.measureText(nm).width>880){fs-=4;x.font='800 '+fs+'px Outfit, Nunito, sans-serif'}x.fillText(nm,W/2,620);
+ var nm=o.name||'Student';var fs=84;x.font='800 '+fs+'px Outfit, Nunito, "Noto Sans Devanagari", sans-serif';while(fs>34&&x.measureText(nm).width>880){fs-=4;x.font='800 '+fs+'px Outfit, Nunito, "Noto Sans Devanagari", sans-serif'}x.fillText(nm,W/2,620);
  x.strokeStyle=gold;x.lineWidth=2;x.beginPath();x.moveTo(250,650);x.lineTo(830,650);x.stroke();
- x.fillStyle='rgba(255,255,255,.85)';x.font='600 30px Nunito, sans-serif';wrap(x,'for completing the '+(o.test||'test')+(o.age?' (age '+o.age+')':''),W/2,710,860,42);
+ x.fillStyle='rgba(255,255,255,.85)';x.font='600 30px Nunito, "Noto Sans Devanagari", sans-serif';wrap(x,PT.tx('for completing the '+(o.test||'test')+(o.age?' (age '+o.age+')':'')),W/2,710,860,42);
  var bx=170,by=790,bw=W-340,bh=210;var bg=x.createLinearGradient(bx,by,bx+bw,by+bh);bg.addColorStop(0,a1+'cc');bg.addColorStop(1,a2+'cc');x.fillStyle=bg;
  x.beginPath();if(x.roundRect)x.roundRect(bx,by,bw,bh,36);else x.rect(bx,by,bw,bh);x.fill();
- x.fillStyle='#fff';x.font='800 34px Outfit, Nunito, sans-serif';x.fillText(o.icon?o.icon+'  '+(o.label||'Result'):(o.label||'Result'),W/2,by+62);
- x.font='800 '+((o.result||'').length>16?52:72)+'px Outfit, Nunito, sans-serif';x.fillText(o.result||'',W/2,by+138);
- x.font='700 26px Nunito, sans-serif';x.fillStyle='rgba(255,255,255,.92)';x.fillText(o.sub||'',W/2,by+184);
- x.fillStyle='rgba(255,255,255,.8)';x.font='600 26px Nunito, sans-serif';x.fillText(o.date||PT.date(),270,1130);x.fillText('Saurabh Sharma',W-270,1130);
+ x.fillStyle='#fff';x.font='800 34px Outfit, Nunito, "Noto Sans Devanagari", sans-serif';x.fillText(o.icon?o.icon+'  '+(o.label||'Result'):(o.label||'Result'),W/2,by+62,960);
+ x.font='800 '+((o.result||'').length>16?52:72)+'px Outfit, Nunito, "Noto Sans Devanagari", sans-serif';x.fillText(o.result||'',W/2,by+138,960);
+ x.font='700 26px Nunito, "Noto Sans Devanagari", sans-serif';x.fillStyle='rgba(255,255,255,.92)';x.fillText(o.sub||'',W/2,by+184,960);
+ x.fillStyle='rgba(255,255,255,.8)';x.font='600 26px Nunito, "Noto Sans Devanagari", sans-serif';x.fillText(o.date||PT.date(),270,1130);x.fillText('Saurabh Sharma',W-270,1130);
  x.strokeStyle='rgba(255,255,255,.4)';x.lineWidth=1.5;x.beginPath();x.moveTo(140,1090);x.lineTo(400,1090);x.moveTo(W-400,1090);x.lineTo(W-140,1090);x.stroke();
  x.font='italic 600 40px Georgia, serif';x.fillStyle='#FDE68A';x.fillText('Saurabh',W-270,1078);
- x.font='700 20px Nunito, sans-serif';x.fillStyle='rgba(255,255,255,.6)';x.fillText('Date',270,1162);x.fillText('Founder, Saurabh Eduverse · PGT Physics',W-270,1162);
- x.fillStyle='rgba(255,255,255,.7)';x.font='700 24px Nunito, sans-serif';x.fillText('saurbheduverse.in/personality',W/2,1240);
- x.fillStyle='rgba(255,255,255,.45)';x.font='600 17px Nunito, sans-serif';x.fillText('Practice estimate for self-discovery; not a certified psychological assessment.',W/2,1280);
+ x.font='700 20px Nunito, "Noto Sans Devanagari", sans-serif';x.fillStyle='rgba(255,255,255,.6)';x.fillText(PT.tx('Date'),270,1162);x.fillText(PT.tx('Founder, Saurabh Eduverse · PGT Physics'),W-270,1162);
+ x.fillStyle='rgba(255,255,255,.7)';x.font='700 24px Nunito, "Noto Sans Devanagari", sans-serif';x.fillText('saurbheduverse.in/personality',W/2,1240);
+ x.fillStyle='rgba(255,255,255,.45)';x.font='600 17px Nunito, "Noto Sans Devanagari", sans-serif';x.fillText(PT.tx('Practice estimate for self-discovery; not a certified psychological assessment.'),W/2,1280,1000);
  return c}
-PT.cert=function(o){var go=function(logo){var c=draw(o,logo);var url=c.toDataURL('image/png');
+PT.cert=function(o){if(PT.HI){var c0={};for(var kk in o)c0[kk]=typeof o[kk]==='string'&&kk!=='name'&&kk!=='a1'&&kk!=='a2'?PT.tx(o[kk]):o[kk];o=c0}var go=function(logo){var c=draw(o,logo);var url=c.toDataURL('image/png');
   var m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(3,5,15,.86);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px';
   m.innerHTML='<img src="'+url+'" alt="Certificate" style="max-height:72vh;max-width:92vw;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:rise .4s both"><div class="row" style="margin:0;max-width:560px;width:100%"><button class="btn" data-a="dl">⬇️ Download</button><button class="btn s" data-a="sh">📤 Share</button><button class="btn s" data-a="x">Close</button></div><p class="dim small" style="margin:0;text-align:center">Post it on Instagram or WhatsApp status and tag @saurabhsEduverse ✨</p>';
   document.body.appendChild(m);
@@ -93,7 +93,46 @@ PT.clsField=function(id){id=id||'ptCl';var v=PT.get('se_pt_cls','');return '<lab
 PT.clsVal=function(id){var e=document.getElementById(id||'ptCl');var v=e&&e.value?String(e.value):'';PT.set('se_pt_cls',v);return v};
 PT.privacy=function(){return '<p class="dim small" style="margin:12px 0 0;line-height:1.5">🔒 To make these tests better for Indian students, your answers are saved <b>anonymously</b> (age, class and answers only). Your name stays on this device and is never sent.</p>'};
 PT.bindStart=function(info,go){var ag=document.getElementById('ptAg'),b=document.getElementById('ptGo'),inf=document.getElementById('ptInfo');function u(){var a=+ag.value;b.disabled=!a;inf.innerHTML=a?info(a):'Choose your age to begin.'}ag.onchange=u;u();
- b.onclick=function(){var a=+ag.value;if(!a)return;var n=document.getElementById('ptNm').value.trim();PT.set('se_pt_name',n);PT.set('se_pt_age',a);PT.clsVal();PT.t0=Date.now();go(n,a)}};
+ b.onclick=function(){var a=+ag.value;if(!a)return;var n=document.getElementById('ptNm').value.trim();PT.set('se_pt_name',n);PT.set('se_pt_age',a);PT.curName=n;PT.clsVal();PT.t0=Date.now();go(n,a)}};
+/* ---------- Hindi: the site's own language switch (localStorage se_lang) shows every test in Hindi ---------- */
+PT.lang=(function(){try{var v=JSON.parse(localStorage.getItem('se_lang')||'"en"');return v==='hi'?'hi':'en'}catch(e){return 'en'}})();
+PT.curName='';
+PT.norm=function(t){var v=[];var k=String(t);
+ if(PT.curName&&PT.curName.length>1)k=k.split(PT.curName).join('\u0001');
+ k=k.replace(/\b(\d+)(st|nd|rd|th)\b|(₹\s?\d[\d,]*(?:\.\d+)?|\d+(?:[.,]\d+)*%?|\b[A-Z]{2,}\b)|(^|[\s,(])([A-Z])(?=,|\s…|\s→|\)|$)/g,function(m,od,os,a,pre,l){if(od){v.push(od);return '{'+(v.length-1)+'}ord'}if(a){v.push(a);return '{'+(v.length-1)+'}'}v.push(l);return pre+'{'+(v.length-1)+'}'});
+ k=k.replace(/\u0001/g,'{name}');return{k:k,v:v}};
+PT.tx1=function(t){if(PT.HI[t]!=null)return PT.HI[t];var n=PT.norm(t),h=PT.HI[n.k];if(h==null)return null;
+ return h.replace(/\{(\d+)\}/g,function(_,i){return n.v[+i]!=null?n.v[+i]:''}).replace(/\{name\}/g,PT.curName||'')};
+/* break a text into smaller pieces when the whole has no translation: numbering/emoji around it, " · " lists, sentences, "Label: value" */
+PT.split=function(t){var m=t.match(/^((?:\d+[.)]\s+)?(?:[^\w\s₹'"({]\s*)*)([\s\S]*?)((?:\s*[^\w\s.?!)'"%₹}])*)$/);
+ if(m&&(m[1]||m[3])&&/[A-Za-z]/.test(m[2]))return{parts:[m[2]],seps:[m[1],m[3]]};
+ var a=t.split(' · ');if(a.length>1)return{parts:a,j:' · '};
+ a=t.replace(/([.?!])\s+(?=[A-Z"'(₹\d])/g,'$1\u0002').split('\u0002');if(a.length>1)return{parts:a,j:' '};
+ var i=t.indexOf(': ');if(i>1&&i<=45&&/[A-Za-z]/.test(t.slice(0,i))&&t.slice(i+2).trim())return{parts:[t.slice(0,i+1),t.slice(i+2)],j:' ',tailOk:1};
+ m=t.match(/^([^()]*[A-Za-z][^()]*?)\s*\(([^()]*)\)([.:,;]?)$/);if(m)return{parts:[m[1],m[2]],seps:[' (',')'+m[3]],paren:1};
+ return null};
+PT.trT=function(t,d){var r=PT.tx1(t);if(r!=null)return r;if(d>6)return null;var sp=PT.split(t);
+ if(!sp){var c=t.replace(/[.;]$/,'').split(/,\s+/);if(c.length>1){var cc=c.map(function(p){return /[A-Za-z]{2}/.test(p)?PT.tx1(p):p});if(cc.indexOf(null)<0)return cc.join(', ')+(/[.;]$/.test(t)?t.slice(-1):'')}return null}var any=0;
+ var out=sp.parts.map(function(p){if(!/[A-Za-z]{2}/.test(p))return p;var x=PT.trT(p,d+1);if(x!=null){any=1;return x}return p});
+ if(!any)return null;return sp.paren?out[0]+sp.seps[0]+out[1]+sp.seps[1]:sp.seps?sp.seps[0]+out[0]+sp.seps[1]:out.join(sp.j)};
+PT.tx=function(s){if(!PT.HI||s==null)return s;s=String(s);var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/),t=m[2].replace(/\s+/g,' ');if(!t||t.length<2||!/[A-Za-z]/.test(t))return s;
+ var r=PT.trT(t,0);return r==null?s:m[1]+r+m[3]};
+PT.txLines=function(s){return String(s).split('\n').map(PT.tx).join('\n')};
+PT.trNode=function(root){if(!PT.HI||!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];while(n=w.nextNode())list.push(n);
+ list.forEach(function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName)||p.closest&&p.closest('[data-notr]'))return;var v=n.nodeValue,t=PT.tx(v);if(t!==v)n.nodeValue=t});
+ if(root.querySelectorAll)[].forEach.call(root.querySelectorAll('[placeholder],[title],[aria-label]'),function(e){['placeholder','title','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v){var t=PT.tx(v);if(t!==v)e.setAttribute(a,t)}})})};
+PT.setLang=function(l){try{localStorage.setItem('se_lang',JSON.stringify(l))}catch(e){}location.reload()};
+(function(){if(typeof document==='undefined'||!document.write||!window.location)return;
+ var src=((document.querySelector('script[src*="pt.js"]')||{}).src||'').replace(/pt\.js.*$/,'');
+ if(PT.lang==='hi'&&src){document.write('<script src="'+src+'i18n/hi.js?v=1"><\/script>');document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">');
+  document.documentElement.setAttribute('lang','hi');document.write('<style>body,button,input,select,textarea{font-family:"Nunito","Noto Sans Devanagari",sans-serif}h1,h2,h3,h4,.big{font-family:"Outfit","Noto Sans Devanagari",sans-serif}</style>')}
+ function boot(){if(PT.lang==='hi'&&PT.HI){PT.trNode(document.body);document.title=PT.tx(document.title);
+   new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData'){var t=PT.tx(m.target.nodeValue);if(t!==m.target.nodeValue)m.target.nodeValue=t}else m.addedNodes.forEach(function(x){if(x.nodeType===3){var t=PT.tx(x.nodeValue);if(t!==x.nodeValue)x.nodeValue=t}else if(x.nodeType===1)PT.trNode(x)})})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+  var top=document.querySelector('.top');if(top&&!document.getElementById('ptLang')){var b=document.createElement('button');b.id='ptLang';b.setAttribute('data-notr','1');b.textContent=PT.lang==='hi'?'English':'हिन्दी';
+   b.style.cssText='margin-left:auto;margin-right:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font:800 .82rem var(--b);cursor:pointer';
+   b.onclick=function(){PT.setLang(PT.lang==='hi'?'en':'hi')};var last=top.lastElementChild;if(last&&last.tagName==='A'&&top.children.length>2)top.insertBefore(b,last);else top.appendChild(b)}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else setTimeout(boot,0)})();
+
 /* ---------- plain bands (used until real norms exist) ---------- */
 PT.BANDS=[['D','Developing','#FBBF24'],['M','Average','#A5B4FC'],['A','Above average','#22D3EE'],['S','Strong','#34D399']];
 PT.band=function(z){var i=z>=1.25?3:z>=0.5?2:z>=-0.5?1:0,b=PT.BANDS[i];return{i:i,k:b[0],n:b[1],c:b[2]}};
@@ -123,7 +162,7 @@ PT.style=function(ans,items,top){var n=ans.length,cnt={},mx=0,why=[];ans.forEach
 PT.styleNote=function(v){return v.ok?'':'<div class="note" style="border-color:#F59E0B;background:rgba(245,158,11,.14)"><b>⚠️ Read this profile with care.</b> '+esc(v.why.join(' '))+' Take the test again when you have time, and answer each statement as you really are.</div>'};
 /* ---------- anonymous results, saved to help recalibrate the tests (no name ever sent) ---------- */
 PT.hid=function(t,gen){t=String(t||'').replace(/<svg[\s\S]*?<\/svg>/g,'[fig]').replace(/<[^>]+>/g,'').replace(gen?/\d+(\.\d+)?/g:/$^/,'#').replace(gen?/\b[A-Z]{2,}\b/g:/$^/,'W').toLowerCase().replace(/\s+/g,' ').trim();var h=5381;for(var i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36)};
-PT.save=function(rec){try{rec.cls=rec.cls!=null?rec.cls:PT.get('se_pt_cls','');rec.tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,40);
+PT.save=function(rec){try{rec.lang=PT.lang;rec.cls=rec.cls!=null?rec.cls:PT.get('se_pt_cls','');rec.tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,40);
  var url=(document.querySelector('script[src*="pt.js"]')||{}).src||'';url=url?url.replace(/personality\/pt\.js.*$/,'api/test-results.php'):'../../api/test-results.php';
  var body=JSON.stringify(rec);if(body.length>60000)return;
  var self=/[?&]selftest=1/.test(window.location&&window.location.search||'');if(self){rec.bot=1;rec.echo=1;body=JSON.stringify(rec)}

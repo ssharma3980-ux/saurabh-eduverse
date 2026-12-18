@@ -32,7 +32,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../">← All tests</a><b>⚡ Memory & Attention</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=4"></script>
+<script src="../pt.js?v=5"></script>
 <script>
 (function(){
 'use strict';
@@ -102,6 +102,7 @@ function report(){clear();var n=norm(S.age),n0=norm(S.age),r=S.res,nm=PT._nm&&PT
   wa:'⚡ Memory & Attention report\n\nStudent: '+(S.name||'Student')+' (age '+S.age+')\nOverall: '+MB.n+'\nNumber memory: '+r.ds+' digits\nVisual memory: '+r.cb+' tiles\nFocus game: '+r.at+' correct in 40 s\n\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/memory/',
   share:'I played the Saurabh Eduverse memory and attention games: '+MB.n+' for my age! Try them:',url:'https://saurbheduverse.in/personality/memory/',retake:home})}
 window.__mem={set:function(o){S=o},report:report,norm:norm};
+window.__ui={intro:intro,digitInput:digitInput,flash:flash,corsiTrial:corsiTrial,attnNext:attnNext,home:home};
 home();
 })();
 </script>
