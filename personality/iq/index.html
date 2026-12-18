@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://saurbheduverse.in/personality/iq/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Saurabh Eduverse">
-<meta property="og:title" content="Age-wise IQ Test (Ages 6–25) · Saurabh Eduverse">
+<meta property="og:title" content="Age-wise Reasoning Test (Ages 6–25) · Saurabh Eduverse">
 <meta property="og:description" content="Free age-wise IQ practice test for ages 6 to 25, modelled on the structure of Indian and international intelligence scales (MISIC, Binet-Kamat, Bhatia Battery, Raven&#x27;s Matrices, WISC-V): verbal, numerical, non-verbal picture puzzles, logical reasoning and working memory, with a detailed report.">
 <meta property="og:url" content="https://saurbheduverse.in/personality/iq/">
 <meta property="og:image" content="https://saurbheduverse.in/media/share.jpg">
@@ -33,7 +33,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../" id="back">← All tests</a><b id="ttl">🧠 Reasoning Test · Ages 6–25</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=5"></script>
+<script src="../pt.js?v=6"></script>
 <script>
 (function(){
 'use strict';
@@ -257,14 +257,14 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 
 function home(){clearInterval(tick);clearInterval(memTimer);T=null;var last=lsGet('se_iq_hist',[]);
  var ages='';for(var a=6;a<=25;a++)ages+='<option value="'+a+'">'+a+' years</option>';
- app.innerHTML='<div class="hero">'+ART+'<p class="eye">Personality Test · Mental ability</p><h1>Age-wise IQ Test</h1><p>For ages 6 to 25. Five areas, modelled on the areas that intelligence scales measure, with a question set made for your exact age and a detailed report at the end.</p><div class="stats"><span>5 sections</span><span>22–28 questions</span><span>20–30 minutes</span><span>Detailed report</span></div></div>'+
+ app.innerHTML='<div class="hero">'+ART+'<p class="eye">Personality Test · Mental ability</p><h1>Age-wise Reasoning Test</h1><p>For ages 6 to 25. Five areas, modelled on the areas that intelligence scales measure, with a question set made for your exact age and a detailed report at the end.</p><div class="stats"><span>5 sections</span><span>22–28 questions</span><span>20–30 minutes</span><span>Detailed report</span></div></div>'+
  '<div class="card"><h2 style="font-size:1.2rem">Start your test</h2>'+
  '<label class="l" for="nm">Student\'s name</label><input class="in" id="nm" maxlength="40" placeholder="Type your name" value="'+esc(lsGet('se_iq_name',''))+'">'+
  '<label class="l" for="ag">Age</label><select class="in" id="ag"><option value="">Select age (6–25)</option>'+ages+'</select>'+PT.clsField()+
  '<p class="dim small" id="bandInfo" style="margin:10px 0 0">Choose an age to see your question set.</p>'+
  '<div class="row"><button class="btn" id="go" disabled>Start the reasoning test →</button></div>'+PT.privacy()+'</div>'+
  '<div class="card" style="margin-top:14px"><h3>What the test covers</h3><div class="secs">'+ORDER.map(function(k){return '<div><b>'+SECS[k].ico+' '+SECS[k].n+'</b>'+SECS[k].m+'</div>'}).join('')+'</div>'+
- '<h3 style="margin-top:12px">Before you begin</h3><ul class="tips"><li>Sit somewhere quiet. Keep no calculator, phone or book open.</li><li>Answer every question; there is no negative marking. If you are unsure, make your best guess.</li><li>In the memory section you can see the numbers only once.</li><li>Ages 6–7: a parent or teacher may read each question aloud; the child chooses the answer. Age 6 uses picture questions.</li><li>The questions change on every attempt, so you can take it again later.</li></ul>'+
+ '<h3 style="margin-top:12px">Before you begin</h3><ul class="tips"><li>Sit somewhere quiet. Keep no calculator, phone or book open.</li><li>Answer every question; there is no negative marking. If you are unsure, make your best guess.</li><li>In the memory section you can see the numbers only once.</li><li>Ages 6–7: a parent or teacher may read each question aloud; the child chooses the answer. Age 6 uses picture questions.</li><li>Everyone of the same age gets the same paper, so results can be compared fairly.</li></ul>'+
  '<div class="note"><b>Please note:</b> this is a practice estimate, not a certified IQ. In India, an IQ for school, medical or disability purposes is given only by a qualified clinical psychologist (RCI-registered) using standardised tests such as MISIC, Binet-Kamat or WISC, administered one-to-one.</div></div>'+
  (last.length?'<div class="card" style="margin-top:14px"><h3>Your recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · <b>'+esc(h.bd||'')+'</b> · '+h.pc+'% correct</p>'}).join('')+'</div>':'');
  var ag=document.getElementById('ag'),go=document.getElementById('go'),bi=document.getElementById('bandInfo');
@@ -343,7 +343,7 @@ function finish(timeUp){clearInterval(tick);clearInterval(memTimer);var b=T.band
  '<div class="row noprint"><a class="btn s" href="../eq/">💛 Try the EQ test</a><a class="btn s" href="../aptitude/">🎯 Eduverse Aptitude Test</a></div></div>'+PT.actions({noCert:!V.ok});
  app.innerHTML=h;scrollTo(0,0);
  PT.bind({cert:{test:'Age-wise Reasoning Test',name:T.name||'Student',age:T.age,label:'Practice reasoning score',result:B.n,sub:tot+' of '+N+' correct · age '+T.age+' paper',icon:'🧠',a1:'#7C5CFF',a2:'#22D3EE'},
-  wa:'🧠 Reasoning test report\n\nStudent: '+(T.name||'Student')+' (age '+T.age+')\nEstimated IQ: '+iq+' ('+c[0]+')\nCorrect answers: '+tot+' / '+N+'\n\n'+rows.map(function(r){return SECS[r.k].ico+' '+SECS[r.k].n+': '+r.c+'/'+r.n+' ('+r.lv[1]+')'}).join('\n')+'\n\nThis is a practice score from a short online test, not a certified IQ.\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/iq/',
+  wa:'🧠 Reasoning test report\n\nStudent: '+(T.name||'Student')+' (age '+T.age+')\nPractice reasoning score: '+B.n+' (for age '+T.age+')\nCorrect answers: '+tot+' / '+N+'\n\n'+rows.map(function(r){return SECS[r.k].ico+' '+SECS[r.k].n+': '+r.c+'/'+r.n+' ('+r.lv[1]+')'}).join('\n')+'\n\nThis is a practice score from a short online test, not a certified IQ.\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/iq/',
   share:'I took the free age-wise reasoning test on Saurabh Eduverse and my practice reasoning score is '+B.n+'. Try it:',url:'https://saurbheduverse.in/personality/iq/',retake:home})}
 function share(t,u){if(navigator.share){navigator.share({title:'Saurabh Eduverse',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')}}
 function optTxt(o){if(o.indexOf('<svg')===0)return '<span style="display:inline-block;vertical-align:middle">'+o.replace(/width="\d+" height="\d+"/,'width="40" height="40"')+'</span>';return esc(o)}
