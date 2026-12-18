@@ -1,0 +1,21 @@
+/* Saurabh Eduverse shared brand layer: one signature strip and one site footer on every content page */
+:root{--se-navy:#13245A;--se-ink:#1B2A4E;--se-dim:#5A6A8A;--se-gold:#E3A72F;--se-gold2:#F4D58D;--se-sky:#2F8FE8;--se-line:#DCE8F8}
+html:before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:2147483000;pointer-events:none;background:linear-gradient(90deg,#13245A,#2F8FE8 40%,#E3A72F 70%,#F4D58D)}
+.se-foot{margin:40px 0 0;padding:34px 18px 26px;background:linear-gradient(180deg,#0E1C46,#0A1433);color:#DCE6FA;font:500 15px/1.5 "Nunito","Inter","Segoe UI",system-ui,sans-serif;text-align:left;clear:both}
+.se-foot *{box-sizing:border-box}
+.se-foot .se-in{max-width:1080px;margin:0 auto}
+.se-foot .se-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:1px solid rgba(244,213,141,.22)}
+.se-foot .se-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.se-foot .se-brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 2px rgba(227,167,47,.7)}
+.se-foot .se-brand b{display:block;font:800 1.15rem "Quicksand","Nunito",system-ui,sans-serif;letter-spacing:.01em}
+.se-foot .se-brand small{display:block;color:var(--se-gold2);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.se-foot .se-home{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E3A72F,#F4D58D);color:#13245A;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(227,167,47,.25)}
+.se-foot .se-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;padding:22px 0}
+.se-foot h4{margin:0 0 8px;color:var(--se-gold2);font:800 .72rem "Nunito",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.se-foot .se-cols a{display:block;padding:3px 0;color:#DCE6FA;text-decoration:none;font-weight:600;font-size:.92rem}
+.se-foot a:hover,.se-foot a:focus-visible{color:#fff;text-decoration:underline}
+.se-foot .se-bot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem;color:#A9B8D8}
+.se-foot .se-bot a{color:#DCE6FA;text-decoration:none}
+.se-foot .se-bot svg{vertical-align:-3px;margin-right:6px}
+@media(max-width:760px){.se-foot .se-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.se-foot{padding:28px 16px 90px}}
+@media print{html:before,.se-foot{display:none!important}}
