@@ -94,6 +94,17 @@ PT.clsVal=function(id){var e=document.getElementById(id||'ptCl');var v=e&&e.valu
 PT.privacy=function(){return '<p class="dim small" style="margin:12px 0 0;line-height:1.5">🔒 To make these tests better for Indian students, your answers are saved <b>anonymously</b> (age, class and answers only). Your name stays on this device and is never sent.</p>'};
 PT.bindStart=function(info,go){var ag=document.getElementById('ptAg'),b=document.getElementById('ptGo'),inf=document.getElementById('ptInfo');function u(){var a=+ag.value;b.disabled=!a;inf.innerHTML=a?info(a):'Choose your age to begin.'}ag.onchange=u;u();
  b.onclick=function(){var a=+ag.value;if(!a)return;var n=document.getElementById('ptNm').value.trim();PT.set('se_pt_name',n);PT.set('se_pt_age',a);PT.clsVal();PT.t0=Date.now();go(n,a)}};
+/* ---------- plain bands (used until real norms exist) ---------- */
+PT.BANDS=[['D','Developing','#FBBF24'],['M','Average','#A5B4FC'],['A','Above average','#22D3EE'],['S','Strong','#34D399']];
+PT.band=function(z){var i=z>=1.25?3:z>=0.5?2:z>=-0.5?1:0,b=PT.BANDS[i];return{i:i,k:b[0],n:b[1],c:b[2]}};
+PT.bandBar=function(b){return '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 6px">'+PT.BANDS.map(function(x,i){var on=i===b.i;return '<div style="padding:8px 4px;border-radius:12px;font:800 .74rem var(--b);text-align:center;border:1.5px solid '+(on?x[2]:'var(--line)')+';background:'+(on?'color-mix(in srgb,'+x[2]+' 30%,transparent)':'rgba(255,255,255,.04)')+';color:'+(on?'#fff':'var(--dim)')+'">'+x[1]+'</div>'}).join('')+'</div>'};
+/* a peer comparison is shown only once at least 200 students of that group have taken the same paper here */
+PT.peerLine=function(nm,z,group){if(!nm||!nm.n||nm.n<200)return '<p class="dim small">Bands compare the score with the expected score for '+group+'. Percentiles will appear once at least 200 students of '+group+' have taken this test here.</p>';
+ var pc=Math.max(1,Math.min(99,Math.round(PT.ncdf(z)*100)));return '<p class="small">Compared with '+nm.n+' students of '+group+' who took this test here, this is higher than about <b>'+pc+'%</b> of them.</p>'};
+/* fixed papers: the same questions, in the same order, for everyone in one age group */
+PT.rng=function(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
+PT.seeded=function(seed,fn){var o=Math.random;Math.random=PT.rng(seed);try{return fn()}finally{Math.random=o}};
+
 /* ---------- quality checks shared by all tests ---------- */
 /* ability tests: o={n:items,answered,correct,k:options per item,secs:time used} -> {ok,why:[...]} */
 PT.validity=function(o){var why=[],chance=1/(o.k||4);

@@ -32,7 +32,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../">← All tests</a><b>⚡ Memory & Attention</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=3"></script>
+<script src="../pt.js?v=4"></script>
 <script>
 (function(){
 'use strict';
@@ -82,25 +82,25 @@ function report(){clear();var n=norm(S.age),n0=norm(S.age),r=S.res,nm=PT._nm&&PT
  var memOk=!((r.ds||0)===0&&(r.cb||0)===0)&&!((r.at||0)+(r.atBad||0)>=8&&(r.atBad||0)>(r.at||0));
  PT.save({test:'mem',v:1,age:S.age,form:'all',secs:Math.round((Date.now()-(PT.t0||Date.now()))/1000),valid:memOk,flags:memOk?[]:['zero spans or more wrong than right in the focus game'],scores:{ds:r.ds||0,cb:r.cb||0,at:r.at||0,atBad:r.atBad||0},
   metrics:['ds','cb','at'].map(function(k){return{k:'age:'+S.age,m:k,v:r[k]||0,mu:n0[k][0],sd:n0[k][1]}}),items:[]});var pc=function(k,v){return Math.max(1,Math.min(99,Math.round(PT.ncdf((v-n[k][0])/n[k][1])*100)))};
- var P={ds:pc('ds',r.ds),cb:pc('cb',r.cb),at:pc('at',r.at)},idx=Math.round((P.ds+P.cb+P.at)/3);
+ var P={ds:pc('ds',r.ds),cb:pc('cb',r.cb),at:pc('at',r.at)},idx=Math.round((P.ds+P.cb+P.at)/3),zb=function(k,v){return PT.band((v-n[k][0])/n[k][1])},MB=PT.band(((r.ds-n.ds[0])/n.ds[1]+(r.cb-n.cb[0])/n.cb[1]+(r.at-n.at[0])/n.at[1])/3);
  var lab=idx>=75?'Excellent':idx>=55?'Above average':idx>=35?'Average':idx>=20?'Below average today':'Needs practice';
  var acc=r.at+r.atBad?Math.round(r.at/(r.at+r.atBad)*100):0;
  var H=PT.get('se_mem_hist',[]);H.push({d:new Date().toLocaleDateString('en-IN'),n:S.name,age:S.age,ds:r.ds,cb:r.cb,at:r.at});PT.set('se_mem_hist',H.slice(-20));
  var tips={ds:['Chunk numbers: remember 9-8-7-6-5-4 as 98-76-54.','Practise reading phone numbers once and saying them back.','Play "I went to the market and bought…" with family.'],cb:['Play memory card (pairs) games.','Draw a map of your route to school from memory.','Try pattern games like Simon or block-tapping apps.'],at:['Study in 25-minute focus blocks with the phone in another room.','Practise mindful breathing for 3 minutes before study.','Get enough sleep: attention drops sharply when tired.']};
  var weak=['ds','cb','at'].sort(function(a,b){return P[a]-P[b]})[0];var gi=function(k){return G.filter(function(g){return g.k===k})[0]};
  var html='<div class="hero"><p class="eye">Brain games report · Saurabh Eduverse</p><h1>'+esc(S.name||'Your')+(S.name?'\'s':'')+' memory and focus</h1><p>Age '+S.age+' · '+PT.date()+'</p></div>'+(memOk?'':PT.validNote({ok:false,why:['The games ended with almost no correct answers, which usually means they were skipped or misunderstood.']},'Try the games again with an adult nearby to explain them.'))+
- '<div class="card" style="text-align:center"><p class="eye">Memory & attention index</p><div class="ring" style="--p:'+idx+'"><div><div class="big">'+idx+'</div><span class="dim small">percentile</span></div></div><p><span class="pill">'+lab+'</span></p><p class="dim small">Compared with typical scores at age '+S.age+'. 50 is exactly average.</p></div>'+
+ '<div class="card" style="text-align:center"><p class="eye">Memory & attention</p><div class="ring" style="--p:'+idx+'"><div><div class="big" style="font-size:'+(MB.n.length>9?'1.15rem':'1.6rem')+'">'+MB.n+'</div><span class="dim small">overall band</span></div></div><p class="dim small">Compared with typical scores at age '+S.age+'.</p></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Your three scores</h3><div class="res">'+
- '<div style="--c:#A855F7">🔢 Number memory<b>'+r.ds+'</b><span class="small dim">digits in a row (typical at your age: '+n.ds[0]+')<br>'+PT.ord(P.ds)+' percentile</span></div>'+
- '<div style="--c:#EC4899">🟪 Visual memory<b>'+r.cb+'</b><span class="small dim">tiles in a row (typical: '+n.cb[0]+')<br>'+PT.ord(P.cb)+' percentile</span></div>'+
- '<div style="--c:#22D3EE">🎯 Focus game<b>'+r.at+'</b><span class="small dim">correct in 40 s, '+acc+'% accuracy (typical: '+n.at[0]+')<br>'+PT.ord(P.at)+' percentile</span></div></div></div>'+
+ '<div style="--c:#A855F7">🔢 Number memory<b>'+r.ds+'</b><span class="small dim">digits in a row (typical at your age: '+n.ds[0]+')<br>'+zb('ds',r.ds).n+'</span></div>'+
+ '<div style="--c:#EC4899">🟪 Visual memory<b>'+r.cb+'</b><span class="small dim">tiles in a row (typical: '+n.cb[0]+')<br>'+zb('cb',r.cb).n+'</span></div>'+
+ '<div style="--c:#22D3EE">🎯 Focus game<b>'+r.at+'</b><span class="small dim">correct in 40 s, '+acc+'% accuracy (typical: '+n.at[0]+')<br>'+zb('at',r.at).n+'</span></div></div></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">What it means</h3>'+G.map(function(g){return '<p><b>'+g.ico+' '+g.n+':</b> '+g.m+' Your result is '+(P[g.k]>=65?'above':P[g.k]>=35?'around':'below')+' the typical level for your age.</p>'}).join('')+'<p class="small dim">Scores can change with sleep, mood and practice. Play again on another day for a fairer picture.</p></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Train your brain: '+gi(weak).n.toLowerCase()+'</h3><ul class="tips">'+tips[weak].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
- '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small"><li><b>Number memory</b> follows the digit span task used in intelligence scales such as MISIC and WISC.</li><li><b>Visual memory</b> follows the Corsi block-tapping task.</li><li><b>Focus game</b> follows colour-word interference (Stroop-type) tasks; ages 6–7 play a version with coloured shapes.</li><li>Typical scores by age are approximate values from published developmental studies; percentiles are estimates.</li></ul><div class="note">A practice tool, not a clinical test. If you have concerns about memory or attention, consult a qualified professional.</div></div>'+PT.actions();
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small"><li><b>Number memory</b> follows the digit span task used in intelligence scales such as MISIC and WISC.</li><li><b>Visual memory</b> follows the Corsi block-tapping task.</li><li><b>Focus game</b> follows colour-word interference (Stroop-type) tasks; ages 6–7 play a version with coloured shapes.</li><li>Typical scores by age are approximate values from published developmental studies; results are shown as plain bands until the games have been normed on Indian students.</li></ul><div class="note">A practice tool, not a clinical test. If you have concerns about memory or attention, consult a qualified professional.</div></div>'+PT.actions();
  app.innerHTML=html;scrollTo(0,0);PT.confetti(['#A855F7','#EC4899','#22D3EE','#FACC15']);
- PT.bind({cert:{test:'Memory & Attention Test',name:S.name||'Student',age:S.age,label:'Brain index',result:PT.ord(idx)+' percentile',sub:'Number '+r.ds+' · Visual '+r.cb+' · Focus '+r.at,icon:'⚡',a1:'#A855F7',a2:'#EC4899'},
-  wa:'⚡ Memory & Attention report\n\nStudent: '+(S.name||'Student')+' (age '+S.age+')\nBrain index: '+PT.ord(idx)+' percentile ('+lab+')\nNumber memory: '+r.ds+' digits\nVisual memory: '+r.cb+' tiles\nFocus game: '+r.at+' correct in 40 s\n\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/memory/',
-  share:'I scored in the '+PT.ord(idx)+' percentile on the Saurabh Eduverse brain games! Try them:',url:'https://saurbheduverse.in/personality/memory/',retake:home})}
+ PT.bind({cert:{test:'Memory & Attention Test',name:S.name||'Student',age:S.age,label:'Memory and attention',result:MB.n,sub:'Number '+r.ds+' · Visual '+r.cb+' · Focus '+r.at,icon:'⚡',a1:'#A855F7',a2:'#EC4899'},
+  wa:'⚡ Memory & Attention report\n\nStudent: '+(S.name||'Student')+' (age '+S.age+')\nOverall: '+MB.n+'\nNumber memory: '+r.ds+' digits\nVisual memory: '+r.cb+' tiles\nFocus game: '+r.at+' correct in 40 s\n\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/memory/',
+  share:'I played the Saurabh Eduverse memory and attention games: '+MB.n+' for my age! Try them:',url:'https://saurbheduverse.in/personality/memory/',retake:home})}
 window.__mem={set:function(o){S=o},report:report,norm:norm};
 home();
 })();

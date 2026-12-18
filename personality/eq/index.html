@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>EQ Test · Emotional Intelligence for Ages 6–25 · Saurabh Eduverse</title>
+<title>Emotional Skills Test, EQ-style practice (Ages 6–25) · Saurabh Eduverse</title>
 <meta name="description" content="Free emotional intelligence (EQ) test for ages 6 to 25 with four age-matched forms. Measures self-awareness, managing emotions, motivation, empathy and social skills, modelled on Goleman, Bar-On, WHO and CBSE life-skills frameworks and Indian EI scales, with a detailed personal report.">
 <meta name="theme-color" content="#070B1F">
-<meta property="og:title" content="Free EQ Test (Ages 6–25) · Saurabh Eduverse">
+<meta property="og:title" content="Emotional Skills Test (EQ practice) · Saurabh Eduverse">
 <meta property="og:description" content="How emotionally smart are you? Five skills, an age-matched test and a detailed report with tips.">
 <meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
 <link rel="icon" href="../../app/icons/icon-192.png">
@@ -36,9 +36,9 @@
 </head>
 <body>
 <div class="stars"></div><div class="glow3"></div>
-<div class="top"><a href="../">← All tests</a><b>💛 EQ Test · Ages 6–25</b><a href="../../">Home</a></div>
+<div class="top"><a href="../">← All tests</a><b>💛 Emotional Skills Test · Ages 6–25</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
-<script src="../pt.js?v=3"></script>
+<script src="../pt.js?v=4"></script>
 <script>
 (function(){
 'use strict';
@@ -144,14 +144,14 @@ var TIPS={
 
 var T=null;
 function home(){T=null;var ages='';for(var a=6;a<=25;a++)ages+='<option value="'+a+'">'+a+' years</option>';var last=lsGet('se_eq_hist',[]);
- app.innerHTML='<div class="hero">'+ART+'<p class="eye">Personality Test · Emotional intelligence</p><h1>EQ Test</h1><p>How well do you understand and manage feelings, yours and other people\'s? Find out your EQ profile across five life skills, with a report made for you.</p><div class="stats"><span>Ages 6–25</span><span>4 age forms</span><span>32 questions</span><span>8–12 minutes</span></div></div>'+
+ app.innerHTML='<div class="hero">'+ART+'<p class="eye">Personality Test · Emotional intelligence</p><h1>Emotional Skills Test</h1><p>How well do you understand and manage feelings, yours and other people\'s? Find out your emotional skills profile across five life skills, with a report made for you.</p><div class="stats"><span>Ages 6–25</span><span>4 age forms</span><span>32 questions</span><span>8–12 minutes</span></div></div>'+
  '<div class="card"><h2 style="font-size:1.2rem">Let\'s begin</h2><label class="l" for="nm">Your name</label><input class="in" id="nm" maxlength="40" placeholder="Type your name" value="'+esc(lsGet('se_eq_name',''))+'">'+
  '<label class="l" for="ag">Age</label><select class="in" id="ag"><option value="">Select age (6–25)</option>'+ages+'</select>'+PT.clsField()+'<p class="dim small" id="fi" style="margin:10px 0 0"></p>'+
- '<div class="row"><button class="btn" id="go" disabled>Start EQ test 💛</button></div>'+PT.privacy()+'</div>'+
- '<div class="card" style="margin-top:14px"><h3>The five EQ skills</h3><div class="secs">'+DK.map(function(k){return '<div><b>'+DOM[k].ico+' '+DOM[k].n+'</b>'+DOM[k].m+'</div>'}).join('')+'</div>'+
+ '<div class="row"><button class="btn" id="go" disabled>Start the emotional skills test 💛</button></div>'+PT.privacy()+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3>The five emotional skills</h3><div class="secs">'+DK.map(function(k){return '<div><b>'+DOM[k].ico+' '+DOM[k].n+'</b>'+DOM[k].m+'</div>'}).join('')+'</div>'+
  '<h3 style="margin-top:10px">How to answer</h3><ul class="tips"><li>There are no right or wrong answers in Part A. Answer how you really are, not how you wish to be.</li><li>Part B gives real-life situations. Choose what you would most likely do.</li><li>Ages 6–8: an adult can read each sentence aloud; the child chooses the face.</li></ul>'+
  '<div class="note">This is a self-report practice tool for growth, not a clinical or certified assessment. If you often feel very sad, worried or angry, please talk to a parent, teacher, school counsellor or call Tele-MANAS (14416), the Government of India\'s free mental health helpline.</div></div>'+
- (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · EQ estimate <b>'+h.eq+'</b></p>'}).join('')+'</div>':'');
+ (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · <b>'+esc(h.bd||'')+'</b></p>'}).join('')+'</div>':'');
  var ag=document.getElementById('ag'),go=document.getElementById('go'),fi=document.getElementById('fi');var la=lsGet('se_eq_age','');if(la)ag.value=la;
  function upd(){var a=+ag.value;go.disabled=!a;fi.innerHTML=a?'You will get the <b>'+FORMS[formFor(a)].name+'</b>'+(FORMS[formFor(a)].read?' · an adult can read it aloud':''):'Choose an age to see your form.'}ag.onchange=upd;upd();
  go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_eq_name',nm);lsSet('se_eq_age',a);PT.clsVal();start(nm,a)}}
@@ -167,7 +167,7 @@ function show(){var it=T.items[T.i],N=T.items.length,partA=T.i<T.nA;var h='<div 
  h+='<div class="dots" style="margin-top:12px">'+DK.map(function(k){return '<i class="'+(it.d===k?'on':'')+'" title="'+DOM[k].n+'"></i>'}).join('')+'</div>';
  if(it.t!=='S'){var sc=T.F.scale===3?FACE3:FACE5;h+='<div class="stmt">'+esc(it.q)+'</div><div class="lik f'+sc.length+'">'+sc.map(function(f,k){return '<button class="lk'+(T.ans[T.i]===k?' sel':'')+'" data-k="'+k+'"><span>'+f[0]+'</span>'+f[1]+'</button>'}).join('')+'</div>'}
  else{h+='<div class="scn">🎬 '+esc(it.q)+'</div><div class="opts">'+it.o.map(function(o,k){return '<button class="opt'+(T.ans[T.i]===k?' sel':'')+'" data-k="'+k+'"><span class="L">'+'ABCD'[k]+'</span><span>'+esc(o[0])+'</span></button>'}).join('')+'</div>'}
- h+='<div class="row"><button class="btn s" id="pv" '+(T.i?'':'disabled')+'>← Back</button>'+(T.i===N-1?'<button class="btn" id="fin" '+(T.ans[T.i]==null?'disabled':'')+'>See my EQ report 💛</button>':'')+'</div></div>';
+ h+='<div class="row"><button class="btn s" id="pv" '+(T.i?'':'disabled')+'>← Back</button>'+(T.i===N-1?'<button class="btn" id="fin" '+(T.ans[T.i]==null?'disabled':'')+'>See my report 💛</button>':'')+'</div></div>';
  app.innerHTML=h;
  [].forEach.call(app.querySelectorAll('.lk,.opt'),function(b){b.onclick=function(){T.ans[T.i]=+b.dataset.k;[].forEach.call(app.querySelectorAll('.lk,.opt'),function(x){x.classList.toggle('sel',x===b)});
   if(T.i<N-1){setTimeout(function(){T.i++;show()},260)}else{document.getElementById('fin').disabled=false}}});
@@ -188,22 +188,22 @@ function finish(){var F=T.F,sum={},mx={},val=0;DK.forEach(function(k){sum[k]=0;m
   else{var top=F.scale===3?a===2:a>=3;if(top)val++}});
  var sc={},tot=0,tmx=0;DK.forEach(function(k){sc[k]=mx[k]?Math.round(sum[k]/mx[k]*100):0;tot+=sum[k];tmx+=mx[k]});
  var nmE=PT._nm&&PT._nm.tests&&PT._nm.tests.eq&&PT._nm.tests.eq['form:'+T.fk],eMu=nmE&&nmE.p?nmE.p.mu:.66,eSd=nmE&&nmE.p?nmE.p.sd:.12;
- var p=tot/tmx,eq=Math.round(Math.max(60,Math.min(140,100+15*(p-eMu)/eSd)));
+ var p=tot/tmx,eq=Math.round(Math.max(60,Math.min(140,100+15*(p-eMu)/eSd))),EB=PT.band((p-eMu)/eSd);
  var lk=[],lkI=[];T.items.forEach(function(it,i){if(it.t==='L'&&T.ans[i]!=null){lk.push(T.ans[i]);lkI.push(it)}});var STY=PT.style(lk,lkI,F.scale-1),EV={ok:STY.ok&&val<2,why:STY.why.concat(val>=2?['Both honesty-check statements were answered as "always".']:[])};
  PT.save({test:'eq',v:1,age:T.age,form:T.fk,secs:Math.round((Date.now()-T.t0)/1000),valid:EV.ok,flags:EV.why,scores:(function(){var o={eq:eq,p:Math.round(p*1000)/1000,val:val};DK.forEach(function(k){o[k]=sc[k]});return o})(),
   metrics:[{k:'form:'+T.fk,m:'p',v:p,mu:.66,sd:.12}],
   items:T.items.map(function(it,i){var a=T.ans[i];if(a==null)return null;if(it.t==='L'){var v=F.scale===3?[0,2,4][a]:a;return{id:PT.hid(it.q),s:it.d,v:it.r?4-v:v,rev:it.r?1:0,q:it.q}}if(it.t==='S')return{id:PT.hid(it.q),s:it.d+'S',ok:it.o[a][1]===4?1:0,q:it.q,c:String(it.o[a][0]).slice(0,40),ac:String((it.o.filter(function(o){return o[1]===4})[0]||[''])[0]).slice(0,40)};return{id:PT.hid(it.q),s:'val',v:a}}).filter(Boolean)});
  var band=eq>=130?'Exceptional':eq>=115?'High':eq>=85?'Healthy average':eq>=70?'Developing':'Needs support';
- var date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});var hist=lsGet('se_eq_hist',[]);hist.push({d:date,n:T.name,age:T.age,eq:eq});lsSet('se_eq_hist',hist.slice(-20));
+ var date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});var hist=lsGet('se_eq_hist',[]);hist.push({d:date,n:T.name,age:T.age,bd:EB.n});lsSet('se_eq_hist',hist.slice(-20));
  var order=DK.slice().sort(function(a,b){return sc[b]-sc[a]}),best=order[0],grow=order[4],who=esc(T.name||'You'),tips=T.age<=12?TIPS.young:TIPS.older;
  var plan=[DOM[grow].n+': '+tips[grow][0],DOM[grow].n+': '+tips[grow][1],DOM[order[3]].n+': '+tips[order[3]][0],'Notice and name your feelings three times today.',DOM[grow].n+': '+tips[grow][2],DOM[best].n+': use your strength to help a friend or family member today.','Look back: what felt easier this week? Retake the test in a month to see your growth.'];
- var h='<div class="hero">'+ART+'<p class="eye">EQ report · Saurabh Eduverse</p><h1>'+esc(T.name||'Your')+(T.name?'\'s':'')+' EQ profile</h1><p>Age '+T.age+' · '+F.name+' · '+date+'</p></div>'+
- '<div class="card" style="text-align:center"><div class="heart">💛</div><p class="eye">Estimated EQ</p><div class="big grad">'+eq+'</div><p style="margin:8px 0"><span class="pill">'+band+'</span></p><p class="dim small">Average EQ is 100 (most people score between 85 and 115). Overall '+Math.round(p*100)+'% of the highest possible score.</p>'+radar(sc)+
+ var h='<div class="hero">'+ART+'<p class="eye">Emotional skills report · Saurabh Eduverse</p><h1>'+esc(T.name||'Your')+(T.name?'\'s':'')+' emotional skills profile</h1><p>Age '+T.age+' · '+F.name+' · '+date+'</p></div>'+
+ '<div class="card" style="text-align:center"><div class="heart">💛</div><p class="eye">Emotional skills profile</p><div class="big" style="font-size:clamp(2.1rem,9vw,3.4rem);color:'+EB.c+'">'+EB.n+'</div><p class="dim small" style="margin:4px 0">for age '+T.age+' ('+F.name+')</p>'+PT.bandBar(EB)+PT.peerLine(nmE&&nmE.p,(p-eMu)/eSd,'this age form')+'<p class="dim small">Skill scores below are points out of 100, not percentiles.</p>'+radar(sc)+
  PT.styleNote(STY)+(val>=2?'<div class="note">🔎 <b>Honesty check:</b> a couple of answers were "perfect" (for example never feeling angry). Everyone has these feelings sometimes, so this report may look a little higher than real life. That is normal; next time, answer as you really are.</div>':'')+'</div>'+
- '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Your five EQ skills</h3><div class="dm">'+order.map(function(k){var L=lvl(sc[k]),d=DOM[k];return '<div class="dmc" style="--c:'+d.c+'"><h3>'+d.ico+' '+d.n+'<span class="sc">'+sc[k]+'%</span></h3><span class="lvl">'+L[0]+'</span><div class="bar" style="height:8px;margin:6px 0 8px"><i style="width:'+sc[k]+'%;background:'+d.c+'"></i></div><p class="small" style="margin:0 0 6px">'+d.m+'</p><p class="small dim" style="margin:0"><b style="color:var(--ink)">Try:</b> '+esc(tips[k][0])+'</p></div>'}).join('')+'</div></div>'+
- '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">🌟 Your superpower and 🌱 your next step</h3><p><b>Strongest skill: '+DOM[best].n+'.</b> '+who+' '+(T.name?'shows':'show')+' real strength in '+DOM[best].m.charAt(0).toLowerCase()+DOM[best].m.slice(1)+' This helps with friendships, studies and handling pressure.</p><p><b>Grow next: '+DOM[grow].n+'.</b> Building this skill will lift the whole EQ profile the most.</p><ul class="tips">'+tips[grow].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
- '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">📅 Your 7-day EQ plan</h3><ol class="plan">'+plan.map(function(t){return '<li class="small">'+esc(t)+'</li>'}).join('')+'</ol></div>'+
- '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">For parents and teachers</h3><p class="small">EQ is a set of skills, not a fixed trait: it grows with practice, safe relationships and good role models. Praise effort and honesty about feelings. Talk about emotions at home, in Hindi, English or any home language. '+(sc.sr<55?'Calm-down routines and predictable rules help with managing emotions. ':'')+(sc.em<55?'Stories, role-play and helping activities build empathy. ':'')+'If a child seems persistently sad, anxious or angry for more than two weeks, speak to a school counsellor or a qualified professional.</p></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Your five emotional skills</h3><div class="dm">'+order.map(function(k){var L=lvl(sc[k]),d=DOM[k];return '<div class="dmc" style="--c:'+d.c+'"><h3>'+d.ico+' '+d.n+'<span class="sc">'+sc[k]+'%</span></h3><span class="lvl">'+L[0]+'</span><div class="bar" style="height:8px;margin:6px 0 8px"><i style="width:'+sc[k]+'%;background:'+d.c+'"></i></div><p class="small" style="margin:0 0 6px">'+d.m+'</p><p class="small dim" style="margin:0"><b style="color:var(--ink)">Try:</b> '+esc(tips[k][0])+'</p></div>'}).join('')+'</div></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">🌟 Your superpower and 🌱 your next step</h3><p><b>Strongest skill: '+DOM[best].n+'.</b> '+who+' '+(T.name?'shows':'show')+' real strength in '+DOM[best].m.charAt(0).toLowerCase()+DOM[best].m.slice(1)+' This helps with friendships, studies and handling pressure.</p><p><b>Grow next: '+DOM[grow].n+'.</b> Building this skill will lift the whole profile the most.</p><ul class="tips">'+tips[grow].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">📅 Your 7-day emotional skills plan</h3><ol class="plan">'+plan.map(function(t){return '<li class="small">'+esc(t)+'</li>'}).join('')+'</ol></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">For parents and teachers</h3><p class="small">Emotional skill is a set of skills, not a fixed trait: it grows with practice, safe relationships and good role models. Praise effort and honesty about feelings. Talk about emotions at home, in Hindi, English or any home language. '+(sc.sr<55?'Calm-down routines and predictable rules help with managing emotions. ':'')+(sc.em<55?'Stories, role-play and helping activities build empathy. ':'')+'If a child seems persistently sad, anxious or angry for more than two weeks, speak to a school counsellor or a qualified professional.</p></div>'+
  '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small">'+
  '<li><b>Five skill areas</b> follow Daniel Goleman\'s model of emotional intelligence (self-awareness, self-regulation, motivation, empathy, social skills), which overlaps with the <b>Bar-On EQ-i</b> areas and the <b>WHO ten core life skills</b> adopted in CBSE life-skills education.</li>'+
  '<li><b>Indian EI scales</b> such as the Hyde-Pethe-Dhar Emotional Intelligence Scale, the Mangal Emotional Intelligence Inventory and Singh\'s EI scale use similar self-report areas with Likert ratings; this test uses the same kind of format.</li>'+
@@ -211,12 +211,12 @@ function finish(){var F=T.F,sum={},mx={},val=0;DK.forEach(function(k){sum[k]=0;m
  '<li><b>Age-matched forms</b>: four forms with different questions and situations for ages 6–8, 9–12, 13–17 and 18–25, with a simpler 3-face scale for the youngest.</li>'+
  '<li><b>Honesty check</b>: two "too-perfect" statements, as used in standard personality inventories, flag over-positive answering.</li>'+
  '<li>Every question was written fresh for Saurabh Eduverse; no item is copied from any published test.</li></ul>'+
- '<div class="note">The EQ number is an estimate on the familiar 100/15 scale, based on typical self-report answers, not a certified score. Use it to grow, not to label yourself or anyone else.</div></div>'+
+ '<div class="note">The profile is shown as plain bands (Developing, Average, Above average, Strong) against expected answers for the age form, because these questions have not yet been normed on Indian students. It is not an EQ score. Use it to grow, not to label yourself or anyone else.</div></div>'+
  PT.actions()+'<div class="row noprint"><a class="btn s" href="../">More tests →</a></div>';
  app.innerHTML=h;scrollTo(0,0);
- PT.bind({cert:{test:'Emotional Intelligence (EQ) Test',name:T.name||'Student',age:T.age,label:'Estimated EQ',result:String(eq),sub:band+' · strongest skill: '+DOM[best].n,icon:'💛',a1:'#F59E0B',a2:'#EC4899'},
-  wa:'💛 EQ test report\n\nStudent: '+(T.name||'Student')+' (age '+T.age+')\nEstimated EQ: '+eq+' ('+band+')\n\n'+order.map(function(k){return DOM[k].ico+' '+DOM[k].n+': '+sc[k]+'%'}).join('\n')+'\n\nStrongest skill: '+DOM[best].n+'\nGrow next: '+DOM[grow].n+'\n\nThis is an estimate, not a certified score.\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/eq/',
-  share:'My EQ profile on Saurabh Eduverse: '+eq+' ('+band+'). My strongest skill is '+DOM[best].n+'! Check yours:',url:'https://saurbheduverse.in/personality/eq/',retake:home})}
+ PT.bind({cert:{test:'Emotional Skills Test',name:T.name||'Student',age:T.age,label:'Emotional skills profile',result:EB.n,sub:'Strongest skill: '+DOM[best].n,icon:'💛',a1:'#F59E0B',a2:'#EC4899'},
+  wa:'💛 Emotional skills report\n\nStudent: '+(T.name||'Student')+' (age '+T.age+')\nEstimated EQ: '+eq+' ('+band+')\n\n'+order.map(function(k){return DOM[k].ico+' '+DOM[k].n+': '+sc[k]+'%'}).join('\n')+'\n\nStrongest skill: '+DOM[best].n+'\nGrow next: '+DOM[grow].n+'\n\nThis is a practice profile, not a certified score.\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/eq/',
+  share:'My emotional skills profile on Saurabh Eduverse: '+EB.n+'. My strongest skill is '+DOM[best].n+'! Check yours:',url:'https://saurbheduverse.in/personality/eq/',retake:home})}
 window.__eqForms=FORMS;window.__eqStart=start;window.__eqT=function(){return T};window.__eqFinish=finish;
 home();
 })();
