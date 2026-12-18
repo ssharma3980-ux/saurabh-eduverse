@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#070B1F">
 <link rel="icon" href="../../app/icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../pt.css?v=1">
+<link rel="stylesheet" href="../pt.css?v=2">
 <style>
 :root{--a1:#6D5BFF;--a2:#38BDF8;--a3:#C084FC}
 .memb{min-height:130px;display:grid;place-items:center;background:rgba(0,0,0,.25);border:1px dashed var(--line);border-radius:18px;margin:12px 0;font:800 3.4rem var(--d);color:var(--a2);text-shadow:0 0 24px color-mix(in srgb,var(--a2) 60%,transparent)}
@@ -25,6 +25,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../" id="back">← All tests</a><b id="ttl">🧠 IQ Test · Ages 6–25</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
+<script src="../pt.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -327,13 +328,15 @@ function finish(timeUp){clearInterval(tick);clearInterval(memTimer);var b=T.band
  '<li><b>Age-matched question sets</b>: every age from 6 to 25 gets its own difficulty level (14 levels; ages 18–19 share level 13 and 20–25 share level 14, because reasoning ability levels off in early adulthood). Number series, word problems, matrices, rotations and memory span all grow harder with age, as in age-graded scales like Binet-Kamat.</li>'+
  '<li><b>Score bands</b> follow the Wechsler descriptive classification. The cut-off of 70 and the mild/moderate/severe bands used in India come from ICD-10, as applied in the Government of India 2018 disability assessment guidelines; this practice test does not use them for any diagnosis.</li></ul>'+
  '<div class="note"><b>Important:</b> this is a practice estimate based on a short online test with age-based expected scores, not a certified IQ. Tiredness, reading level, language and screen familiarity can change the result. A low score here does not mean any disability. For an official assessment, meet an RCI-registered clinical psychologist.</div></div>'+
- '<div class="row noprint"><button class="btn" id="pr">🖨️ Print / Save as PDF</button><button class="btn s" id="again">↻ Take a new test</button><button class="btn s" id="sh">📤 Share result</button><a class="btn s" href="../eq/">💛 Try the EQ test</a></div></div>';
+ '<div class="row noprint"><a class="btn s" href="../eq/">💛 Try the EQ test</a><a class="btn s" href="../aptitude/">🎯 Eduverse Aptitude Test</a></div></div>'+PT.actions();
  app.innerHTML=h;scrollTo(0,0);
- document.getElementById('pr').onclick=function(){window.print()};document.getElementById('sh').onclick=function(){share('I took the free age-wise IQ test on Saurabh Eduverse and got an estimated score of '+iq+' ('+c[0]+'). Try it:','https://saurbheduverse.in/personality/iq/')};document.getElementById('again').onclick=home}
+ PT.bind({cert:{test:'Age-wise IQ Test',name:T.name||'Student',age:T.age,label:'Estimated IQ',result:String(iq),sub:c[0]+' · higher than about '+Math.max(1,Math.min(99,pct))+'% of same-age peers',icon:'🧠',a1:'#7C5CFF',a2:'#22D3EE'},
+  wa:'🧠 IQ test report\n\nStudent: '+(T.name||'Student')+' (age '+T.age+')\nEstimated IQ: '+iq+' ('+c[0]+')\nCorrect answers: '+tot+' / '+N+'\n\n'+rows.map(function(r){return SECS[r.k].ico+' '+SECS[r.k].n+': '+r.c+'/'+r.n+' ('+r.lv[1]+')'}).join('\n')+'\n\nThis is a practice estimate, not a certified IQ.\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/iq/',
+  share:'I took the free age-wise IQ test on Saurabh Eduverse and got an estimated score of '+iq+' ('+c[0]+'). Try it:',url:'https://saurbheduverse.in/personality/iq/',retake:home})}
 function share(t,u){if(navigator.share){navigator.share({title:'Saurabh Eduverse',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')}}
 function optTxt(o){if(o.indexOf('<svg')===0)return '<span style="display:inline-block;vertical-align:middle">'+o.replace(/width="\d+" height="\d+"/,'width="40" height="40"')+'</span>';return esc(o)}
 
-window.__iqBuild=function(age){return build(bandFor(age))};
+window.__iqBuild=function(age){return build(bandFor(age))};window.__iqStart=start;window.__iqT=function(){return T};window.__iqFinish=finish;
 home();
 })();
 </script>

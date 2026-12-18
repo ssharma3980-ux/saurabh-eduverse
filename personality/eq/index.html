@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
 <link rel="icon" href="../../app/icons/icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../pt.css?v=1">
+<link rel="stylesheet" href="../pt.css?v=2">
 <style>
 :root{--a1:#F43F5E;--a2:#F59E0B;--a3:#A855F7;--bg:#120818}
 .hero{background:linear-gradient(135deg,#BE123C,#F43F5E 40%,#F59E0B)}
@@ -37,6 +37,7 @@
 <div class="stars"></div><div class="glow3"></div>
 <div class="top"><a href="../">← All tests</a><b>💛 EQ Test · Ages 6–25</b><a href="../../">Home</a></div>
 <div class="wrap" id="app"></div>
+<script src="../pt.js?v=1"></script>
 <script>
 (function(){
 'use strict';
@@ -205,10 +206,11 @@ function finish(){var F=T.F,sum={},mx={},val=0;DK.forEach(function(k){sum[k]=0;m
  '<li><b>Honesty check</b>: two "too-perfect" statements, as used in standard personality inventories, flag over-positive answering.</li>'+
  '<li>Every question was written fresh for Saurabh Eduverse; no item is copied from any published test.</li></ul>'+
  '<div class="note">The EQ number is an estimate on the familiar 100/15 scale, based on typical self-report answers, not a certified score. Use it to grow, not to label yourself or anyone else.</div></div>'+
- '<div class="row noprint"><button class="btn" id="pr">🖨️ Print / Save PDF</button><button class="btn s" id="sh">📤 Share</button><button class="btn s" id="ag2">↻ Retake</button><a class="btn s" href="../">More tests →</a></div>';
+ PT.actions()+'<div class="row noprint"><a class="btn s" href="../">More tests →</a></div>';
  app.innerHTML=h;scrollTo(0,0);
- document.getElementById('pr').onclick=function(){window.print()};document.getElementById('ag2').onclick=home;
- document.getElementById('sh').onclick=function(){var t='My EQ profile on Saurabh Eduverse: '+eq+' ('+band+'). My strongest skill is '+DOM[best].n+'! Check yours:',u='https://saurbheduverse.in/personality/eq/';if(navigator.share)navigator.share({title:'EQ Test',text:t,url:u}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')}}
+ PT.bind({cert:{test:'Emotional Intelligence (EQ) Test',name:T.name||'Student',age:T.age,label:'Estimated EQ',result:String(eq),sub:band+' · strongest skill: '+DOM[best].n,icon:'💛',a1:'#F59E0B',a2:'#EC4899'},
+  wa:'💛 EQ test report\n\nStudent: '+(T.name||'Student')+' (age '+T.age+')\nEstimated EQ: '+eq+' ('+band+')\n\n'+order.map(function(k){return DOM[k].ico+' '+DOM[k].n+': '+sc[k]+'%'}).join('\n')+'\n\nStrongest skill: '+DOM[best].n+'\nGrow next: '+DOM[grow].n+'\n\nThis is an estimate, not a certified score.\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/eq/',
+  share:'My EQ profile on Saurabh Eduverse: '+eq+' ('+band+'). My strongest skill is '+DOM[best].n+'! Check yours:',url:'https://saurbheduverse.in/personality/eq/',retake:home})}
 window.__eqForms=FORMS;window.__eqStart=start;window.__eqT=function(){return T};window.__eqFinish=finish;
 home();
 })();

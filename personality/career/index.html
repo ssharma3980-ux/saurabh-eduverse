@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Career Interest Test (RIASEC) for Students · Ages 10–25 · Saurabh Eduverse</title>
+<meta name="description" content="Free career interest test for Indian students aged 10 to 25, based on Holland's RIASEC model. Find your three-letter interest code and the streams, courses, entrance exams and careers in India that match it.">
+<meta name="theme-color" content="#06101F">
+<meta property="og:title" content="Career Interest Test (RIASEC) · Saurabh Eduverse">
+<meta property="og:description" content="Find your Holland code and matching careers in India. Free with a detailed report.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pt.css?v=2">
+<style>
+:root{--a1:#0EA5E9;--a2:#818CF8;--a3:#F472B6;--bg:#06101F}
+.hero{background:linear-gradient(135deg,#1E3A8A,#0EA5E9 50%,#818CF8)}
+.hex{display:block;margin:0 auto;width:100%;max-width:380px;color:var(--ink)}
+.code{display:flex;justify-content:center;gap:10px;margin:8px 0}.code b{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font:900 2rem var(--d);color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 40%,#000));box-shadow:0 12px 30px color-mix(in srgb,var(--c) 45%,transparent);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}.code b:nth-child(2){animation-delay:.15s}.code b:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.typ{border-radius:20px;padding:16px;margin-top:12px;border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 20%,transparent),rgba(255,255,255,.03))}
+.typ h3{display:flex;align-items:center;gap:8px;font-size:1.1rem}.typ h3 em{margin-left:auto;font-style:normal;font:900 1.3rem var(--d);color:var(--c)}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px}.jobs div{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.84rem}.jobs b{display:block;font-size:.9rem}
+.rowbar{display:grid;grid-template-columns:130px 1fr 44px;gap:10px;align-items:center;margin:8px 0}.rowbar .t{height:12px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}.rowbar .t i{display:block;height:100%;width:0;border-radius:9px;background:var(--c);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../">← All tests</a><b>🧭 Career Interest Test</b><a href="../../">Home</a></div>
+<div class="wrap" id="app"></div>
+<script src="../pt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),esc=PT.esc;
+var T={
+ R:{n:'Realistic',nick:'The Doer',ico:'🔧',c:'#F97316',m:'You like hands-on work with tools, machines, plants, animals or the outdoors.',
+  jobs:[['Mechanical / Civil Engineer','JEE Main, state CETs'],['Pilot / Aircraft engineer','NDA, CPL training, AME'],['Agriculture scientist','ICAR AIEEA, state agri CETs'],['Defence officer','NDA, CDS, AFCAT'],['Electrician, fitter, technician','ITI, Polytechnic'],['Sports professional / coach','SAI programmes, B.P.Ed']],stream:'Science (PCM) or technical/vocational courses'},
+ I:{n:'Investigative',nick:'The Thinker',ico:'🔬',c:'#22D3EE',m:'You like to observe, research, analyse and solve problems with ideas, science and data.',
+  jobs:[['Doctor / Dentist','NEET UG'],['Research scientist','IISER IAT, NEST, CUET (B.Sc)'],['Software engineer / AI','JEE Main, BITSAT'],['Data scientist / Statistician','ISI admission test, CUET'],['Pharmacist / Biotechnologist','NEET, state CETs, CUET'],['Psychologist','CUET (BA/B.Sc Psychology)']],stream:'Science (PCM or PCB)'},
+ A:{n:'Artistic',nick:'The Creator',ico:'🎨',c:'#F472B6',m:'You like to create, express yourself and work in unstructured, imaginative ways.',
+  jobs:[['Designer (product, fashion, UX)','NID DAT, NIFT, UCEED'],['Architect','NATA, JEE Main Paper 2'],['Animator / Game artist','Design schools, B.Des'],['Writer / Journalist','CUET (BA, BJMC), IIMC'],['Musician / Performer','Music colleges, BPA'],['Filmmaker / Photographer','FTII, SRFTI entrances']],stream:'Humanities, or any stream plus design entrances'},
+ S:{n:'Social',nick:'The Helper',ico:'🤝',c:'#34D399',m:'You like to help, teach, care for and work with people.',
+  jobs:[['Teacher / Professor','CUET, then B.Ed; UGC NET later'],['Nurse / Physiotherapist','NEET or state nursing entrances'],['Counsellor / Psychologist','CUET (Psychology)'],['Social worker','CUET (BSW/MSW)'],['Doctor (patient care)','NEET UG'],['Police / Civil services','UPSC, state PSC']],stream:'Humanities or Science (PCB)'},
+ E:{n:'Enterprising',nick:'The Persuader',ico:'🚀',c:'#FACC15',m:'You like to lead, persuade, start things and take on business challenges.',
+  jobs:[['Entrepreneur / Startup founder','BBA, IPMAT, incubators'],['Manager','IPMAT, CUET (BBA), CAT later'],['Lawyer','CLAT, AILET'],['Marketing / Sales lead','BBA, BMS, mass media'],['Civil servant / Politician','UPSC, state PSC'],['Anchor / Public speaker','Mass communication courses']],stream:'Commerce or Humanities'},
+ C:{n:'Conventional',nick:'The Organiser',ico:'📊',c:'#818CF8',m:'You like order, accuracy, data, records and clear procedures.',
+  jobs:[['Chartered Accountant','CA Foundation (ICAI)'],['Banker / Bank PO','IBPS, SBI PO'],['Company Secretary','CSEET (ICSI)'],['Auditor / Tax consultant','CA, CMA, B.Com'],['Data analyst','CUET (B.Com, BBA, B.Sc)'],['Government officer','SSC CGL, state exams']],stream:'Commerce (with or without Maths)'}};
+var TK=['R','I','A','S','E','C'];
+/* original activities written for Saurabh Eduverse in the style of RIASEC interest inventories */
+var SENIOR={R:['Repair a bicycle or a motorbike','Build furniture or models from wood','Work on a farm or with plants and animals','Operate machines in a factory','Install wiring or solar panels','Fly a plane or drive heavy vehicles','Work outdoors on a construction site','Fix phones, gadgets and appliances'],
+ I:['Do experiments in a science lab','Study how diseases spread','Solve maths or logic puzzles','Research why something happens','Analyse data to find patterns','Study stars, planets and space','Write computer programs to solve problems','Read science articles and journals'],
+ A:['Draw, paint or design posters','Write stories, poems or scripts','Act, dance or sing on stage','Design clothes or jewellery','Make short films or edit videos','Compose music or play an instrument','Design the look of an app or website','Plan the interior of a home'],
+ S:['Teach or tutor younger students','Help people who are sick or injured','Listen to friends and help with their problems','Work for an NGO or social cause','Coach a sports team','Organise a blood donation camp','Care for elderly people or young children','Help new students settle in'],
+ E:['Start and run my own business','Lead a team or club','Sell products or ideas to people','Win a debate by persuading others','Manage the budget for a big event','Plan advertising for a brand','Speak in public or host a show','Negotiate a deal'],
+ C:['Keep accounts and financial records','Organise data in spreadsheets','Check documents carefully for errors','Work in a bank or an office','Follow clear procedures and rules','Manage stock in a shop or warehouse','Prepare timetables and schedules','Work out taxes or bills']};
+var JUNIOR={R:['Build things with blocks or tools','Fix a broken toy','Grow plants in a garden','Play outdoor sports','Help repair things at home','Make models of cars or planes'],
+ I:['Do science experiments','Solve puzzles and riddles','Learn about space and planets','Find out how the body works','Ask "why" about everything','Watch science shows'],
+ A:['Draw and paint','Write stories or poems','Dance, sing or act','Make crafts and decorations','Play a musical instrument','Take photos or make videos'],
+ S:['Help a friend with homework','Look after younger children','Take care of a sick pet','Work in a team with others','Help at a school event','Listen to friends\' problems'],
+ E:['Be the class monitor or captain','Sell things at a school fair','Lead a group game','Give a speech in assembly','Plan a party or event','Convince others to try my idea'],
+ C:['Keep my things in order','Collect and sort cards or stamps','Make lists and plans','Count money and keep records','Follow the rules of a game exactly','Arrange books on a shelf']};
+var SC5=[['😖','Strongly dislike'],['🙁','Dislike'],['😐','Not sure'],['🙂','Like'],['🤩','Strongly like']],SC3=[['🙁','Dislike'],['😐','Not sure'],['🤩','Like']];
+
+function home(){var last=PT.get('se_car_hist',[]);
+ app.innerHTML='<div class="hero"><p class="eye">Personality Test · Career guidance</p><h1>Career Interest Test</h1><p>What kind of work would you enjoy? Rate activities you like or dislike, and discover your Holland (RIASEC) interest code with careers, streams and entrance exams in India that match it.</p><div class="stats"><span>Ages 10–25</span><span>36 or 48 activities</span><span>6–10 minutes</span><span>Indian careers and exams</span></div></div>'+
+ PT.startCard({lo:10,hi:25,btn:'Start the career test'})+
+ '<div class="card" style="margin-top:14px"><h3>Six interest types</h3><div class="secs">'+TK.map(function(k){return '<div><b>'+T[k].ico+' '+T[k].n+'</b>'+T[k].m+'</div>'}).join('')+'</div><ul class="tips"><li>Rate how much you would <b>enjoy</b> each activity. Don\'t worry about whether you are good at it, or how much money it earns.</li><li>Ages 10–13 rate 36 school-life activities; ages 14–25 rate 48 work activities.</li></ul><div class="note">Based on John Holland\'s RIASEC theory of career interests, the model used by career services worldwide and in many Indian career-guidance programmes. Activities are original and set in Indian contexts. Combine your result with the Eduverse Aptitude Test for the best guidance.</div></div>'+
+ (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · Holland code <b>'+esc(h.code)+'</b></p>'}).join('')+'</div>':'');
+ PT.bindStart(function(a){return a<=13?'You will get the <b>Junior form</b> (36 activities, 3 faces).':'You will get the <b>Senior form</b> (48 activities, 5-point scale).'},start)}
+function start(nm,age){var J=age<=13,set=J?JUNIOR:SENIOR,items=[];TK.forEach(function(k){set[k].forEach(function(q){items.push({q:q,grp:k})})});items=PT.shuf(items);
+ PT.run({app:app,items:items,scale:J?SC3:SC5,prefix:'How would you like to…',color:function(g){return T[g].c},groupName:function(){return J?'Junior form':'Senior form'},onDone:function(a){report(nm,age,J,items,a)}})}
+function hexSvg(p){var S=360,c=S/2,Rr=130,pt=function(i,f){var a=-Math.PI/2+i*Math.PI/3;return[c+Rr*f*Math.cos(a),c+Rr*f*Math.sin(a)]};
+ var h='<svg class="hex" viewBox="0 0 '+S+' '+S+'"><defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0EA5E9" stop-opacity=".75"/><stop offset="1" stop-color="#F472B6" stop-opacity=".6"/></linearGradient></defs>';
+ [.25,.5,.75,1].forEach(function(f){h+='<polygon points="'+TK.map(function(k,i){return pt(i,f).join(',')}).join(' ')+'" fill="none" stroke="currentColor" stroke-opacity=".16"/>'});
+ TK.forEach(function(k,i){var e=pt(i,1),l=pt(i,1.2);h+='<line x1="'+c+'" y1="'+c+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="currentColor" stroke-opacity=".16"/><text x="'+l[0]+'" y="'+(l[1]+5)+'" text-anchor="middle" font-size="14" font-weight="800" fill="'+T[k].c+'">'+T[k].ico+' '+k+' '+p[k]+'%</text>'});
+ h+='<polygon points="'+TK.map(function(k,i){return pt(i,Math.max(.05,p[k]/100)).join(',')}).join(' ')+'" fill="url(#hg)" stroke="#fff" stroke-width="2"/></svg>';return h}
+function report(nm,age,J,items,ans){var max=J?2:4,s={},n={};TK.forEach(function(k){s[k]=0;n[k]=0});items.forEach(function(it,i){s[it.grp]+=ans[i];n[it.grp]+=max});
+ var p={};TK.forEach(function(k){p[k]=Math.round(s[k]/n[k]*100)});var ord=TK.slice().sort(function(a,b){return p[b]-p[a]}),code=ord.slice(0,3).join('');
+ var spread=p[ord[0]]-p[ord[5]],flat=spread<20;
+ var h=PT.get('se_car_hist',[]);h.push({d:new Date().toLocaleDateString('en-IN'),n:nm,age:age,code:code});PT.set('se_car_hist',h.slice(-20));
+ var html='<div class="hero"><p class="eye">Career interest report · Saurabh Eduverse</p><h1>'+esc(nm||'Your')+(nm?'\'s':'')+' career compass</h1><p>Age '+age+' · '+(J?'Junior':'Senior')+' form · '+PT.date()+'</p></div>'+
+ '<div class="card" style="text-align:center"><p class="eye">Your Holland code</p><div class="code">'+ord.slice(0,3).map(function(k){return '<b style="--c:'+T[k].c+'">'+k+'</b>'}).join('')+'</div><h2 style="margin:8px 0 4px">'+ord.slice(0,3).map(function(k){return T[k].nick}).join(' · ')+'</h2><p class="dim small">Your three strongest interest areas, in order.</p>'+hexSvg(p)+
+ (flat?'<div class="note">Your interests are quite balanced (the gap between your highest and lowest is small). That often means broad interests: explore widely, try internships, clubs and projects, and take the test again in a year.</div>':'')+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">All six interests</h3>'+ord.map(function(k){return '<div class="rowbar" style="--c:'+T[k].c+'"><span><b>'+T[k].ico+' '+T[k].n+'</b></span><div class="t"><i data-w="'+p[k]+'"></i></div><b style="text-align:right">'+p[k]+'%</b></div>'}).join('')+'</div>'+
+ ord.slice(0,3).map(function(k,i){var t=T[k];return '<div class="typ" style="--c:'+t.c+'"><h3>'+['🥇','🥈','🥉'][i]+' '+t.ico+' '+t.n+' · '+t.nick+'<em>'+p[k]+'%</em></h3><p style="margin:6px 0">'+t.m+'</p><p class="small dim" style="margin:0">Stream that often fits: <b style="color:var(--ink)">'+t.stream+'</b></p><div class="jobs">'+t.jobs.map(function(j){return '<div><b>'+esc(j[0])+'</b><span class="dim">'+esc(j[1])+'</span></div>'}).join('')+'</div></div>'}).join('')+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">🧭 Next steps</h3><ul class="tips"><li>Take the <a href="../aptitude/">Eduverse Aptitude Test</a>: the best career choices match both what you <b>enjoy</b> (this test) and what you are <b>good at</b> (aptitude).</li><li>Talk to someone working in one of your top careers, or watch a "day in the life" video.</li><li>Try a related activity this month: a club, an online course, a volunteering day or a small project.</li><li>Check the entrance exams above early; many have Class 11–12 subject requirements.</li></ul></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small"><li><b>Holland\'s RIASEC model</b>: six interest types (Realistic, Investigative, Artistic, Social, Enterprising, Conventional), the most widely used framework for career interests.</li><li>Like standard interest profilers, it asks how much you would like activities, not how good you are, and reports a three-letter code.</li><li>Two forms: 36 school-life activities for ages 10–13 (3-point scale) and 48 work activities for ages 14–25 (5-point scale).</li><li>Careers, streams and exams are mapped to Indian education pathways (CBSE streams, JEE, NEET, CLAT, NID, NIFT, CA, CUET and more).</li><li>All activities are original, written for Saurabh Eduverse.</li></ul><div class="note">Interests change as you grow. Use this as a guide for exploring, together with your marks, aptitude and a counsellor\'s advice.</div></div>'+PT.actions();
+ app.innerHTML=html;scrollTo(0,0);setTimeout(function(){[].forEach.call(document.querySelectorAll('.rowbar i'),function(i){i.style.width=i.dataset.w+'%'})},150);PT.confetti();
+ PT.bind({cert:{test:'Career Interest Test',name:nm||'Student',age:age,label:'Holland code',result:code,sub:ord.slice(0,3).map(function(k){return T[k].n}).join(' · '),icon:'🧭',a1:'#0EA5E9',a2:'#818CF8'},
+  wa:'🧭 Career Interest report\n\nStudent: '+(nm||'Student')+' (age '+age+')\nHolland code: '+code+' ('+ord.slice(0,3).map(function(k){return T[k].n}).join(', ')+')\n\nTop careers to explore:\n'+ord.slice(0,3).map(function(k){return '• '+T[k].jobs.slice(0,3).map(function(j){return j[0]}).join(', ')}).join('\n')+'\n\nStream that often fits: '+T[ord[0]].stream+'\n\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/career/',
+  share:'My career interest code is '+code+' ('+T[ord[0]].nick+')! Find yours free on Saurabh Eduverse:',url:'https://saurbheduverse.in/personality/career/',retake:home})}
+home();
+})();
+</script>
+</body>
+</html>

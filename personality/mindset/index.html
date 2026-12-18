@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Growth Mindset Test (Ages 8–25) · Saurabh Eduverse</title>
+<meta name="description" content="Free growth mindset test for students aged 8 to 25. Find out whether you believe abilities can grow, with a detailed report, mindset reframes and practical tips.">
+<meta name="theme-color" content="#04150C">
+<meta property="og:title" content="Growth Mindset Test · Saurabh Eduverse">
+<meta property="og:description" content="Do you believe your brain can grow? Free test with a detailed report.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pt.css?v=2">
+<style>
+:root{--a1:#22C55E;--a2:#14B8A6;--a3:#A3E635;--bg:#04150C}
+.hero{background:linear-gradient(135deg,#14532D,#22C55E 50%,#14B8A6)}
+.plant{display:block;margin:0 auto;width:200px;height:200px}
+.plant .st{stroke-dasharray:200;stroke-dashoffset:200;animation:grow 1.6s .2s forwards}.plant .lf{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:leaf .6s forwards}
+@keyframes grow{to{stroke-dashoffset:0}}@keyframes leaf{to{transform:scale(1)}}
+.scale5{display:flex;justify-content:space-between;font-size:.74rem;color:var(--dim);margin-top:4px}
+.reframe{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin:8px 0}.reframe div{border-radius:14px;padding:10px 12px;font-size:.88rem}.reframe .f{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35)}.reframe .g{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4)}
+@media(max-width:520px){.reframe{grid-template-columns:1fr}.reframe b{text-align:center}}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../">← All tests</a><b>🌱 Growth Mindset Test</b><a href="../../">Home</a></div>
+<div class="wrap" id="app"></div>
+<script src="../pt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),esc=PT.esc;
+/* original statements on beliefs about ability (implicit theories of intelligence); r = fixed-mindset statement, reverse-scored */
+var ITEMS=[['With effort, anyone can become much smarter.',0],['How intelligent you are is something you can\'t change much.',1],['Mistakes help me learn.',0],['If I have to work hard at something, it means I\'m not good at it.',1],['With practice, I can get better at any subject, even maths.',0],['Some people are simply born smart, and others are not.',1],['I like challenges that stretch me.',0],['When a classmate does better than me, I try to learn from them.',0],['I avoid difficult tasks because I might fail.',1],['Talent matters much more than effort.',1]];
+var SC=[['😟','Strongly disagree'],['🙁','Disagree'],['😐','Not sure'],['🙂','Agree'],['🌱','Strongly agree']];
+function home(){var last=PT.get('se_gm_hist',[]);
+ app.innerHTML='<div class="hero"><p class="eye">Personality Test · How you learn</p><h1>Growth Mindset Test</h1><p>Do you believe your abilities can grow with effort and good strategies? Your mindset changes how you handle challenges, mistakes and feedback. Find out where you stand.</p><div class="stats"><span>Ages 8–25</span><span>10 statements</span><span>3 minutes</span></div></div>'+
+ PT.startCard({lo:8,hi:25,btn:'Check my mindset 🌱'})+
+ '<div class="card" style="margin-top:14px"><h3>Growth vs fixed mindset</h3><div class="secs"><div><b>🌱 Growth mindset</b>"My brain is like a muscle: effort, practice and good strategies make me better."</div><div><b>🧱 Fixed mindset</b>"Ability is fixed. If I find it hard, I\'m just not good at it."</div></div><div class="note">Based on research on mindsets (implicit theories of intelligence) by Carol Dweck and colleagues. All statements are original. Most people have a mix of both mindsets, and mindset can change.</div></div>'+
+ (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · '+esc(h.lab)+' ('+h.s+'/100)</p>'}).join('')+'</div>':'');
+ PT.bindStart(function(a){return 'Answer how much you agree with each statement.'+(a<=10?' An adult can read them aloud.':'')},start)}
+function start(nm,age){var items=PT.shuf(ITEMS.map(function(x){return{q:x[0],grp:'g',r:!!x[1]}}));PT.run({app:app,items:items,scale:SC,color:function(){return '#22C55E'},groupName:function(){return 'Mindset'},onDone:function(a){report(nm,age,items,a)}})}
+function plant(s){var lv=Math.max(1,Math.round(s/20));var leaves='';var pos=[[100,150,-1],[100,128,1],[100,106,-1],[100,86,1],[100,66,-1]];for(var i=0;i<lv;i++){var p=pos[i];leaves+='<g transform="rotate('+(p[2]*-25)+' '+(p[0]+p[2]*22)+' '+p[1]+')"><ellipse class="lf" cx="'+(p[0]+p[2]*22)+'" cy="'+p[1]+'" rx="22" ry="10" fill="#4ADE80" style="animation-delay:'+(0.6+i*0.25)+'s"/></g>'}
+ return '<svg class="plant" viewBox="0 0 200 200"><ellipse cx="100" cy="186" rx="60" ry="8" fill="#000" opacity=".3"/><path d="M70 160h60l-8 28H78z" fill="#B45309"/><path class="st" d="M100 162 C100 130 104 100 100 '+(170-lv*24)+'" stroke="#22C55E" stroke-width="6" fill="none" stroke-linecap="round"/>'+leaves+(lv>=5?'<circle class="lf" cx="100" cy="46" r="14" fill="#FACC15" style="animation-delay:1.9s"/>':'')+'</svg>'}
+function report(nm,age,items,ans){var tot=0;items.forEach(function(it,i){var v=ans[i];if(it.r)v=4-v;tot+=v});var s=Math.round(tot/(items.length*4)*100);
+ var fixedHi=items.filter(function(it,i){return it.r&&ans[i]>=3}).map(function(it){return it.q});
+ var lab=s>=80?'Strong growth mindset':s>=62?'Growth-leaning mindset':s>=45?'Mixed mindset':'Fixed-leaning mindset';
+ var H=PT.get('se_gm_hist',[]);H.push({d:new Date().toLocaleDateString('en-IN'),n:nm,age:age,s:s,lab:lab});PT.set('se_gm_hist',H.slice(-20));
+ var RF=[['I\'m not good at this.','I\'m not good at this yet.'],['This is too hard.','This will take some time and effort.'],['I made a mistake.','Mistakes show me what to learn next.'],['She\'s just smarter than me.','I can learn how she does it.'],['I give up.','I\'ll try a different strategy.'],['Good enough.','Is this really my best work?']];
+ var html='<div class="hero"><p class="eye">Mindset report · Saurabh Eduverse</p><h1>'+esc(nm||'Your')+(nm?'\'s':'')+' mindset</h1><p>Age '+age+' · '+PT.date()+'</p></div>'+
+ '<div class="card" style="text-align:center">'+plant(s)+'<p class="eye">Growth mindset score</p><div class="big grad">'+s+'</div><p class="dim small" style="margin:2px 0">out of 100</p><p><span class="pill">'+lab+'</span></p><div class="bar" style="margin-top:12px"><i style="width:'+s+'%"></i></div><div class="scale5"><span>Fixed</span><span>Mixed</span><span>Growth</span></div></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">What it means</h3><p>'+(s>=62?'You mostly believe that abilities grow with effort, practice and good strategies. You are likely to take on challenges and learn from mistakes. Keep it up, and remember that effort works best with the right strategies and help.':s>=45?'You have a mix of growth and fixed beliefs. In some areas you believe you can improve; in others you may think ability is fixed. Notice the "fixed" thoughts and challenge them.':'Right now you lean towards believing ability is fixed. That can make challenges feel threatening. The exciting news from brain science: practice really does build new connections in your brain, at any age.')+'</p>'+(fixedHi.length?'<p class="small"><b>Fixed-mindset beliefs you agreed with:</b></p><ul class="tips small">'+fixedHi.map(function(q){return '<li>'+esc(q)+'</li>'}).join('')+'</ul>':(s>=70?'<p class="small">You did not agree with any of the fixed-mindset statements. Excellent.</p>':'<p class="small">You did not strongly agree with any fixed-mindset statement, but you were unsure about several. Those "not sure" beliefs are the ones to work on.</p>'))+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">🔁 Change your words, change your mindset</h3>'+RF.map(function(r){return '<div class="reframe"><div class="f">🧱 '+esc(r[0])+'</div><b>→</b><div class="g">🌱 '+esc(r[1])+'</div></div>'}).join('')+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">This week</h3><ul class="tips"><li>Pick one subject you find hard and spend 15 extra minutes on it daily, using a new strategy each time.</li><li>After every test, write one thing your mistakes taught you.</li><li>Praise effort and strategy, in yourself and in others: "You worked hard and found a smart way."</li><li>Learn how the brain grows: neurons form stronger connections with practice.</li></ul></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small"><li>Based on research on implicit theories of intelligence and mindsets (Carol Dweck and colleagues): whether people see ability as fixed or as something that grows.</li><li>10 original statements: 5 growth-mindset and 5 fixed-mindset (reverse-scored), on a 5-point agree–disagree scale.</li><li>All statements are original, written for Saurabh Eduverse.</li></ul><div class="note">Mindset is a belief, not a measure of ability, and it can change at any age.</div></div>'+PT.actions();
+ app.innerHTML=html;scrollTo(0,0);PT.confetti(['#22C55E','#4ADE80','#A3E635','#14B8A6','#FACC15']);
+ PT.bind({cert:{test:'Growth Mindset Test',name:nm||'Student',age:age,label:'Mindset score',result:s+' / 100',sub:lab,icon:'🌱',a1:'#22C55E',a2:'#14B8A6'},
+  wa:'🌱 Growth Mindset report\n\nStudent: '+(nm||'Student')+' (age '+age+')\nMindset score: '+s+'/100 ('+lab+')\n\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/mindset/',
+  share:'My growth mindset score is '+s+'/100 ('+lab+')! Check yours free on Saurabh Eduverse:',url:'https://saurbheduverse.in/personality/mindset/',retake:home})}
+home();
+})();
+</script>
+</body>
+</html>

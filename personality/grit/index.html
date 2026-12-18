@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grit Test · Passion and Perseverance (Ages 9–25) · Saurabh Eduverse</title>
+<meta name="description" content="Free grit test for students aged 9 to 25. Measures perseverance of effort and consistency of interest, the two parts of grit, with a detailed report and tips to build grit.">
+<meta name="theme-color" content="#160707">
+<meta property="og:title" content="Grit Test · Saurabh Eduverse">
+<meta property="og:description" content="How strong are your passion and perseverance? Free with a detailed report.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pt.css?v=2">
+<style>
+:root{--a1:#EF4444;--a2:#FB923C;--a3:#FACC15;--bg:#160707}
+.hero{background:linear-gradient(135deg,#7F1D1D,#EF4444 45%,#FB923C 80%,#FACC15)}
+.flame{font-size:4rem;display:block;text-align:center;animation:flick 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 22px #FB923C)}@keyframes flick{to{transform:scale(1.08) rotate(-3deg)}}
+.therm{position:relative;width:64px;height:240px;margin:10px auto;border-radius:32px;background:rgba(255,255,255,.08);border:1px solid var(--line);overflow:hidden}
+.therm i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#EF4444,#FB923C,#FACC15);transition:height 1.6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 30px #FB923C}
+.therm span{position:absolute;left:72px;font-size:.75rem;color:var(--dim);white-space:nowrap}
+.gw{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
+.facet{border-radius:20px;padding:16px;margin-top:12px;border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 20%,transparent),rgba(255,255,255,.03))}
+.facet h3{display:flex;align-items:center;gap:8px}.facet h3 em{margin-left:auto;font:900 1.4rem var(--d);font-style:normal;color:var(--c)}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../">← All tests</a><b>🔥 Grit Test</b><a href="../../">Home</a></div>
+<div class="wrap" id="app"></div>
+<script src="../pt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),esc=PT.esc;
+var F={P:{n:'Perseverance of effort',ico:'💪',c:'#FB923C',m:'Working hard and not giving up when things get difficult.'},Q:{n:'Consistency of interest',ico:'🎯',c:'#FACC15',m:'Sticking with the same goals and interests over a long time.'}};
+/* original items in the two-facet structure of grit research; [text, facet, reverse?] */
+var SENIOR=[['I finish whatever I begin.','P'],['Setbacks don\'t discourage me for long.','P'],['I keep working hard even when progress is slow.','P'],['I am a hard worker.','P'],['I have reached a goal that took months of steady effort.','P'],
+ ['New ideas and projects sometimes distract me from earlier ones.','Q',1],['I often set a goal but later choose a different one.','Q',1],['My interests change from year to year.','Q',1],['I lose interest in projects after a few weeks.','Q',1],['I stay focused on the same goal for a long time.','Q']];
+var JUNIOR=[['I finish the things I start.','P'],['When something is hard, I keep trying.','P'],['If I fail, I try again.','P'],['I work hard at school.','P'],['I practise a skill again and again to get better.','P'],
+ ['I often change what I want to be good at.','Q',1],['I get bored of my hobbies quickly.','Q',1],['I start new things but don\'t finish them.','Q',1],['I like the same hobby for a long time.','Q'],['I have one big goal that I keep working on.','Q']];
+var SC=[['😣','Not like me at all'],['🙁','Not much like me'],['😐','Somewhat like me'],['🙂','Mostly like me'],['🔥','Very much like me']];
+var NORM=[3.4,.6];
+function home(){var last=PT.get('se_grit_hist',[]);
+ app.innerHTML='<div class="hero"><p class="eye">Personality Test · Character strength</p><h1>Grit Test</h1><p>Grit is passion and perseverance for long-term goals. Research shows it matters for success as much as talent. How gritty are you?</p><div class="stats"><span>Ages 9–25</span><span>10 statements</span><span>3 minutes</span><span>2 parts</span></div></div>'+
+ PT.startCard({lo:9,hi:25,btn:'Measure my grit 🔥'})+
+ '<div class="card" style="margin-top:14px"><h3>Two parts of grit</h3><div class="secs">'+['P','Q'].map(function(k){return '<div><b>'+F[k].ico+' '+F[k].n+'</b>'+F[k].m+'</div>'}).join('')+'</div><div class="note">Based on the two-part structure of grit described by psychologist Angela Duckworth (perseverance of effort and consistency of interest). All statements are original, written for Saurabh Eduverse. A self-reflection tool, not a clinical assessment.</div></div>'+
+ (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · grit <b>'+h.g+'</b>/5</p>'}).join('')+'</div>':'');
+ PT.bindStart(function(a){return a<=12?'You will get the <b>junior wording</b>.':'You will get the <b>standard wording</b>.'},start)}
+function start(nm,age){var items=PT.shuf((age<=12?JUNIOR:SENIOR).map(function(x){return{q:x[0],grp:x[1],r:!!x[2]}}));PT.run({app:app,items:items,scale:SC,color:function(g){return F[g].c},groupName:function(){return 'Grit'},onDone:function(a){report(nm,age,items,a)}})}
+function report(nm,age,items,ans){var s={P:0,Q:0},n={P:0,Q:0};items.forEach(function(it,i){var v=ans[i]+1;if(it.r)v=6-v;s[it.grp]+=v;n[it.grp]++});
+ var P=s.P/n.P,Q=s.Q/n.Q,g=Math.round((s.P+s.Q)/(n.P+n.Q)*10)/10,pc=Math.max(1,Math.min(99,Math.round(PT.ncdf((g-NORM[0])/NORM[1])*100)));
+ var lab=g>=4.2?'Very gritty':g>=3.6?'Gritty':g>=3?'Moderately gritty':'Building grit';
+ var low=P<Q?'P':'Q';var H=PT.get('se_grit_hist',[]);H.push({d:new Date().toLocaleDateString('en-IN'),n:nm,age:age,g:g});PT.set('se_grit_hist',H.slice(-20));
+ var tips={P:['Pick one hard task each day and finish it before switching.','When you want to quit, set a "just 10 more minutes" rule.','Keep a progress log: small daily wins build perseverance.','Remember a time you kept going and it paid off.'],
+  Q:['Write one long-term goal (for example "become a doctor") and three steps for this year.','Before starting something new, finish or deliberately close the old project.','Connect daily work to your bigger purpose: why does it matter to you?','Choose depth over variety: practise one skill deeply for 3 months.']};
+ var html='<div class="hero"><p class="eye">Grit report · Saurabh Eduverse</p><h1>'+esc(nm||'Your')+(nm?'\'s':'')+' grit score</h1><p>Age '+age+' · '+PT.date()+'</p></div>'+
+ '<div class="card"><span class="flame">🔥</span><div class="gw"><div class="therm"><i id="th"></i><span style="bottom:96%">5 · Very gritty</span><span style="bottom:48%">3</span><span style="bottom:0">1</span></div><div style="text-align:center"><p class="eye">Grit score</p><div class="big grad" id="gs">0</div><p class="dim small" style="margin:2px 0">out of 5</p><p><span class="pill">'+lab+'</span></p><p class="small dim">Higher than about '+pc+'% of people (estimate)</p></div></div></div>'+
+ ['P','Q'].map(function(k){var v=k==='P'?P:Q;return '<div class="facet" style="--c:'+F[k].c+'"><h3>'+F[k].ico+' '+F[k].n+'<em>'+(Math.round(v*10)/10)+'</em></h3><p class="small dim" style="margin:4px 0 6px">'+F[k].m+'</p><div class="bar"><i style="width:'+Math.round((v-1)/4*100)+'%;background:'+F[k].c+'"></i></div></div>'}).join('')+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">What it means</h3><p>'+(g>=3.6?'You show real grit: you keep going when things get tough and stay with your goals. Keep choosing goals that truly matter to you.':g>=3?'You have a good base of grit. With clearer long-term goals and daily habits, you can grow it further.':'Grit is still growing, and that is normal, especially for younger students. The good news: grit can be built with practice, purpose and support.')+'</p><p>Your stronger part is <b>'+F[low==='P'?'Q':'P'].n.toLowerCase()+'</b>. Grow next: <b>'+F[low].n.toLowerCase()+'</b>.</p><ul class="tips">'+tips[low].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small"><li>Grit research (Angela Duckworth and colleagues) describes two parts: perseverance of effort and consistency of interest. This test measures both with 5 statements each.</li><li>Answers use a 5-point scale; statements about changing goals are reverse-scored.</li><li>Junior wording for ages 9–12. The percentile is an estimate from typical average answers in published studies.</li><li>All statements are original, written for Saurabh Eduverse.</li></ul><div class="note">Grit is one strength among many. Rest, health and asking for help are part of perseverance too.</div></div>'+PT.actions();
+ app.innerHTML=html;scrollTo(0,0);setTimeout(function(){document.getElementById('th').style.height=Math.round((g-1)/4*100)+'%'},150);document.getElementById('gs').textContent=g;PT.confetti(['#EF4444','#FB923C','#FACC15','#fff']);
+ PT.bind({cert:{test:'Grit Test',name:nm||'Student',age:age,label:'Grit score',result:g+' / 5',sub:lab,icon:'🔥',a1:'#EF4444',a2:'#FB923C'},
+  wa:'🔥 Grit Test report\n\nStudent: '+(nm||'Student')+' (age '+age+')\nGrit score: '+g+'/5 ('+lab+')\nPerseverance of effort: '+(Math.round(P*10)/10)+'/5\nConsistency of interest: '+(Math.round(Q*10)/10)+'/5\n\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/grit/',
+  share:'My grit score is '+g+'/5 ('+lab+')! Test yours free on Saurabh Eduverse:',url:'https://saurbheduverse.in/personality/grit/',retake:home})}
+home();
+})();
+</script>
+</body>
+</html>

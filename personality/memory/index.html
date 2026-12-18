@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Memory and Attention Test · Brain Games for Ages 6–25 · Saurabh Eduverse</title>
+<meta name="description" content="Free memory and attention test for ages 6 to 25: number memory (digit span), visual memory (block span) and a focus game, with age-based scores and a detailed report.">
+<meta name="theme-color" content="#12061C">
+<meta property="og:title" content="Memory & Attention Test · Saurabh Eduverse">
+<meta property="og:description" content="Three brain games, age-based scores and a detailed report. Free.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pt.css?v=2">
+<style>
+:root{--a1:#A855F7;--a2:#EC4899;--a3:#22D3EE;--bg:#12061C}
+.hero{background:linear-gradient(135deg,#581C87,#A855F7 45%,#EC4899)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.gc{border-radius:20px;padding:16px;border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 24%,transparent),rgba(255,255,255,.03))}.gc i{font-style:normal;font-size:2rem}.gc b{display:block;font:800 1.05rem var(--d);margin:4px 0}.gc span{font-size:.84rem;color:var(--dim)}.gc em{font-style:normal;float:right;font-weight:800;color:var(--c)}
+.stage{min-height:150px;display:grid;place-items:center;border-radius:22px;background:rgba(0,0,0,.28);border:1px solid var(--line);margin:14px 0;font:900 4.2rem var(--d);color:#fff;text-shadow:0 0 30px var(--a1)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:0 auto}.pad button{border:1px solid var(--line);background:var(--sf);color:var(--ink);border-radius:16px;padding:14px 0;font:800 1.4rem var(--d);cursor:pointer}.pad button:active{transform:scale(.95)}
+.entry{text-align:center;font:800 2rem var(--d);letter-spacing:.3em;min-height:2.4rem;margin:8px 0}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:14px auto}.grid9 button{aspect-ratio:1;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.07);cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.grid9 button.lit{background:linear-gradient(135deg,#A855F7,#EC4899);box-shadow:0 0 30px #EC4899;transform:scale(1.05)}.grid9 button.tap{background:rgba(34,211,238,.5)}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:360px;margin:0 auto}.cols button{border:0;border-radius:16px;padding:16px 0;font:900 1.1rem var(--d);color:#fff;cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.4)}.cols button:active{transform:scale(.95)}
+.word{font:900 3rem var(--d);text-shadow:none}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.res div{border-radius:20px;padding:16px;border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.03));text-align:center}.res b{display:block;font:900 2.4rem var(--d);color:var(--c)}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../">← All tests</a><b>⚡ Memory & Attention</b><a href="../../">Home</a></div>
+<div class="wrap" id="app"></div>
+<script src="../pt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),esc=PT.esc,S=null,timers=[];
+function clear(){timers.forEach(clearTimeout);timers=[]}
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+/* typical scores by age from published developmental studies of digit span, Corsi block span and colour-word interference tasks (approximate) */
+function norm(age){var ds=age<=6?4:age<=7?4.4:age<=8?4.8:age<=9?5:age<=10?5.3:age<=11?5.5:age<=12?5.8:age<=13?6:age<=14?6.2:age<=15?6.4:6.6;
+ var cb=age<=6?3.6:age<=7?4:age<=8?4.3:age<=9?4.6:age<=10?4.9:age<=11?5.1:age<=12?5.3:age<=15?5.5:5.8;
+ var at=age<=7?16:age<=9?22:age<=12?27:age<=15?31:34;return{ds:[ds,1.1],cb:[cb,1],at:[at,7]}}
+var G=[{k:'ds',n:'Number memory',ico:'🔢',c:'#A855F7',d:'Remember numbers shown one by one, then type them in order. The list grows by one each time.',m:'Auditory–verbal working memory: holding a list of items in mind for a few seconds.'},
+ {k:'cb',n:'Visual memory',ico:'🟪',c:'#EC4899',d:'Watch the tiles light up, then tap them in the same order. The pattern grows each time.',m:'Visuo-spatial working memory: remembering where things were and in what order.'},
+ {k:'at',n:'Focus game',ico:'🎯',c:'#22D3EE',d:'Tap the COLOUR of the ink as fast as you can, not the word. You have 40 seconds.',m:'Selective attention and self-control: focusing on what matters and ignoring distractions.'}];
+function home(){clear();var last=PT.get('se_mem_hist',[]);
+ app.innerHTML='<div class="hero"><p class="eye">Personality Test · Brain games</p><h1>Memory & Attention</h1><p>Three quick brain games that measure your working memory and focus, the brain skills behind learning, exams and everyday life. Scores are compared with your age.</p><div class="stats"><span>Ages 6–25</span><span>3 games</span><span>6–8 minutes</span><span>Age-based scores</span></div></div>'+
+ PT.startCard({lo:6,hi:25,btn:'Play the brain games ⚡'})+
+ '<div class="card" style="margin-top:14px"><h3>The three games</h3><div class="gcards">'+G.map(function(g){return '<div class="gc" style="--c:'+g.c+'"><i>'+g.ico+'</i><b>'+g.n+'</b><span>'+g.d+'</span></div>'}).join('')+'</div><ul class="tips"><li>Play in a quiet place and do your best on each game.</li><li>Ages 6–7: the focus game uses coloured shapes instead of words.</li></ul><div class="note">Modelled on standard tasks used in memory and attention research and in intelligence scales: digit span, the Corsi block-tapping task and a colour-word (Stroop-type) interference task. A practice tool, not a clinical test.</div></div>'+
+ (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · number '+h.ds+' · visual '+h.cb+' · focus '+h.at+'</p>'}).join('')+'</div>':'');
+ PT.bindStart(function(a){return 'Your scores will be compared with typical scores at age '+a+'.'},function(n,a){S={name:n,age:a,res:{}};intro(0)})}
+function intro(i){clear();var g=G[i];app.innerHTML='<div class="card qanim" style="text-align:center;--c:'+g.c+'"><p class="eye">Game '+(i+1)+' of 3</p><div style="font-size:3.4rem">'+g.ico+'</div><h2>'+g.n+'</h2><p class="dim">'+g.d+'</p><div class="row"><button class="btn" id="b">Start game →</button></div></div>';document.getElementById('b').onclick=[digitStart,corsiStart,attnStart][i]}
+/* ---- game 1: digit span ---- */
+function digitStart(){S.ds={len:3,trial:0,fails:0,best:0};digitTrial()}
+function digitTrial(){clear();var D=S.ds,seq=[];while(seq.length<D.len){var d=R(0,9);if(seq[seq.length-1]!==d)seq.push(d)}D.seq=seq;D.input='';
+ app.innerHTML='<div class="card"><div class="qhead"><span class="eye">🔢 Number memory</span><span class="dim small">'+D.len+' digits</span></div><div class="stage" id="st">Get ready…</div><p class="dim small" style="text-align:center" id="hint">Watch carefully</p></div>';
+ var k=0;later(function f(){var st=document.getElementById('st');if(!st)return;if(k<seq.length){st.textContent=seq[k++];later(function(){if(st)st.textContent='';later(f,200)},800)}else digitInput()},900)}
+function digitInput(){var D=S.ds;app.innerHTML='<div class="card"><div class="qhead"><span class="eye">🔢 Number memory</span><span class="dim small">'+D.len+' digits</span></div><p style="text-align:center">Type the numbers in the same order</p><div class="entry" id="en">&nbsp;</div><div class="pad">'+[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'].map(function(x){return '<button data-x="'+x+'">'+x+'</button>'}).join('')+'</div></div>';
+ [].forEach.call(app.querySelectorAll('.pad button'),function(b){b.onclick=function(){var x=b.dataset.x;if(x==='⌫')D.input=D.input.slice(0,-1);else if(x==='✓'){if(D.input.length)digitCheck();return}else if(D.input.length<D.len)D.input+=x;document.getElementById('en').textContent=D.input||'\u00a0';if(D.input.length===D.len)later(digitCheck,250)}})}
+function digitCheck(){var D=S.ds;clear();var ok=D.input===D.seq.join('');if(ok){D.best=Math.max(D.best,D.len);D.len++;D.trial=0;D.fails=0}else{D.fails++;D.trial++}
+ flash(ok,ok?'Correct!':'The numbers were '+D.seq.join(' '),function(){if(D.fails>=2||D.len>11){S.res.ds=D.best;intro(1)}else digitTrial()})}
+function flash(ok,msg,next){app.innerHTML='<div class="card qanim" style="text-align:center"><div style="font-size:3.4rem">'+(ok?'✅':'❌')+'</div><h3>'+esc(msg)+'</h3></div>';later(next,ok?800:1600)}
+/* ---- game 2: Corsi-style block span ---- */
+function corsiStart(){S.cb={len:S.age<9?2:3,fails:0,best:0};corsiTrial()}
+function corsiTrial(){clear();var C=S.cb,seq=[];while(seq.length<C.len){var t=R(0,8);if(seq.indexOf(t)<0)seq.push(t)}C.seq=seq;C.tap=[];
+ app.innerHTML='<div class="card"><div class="qhead"><span class="eye">🟪 Visual memory</span><span class="dim small">'+C.len+' tiles</span></div><p style="text-align:center" id="msg">Watch the tiles…</p><div class="grid9">'+[0,1,2,3,4,5,6,7,8].map(function(i){return '<button data-i="'+i+'" disabled></button>'}).join('')+'</div></div>';
+ var bs=app.querySelectorAll('.grid9 button'),k=0;later(function f(){if(k<seq.length){var b=bs[seq[k++]];b.classList.add('lit');later(function(){b.classList.remove('lit');later(f,250)},650)}else{document.getElementById('msg').textContent='Now tap them in the same order';[].forEach.call(bs,function(b){b.disabled=false;b.onclick=function(){b.classList.add('tap');later(function(){b.classList.remove('tap')},200);C.tap.push(+b.dataset.i);if(C.tap.length===C.len)later(corsiCheck,300)}})}},700)}
+function corsiCheck(){var C=S.cb,ok=C.tap.join()===C.seq.join();if(ok){C.best=Math.max(C.best,C.len);C.len++;C.fails=0}else C.fails++;
+ flash(ok,ok?'Correct!':'Not quite. Keep going!',function(){if(C.fails>=2||C.len>9){S.res.cb=C.best;intro(2)}else corsiTrial()})}
+/* ---- game 3: colour-word focus (Stroop-type) ---- */
+var COLS=[['RED','#EF4444'],['BLUE','#3B82F6'],['GREEN','#22C55E'],['YELLOW','#EAB308']];
+function attnStart(){var A=S.at={ok:0,bad:0,end:Date.now()+40000,shapes:S.age<=7};attnNext();A.tk=setInterval(function(){var l=Math.max(0,Math.ceil((A.end-Date.now())/1000)),t=document.getElementById('tl');if(t)t.textContent=l+'s';if(l<=0){clearInterval(A.tk);S.res.at=A.ok;S.res.atBad=A.bad;report()}},250)}
+function attnNext(){var A=S.at,w=R(0,3),c=R(0,3);if(Math.random()<.25)c=w;A.ans=c;
+ app.innerHTML='<div class="card"><div class="qhead"><span class="eye">🎯 Focus game</span><span class="pill" id="tl">40s</span></div><p style="text-align:center;margin:6px 0" class="dim">Tap the <b>colour</b> you see'+(A.shapes?'':', not the word')+'</p><div class="stage">'+(A.shapes?'<svg width="120" height="120"><circle cx="60" cy="60" r="50" fill="'+COLS[c][1]+'"/></svg>':'<span class="word" style="color:'+COLS[c][1]+'">'+COLS[w][0]+'</span>')+'</div><div class="cols">'+COLS.map(function(x,i){return '<button data-i="'+i+'" style="background:'+x[1]+'">'+x[0]+'</button>'}).join('')+'</div><p class="dim small" style="text-align:center">✅ '+A.ok+' · ❌ '+A.bad+'</p></div>';
+ var l=Math.max(0,Math.ceil((A.end-Date.now())/1000));document.getElementById('tl').textContent=l+'s';
+ [].forEach.call(app.querySelectorAll('.cols button'),function(b){b.onclick=function(){if(Date.now()>A.end)return;if(+b.dataset.i===A.ans)A.ok++;else A.bad++;attnNext()}})}
+function report(){clear();var n=norm(S.age),r=S.res;var pc=function(k,v){return Math.max(1,Math.min(99,Math.round(PT.ncdf((v-n[k][0])/n[k][1])*100)))};
+ var P={ds:pc('ds',r.ds),cb:pc('cb',r.cb),at:pc('at',r.at)},idx=Math.round((P.ds+P.cb+P.at)/3);
+ var lab=idx>=75?'Excellent':idx>=55?'Above average':idx>=35?'Average':idx>=20?'Below average today':'Needs practice';
+ var acc=r.at+r.atBad?Math.round(r.at/(r.at+r.atBad)*100):0;
+ var H=PT.get('se_mem_hist',[]);H.push({d:new Date().toLocaleDateString('en-IN'),n:S.name,age:S.age,ds:r.ds,cb:r.cb,at:r.at});PT.set('se_mem_hist',H.slice(-20));
+ var tips={ds:['Chunk numbers: remember 9-8-7-6-5-4 as 98-76-54.','Practise reading phone numbers once and saying them back.','Play "I went to the market and bought…" with family.'],cb:['Play memory card (pairs) games.','Draw a map of your route to school from memory.','Try pattern games like Simon or block-tapping apps.'],at:['Study in 25-minute focus blocks with the phone in another room.','Practise mindful breathing for 3 minutes before study.','Get enough sleep: attention drops sharply when tired.']};
+ var weak=['ds','cb','at'].sort(function(a,b){return P[a]-P[b]})[0];var gi=function(k){return G.filter(function(g){return g.k===k})[0]};
+ var html='<div class="hero"><p class="eye">Brain games report · Saurabh Eduverse</p><h1>'+esc(S.name||'Your')+(S.name?'\'s':'')+' memory and focus</h1><p>Age '+S.age+' · '+PT.date()+'</p></div>'+
+ '<div class="card" style="text-align:center"><p class="eye">Memory & attention index</p><div class="ring" style="--p:'+idx+'"><div><div class="big">'+idx+'</div><span class="dim small">percentile</span></div></div><p><span class="pill">'+lab+'</span></p><p class="dim small">Compared with typical scores at age '+S.age+'. 50 is exactly average.</p></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Your three scores</h3><div class="res">'+
+ '<div style="--c:#A855F7">🔢 Number memory<b>'+r.ds+'</b><span class="small dim">digits in a row (typical at your age: '+n.ds[0]+')<br>'+PT.ord(P.ds)+' percentile</span></div>'+
+ '<div style="--c:#EC4899">🟪 Visual memory<b>'+r.cb+'</b><span class="small dim">tiles in a row (typical: '+n.cb[0]+')<br>'+PT.ord(P.cb)+' percentile</span></div>'+
+ '<div style="--c:#22D3EE">🎯 Focus game<b>'+r.at+'</b><span class="small dim">correct in 40 s, '+acc+'% accuracy (typical: '+n.at[0]+')<br>'+PT.ord(P.at)+' percentile</span></div></div></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">What it means</h3>'+G.map(function(g){return '<p><b>'+g.ico+' '+g.n+':</b> '+g.m+' Your result is '+(P[g.k]>=65?'above':P[g.k]>=35?'around':'below')+' the typical level for your age.</p>'}).join('')+'<p class="small dim">Scores can change with sleep, mood and practice. Play again on another day for a fairer picture.</p></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Train your brain: '+gi(weak).n.toLowerCase()+'</h3><ul class="tips">'+tips[weak].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small"><li><b>Number memory</b> follows the digit span task used in intelligence scales such as MISIC and WISC.</li><li><b>Visual memory</b> follows the Corsi block-tapping task.</li><li><b>Focus game</b> follows colour-word interference (Stroop-type) tasks; ages 6–7 play a version with coloured shapes.</li><li>Typical scores by age are approximate values from published developmental studies; percentiles are estimates.</li></ul><div class="note">A practice tool, not a clinical test. If you have concerns about memory or attention, consult a qualified professional.</div></div>'+PT.actions();
+ app.innerHTML=html;scrollTo(0,0);PT.confetti(['#A855F7','#EC4899','#22D3EE','#FACC15']);
+ PT.bind({cert:{test:'Memory & Attention Test',name:S.name||'Student',age:S.age,label:'Brain index',result:PT.ord(idx)+' percentile',sub:'Number '+r.ds+' · Visual '+r.cb+' · Focus '+r.at,icon:'⚡',a1:'#A855F7',a2:'#EC4899'},
+  wa:'⚡ Memory & Attention report\n\nStudent: '+(S.name||'Student')+' (age '+S.age+')\nBrain index: '+PT.ord(idx)+' percentile ('+lab+')\nNumber memory: '+r.ds+' digits\nVisual memory: '+r.cb+' tiles\nFocus game: '+r.at+' correct in 40 s\n\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/memory/',
+  share:'I scored in the '+PT.ord(idx)+' percentile on the Saurabh Eduverse brain games! Try them:',url:'https://saurbheduverse.in/personality/memory/',retake:home})}
+window.__mem={set:function(o){S=o},report:report,norm:norm};
+home();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Big Five Personality Test (Ages 9–25) · Free OCEAN Test · Saurabh Eduverse</title>
+<meta name="description" content="Free Big Five (OCEAN) personality test for students aged 9 to 25: openness, conscientiousness, extraversion, agreeableness and emotional stability, with a junior and a senior form and a detailed personal report.">
+<meta name="theme-color" content="#04141A">
+<meta property="og:title" content="Big Five Personality Test · Saurabh Eduverse">
+<meta property="og:description" content="Discover your OCEAN personality profile with a detailed report. Free.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pt.css?v=2">
+<style>
+:root{--a1:#14B8A6;--a2:#A3E635;--a3:#38BDF8;--bg:#04141A}
+.hero{background:linear-gradient(135deg,#0F766E,#14B8A6 45%,#84CC16)}
+.ocean{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}.ocean b{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:900 1.3rem var(--d);color:#04141A;background:var(--c);box-shadow:0 8px 22px color-mix(in srgb,var(--c) 45%,transparent);animation:float 3s ease-in-out infinite}.ocean b:nth-child(2){animation-delay:.2s}.ocean b:nth-child(3){animation-delay:.4s}.ocean b:nth-child(4){animation-delay:.6s}.ocean b:nth-child(5){animation-delay:.8s}
+@keyframes float{50%{transform:translateY(-6px)}}
+.spec{margin:16px 0}.spec .ends{display:flex;justify-content:space-between;font:700 .8rem var(--b);color:var(--dim)}.spec .trk{position:relative;height:14px;border-radius:9px;margin:6px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 15%,transparent),color-mix(in srgb,var(--c) 70%,transparent))}
+.spec .dot{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 0 18px var(--c);left:50%;transition:left 1.2s cubic-bezier(.2,.8,.2,1)}
+.spec h4{display:flex;align-items:center;gap:8px;margin:0;font:800 1.05rem var(--d)}.spec h4 em{margin-left:auto;font-style:normal;font:800 .8rem var(--b);padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 28%,transparent)}
+.trait{border-radius:20px;padding:16px;margin-top:12px;border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 18%,transparent),rgba(255,255,255,.03))}
+.trait h3{font-size:1.1rem;display:flex;gap:8px;align-items:center}.trait .pc{margin-left:auto;font:900 1.4rem var(--d);color:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}@media(max-width:560px){.two{grid-template-columns:1fr}}.two div{background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.86rem}.two b{display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../">← All tests</a><b>🌈 Big Five Personality</b><a href="../../">Home</a></div>
+<div class="wrap" id="app"></div>
+<script src="../pt.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app'),esc=PT.esc;
+var TR={
+ O:{n:'Openness',full:'Openness to experience',ico:'🎨',c:'#A78BFA',lo:'Practical, prefers the familiar',hi:'Curious, imaginative, loves new ideas',
+  m:'How curious and imaginative you are, and how much you enjoy new ideas, art and experiences.',
+  H:'You love new ideas, creativity and learning for its own sake. You may enjoy science, arts, research and design, and you see many ways to solve a problem.',
+  M:'You balance curiosity with practicality: open to new things when they make sense, and happy with what works.',
+  L:'You are practical and down-to-earth. You like clear, proven ways of doing things, which makes you dependable and focused.',
+  tip:'Try one new thing each week: a book genre, a recipe, a hobby or a museum visit.',job:'Research, design, writing, architecture, entrepreneurship'},
+ C:{n:'Conscientiousness',full:'Conscientiousness',ico:'🗂️',c:'#34D399',lo:'Flexible, spontaneous',hi:'Organised, disciplined, reliable',
+  m:'How organised, responsible and hard-working you are, and how well you plan and finish tasks.',
+  H:'You are organised and dependable, and you finish what you start. This trait is one of the strongest predictors of good marks and success at work.',
+  M:'You can be organised when it matters and relaxed at other times.',
+  L:'You are flexible and spontaneous, and you go with the flow. Planners, checklists and small daily routines can help you turn ideas into results.',
+  tip:'Use a weekly planner and break big tasks into 25-minute focus blocks.',job:'Medicine, accounting, engineering, law, administration'},
+ E:{n:'Extraversion',full:'Extraversion',ico:'🎤',c:'#F59E0B',lo:'Reserved, enjoys quiet time',hi:'Outgoing, energetic, sociable',
+  m:'How much energy you get from being with people, and how talkative and outgoing you are.',
+  H:'You gain energy from people, enjoy talking and often take the lead. You may shine in teams, on stage and in leadership roles.',
+  M:'You are an "ambivert": comfortable in groups and also happy with time alone.',
+  L:'You are reserved and recharge with quiet time. You often think deeply, listen well and work well independently. Being introverted is a strength, not a weakness.',
+  tip:'Play to your style: extraverts can practise listening; introverts can prepare one point to share in each group discussion.',job:'Teaching, sales, media, management (high); research, coding, writing (low)'},
+ A:{n:'Agreeableness',full:'Agreeableness',ico:'🤝',c:'#F472B6',lo:'Direct, competitive',hi:'Kind, cooperative, trusting',
+  m:'How kind, cooperative and trusting you are with others.',
+  H:'You are warm, caring and cooperative, and people feel comfortable with you. Remember that it is fine to say no politely.',
+  M:'You are friendly and cooperative, but you can also stand your ground when needed.',
+  L:'You are direct, honest and competitive, and you question things. Showing appreciation and listening first helps your ideas land well.',
+  tip:'Practise "listen, then respond": repeat back what the other person said before giving your view.',job:'Healthcare, teaching, counselling, social work (high); law, negotiation, business (low)'},
+ S:{n:'Emotional Stability',full:'Emotional stability (low neuroticism)',ico:'🌊',c:'#38BDF8',lo:'Sensitive, feels stress strongly',hi:'Calm, steady, resilient',
+  m:'How calm and steady you stay under stress, and how quickly you bounce back.',
+  H:'You stay calm under pressure and bounce back quickly. This helps in exams, competitions and emergencies.',
+  M:'You handle everyday stress well, with some ups and downs like everyone.',
+  L:'You feel emotions deeply and notice stress quickly. This sensitivity can make you caring and careful. Sleep, exercise, breathing practice and talking to someone you trust help a lot.',
+  tip:'Try 5 minutes of slow breathing daily and keep a short "what went well" journal.',job:'Emergency services, leadership, aviation, surgery (high)'}};
+var TK=['O','C','E','A','S'];
+/* items: [text, trait, reverse?]. Original wording written for Saurabh Eduverse in the style of public-domain Big Five inventories. */
+var SENIOR=[['I enjoy thinking about new ideas and theories.','O'],['I have a lively imagination.','O'],['I like trying food, music or places that are new to me.','O'],['I enjoy art, poetry or music that makes me think.','O'],['I often wonder how things work.','O'],['I prefer to stick with things I already know.','O',1],['I find abstract discussions boring.','O',1],['I rarely daydream.','O',1],['I am not very interested in art or culture.','O',1],['I like to look at a problem from many angles.','O'],
+ ['I finish my tasks on time.','C'],['I keep my things neat and organised.','C'],['I plan my work before I start.','C'],['I pay attention to details.','C'],['I keep my promises.','C'],['I often leave my work until the last minute.','C',1],['I misplace things like keys or notebooks.','C',1],['I get distracted easily from what I am doing.','C',1],['I skip tasks I don\'t feel like doing.','C',1],['I work hard to reach my goals.','C'],
+ ['I feel energised when I am around people.','E'],['I start conversations easily.','E'],['I enjoy being the centre of attention.','E'],['I make friends quickly.','E'],['I like lively places with lots going on.','E'],['I prefer to spend my free time alone.','E',1],['I stay quiet in a group of people I don\'t know.','E',1],['Talking to many people tires me out.','E',1],['I don\'t like to draw attention to myself.','E',1],['I often take the lead in group activities.','E'],
+ ['I care about other people\'s feelings.','A'],['I like helping others, even when it is not my job.','A'],['I trust people easily.','A'],['I try hard not to hurt anyone.','A'],['I forgive people who have upset me.','A'],['I can be rude when I\'m annoyed.','A',1],['Other people\'s problems don\'t interest me much.','A',1],['I like to win arguments even if it upsets others.','A',1],['I find it hard to cooperate when I disagree.','A',1],['I make people feel welcome.','A'],
+ ['I stay calm in difficult situations.','S'],['I am relaxed most of the time.','S'],['I recover quickly when something goes wrong.','S'],['I worry about things a lot.','S',1],['I get upset easily.','S',1],['My mood changes often.','S',1],['I feel nervous before even small events.','S',1],['I get irritated quickly.','S',1],['I often feel low without a clear reason.','S',1],['I rarely feel stressed.','S']];
+var JUNIOR=[['I like learning new things.','O'],['I love making up stories or games.','O'],['I like trying new foods.','O'],['I want to know how things work.','O'],['I like doing the same things every day.','O',1],
+ ['I keep my school bag tidy.','C'],['I finish my homework before I play.','C'],['I take good care of my things.','C'],['I often forget my books or homework.','C',1],['I like to follow a timetable.','C'],
+ ['I like talking to new children.','E'],['I enjoy playing in big groups.','E'],['I like to speak up in class.','E'],['I am quiet around people I don\'t know.','E',1],['I make friends easily.','E'],
+ ['I share my things with others.','A'],['I help my friends when they need it.','A'],['I am kind to animals and people.','A'],['I fight with others often.','A',1],['I say sorry when I am wrong.','A'],
+ ['I stay calm when things go wrong.','S'],['I worry a lot.','S',1],['I get angry quickly.','S',1],['I feel happy most of the time.','S'],['I get scared easily.','S',1]];
+/* typical average answer per item (1–5) and spread, from published Big Five survey data; used to estimate percentiles */
+var NORM={O:[3.6,.6],C:[3.4,.62],E:[3.2,.7],A:[3.8,.55],S:[3.0,.7]};
+var SC5=[['😑','Not like me at all'],['🙁','Not much like me'],['😐','In between'],['🙂','Like me'],['😄','Very much like me']];
+
+function home(){var last=PT.get('se_b5_hist',[]);
+ app.innerHTML='<div class="hero"><p class="eye">Personality Test · Who am I?</p><h1>Big Five Personality</h1><p>The most researched personality model in psychology. Find out where you stand on five traits, known as OCEAN, and what they mean for your studies, friendships and career.</p><div class="ocean">'+['O','C','E','A','N'].map(function(l,i){return '<b style="--c:'+TR[TK[i]].c+'">'+l+'</b>'}).join('')+'</div><div class="stats"><span>Ages 9–25</span><span>25 or 50 statements</span><span>6–10 minutes</span><span>No right or wrong answers</span></div></div>'+
+ PT.startCard({lo:9,hi:25,btn:'Start the Big Five test'})+
+ '<div class="card" style="margin-top:14px"><h3>The five traits</h3><div class="secs">'+TK.map(function(k){return '<div><b>'+TR[k].ico+' '+TR[k].n+'</b>'+TR[k].m+'</div>'}).join('')+'</div><ul class="tips"><li>Read each statement and choose how well it describes you as you usually are, not how you want to be.</li><li>Ages 9–12 get a shorter junior form with simpler sentences.</li><li>No trait is good or bad. Every profile has its own strengths.</li></ul><div class="note">Built on the Big Five (Five-Factor) model of personality and the item style of public-domain research inventories. All statements are original. This is a self-discovery tool, not a clinical assessment.</div></div>'+
+ (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · '+esc(h.sum)+'</p>'}).join('')+'</div>':'');
+ PT.bindStart(function(a){return a<=12?'You will get the <b>Junior form</b> (25 statements).':'You will get the <b>Senior form</b> (50 statements).'},start)}
+function start(nm,age){var set=age<=12?JUNIOR:SENIOR,items=PT.shuf(set.map(function(x){return{q:x[0],grp:x[1],r:!!x[2]}}));
+ PT.run({app:app,items:items,scale:SC5,color:function(g){return TR[g].c},groupName:function(){return age<=12?'Junior form':'Senior form'},onDone:function(ans){report(nm,age,items,ans)}})}
+function report(nm,age,items,ans){var sum={},cnt={};TK.forEach(function(k){sum[k]=0;cnt[k]=0});
+ items.forEach(function(it,i){var v=ans[i]+1;if(it.r)v=6-v;sum[it.grp]+=v;cnt[it.grp]++});
+ var R={};TK.forEach(function(k){var m=sum[k]/cnt[k],z=(m-NORM[k][0])/NORM[k][1],p=Math.round(PT.ncdf(z)*100);R[k]={m:m,p:Math.max(1,Math.min(99,p)),raw:Math.round((m-1)/4*100)}});
+ var lvl=function(p){return p>=70?['High','H']:p>=30?['Average','M']:['Low','L']};
+ var ord=TK.slice().sort(function(a,b){return R[b].p-R[a].p}),top=ord[0];
+ var code=TK.map(function(k){return k+(R[k].p>=70?'+':R[k].p<30?'−':'')}).join(' ');
+ var sumTxt=TK.map(function(k){return TR[k].n+' '+lvl(R[k].p)[0].toLowerCase()}).join(', ');
+ var h=PT.get('se_b5_hist',[]);h.push({d:new Date().toLocaleDateString('en-IN'),n:nm,age:age,sum:'top trait '+TR[top].n});PT.set('se_b5_hist',h.slice(-20));
+ var html='<div class="hero"><p class="eye">Big Five report · Saurabh Eduverse</p><h1>'+esc(nm||'Your')+(nm?'\'s':'')+' personality profile</h1><p>Age '+age+' · '+(age<=12?'Junior':'Senior')+' form · '+PT.date()+'</p><div class="ocean">'+TK.map(function(k){return '<b style="--c:'+TR[k].c+'">'+R[k].p+'</b>'}).join('')+'</div><p class="small" style="text-align:center;opacity:.9">Percentile for each trait: O · C · E · A · S</p></div>'+
+ '<div class="card"><h3 style="margin-top:0">Your personality spectrum</h3><p class="small dim">Each dot shows where you stand compared with typical answers. The middle is average; neither end is better.</p>'+TK.map(function(k){var t=TR[k],l=lvl(R[k].p);return '<div class="spec" style="--c:'+t.c+'"><h4>'+t.ico+' '+t.n+'<em>'+l[0]+' · '+PT.ord(R[k].p)+' percentile</em></h4><div class="trk"><span class="dot" data-x="'+R[k].p+'"></span></div><div class="ends"><span>'+t.lo+'</span><span>'+t.hi+'</span></div></div>'}).join('')+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">✨ Your snapshot</h3><p>'+esc(nm||'You')+' '+(nm?'stands':'stand')+' out most for <b>'+TR[top].n.toLowerCase()+'</b>. '+TR[top][lvl(R[top].p)[1]]+'</p><p class="small dim">Profile code: '+code+' (+ high, − low, plain = average)</p></div>'+
+ TK.map(function(k){var t=TR[k],l=lvl(R[k].p);return '<div class="trait" style="--c:'+t.c+'"><h3>'+t.ico+' '+t.full+'<span class="pc">'+R[k].p+'%</span></h3><p class="small dim" style="margin:4px 0 8px">'+t.m+'</p><p style="margin:0">'+t[l[1]]+'</p><div class="two"><div><b>💡 Try this</b>'+t.tip+'</div><div><b>🎯 Often a good fit for</b>'+t.job+'</div></div></div>'}).join('')+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">For parents and teachers</h3><p class="small">Personality is not a grade. Every profile has strengths. Use this report to understand how the student learns and works best: a highly conscientious child thrives on plans, an extravert on group work, an introvert on quiet reflection, and a sensitive child on reassurance and routine. Traits stay fairly stable but keep developing through the teenage years.</p></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small"><li><b>The Big Five (Five-Factor) model</b>: openness, conscientiousness, extraversion, agreeableness and neuroticism, the most widely replicated personality framework worldwide, including Indian studies.</li><li>Item style follows public-domain research inventories: short first-person statements on a 5-point scale, with half of the statements reverse-scored to reduce "agree with everything" answers.</li><li>Two forms: a junior form (ages 9–12, 25 simple statements) and a senior form (ages 13–25, 50 statements).</li><li>Percentiles are estimated from typical average answers in published survey data, so they are approximate.</li><li>All statements are original, written for Saurabh Eduverse.</li></ul><div class="note">A self-discovery tool, not a clinical or hiring assessment.</div></div>'+PT.actions();
+ app.innerHTML=html;scrollTo(0,0);setTimeout(function(){[].forEach.call(document.querySelectorAll('.dot'),function(d){d.style.left=d.dataset.x+'%'})},150);PT.confetti(['#14B8A6','#A3E635','#A78BFA','#F59E0B','#F472B6','#38BDF8']);
+ PT.bind({cert:{test:'Big Five Personality Test',name:nm||'Student',age:age,label:'Top trait',result:TR[top].n,sub:TK.map(function(k){return k+' '+R[k].p}).join(' · '),icon:'🌈',a1:'#14B8A6',a2:'#84CC16'},
+  wa:'🌈 Big Five Personality report\n\nStudent: '+(nm||'Student')+' (age '+age+')\n\n'+TK.map(function(k){return TR[k].ico+' '+TR[k].n+': '+lvl(R[k].p)[0]+' ('+PT.ord(R[k].p)+' percentile)'}).join('\n')+'\n\nStands out for: '+TR[top].n+'\n\nFree test by Saurabh Eduverse: https://saurbheduverse.in/personality/big-five/',
+  share:'My Big Five personality profile on Saurabh Eduverse: my top trait is '+TR[top].n+'! Find yours:',url:'https://saurbheduverse.in/personality/big-five/',retake:home})}
+window.__b5={SENIOR:SENIOR,JUNIOR:JUNIOR,NORM:NORM};
+home();
+})();
+</script>
+</body>
+</html>
