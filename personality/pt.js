@@ -125,7 +125,7 @@ PT.trNode=function(root){if(!PT.HI||!root)return;var w=document.createTreeWalker
 PT.setLang=function(l){try{localStorage.setItem('se_lang',JSON.stringify(l))}catch(e){}location.reload()};
 (function(){if(typeof document==='undefined'||!document.write||!window.location)return;
  var src=((document.querySelector('script[src*="pt.js"]')||{}).src||'').replace(/pt\.js.*$/,'');
- if(PT.lang==='hi'&&src){document.write('<script src="'+src+'i18n/hi.js?v=2"><\/script>');document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">');
+ if(PT.lang==='hi'&&src){document.write('<script src="'+src+'i18n/hi.js?v=3"><\/script>');document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">');
   document.documentElement.setAttribute('lang','hi');document.write('<style>body,button,input,select,textarea{font-family:"Nunito","Noto Sans Devanagari",sans-serif}h1,h2,h3,h4,.big{font-family:"Outfit","Noto Sans Devanagari",sans-serif}</style>')}
  function boot(){if(PT.lang==='hi'&&PT.HI){PT.trNode(document.body);document.title=PT.tx(document.title);
    new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData'){var t=PT.tx(m.target.nodeValue);if(t!==m.target.nodeValue)m.target.nodeValue=t}else m.addedNodes.forEach(function(x){if(x.nodeType===3){var t=PT.tx(x.nodeValue);if(t!==x.nodeValue)x.nodeValue=t}else if(x.nodeType===1)PT.trNode(x)})})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
