@@ -88,6 +88,8 @@ window.EDU_GAMES = [
   { cls: 12, path: 'class-12/quantum-quest-12', title: 'Quantum Quest 12', ch: 0, topicText: 'Physics & Biology quiz adventure (NCERT, JEE & NEET)', emoji: '🛸' },
 
   /* Fun & Skills (not tied to a class) */
+  { cls: 0, fun: true, path: 'fun/eduverse-craft',        title: 'Eduverse Craft', topicText: '3D block-building sandbox: dig, build, craft, survive and discover science', emoji: '🧱',
+    files: ['../../vendor/three-r128/three.min.js','style.css?v=1','js/noise.js?v=1','js/blocks.js?v=1','js/gen.js?v=1','js/textures.js?v=1','js/world.js?v=1','js/i18n.js?v=1','js/audio.js?v=1','js/recipes.js?v=1','js/science.js?v=1','js/mobs.js?v=1','js/game.js?v=1','js/worker.js?v=1'] },
   { cls: 0, fun: true, path: 'fun/india-run',               title: 'INDIA RUN: Legends of Bharat', topicText: '15 Indian cities, monuments, festivals and multiplayer', emoji: '🏃' },
   { cls: 0, fun: true, path: 'fun/turbo-horizon-bharat',   title: 'Turbo Horizon: Bharat Edition', topic: 'race', emoji: '🏎️',
     files: ['../../vendor/three-r128/three.min.js','../../vendor/three-r128/postprocessing/EffectComposer.js','../../vendor/three-r128/postprocessing/RenderPass.js','../../vendor/three-r128/postprocessing/ShaderPass.js','../../vendor/three-r128/postprocessing/UnrealBloomPass.js','../../vendor/three-r128/shaders/CopyShader.js','../../vendor/three-r128/shaders/GammaCorrectionShader.js','../../vendor/three-r128/shaders/LuminosityHighPassShader.js'] },
