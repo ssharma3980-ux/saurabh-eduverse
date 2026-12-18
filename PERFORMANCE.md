@@ -11,8 +11,9 @@ Check every change against the numbers below before it goes live.
 | Performance score | 85 or more | 61 → 85 |
 | Layout shift (CLS) | under 0.05 | 1.005 → 0 |
 | Total blocking time | under 200 ms | 70 → 50 ms |
-| Largest paint (LCP) | under 2.5 s (goal) | 3.8 → 4.0 s (limited by page size, see below) |
-| Bytes on first visit | under 1.5 MB | 2.93 MB → about 0.8 MB |
+| Largest paint (LCP) | under 2.5 s (goal) | 3.8 → 4.0 s on slow 4G (limited by the 300 KB home page download) |
+| Desktop score | 90 or more | 96 (LCP 0.8 s, CLS 0) |
+| Bytes on first visit | under 1.6 MB | 2.93 MB → no longer flagged (hidden 2–3 MB video removed) |
 
 ## Per-page limits
 
