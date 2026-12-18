@@ -1,0 +1,55 @@
+# Speed budget for saurbheduverse.in
+
+The rule from Saurabh Sir: every page opens and every tap answers in under one second,
+on an ordinary Android phone and on a classroom smart board, without losing the premium look.
+Check every change against the numbers below before it goes live.
+
+## Targets (Google PageSpeed Insights, mobile, https://pagespeed.web.dev)
+
+| Measure | Budget | Home page, 18 Dec 2026 (before → after) |
+| --- | --- | --- |
+| Performance score | 85 or more | 61 → 85 |
+| Layout shift (CLS) | under 0.05 | 1.005 → 0 |
+| Total blocking time | under 200 ms | 70 → 50 ms |
+| Largest paint (LCP) | under 2.5 s (goal) | 3.8 → 4.0 s (limited by page size, see below) |
+| Bytes on first visit | under 1.5 MB | 2.93 MB → about 0.8 MB |
+
+## Per-page limits
+
+- `index.html`: keep it under 950 KB raw (about 300 KB gzip). It is downloaded on every visit (`no-cache`).
+  New big features belong in their own file under `assets/` or `data/`, loaded when that section opens.
+- Any one script that runs on page load: under 150 KB. Question banks stay in `data/` and load lazily (`loadBanks`).
+- Pictures: WebP, no wider than twice the size they are shown at; anything below the first screen gets `loading="lazy"`.
+- Videos: never start downloading a video that is not on screen (`setupHero` checks `v.isConnected`).
+- Fonts: served from `assets/fonts/` (copies of the Google files). Do not add new Google Fonts `<link>`s to the home page;
+  load extra fonts only when the section that needs them opens (as Religion does).
+
+## Animations (phones and smart boards)
+
+- Animate only `transform` and `opacity`. Moving `background-position`, `box-shadow`, `top/bottom`, `width/height`
+  or `filter` repaints the area every frame, which is what makes 4K smart boards stutter.
+  The hero shine (`.hs-sweep`, `.hs-logo:after`) and sparkles (`.hs-sp i`) show how to get the same look on the GPU.
+- Keep `@media (prefers-reduced-motion:reduce)` switches for every looping animation.
+
+## No jumping while loading
+
+- The page stays hidden under the splash until the first full draw (`html.se-ready`, added on DOMContentLoaded,
+  with a 4-second fail-safe). Anything that changes size after that must reserve its space first
+  (fixed `width`/`height` or `aspect-ratio` on images and cards).
+
+## Smart boards
+
+- Test at 1920×1080 and 3840×2160 with touch, and on an older Chrome (80–90): give a fallback for newer CSS
+  (the hero sparkles use `@supports (container-type:inline-size)` and fall back to the old animation).
+- Keep tap targets at least 44 px.
+
+## How to check a page yourself
+
+Open any page with `?perf=1` at the end of the address (for example `https://saurbheduverse.in/?perf=1`).
+A small panel shows first paint, largest paint, layout shifts with the element that moved, long tasks,
+and how many milliseconds each tap took. Nothing is sent anywhere; without `?perf=1` the panel never loads.
+
+## Deploying
+
+Hostinger's Git deploy resets tracked files, so never edit tracked files on the server: commit to the
+`hostinger` branch, bump `?v=` on changed scripts (the service worker caches them), then deploy.

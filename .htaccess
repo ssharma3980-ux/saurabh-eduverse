@@ -53,7 +53,7 @@ RedirectMatch 404 /\.git
 <FilesMatch "(^\.|\.(sql|sqlite|sqlite3|db|key|pin|env|bak|log|jsonl|py|sh)$)">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(README|CHANGELOG)\.md$">
+<FilesMatch "^(README|CHANGELOG|PERFORMANCE)\.md$">
   Require all denied
 </FilesMatch>
 
