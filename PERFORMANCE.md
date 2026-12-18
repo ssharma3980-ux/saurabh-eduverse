@@ -17,8 +17,11 @@ Check every change against the numbers below before it goes live.
 
 ## Per-page limits
 
-- `index.html`: keep it under 950 KB raw (about 300 KB gzip). It is downloaded on every visit (`no-cache`).
-  New big features belong in their own file under `assets/` or `data/`, loaded when that section opens.
+- `index.html`: keep it under 200 KB raw (it is 140 KB). It is downloaded on every visit (`no-cache`), so new code goes in a file,
+  not inline. The app code is in `assets/app/*.js`, loaded by plain `<script src>` tags in the same order as before.
+  Files in `assets/app/` are `no-cache` and network-first in the service worker, so edits show at once (no `?v=` bump needed);
+  unchanged files cost only a tiny 304 check, and Chrome reuses its compiled copy.
+- New big features belong in their own file under `assets/` or `data/`, loaded when that section opens.
 - Any one script that runs on page load: under 150 KB. Question banks stay in `data/` and load lazily (`loadBanks`).
 - Pictures: WebP, no wider than twice the size they are shown at; anything below the first screen gets `loading="lazy"`.
 - Videos: never start downloading a video that is not on screen (`setupHero` checks `v.isConnected`).
