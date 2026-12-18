@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Age-wise IQ Test (Ages 6–25) · Saurabh Eduverse</title>
+<meta name="description" content="Free age-wise IQ practice test for ages 6 to 25, modelled on the structure of Indian and international intelligence scales (MISIC, Binet-Kamat, Bhatia Battery, Raven's Matrices, WISC-V): verbal, numerical, non-verbal picture puzzles, logical reasoning and working memory, with a detailed report.">
+<meta name="theme-color" content="#070B1F">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pt.css?v=1">
+<style>
+:root{--a1:#6D5BFF;--a2:#38BDF8;--a3:#C084FC}
+.memb{min-height:130px;display:grid;place-items:center;background:rgba(0,0,0,.25);border:1px dashed var(--line);border-radius:18px;margin:12px 0;font:800 3.4rem var(--d);color:var(--a2);text-shadow:0 0 24px color-mix(in srgb,var(--a2) 60%,transparent)}
+.seq{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:12px 0}
+.seq .q{font:800 2.2rem var(--d);color:var(--a3);width:64px;text-align:center}
+.mx{display:block;margin:10px auto;max-width:300px;width:100%;color:var(--ink)}
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-weight:800}
+.tbar .tm{margin-left:auto;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-variant-numeric:tabular-nums}
+.tbar .tm.low{background:var(--badbg);color:var(--bad)}
+.secchips{display:flex;gap:6px;flex-wrap:wrap}.secchips i{font-style:normal;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);opacity:.5}.secchips i.on{opacity:1;border-color:var(--a2);background:color-mix(in srgb,var(--a2) 20%,transparent)}.secchips i.done{opacity:.9}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../" id="back">← All tests</a><b id="ttl">🧠 IQ Test · Ages 6–25</b><a href="../../">Home</a></div>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+var ART='<svg class="art" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="gq"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="50" fill="url(#gq)" opacity=".25"/><g fill="none" stroke="#fff" stroke-width="2.2" opacity=".9"><path d="M60 22c-16 0-28 11-28 25 0 8 4 13 8 17 3 3 4 7 4 11h32c0-4 1-8 4-11 4-4 8-9 8-17 0-14-12-25-28-25z"/><path d="M47 83h26M50 91h20"/><path d="M60 30v45M48 40c6 4 18 4 24 0M44 54c10 5 22 5 32 0" opacity=".7"/></g><g fill="#fff"><circle cx="60" cy="30" r="3"/><circle cx="48" cy="40" r="3"/><circle cx="72" cy="40" r="3"/><circle cx="44" cy="54" r="3"/><circle cx="76" cy="54" r="3"/></g></svg>';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function inr(n){return '₹'+Number(n).toLocaleString('en-IN')}
+
+/* ---------- per-age question sets: every age from 6 to 25 gets its own difficulty level (1 to 14) ---------- */
+var LV={6:1,7:2,8:3,9:4,10:5,11:6,12:7,13:8,14:9,15:10,16:11,17:12,18:13,19:13};
+function bandFor(age){var L=LV[age]||14;return{L:L,age:age,k:L===1?'P':L<=3?'A':L<=5?'E':L<=7?'B':L<=10?'C':L<=12?'G':'D',name:'Age '+age+' set (level '+L+' of 14)',min:L===1?20:30,read:age<=7,mu:L===1?.50:.52,sd:.17}}
+function expected(b){return b.mu}
+var SECS={
+ verbal:{n:'Verbal reasoning',ico:'🗣️',m:'Understanding words, word relationships (analogies, similarities) and meanings.',eq:'MISIC Vocabulary and Analogies & Similarities · WISC-V Verbal Comprehension',tips:['Read for 20 minutes every day: a storybook, a children\'s magazine or the newspaper.','Play word games at home: opposites, words that mean the same, "which one does not belong".','When you meet a new word, say it in a sentence of your own and use it again that week.','Talk about how two things are alike, for example a bus and a train, or milk and curd.']},
+ num:{n:'Numerical reasoning',ico:'🔢',m:'Number sense, number patterns and solving word problems mentally.',eq:'MISIC Arithmetic · WISC-V Quantitative Reasoning',tips:['Do small sums in daily life: shop bills, change from ₹100, time left for a train.','Solve one number-pattern or series puzzle a day.','Practise tables and mental tricks (doubling, halving, making tens).','Explain how you got an answer, not only the answer.']},
+ nv:{n:'Non-verbal (picture) reasoning',ico:'🧩',m:'Finding rules in shapes and pictures without using words.',eq:'Raven\'s Progressive Matrices · Bhatia Block Design · WISC-V Fluid and Visual-Spatial',tips:['Solve jigsaws, tangrams and block-building patterns.','Try matrix puzzles: look along the row, then down the column, for what changes.','Draw and copy patterns (rangoli and kolam designs are great practice).','Play spot-the-difference and find-the-odd-picture games.']},
+ logic:{n:'Logical reasoning',ico:'🧠',m:'Thinking step by step: order, direction, codes, relations and conclusions.',eq:'Binet-Kamat reasoning items · Mental Ability (MAT) sections of NTSE and olympiads',tips:['Play chess, ludo strategy or carrom and think two moves ahead.','Solve riddles and simple coding-decoding and direction puzzles.','Draw a quick diagram for relation and seating questions.','Before choosing, check each option against every clue.']},
+ mem:{n:'Working memory',ico:'💭',m:'Holding information in mind for a few seconds and using it.',eq:'MISIC Digit Span · Bhatia Immediate Memory · WISC-V Working Memory',tips:['Practise repeating phone numbers or shopping lists forwards and backwards.','Play memory card games (pairs) and "I went to the market and bought…".','Learn in small chunks: 3 to 4 items at a time.','Sleep 8 to 10 hours; tired brains remember less.']}
+};
+var ORDER=['verbal','num','nv','logic','mem'];
+function COUNTS(L){return L===1?{verbal:5,num:5,nv:5,logic:4,mem:3}:{verbal:6,num:6,nv:6,logic:6,mem:4}}
+
+/* ---------- hand-written items (original, written for Saurabh Eduverse) [question, options, answer index, explanation] ---------- */
+var VERBAL={
+P:[['Which one is an animal?',['🐶','🚗','🍎','🏠'],0,'A dog is an animal.'],
+ ['Which one do we wear on our feet?',['🧢','👟','🧤','👓'],1,'We wear shoes on our feet.'],
+ ['Which one can fly?',['🐘','🐟','🐦','🐄'],2,'A bird can fly.'],
+ ['Which one is a fruit?',['🪑','🍌','✏️','🚲'],1,'A banana is a fruit.'],
+ ['Which one does NOT belong with the others?',['🍎','🍌','🍇','🚗'],3,'Apple, banana and grapes are fruits; the car is not.'],
+ ['Which one do we use to eat food?',['🥄','🔨','🧸','🎈'],0,'We eat with a spoon.']],
+A:[['Cow is to calf as dog is to ___',['puppy','kitten','cub','lamb'],0,'A baby cow is a calf; a baby dog is a puppy.'],
+ ['Which one is the odd one out?',['Apple','Mango','Carrot','Banana'],2,'Carrot is a vegetable; the others are fruits.'],
+ ['Which word means the same as "big"?',['tiny','large','fast','soft'],1,'"Large" means big.'],
+ ['Hot is to cold as up is to ___',['high','down','top','sky'],1,'Hot and cold are opposites; the opposite of up is down.'],
+ ['Which one does NOT belong?',['Red','Blue','Green','Chair'],3,'Red, blue and green are colours.'],
+ ['A bird has wings; a fish has ___',['legs','fins','horns','paws'],1,'A fish moves with fins.']],
+E:[['Which word is the opposite of "brave"?',['bold','cowardly','strong','clever'],1,'A brave person faces danger; a cowardly person runs from it.'],
+ ['Teacher is to classroom as farmer is to ___',['tractor','field','crop','market'],1,'A teacher works in a classroom; a farmer works in a field.'],
+ ['Which one is the odd one out?',['Wheat','Rice','Maize','Rose'],3,'Wheat, rice and maize are cereal crops; a rose is a flower.'],
+ ['Which word means the same as "rapid"?',['slow','quick','heavy','quiet'],1,'"Rapid" means quick.'],
+ ['Pages are to a book as ___ are to a tree.',['roots','leaves','birds','fruits'],1,'A book has many pages; a tree has many leaves.'],
+ ['Which word can be made using only the letters of HEART (each letter once)?',['EARTH','HEATS','HEARD','TREAD'],0,'EARTH uses E, A, R, T, H; the others need an S or a D.']],
+B:[['Book is to library as painting is to ___',['artist','museum','brush','frame'],1,'Books are kept in a library; paintings are kept in a museum.'],
+ ['Which one is the odd one out?',['Mercury','Venus','Moon','Mars'],2,'Mercury, Venus and Mars are planets; the Moon is a satellite.'],
+ ['Which word means the same as "ancient"?',['modern','very old','broken','famous'],1,'"Ancient" means very old.'],
+ ['Which word is the opposite of "generous"?',['kind','selfish','rich','honest'],1,'A generous person gives freely; a selfish person does not.'],
+ ['Doctor : Hospital :: Teacher : ___',['Student','School','Book','Exam'],1,'A doctor works in a hospital; a teacher works in a school.'],
+ ['Which word can go before all three: ball, print, step?',['Hand','Foot','Eye','Basket'],1,'Football, footprint, footstep.']],
+C:[['"Ephemeral" most nearly means:',['lasting a very short time','extremely large','full of light','easily broken'],0,'Ephemeral things last only a short time, like a soap bubble.'],
+ ['Pen : Writer :: Scalpel : ___',['Nurse','Surgeon','Painter','Tailor'],1,'A writer works with a pen; a surgeon works with a scalpel.'],
+ ['Which one is the odd one out?',['Telescope','Microscope','Periscope','Stethoscope'],3,'The first three are optical instruments; a stethoscope is for listening.'],
+ ['Which word is the opposite of "scarce"?',['rare','abundant','small','costly'],1,'Scarce means in short supply; abundant means plentiful.'],
+ ['Caterpillar : Butterfly :: Tadpole : ___',['Fish','Frog','Lizard','Tortoise'],1,'A caterpillar grows into a butterfly; a tadpole grows into a frog.'],
+ ['"Meticulous" most nearly means:',['careless','very careful and precise','very quick','very loud'],1,'A meticulous person pays close attention to every detail.']],
+G:[['"Pragmatic" most nearly means:',['practical and realistic','very proud','full of doubts','related to music'],0,'A pragmatic person deals with things in a sensible, practical way.'],
+ ['Which word is the opposite of "transparent"?',['clear','opaque','thin','shiny'],1,'Light passes through transparent things but not through opaque ones.'],
+ ['Thermometer : Temperature :: Barometer : ___',['Humidity','Atmospheric pressure','Wind speed','Rainfall'],1,'A barometer measures atmospheric pressure.'],
+ ['Which one does NOT belong?',['Iron','Copper','Aluminium','Bronze'],3,'Iron, copper and aluminium are elements; bronze is an alloy (copper + tin).'],
+ ['"Lethargic" most nearly means:',['full of energy','sluggish and tired','deadly','talkative'],1,'Lethargic means lacking energy.'],
+ ['Which word is spelt correctly?',['Accomodation','Accommodation','Acommodation','Accomadation'],1,'Accommodation has a double c and a double m.']],
+D:[['"Ubiquitous" most nearly means:',['found everywhere','extremely rare','hard to understand','easily angered'],0,'Ubiquitous means present everywhere, like mobile phones today.'],
+ ['Which word is the opposite of "candid"?',['frank','evasive','honest','open'],1,'Candid means frank and open; evasive means avoiding a direct answer.'],
+ ['Architect : Blueprint :: Composer : ___',['Orchestra','Score','Concert','Singer'],1,'An architect writes a plan as a blueprint; a composer writes music as a score.'],
+ ['Which word does NOT belong?',['Benevolent','Altruistic','Philanthropic','Parsimonious'],3,'The first three describe giving to others; parsimonious means stingy.'],
+ ['"Mitigate" most nearly means:',['make worse','make less severe','measure exactly','postpone'],1,'To mitigate is to reduce how bad something is.'],
+ ['Fish : School :: Wolf : ___',['Herd','Pack','Flock','Swarm'],1,'A group of fish is a school; a group of wolves is a pack.']]
+};
+var LOGIC={
+P:[['What comes next? 🔴 🟡 🔴 🟡 🔴 …',['🟡','🔴','🟢','🔵'],0,'The colours take turns: red, yellow, red, yellow, red, so yellow comes next.'],
+ ['What comes next? 🐱 🐶 🐶 🐱 🐶 🐶 🐱 …',['🐱','🐶','🐭','🐰'],1,'The pattern is cat, dog, dog, again and again; after a cat comes a dog.'],
+ ['Which one is the biggest?',['🐜','🐘','🐁','🐤'],1,'The elephant is the biggest.'],
+ ['It is raining outside. What should we take?',['☂️','🕶️','🪁','🏖️'],0,'An umbrella keeps us dry in the rain.'],
+ ['Which one do we need at night to see?',['💡','☀️','🌈','🍦'],0,'At night we switch on a light.']],
+A:[['Riya is taller than Aman. Aman is taller than Zoya. Who is the shortest?',['Riya','Aman','Zoya','Cannot say'],2,'Riya > Aman > Zoya, so Zoya is the shortest.'],
+ ['All the balls in a box are red. Tara takes a ball from the box. What colour is it?',['Blue','Red','Green','Cannot say'],1,'Every ball in the box is red, so Tara\'s ball is red.'],
+ ['If today is Monday, what day will it be the day after tomorrow?',['Tuesday','Wednesday','Thursday','Sunday'],1,'Tomorrow is Tuesday; the day after is Wednesday.'],
+ ['Meena reaches school before Ravi. Ravi reaches before Tara. Who reaches first?',['Meena','Ravi','Tara','Cannot say'],0,'Meena comes before Ravi, and Ravi before Tara.'],
+ ['A clock shows 3 o\'clock. What time will it show after 2 hours?',['4 o\'clock','5 o\'clock','1 o\'clock','6 o\'clock'],1,'3 + 2 = 5 o\'clock.'],
+ ['What comes next? 2, 4, 6, 8, …',['9','10','12','11'],1,'Add 2 each time: 8 + 2 = 10.']],
+E:[['Ravi is older than Sunil. Sunil is older than Mohan. Mohan is older than Kiran. Who is the youngest?',['Ravi','Sunil','Mohan','Kiran'],3,'Ravi > Sunil > Mohan > Kiran, so Kiran is the youngest.'],
+ ['If 1 January is a Sunday, what day is 8 January?',['Sunday','Monday','Saturday','Tuesday'],0,'7 days later is the same day of the week.'],
+ ['If BAT is written as 2-1-20 (each letter\'s place in the alphabet), how is CAT written?',['3-1-20','2-1-21','3-2-20','4-1-20'],0,'C is the 3rd letter, A the 1st and T the 20th.'],
+ ['You face East and turn left. Which direction do you face now?',['North','South','West','East'],0,'Left of East is North.'],
+ ['All cats have tails. Tommy has a tail. What can we say for sure?',['Tommy is a cat','Tommy may or may not be a cat','Tommy is a dog','Tommy has no tail'],1,'Many animals have tails, so having a tail does not prove Tommy is a cat.'],
+ ['What comes next? A, C, E, G, …',['H','I','J','K'],1,'Skip one letter each time: G, (H), I.']],
+B:[['All roses are flowers. Some flowers fade quickly. Which statement is certainly true?',['All roses fade quickly','Some roses fade quickly','All roses are flowers','No flower is a rose'],2,'Only "all roses are flowers" is given; we cannot know which flowers fade.'],
+ ['In a code, CAT is written as DBU. How is DOG written?',['EPH','CNF','DOH','EOH'],0,'Each letter moves one step forward: D→E, O→P, G→H.'],
+ ['Arun faces North. He turns right, and then right again. Which way does he face now?',['North','East','South','West'],2,'Right from North is East; right from East is South.'],
+ ['Five friends sit in a row. Priya is in the middle. Karan sits just to the left of Priya. How many people sit to the left of Karan?',['0','1','2','3'],1,'Priya is 3rd, Karan is 2nd, so one person is to his left.'],
+ ['Which number is the odd one out? 3, 5, 7, 9, 11',['3','7','9','11'],2,'All others are prime numbers; 9 = 3 × 3.'],
+ ['Mohan is Rani\'s brother. Rani is Sita\'s daughter. How is Mohan related to Sita?',['Son','Brother','Father','Nephew'],0,'Rani is Sita\'s child and Mohan is Rani\'s brother, so Mohan is Sita\'s son.']],
+C:[['No reptile has fur. All snakes are reptiles. Which conclusion follows?',['Some snakes have fur','No snake has fur','All furry animals are snakes','Snakes are the only reptiles'],1,'Snakes are reptiles, and no reptile has fur, so no snake has fur.'],
+ ['In a code, each letter is replaced by the letter two places after it (A→C). What is the code for LAMP?',['NCOR','MBNQ','NCPR','OCOR'],0,'L→N, A→C, M→O, P→R.'],
+ ['A is B\'s sister. C is B\'s mother. D is C\'s father. How is A related to D?',['Granddaughter','Daughter','Niece','Grandmother'],0,'A is C\'s daughter, and C is D\'s child, so A is D\'s granddaughter.'],
+ ['Statements: Some pens are blue. All blue things are bright. Conclusions: I. Some pens are bright. II. All pens are bright.',['Only I follows','Only II follows','Both follow','Neither follows'],0,'The blue pens are bright, so some pens are bright; we know nothing about all pens.'],
+ ['Neha walks 4 km north and then 3 km east. How far is she from her starting point?',['5 km','7 km','1 km','6 km'],0,'The path makes a right triangle: √(4² + 3²) = 5 km.'],
+ ['In a non-leap year, 1 January is a Monday. What day is 1 February?',['Wednesday','Thursday','Friday','Sunday'],1,'January has 31 days = 4 weeks + 3 days, so Monday + 3 = Thursday.']],
+G:[['Statements: All doctors are educated. No educated person is careless. Conclusions: I. No doctor is careless. II. Some careless people are doctors.',['Only I follows','Only II follows','Both follow','Neither follows'],0,'Doctors are educated and no educated person is careless, so no doctor is careless; II contradicts this.'],
+ ['If SCHOOL is coded as TDIPPM, how is COLLEGE coded?',['DPMMFHF','DPMMFGF','DQMMFHF','CPMMFHF'],0,'Each letter moves one step forward: C→D, O→P, L→M, L→M, E→F, G→H, E→F.'],
+ ['A man walks 5 km south, turns left and walks 3 km, then turns left again and walks 5 km. Where is he from his starting point?',['3 km East','3 km West','5 km North','8 km East'],0,'South, then left = East 3 km, then left = North 5 km, which cancels the first 5 km. He ends 3 km East.'],
+ ['In a class of 40 students, Ritu is 12th from the top. What is her rank from the bottom?',['28th','29th','30th','27th'],1,'Rank from bottom = 40 − 12 + 1 = 29.'],
+ ['If the day before yesterday was Thursday, what day will it be the day after tomorrow?',['Sunday','Monday','Tuesday','Saturday'],1,'Today is Saturday, so the day after tomorrow is Monday.'],
+ ['Find the missing number: 4, 9, 16, 25, ?, 49',['30','36','42','35'],1,'These are squares: 2², 3², 4², 5², 6² = 36, 7².']],
+D:[['All engineers are graduates. Some graduates are teachers. Which conclusion definitely follows?',['Some engineers are teachers','All teachers are graduates','Some teachers are engineers','None of these follows'],3,'The teachers who are graduates may or may not be engineers, so nothing about engineers and teachers follows.'],
+ ['P, Q, R, S and T sit in a row facing north. R is in the middle. P is just to the right of R. T is at the left end. Q is not next to T. Who is at the right end?',['Q','S','P','T'],0,'T is 1st, R 3rd, P 4th. Q cannot be 2nd (next to T), so Q is 5th and S is 2nd.'],
+ ['If PAPER is written as QBQFS, how is PENCIL written?',['QFODJM','QEODJM','QFODIM','OFODJM'],0,'Each letter moves one step forward.'],
+ ['Pointing to a photo, Aman says, "Her mother is the only daughter of my mother." How is Aman related to the woman in the photo?',['Brother','Father','Maternal uncle','Cousin'],2,'The only daughter of Aman\'s mother is Aman\'s sister; the woman is his sister\'s daughter, so he is her maternal uncle.'],
+ ['What is the angle between the hour and minute hands of a clock at 3:15?',['0°','7.5°','15°','22.5°'],1,'Minute hand at 90°; hour hand moves 0.5° per minute, so it is at 90° + 7.5° = 97.5°. Difference 7.5°.'],
+ ['15 August 2025 was a Friday. What day of the week was 15 August 2026?',['Friday','Saturday','Sunday','Thursday'],1,'There are 365 days between them (no 29 February), which is 52 weeks + 1 day.']]
+};
+
+/* ---------- item helpers ---------- */
+function mk(sec,q,opts,ans,ex,fig,extra){var idx=shuf(opts.map(function(_,i){return i}));var it={sec:sec,q:q,opts:idx.map(function(i){return opts[i]}),a:idx.indexOf(ans),ex:ex,fig:fig||''};if(extra)for(var k in extra)it[k]=extra[k];return it}
+function numOpts(ans,cands){var s=[ans];cands.forEach(function(c){if(c!==ans&&c>=0&&s.indexOf(c)<0&&s.length<4)s.push(c)});var k=1;while(s.length<4){var c=ans+(k%2?1:-1)*Math.ceil(k/2)*(Math.abs(ans)>50?5:1);if(c>=0&&s.indexOf(c)<0)s.push(c);k++}return s}
+function isEmoji(s){return /^[\u2190-\u2BFF\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF\uFE0F\s]+$/.test(s)&&!/[A-Za-z0-9]/.test(s)}
+
+/* ---------- numerical (generated fresh each attempt, answers computed) ---------- */
+function seriesItem(b){var t,a,seq,ans,ex,cands;
+ if(b==='P'){var s=R(1,3);seq=[s,s+1,s+2,s+3];ans=s+4;ex='Count up by 1.';cands=[ans+1,ans-2,ans+2]}
+ else if(b==='A'){if(Math.random()<.6){var s0=R(1,10),d=R(2,5);seq=[0,1,2,3].map(function(i){return s0+i*d});ans=s0+4*d;ex='Add '+d+' each time.';cands=[ans+1,ans-1,ans+d]}else{var s1=R(30,45),d1=R(3,5);seq=[0,1,2,3].map(function(i){return s1-i*d1});ans=s1-4*d1;ex='Take away '+d1+' each time.';cands=[ans+1,ans-1,ans-d1]}}
+ else if(b==='B'){t=R(0,2);if(t===0){var g=R(2,3);seq=[g,g*2,g*4,g*8];ans=g*16;ex='Multiply by 2 each time.';cands=[g*12,g*10,g*16+2]}else if(t===1){var x=R(2,9),p=R(2,4),q=R(5,8);seq=[x,x+p,x+p+q,x+2*p+q,x+2*p+2*q];ans=x+3*p+2*q;ex='Add '+p+', then '+q+', in turns.';cands=[ans+q-p,ans+1,ans-1]}else{var n=R(2,5);seq=[n,n+1,n+2,n+3].map(function(v){return v*v});ans=(n+4)*(n+4);ex='These are square numbers: '+n+'², '+(n+1)+'², '+(n+2)+'², '+(n+3)+'², so next is '+(n+4)+'².';cands=[ans-1,ans+1,(n+3)*(n+3)+(n+3)]}}
+ else if(b==='C'){t=R(0,2);if(t===0){var m=R(2,4);seq=[m];for(var i=0;i<3;i++)seq.push(seq[i]*2+1);ans=seq[3]*2+1;ex='Each number is double the last, plus 1.';cands=[seq[3]*2,ans+2,ans-2]}else if(t===1){var u=R(3,8);seq=[u,u+1,u+3,u+6,u+10];ans=u+15;ex='The gaps grow by one: +1, +2, +3, +4, so next is +5.';cands=[u+14,u+16,u+20]}else{var f1=R(1,3),f2=R(2,4);seq=[f1,f2,f1+f2,f1+2*f2,2*f1+3*f2];ans=3*f1+5*f2;ex='Each number is the sum of the two before it.';cands=[ans+1,ans-1,seq[4]+f2]}}
+ else{t=R(0,2);if(t===0){var c0=R(1,3);seq=[c0,c0+1,c0+2,c0+3].map(function(v){return v*v*v});ans=Math.pow(c0+4,3);ex='These are cubes: '+c0+'³ … so next is '+(c0+4)+'³.';cands=[ans-1,Math.pow(c0+4,2)*(c0+3),ans+(c0+4)]}else if(t===1){var P=[2,3,5,7,11,13,17,19,23,29,31,37],st=R(0,6);seq=P.slice(st,st+5);ans=P[st+5];ex='These are consecutive prime numbers.';cands=[ans+2,ans-1,ans+1]}else{var a1=R(2,5),a2=R(20,30),k=R(2,3);seq=[a1,a2,a1*k,a2-3,a1*k*k,a2-6];ans=a1*k*k*k;ex='Two series take turns: '+a1+', '+a1*k+', '+a1*k*k+' (× '+k+') and '+a2+', '+(a2-3)+', '+(a2-6)+' (− 3).';cands=[a2-9,ans+k,a1*k*k+k]}}
+ return mk('num','What number comes next?',numOpts(ans,cands).map(String),0,ex,'<div class="seq">'+seq.map(function(v){return '<span class="pill" style="font-size:1.25rem;min-width:44px;text-align:center">'+v+'</span>'}).join('')+'<span class="q">?</span></div>')}
+function wordItem(b,used){var T={
+ P:[function(){var n=R(2,6);return['How many apples are there?',n,'Count them one by one: '+n+'.','<div class="seq" style="font-size:2rem">'+'🍎'.repeat(n)+'</div>']},
+   function(){var a=R(1,3),c=R(1,2);return['How many balloons in all?',a+c,a+' + '+c+' = '+(a+c)+'.','<div class="seq" style="font-size:2rem">'+'🎈'.repeat(a)+' <b style="font-size:1.4rem">+</b> '+'🎈'.repeat(c)+'</div>']},
+   function(){var a=R(3,5),c=R(1,2);return['There were '+a+' birds. '+c+' flew away. How many are left?',a-c,a+' − '+c+' = '+(a-c)+'.','<div class="seq" style="font-size:2rem">'+'🐦'.repeat(a)+'</div>']}],
+ A:[function(){var a=R(12,30),c=R(5,15);return['Riya has '+a+' pencils. She buys '+c+' more. How many pencils does she have now?',a+c,a+' + '+c+' = '+(a+c)+'.']},
+   function(){var a=R(20,40),c=R(6,15);return['There are '+a+' birds on a tree. '+c+' fly away. How many are left?',a-c,a+' − '+c+' = '+(a-c)+'.']},
+   function(){var r=R(3,5),c=R(3,6);return['A box has '+r+' rows with '+c+' laddoos in each row. How many laddoos are there?',r*c,r+' × '+c+' = '+(r*c)+'.']},
+   function(){var p=R(5,12),n=R(2,4);return['One pencil costs '+inr(p)+'. How much do '+n+' pencils cost?',p*n,p+' × '+n+' = '+(p*n)+'.']}],
+ B:[function(){var n=R(4,8),e=R(5,9);return[n+' children share '+(n*e)+' toffees equally. How many does each child get?',e,(n*e)+' ÷ '+n+' = '+e+'.']},
+   function(){var k=R(2,12)*4;return['What is 25% of '+k+'?',k/4,'25% is one quarter: '+k+' ÷ 4 = '+(k/4)+'.']},
+   function(){var p=R(15,45),n=R(3,6);return['A notebook costs '+inr(p)+'. Aman pays for '+n+' notebooks with a '+inr(500)+' note. How much change does he get?',500-p*n,p+' × '+n+' = '+(p*n)+'; 500 − '+(p*n)+' = '+(500-p*n)+'.']},
+   function(){var s=R(4,8)*10,t=R(2,4);return['A bus travels at '+s+' km per hour. How far does it go in '+t+' hours?',s*t,s+' × '+t+' = '+(s*t)+' km.']}],
+ C:[function(){var p=R(4,12)*100,d=pick([10,20,25]);return['A shirt marked '+inr(p)+' is sold at a '+d+'% discount. What is the selling price (in ₹)?',p-p*d/100,d+'% of '+p+' is '+(p*d/100)+'; '+p+' − '+(p*d/100)+' = '+(p-p*d/100)+'.']},
+   function(){var a=R(2,4),c=R(3,5),k=R(4,9);return['In a class the ratio of boys to girls is '+a+' : '+c+'. There are '+((a+c)*k)+' students. How many girls are there?',c*k,'One part = '+((a+c)*k)+' ÷ '+(a+c)+' = '+k+'; girls = '+c+' × '+k+' = '+(c*k)+'.']},
+   function(){var x=R(40,60),y=R(40,60),z=R(40,60);var r=(x+y+z)%3;z-=r;return['The average of three marks is asked. The marks are '+x+', '+y+' and '+z+'. What is the average?',(x+y+z)/3,'('+x+' + '+y+' + '+z+') ÷ 3 = '+((x+y+z)/3)+'.']},
+   function(){var c=R(2,5)*100,p=pick([10,20,25]);return['A shopkeeper buys a fan for '+inr(c)+' and sells it at a profit of '+p+'%. What is the selling price (in ₹)?',c+c*p/100,p+'% of '+c+' = '+(c*p/100)+'; '+c+' + '+(c*p/100)+' = '+(c+c*p/100)+'.']}],
+ D:[function(){var pr=pick([[6,3,2],[12,6,4],[10,15,6],[20,30,12],[12,24,8]]);return['Asha can finish a job in '+pr[0]+' days and Bilal in '+pr[1]+' days. Working together, how many days will they take?',pr[2],'Together they do 1/'+pr[0]+' + 1/'+pr[1]+' = 1/'+pr[2]+' of the job per day.']},
+   function(){var p=R(2,9)*1000;return['A price of '+inr(p)+' is raised by 20% and then lowered by 20%. What is the final price (in ₹)?',p*96/100,'After +20%: '+(p*12/10)+'; after −20%: '+(p*12/10)+' × 0.8 = '+(p*96/100)+' (a 4% fall overall).']},
+   function(){var pr=pick([[60,40,48],[30,20,24],[40,60,48],[45,30,36]]);return['A car goes from Agra to Delhi at '+pr[0]+' km/h and returns at '+pr[1]+' km/h. What is its average speed for the whole trip (km/h)?',pr[2],'For equal distances, average speed = 2xy ÷ (x + y) = '+pr[2]+' km/h.']},
+   function(){var p=R(2,8)*1000,r=pick([5,8,10]),t=R(2,4);return['What is the simple interest on '+inr(p)+' at '+r+'% per year for '+t+' years (in ₹)?',p*r*t/100,'SI = P × R × T ÷ 100 = '+(p*r*t/100)+'.']}]};
+ var list=T[b].map(function(f,i){return i}).filter(function(i){return used.indexOf(i)<0});var i=pick(list);used.push(i);var r=T[b][i]();var ans=r[1];
+ return mk('num',r[0],numOpts(ans,[ans+10,ans-10,ans*2,Math.round(ans/2)]).map(String),0,r[2],r[3]||'')}
+
+/* ---------- non-verbal figures (SVG drawn in the page) ---------- */
+function shp(t,x,y,r,f){var st=f==='e'?'fill="none"':f==='g'?'fill="currentColor" fill-opacity=".3"':'fill="currentColor"';var sw='stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"';
+ if(t===0)return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+st+' '+sw+'/>';
+ if(t===1)return '<rect x="'+(x-r*.9)+'" y="'+(y-r*.9)+'" width="'+(1.8*r)+'" height="'+(1.8*r)+'" '+st+' '+sw+'/>';
+ if(t===2)return '<polygon points="'+x+','+(y-r)+' '+(x+r)+','+(y+r*.8)+' '+(x-r)+','+(y+r*.8)+'" '+st+' '+sw+'/>';
+ return '<polygon points="'+x+','+(y-r)+' '+(x+r)+','+y+' '+x+','+(y+r)+' '+(x-r)+','+y+'" '+st+' '+sw+'/>'}
+function cellG(c,ox,oy,S){var r=S*(c.n===1?.22:c.n===2?.15:.12);var pos={1:[[.5,.5]],2:[[.29,.5],[.71,.5]],3:[[.5,.27],[.26,.71],[.74,.71]]}[c.n];return pos.map(function(p){return shp(c.s,ox+p[0]*S,oy+p[1]*S,r,c.f)}).join('')}
+function cellSvg(c,S){S=S||72;return '<svg viewBox="0 0 '+S+' '+S+'" width="'+S+'" height="'+S+'" style="color:var(--ink)">'+cellG(c,0,0,S)+'</svg>'}
+var SHN=['circle','square','triangle','diamond'],FN={s:'filled',e:'empty',g:'shaded'};
+function matrixItem(b){var sh=shuf([0,1,2,3]).slice(0,3),cn=shuf([1,2,3]),fl=shuf(['s','e','g']);
+ var rule=(b==='P'||b==='A')?{s:'row',n:'col',f:'const'}:b==='B'?{s:'row',n:'col',f:'latin'}:{s:'latin',n:'col',f:'latin2'};
+ function v(k,r,c){var ru=rule[k],i=ru==='row'?r:ru==='col'?c:ru==='latin'?(r+c)%3:ru==='latin2'?(r+2*c)%3:0;return k==='s'?sh[i]:k==='n'?cn[i]:fl[i]}
+ function at(r,c){return{s:v('s',r,c),n:v('n',r,c),f:v('f',r,c)}}
+ var S=86,g=6,W=3*S+4*g,h='<svg class="mx" viewBox="0 0 '+W+' '+W+'">';
+ for(var r=0;r<3;r++)for(var c=0;c<3;c++){var x=g+c*(S+g),y=g+r*(S+g);h+='<rect x="'+x+'" y="'+y+'" width="'+S+'" height="'+S+'" rx="10" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>';
+  h+=(r===2&&c===2)?'<text x="'+(x+S/2)+'" y="'+(y+S/2+16)+'" text-anchor="middle" font-size="46" font-weight="800" fill="#7A5AF8">?</text>':cellG(at(r,c),x,y,S)}
+ h+='</svg>';var A=at(2,2);
+ var o1={s:sh.filter(function(z){return z!==A.s})[0],n:A.n,f:A.f},o2={s:A.s,n:cn.filter(function(z){return z!==A.n})[0],f:A.f},o3={s:A.s,n:A.n,f:fl.filter(function(z){return z!==A.f})[0]};
+ var ex=rule.f==='const'?'Each row keeps one shape, and the number of shapes goes along the columns. The last row is '+SHN[A.s]+'s, and the last column has '+A.n+'.':
+  rule.s==='row'?'Shape stays the same along each row; the number changes by column; each row and column uses each shading once. The answer is '+A.n+' '+FN[A.f]+' '+SHN[A.s]+(A.n>1?'s':'')+'.':
+  'Each row and column has each shape once and each shading once; the number of shapes depends on the column. The answer is '+A.n+' '+FN[A.f]+' '+SHN[A.s]+(A.n>1?'s':'')+'.';
+ return mk('nv','Which picture fills the empty box (?)',[A,o1,o2,o3].map(function(c){return cellSvg(c)}),0,ex,h)}
+function arrow(a,S){S=S||64;var m=S/2;return '<svg viewBox="0 0 '+S+' '+S+'" width="'+S+'" height="'+S+'" style="color:var(--ink)"><circle cx="'+m+'" cy="'+m+'" r="'+(m-3)+'" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/><g transform="rotate('+a+' '+m+' '+m+')"><line x1="'+m+'" y1="'+(S*.8)+'" x2="'+m+'" y2="'+(S*.3)+'" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><polygon points="'+m+','+(S*.12)+' '+(m+10)+','+(S*.34)+' '+(m-10)+','+(S*.34)+'" fill="currentColor"/></g></svg>'}
+function rotItem(b){var a0=pick([0,45,90,135,180,225,270,315]),fr,ans,ex,alt;
+ if(b==='P'||b==='A'){fr=[0,1,2,3].map(function(i){return a0+90*i});ans=a0+360;ex='The arrow turns a quarter turn (90°) clockwise each time.';alt=[90,180,270]}
+ else if(b==='B'||b==='C'){var d=pick([45,-45]);fr=[0,1,2,3].map(function(i){return a0+d*i});ans=a0+4*d;ex='The arrow turns 45° '+(d>0?'clockwise':'anticlockwise')+' each time.';alt=[45,-45,180]}
+ else{fr=[a0,a0+45,a0+135,a0+270];ans=a0+450;ex='The turn grows each time: 45°, then 90°, then 135°, so next is 180°.';alt=[45,-45,180]}
+ var opts=[ans].concat(alt.map(function(x){return ans+x})).map(function(x){return arrow(((x%360)+360)%360)});
+ return mk('nv','The arrow turns in a pattern. Which one comes next?',opts,0,ex,'<div class="seq">'+fr.map(function(x){return arrow(((x%360)+360)%360,58)}).join('')+'<span class="q">?</span></div>')}
+function oddItem(b){var sh=shuf([0,1,2,3]),n=R(1,3),f=pick(['s','e','g']);var other=pick([1,2,3].filter(function(z){return z!==n}));
+ var cells=[{s:sh[0],n:n,f:f},{s:sh[1],n:n,f:f},{s:sh[2],n:n,f:f},{s:sh[3],n:other,f:f}];
+ return mk('nv','Which picture is the odd one out?',cells.map(function(c){return cellSvg(c)}),3,'Three pictures have '+n+' shape'+(n>1?'s':'')+'; the odd one has '+other+'.')}
+function sameItem(){var sh=shuf([0,1,2,3]),c={s:sh[0],n:R(1,3),f:pick(['s','e','g'])};var fl=['s','e','g'].filter(function(z){return z!==c.f});
+ var o=[c,{s:sh[1],n:c.n,f:c.f},{s:c.s,n:c.n===3?2:c.n+1,f:c.f},{s:c.s,n:c.n,f:fl[0]}];
+ return mk('nv','Which picture is exactly the same as this one?',o.map(function(z){return cellSvg(z)}),0,'Same shape, same number and same shading.','<div class="seq">'+cellSvg(c,90)+'</div>')}
+
+/* ---------- working memory ---------- */
+var EMO=['🍎','🐶','⭐','🚗','🌸','🐟','⚽','🎈','🌙','🐘'];
+function memItem(pic,len0,back){var len=len0+(back?-1:0),pool=pic?shuf(EMO):shuf([0,1,2,3,4,5,6,7,8,9]);var seq=pool.slice(0,len),unused=pool.slice(len);
+ var tgt=back?seq.slice().reverse():seq.slice();var j=R(0,len-2);var d1=tgt.slice();var t=d1[j];d1[j]=d1[j+1];d1[j+1]=t;
+ var d2=tgt.slice();d2[R(0,len-1)]=unused[0];var d3=back?seq.slice():seq.slice().reverse();
+ var opts=[tgt,d1,d2,d3].map(function(s){return s.join(' ')});
+ return mk('mem',back?'Watch the numbers one by one. Then choose them in <b>REVERSE</b> (backward) order.':(pic?'Watch the pictures one by one. Then choose them in the same order.':'Watch the numbers one by one. Then choose them in the same order.'),opts,0,(back?'Shown: ':'The order was: ')+seq.join(' ')+(back?' → backward: '+tgt.join(' '):''),'',{mem:{seq:seq}})}
+
+/* hand-written items: each set has a level; an age gets the items closest to its own level */
+var BASE={P:1,A:2,E:4,B:6,C:9,G:11,D:13};
+function pickHand(pool,sec,bo,n){var all=[];for(var k in pool)pool[k].forEach(function(x,i){all.push({x:x,lv:BASE[k]+(i%2),k:k})});
+ all=all.filter(function(o){return bo.L===1?o.k==='P':o.k!=='P'});all.forEach(function(o){o.s=Math.abs(o.lv-bo.L)+Math.random()*1.4});
+ all.sort(function(a,b){return a.s-b.s});return all.slice(0,n).map(function(o){var x=o.x;return mk(sec,x[0],x[1],x[2],x[3])})}
+var NUMK={1:['P'],2:['A'],3:['A'],4:['A','B'],5:['A','B'],6:['B'],7:['B'],8:['C'],9:['C'],10:['C'],11:['C','D'],12:['C','D'],13:['D'],14:['D']};
+var SPAN=[0,3,4,4,5,5,5,6,6,6,6,7,7,7,8];
+function build(bo){var L=bo.L,items=[],c=COUNTS(L);
+ pickHand(VERBAL,'verbal',bo,c.verbal).forEach(function(x){items.push(x)});
+ var used={},nSer=Math.ceil(c.num/2);
+ for(var i=0;i<c.num;i++){var k=pick(NUMK[L]);if(i<nSer)items.push(seriesItem(k));else{used[k]=used[k]||[];if(used[k].length>=({P:3}[k]||4))used[k]=[];items.push(wordItem(k,used[k]))}}
+ var mk2=L<=3?'A':L<=7?'B':'C',rk=L<=4?'A':L<=10?'B':'D',nv;
+ if(L===1)nv=[sameItem(),sameItem(),matrixItem('A'),oddItem('A'),oddItem('A')];
+ else if(L<=4)nv=[matrixItem(mk2),matrixItem(mk2),rotItem(rk),rotItem(rk),oddItem(mk2),L<=2?sameItem():matrixItem(mk2)];
+ else if(L<=7)nv=[matrixItem(mk2),matrixItem(mk2),matrixItem(mk2),rotItem(rk),rotItem(rk),oddItem(mk2)];
+ else nv=[matrixItem(mk2),matrixItem(mk2),matrixItem(mk2),matrixItem(mk2),rotItem(rk),rotItem(rk)];
+ nv.slice(0,c.nv).forEach(function(x){items.push(x)});
+ pickHand(LOGIC,'logic',bo,c.logic).forEach(function(x){items.push(x)});
+ var nBack=L===1?0:L<=4?1:2;
+ for(var m=0;m<c.mem;m++)items.push(memItem(L===1,SPAN[L],m>=c.mem-nBack));
+ return items}
+
+/* ---------- state ---------- */
+var T=null,tick=null,memTimer=null;
+function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+function home(){clearInterval(tick);clearInterval(memTimer);T=null;var last=lsGet('se_iq_hist',[]);
+ var ages='';for(var a=6;a<=25;a++)ages+='<option value="'+a+'">'+a+' years</option>';
+ app.innerHTML='<div class="hero">'+ART+'<p class="eye">Personality Test · Mental ability</p><h1>Age-wise IQ Test</h1><p>For ages 6 to 25. Five areas, the same ones that standard intelligence scales measure, with a question set made for your exact age and a detailed report at the end.</p><div class="stats"><span>5 sections</span><span>22–28 questions</span><span>20–30 minutes</span><span>Detailed report</span></div></div>'+
+ '<div class="card"><h2 style="font-size:1.2rem">Start your test</h2>'+
+ '<label class="l" for="nm">Student\'s name</label><input class="in" id="nm" maxlength="40" placeholder="Type your name" value="'+esc(lsGet('se_iq_name',''))+'">'+
+ '<label class="l" for="ag">Age</label><select class="in" id="ag"><option value="">Select age (6–25)</option>'+ages+'</select>'+
+ '<p class="dim small" id="bandInfo" style="margin:10px 0 0">Choose an age to see your question set.</p>'+
+ '<div class="row"><button class="btn" id="go" disabled>Start IQ test →</button></div></div>'+
+ '<div class="card" style="margin-top:14px"><h3>What the test covers</h3><div class="secs">'+ORDER.map(function(k){return '<div><b>'+SECS[k].ico+' '+SECS[k].n+'</b>'+SECS[k].m+'</div>'}).join('')+'</div>'+
+ '<h3 style="margin-top:12px">Before you begin</h3><ul class="tips"><li>Sit somewhere quiet. Keep no calculator, phone or book open.</li><li>Answer every question; there is no negative marking. If you are unsure, make your best guess.</li><li>In the memory section you can see the numbers only once.</li><li>Ages 6–7: a parent or teacher may read each question aloud; the child chooses the answer. Age 6 uses picture questions.</li><li>The questions change on every attempt, so you can take it again later.</li></ul>'+
+ '<div class="note"><b>Please note:</b> this is a practice estimate, not a certified IQ. In India, an IQ for school, medical or disability purposes is given only by a qualified clinical psychologist (RCI-registered) using standardised tests such as MISIC, Binet-Kamat or WISC, administered one-to-one.</div></div>'+
+ (last.length?'<div class="card" style="margin-top:14px"><h3>Your recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · estimate <b>'+h.iq+'</b> · '+h.pc+'% correct</p>'}).join('')+'</div>':'');
+ var ag=document.getElementById('ag'),go=document.getElementById('go'),bi=document.getElementById('bandInfo');
+ var la=lsGet('se_iq_age','');if(la)ag.value=la;
+ function upd(){var a=+ag.value;go.disabled=!a;if(!a){bi.textContent='Choose an age to see your question set.';return}var b=bandFor(a),c=COUNTS(b.L),n=0;for(var k in c)n+=c[k];bi.innerHTML='Question set: <b>'+b.name+'</b> · '+n+' questions · '+b.min+' minutes'+(b.read?' · <b>read aloud by an adult</b>':'')}
+ ag.onchange=upd;upd();
+ go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_iq_name',nm);lsSet('se_iq_age',a);start(nm,a)}}
+
+function start(nm,age){var b=bandFor(age);T={name:nm,age:age,band:b,items:build(b),ans:[],seen:{},i:0,t0:Date.now(),end:Date.now()+b.min*60000};
+ clearInterval(tick);tick=setInterval(function(){var el=document.getElementById('tm');var left=Math.max(0,T.end-Date.now());if(el){var s=Math.round(left/1000);el.textContent='⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2);el.className='tm'+(s<120?' low':'')}if(left<=0)finish(true)},1000);show()}
+
+function show(){clearInterval(memTimer);var it=T.items[T.i],N=T.items.length,sec=SECS[it.sec];var secIdx=ORDER.indexOf(it.sec)+1;
+ var h='<div class="card qanim"><div class="tbar"><span class="secchips">'+ORDER.map(function(k,j){return '<i class="'+(k===it.sec?'on':j<secIdx-1?'done':'')+'" title="'+SECS[k].n+'">'+SECS[k].ico+'</i>'}).join('')+'</span><span class="tm" id="tm">⏱</span></div><p class="eye">Section '+secIdx+' of 5 · '+sec.n+'</p>'+
+ '<div class="bar"><i style="width:'+Math.round(T.i/N*100)+'%"></i></div><div class="qhead" style="margin-top:10px"><span>Question '+(T.i+1)+' of '+N+'</span><span class="dim small">'+Object.keys(T.ans).length+' answered</span></div>'+
+ '<div class="qtext">'+it.q+'</div>'+it.fig;
+ var memLocked=it.mem&&T.seen[T.i]!==true;
+ if(it.mem){h+=T.seen[T.i]===true?'<p class="dim small">The sequence has been shown. Choose your answer.</p>':'<div class="memb" id="mb"><button class="btn" id="play">▶ Show the '+(T.band.k==='P'?'pictures':'numbers')+'</button></div>'}
+ if(!memLocked){var pic=it.opts.some(function(o){return o.indexOf('<svg')===0||isEmoji(o)});
+  h+='<div class="'+(pic?'optg':'opts')+'">'+it.opts.map(function(o,k){var body=o.indexOf('<svg')===0?o:isEmoji(o)?'<span class="em">'+o+'</span>':'<span>'+esc(o)+'</span>';return '<button class="opt'+(T.ans[T.i]===k?' sel':'')+'" data-k="'+k+'"><span class="L">'+'ABCD'[k]+'</span>'+body+'</button>'}).join('')+'</div>'}
+ h+='<div class="row"><button class="btn s" id="pv" '+(T.i?'':'disabled')+'>← Previous</button>'+(T.i<N-1?'<button class="btn" id="nx">Next →</button>':'<button class="btn" id="fin" style="background:var(--ok)">Submit test ✓</button>')+'</div></div>';
+ app.innerHTML=h;
+ [].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){T.ans[T.i]=+b.dataset.k;[].forEach.call(app.querySelectorAll('.opt'),function(x){x.classList.toggle('sel',x===b)})}});
+ var pv=document.getElementById('pv');if(pv)pv.onclick=function(){T.i--;show()};
+ var nx=document.getElementById('nx');if(nx)nx.onclick=function(){T.i++;show();scrollTo(0,0)};
+ var fin=document.getElementById('fin');if(fin)fin.onclick=function(){var miss=N-Object.keys(T.ans).length;if(miss&&!confirm(miss+' question'+(miss>1?'s are':' is')+' not answered. Submit anyway?'))return;finish(false)};
+ var pl=document.getElementById('play');if(pl)pl.onclick=function(){T.seen[T.i]='playing';var mb=document.getElementById('mb'),k=0,seq=it.mem.seq,gap=T.band.L===1?1300:1000;mb.textContent='';
+  memTimer=setInterval(function(){if(k<seq.length){mb.textContent=seq[k++]}else{clearInterval(memTimer);mb.textContent='';T.seen[T.i]=true;show()}},gap)};
+ var tm=document.getElementById('tm');if(tm){var s=Math.round(Math.max(0,T.end-Date.now())/1000);tm.textContent='⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2)}}
+
+/* ---------- scoring ---------- */
+function ncdf(z){var t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}
+function cls(iq){if(iq>=130)return['Extremely high','Very superior range'];if(iq>=120)return['Very high','Superior range'];if(iq>=110)return['High average','Above average range'];if(iq>=90)return['Average','The range where most people score'];if(iq>=80)return['Low average','Slightly below the middle range'];if(iq>=70)return['Very low','Borderline range on this test'];return['Extremely low on this test','Please read the note below']}
+function bell(iq){var W=600,H=170,x0=30,x1=W-30,f=function(v){return x0+(v-55)/(145-55)*(x1-x0)},pts=[];for(var v=55;v<=145;v+=1){var z=(v-100)/15;pts.push(f(v).toFixed(1)+','+(H-25-Math.exp(-z*z/2)*120).toFixed(1))}
+ var bands=[[55,70,'#FCA5A5'],[70,85,'#FDE68A'],[85,115,'#BAE6FD'],[115,130,'#BBF7D0'],[130,145,'#C4B5FD']],h='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;color:var(--ink)">';
+ bands.forEach(function(b){h+='<rect x="'+f(b[0])+'" y="20" width="'+(f(b[1])-f(b[0]))+'" height="'+(H-45)+'" fill="'+b[2]+'" opacity=".45"/>'});
+ h+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="currentColor" stroke-width="2.5"/>';[55,70,85,100,115,130,145].forEach(function(v){h+='<text x="'+f(v)+'" y="'+(H-6)+'" text-anchor="middle" font-size="13" fill="currentColor">'+v+'</text>'});
+ var cx=f(Math.max(55,Math.min(145,iq)));h+='<line x1="'+cx+'" y1="14" x2="'+cx+'" y2="'+(H-25)+'" stroke="#7A5AF8" stroke-width="4"/><circle cx="'+cx+'" cy="14" r="8" fill="#7A5AF8"/><text x="'+cx+'" y="9" text-anchor="middle" font-size="0">.</text></svg>';
+ return h}
+
+function finish(timeUp){clearInterval(tick);clearInterval(memTimer);var b=T.band,N=T.items.length,per={},tot=0;
+ ORDER.forEach(function(k){per[k]={c:0,n:0}});T.items.forEach(function(it,i){per[it.sec].n++;if(T.ans[i]===it.a){per[it.sec].c++;tot++}});
+ var p=tot/N,mu=expected(b),sd=b.sd,z=(p-mu)/sd,iq=Math.round(Math.max(55,Math.min(145,100+15*z))),pct=Math.round(ncdf((iq-100)/15)*100),c=cls(iq);
+ var mins=Math.round((Date.now()-T.t0)/60000);var date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+ var hist=lsGet('se_iq_hist',[]);hist.push({d:date,n:T.name,age:T.age,iq:iq,pc:Math.round(p*100)});lsSet('se_iq_hist',hist.slice(-20));
+ var rows=ORDER.map(function(k){var s=per[k],sp=s.n?s.c/s.n:0,lv=sp>=mu+.67*sd?['s','Strong']:sp<=mu-.67*sd?['d','Needs practice']:['a','Age-typical'];return{k:k,c:s.c,n:s.n,p:sp,lv:lv}});
+ var sorted=rows.slice().sort(function(x,y){return y.p-x.p});var strong=sorted.filter(function(r){return r.lv[0]==='s'}),weak=sorted.filter(function(r){return r.lv[0]==='d'}).reverse();
+ if(!strong.length)strong=[sorted[0]];if(!weak.length)weak=[sorted[sorted.length-1]];
+ var who=esc(T.name||'The student');
+ var h='<div class="rep"><div class="hero">'+ART+'<p class="eye">IQ test report · Saurabh Eduverse</p><h1>'+esc(T.name||'Student')+'</h1><p>Age '+T.age+' · '+esc(b.name)+' question set · '+date+'</p></div>'+
+ (timeUp?'<div class="note" style="margin-bottom:12px">⏰ Time was up, so the test was submitted automatically. Unanswered questions count as not correct.</div>':'')+
+ '<div class="card" style="text-align:center"><p class="eye">Estimated IQ score</p><div class="big">'+iq+'</div><p style="margin:6px 0"><span class="pill">'+c[0]+'</span></p><p class="dim small">Likely range '+Math.max(55,iq-8)+' to '+Math.min(145,iq+8)+' · '+c[1]+'</p>'+bell(iq)+
+ '<p class="small">'+who+' scored higher than about <b>'+Math.max(1,Math.min(99,pct))+'%</b> of people of the same age on this kind of test (estimate).</p>'+
+ '<div class="kv"><div><b>'+tot+' / '+N+'</b>correct answers</div><div><b>'+Math.round(p*100)+'%</b>overall</div><div><b>'+Math.round(mu*100)+'%</b>typical score at age '+T.age+'</div><div><b>'+mins+' min</b>time taken (limit '+b.min+')</div></div></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Section-wise scores</h3><div style="overflow-x:auto"><table class="st"><tr><th>Section</th><th>Score</th><th>Level for age</th><th>What it measures</th></tr>'+
+ rows.map(function(r){var s=SECS[r.k];return '<tr><td><b>'+s.ico+' '+s.n+'</b><div class="bar" style="margin-top:6px;height:8px"><i style="width:'+Math.round(r.p*100)+'%"></i></div></td><td>'+r.c+' / '+r.n+'<br><span class="dim small">'+Math.round(r.p*100)+'%</span></td><td class="lv '+r.lv[0]+'">'+r.lv[1]+'</td><td class="small">'+s.m+'<br><span class="dim">Similar to: '+s.eq+'</span></td></tr>'}).join('')+'</table></div></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">What this means</h3>'+
+ '<p><b>Strengths:</b> '+strong.map(function(r){return SECS[r.k].n}).join(', ')+'. '+who+' did best here, which shows good '+strong.map(function(r){return SECS[r.k].m.charAt(0).toLowerCase()+SECS[r.k].m.slice(1,-1)}).join('; ')+'.</p>'+
+ '<p><b>Areas to work on:</b> '+weak.map(function(r){return SECS[r.k].n}).join(', ')+'. A little regular practice here will lift the overall score the most.</p>'+
+ '<p><b>Age comparison:</b> at age '+T.age+', a typical score on this question set is about '+Math.round(mu*100)+'% correct. '+who+' scored '+Math.round(p*100)+'%, which is '+(Math.abs(p-mu)<.05?'very close to':p>mu?'above':'below')+' the typical score.</p></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Tips to improve</h3>'+weak.concat(sorted.slice(0,0)).map(function(r){var s=SECS[r.k];return '<p style="margin:10px 0 2px"><b>'+s.ico+' '+s.n+'</b></p><ul class="tips">'+s.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul>'}).join('')+
+ '<p class="small dim" style="margin-top:10px">For everyone: sleep well, eat breakfast, play outdoors, and keep a curious mind. Intelligence grows with learning and practice.</p></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Answer review</h3>'+T.items.map(function(it,i){var ok=T.ans[i]===it.a,your=T.ans[i]==null?'Not answered':optTxt(it.opts[T.ans[i]]);return '<div class="rev"><div class="qq">'+(i+1)+'. '+SECS[it.sec].ico+' '+(ok?'✅':'❌')+' '+it.q.replace(/<[^>]+>/g,'')+'</div>'+(it.fig&&it.sec!=='nv'?'':'')+'<div class="aa">Your answer: <b style="color:'+(ok?'var(--ok)':'var(--bad)')+'">'+your+'</b>'+(ok?'':' · Correct: <b style="color:var(--ok)">'+optTxt(it.opts[it.a])+'</b>')+'</div><div class="aa dim">'+esc(it.ex)+'</div></div>'}).join('')+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><p class="small">The five sections and the scoring follow the structure of recognised intelligence scales. Every question was written fresh for Saurabh Eduverse; no item is copied from any test.</p><ul class="tips small">'+
+ '<li><b>MISIC</b> (Malin\'s Intelligence Scale for Indian Children, Indian adaptation of the Wechsler scale, ages 6–15): verbal and performance subtests such as Vocabulary, Analogies & Similarities, Arithmetic, Digit Span, Block Design and Coding.</li>'+
+ '<li><b>Binet-Kamat Test</b> (Indian adaptation of the Stanford-Binet): age-graded reasoning tasks.</li>'+
+ '<li><b>Bhatia Battery of Performance Tests</b> (India): block design, pattern drawing, picture construction and immediate memory.</li>'+
+ '<li><b>Raven\'s Progressive Matrices</b> (used with Indian norms): non-verbal pattern matrices.</li>'+
+ '<li><b>WISC-V</b>: five index areas (verbal comprehension, visual-spatial, fluid reasoning, working memory, processing speed), IQ scale with mean 100 and standard deviation 15.</li>'+
+ '<li><b>Age-matched question sets</b>: every age from 6 to 25 gets its own difficulty level (14 levels; ages 18–19 share level 13 and 20–25 share level 14, because reasoning ability levels off in early adulthood). Number series, word problems, matrices, rotations and memory span all grow harder with age, as in age-graded scales like Binet-Kamat.</li>'+
+ '<li><b>Score bands</b> follow the Wechsler descriptive classification. The cut-off of 70 and the mild/moderate/severe bands used in India come from ICD-10, as applied in the Government of India 2018 disability assessment guidelines; this practice test does not use them for any diagnosis.</li></ul>'+
+ '<div class="note"><b>Important:</b> this is a practice estimate based on a short online test with age-based expected scores, not a certified IQ. Tiredness, reading level, language and screen familiarity can change the result. A low score here does not mean any disability. For an official assessment, meet an RCI-registered clinical psychologist.</div></div>'+
+ '<div class="row noprint"><button class="btn" id="pr">🖨️ Print / Save as PDF</button><button class="btn s" id="again">↻ Take a new test</button><button class="btn s" id="sh">📤 Share result</button><a class="btn s" href="../eq/">💛 Try the EQ test</a></div></div>';
+ app.innerHTML=h;scrollTo(0,0);
+ document.getElementById('pr').onclick=function(){window.print()};document.getElementById('sh').onclick=function(){share('I took the free age-wise IQ test on Saurabh Eduverse and got an estimated score of '+iq+' ('+c[0]+'). Try it:','https://saurbheduverse.in/personality/iq/')};document.getElementById('again').onclick=home}
+function share(t,u){if(navigator.share){navigator.share({title:'Saurabh Eduverse',text:t,url:u}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')}}
+function optTxt(o){if(o.indexOf('<svg')===0)return '<span style="display:inline-block;vertical-align:middle">'+o.replace(/width="\d+" height="\d+"/,'width="40" height="40"')+'</span>';return esc(o)}
+
+window.__iqBuild=function(age){return build(bandFor(age))};
+home();
+})();
+</script>
+</body>
+</html>

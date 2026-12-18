@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>EQ Test · Emotional Intelligence for Ages 6–25 · Saurabh Eduverse</title>
+<meta name="description" content="Free emotional intelligence (EQ) test for ages 6 to 25 with four age-matched forms. Measures self-awareness, managing emotions, motivation, empathy and social skills, modelled on Goleman, Bar-On, WHO and CBSE life-skills frameworks and Indian EI scales, with a detailed personal report.">
+<meta name="theme-color" content="#070B1F">
+<meta property="og:title" content="Free EQ Test (Ages 6–25) · Saurabh Eduverse">
+<meta property="og:description" content="How emotionally smart are you? Five skills, an age-matched test and a detailed report with tips.">
+<meta property="og:image" content="https://saurbheduverse.in/app/icons/icon-512.png">
+<link rel="icon" href="../../app/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../pt.css?v=1">
+<style>
+:root{--a1:#F43F5E;--a2:#F59E0B;--a3:#A855F7;--bg:#120818}
+.hero{background:linear-gradient(135deg,#BE123C,#F43F5E 40%,#F59E0B)}
+.dots{display:flex;gap:6px;justify-content:center;margin:4px 0 12px}.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18);transition:all .3s}.dots i.on{background:var(--a2);transform:scale(1.35);box-shadow:0 0 10px var(--a2)}.dots i.done{background:var(--a1)}
+.stmt{font:700 clamp(1.25rem,4.6vw,1.6rem)/1.4 var(--d);text-align:center;margin:18px 6px 22px;min-height:3.2em;display:flex;align-items:center;justify-content:center}
+.lik{display:grid;gap:8px}.lik.f5{grid-template-columns:repeat(5,1fr)}.lik.f3{grid-template-columns:repeat(3,1fr)}
+.lk{border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:18px;padding:12px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:800 .78rem var(--b);transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.lk span{font-size:2rem;line-height:1;transition:transform .2s}.lk:hover{transform:translateY(-3px);border-color:var(--a2)}.lk:hover span{transform:scale(1.15)}
+.lk.sel{background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 45%,transparent),color-mix(in srgb,var(--a2) 35%,transparent));border-color:var(--a2);box-shadow:0 8px 24px color-mix(in srgb,var(--a1) 35%,transparent)}
+@media(max-width:420px){.lk{font-size:.68rem;padding:10px 2px}.lk span{font-size:1.6rem}}
+.scn{font:700 1.15rem/1.5 var(--d);background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.part{display:inline-flex;align-items:center;gap:8px;font:800 .78rem var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--a2)}
+.radar{display:block;margin:6px auto;width:100%;max-width:380px;color:var(--ink)}
+.dm{display:grid;gap:12px;margin-top:12px}
+.dmc{border-radius:20px;padding:16px;border:1px solid var(--line);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(255,255,255,.03))}
+.dmc h3{display:flex;align-items:center;gap:10px;font-size:1.1rem}.dmc h3 .sc{margin-left:auto;font:800 1.3rem var(--d);color:var(--c)}
+.dmc .lvl{display:inline-block;margin:6px 0;padding:3px 10px;border-radius:999px;font:800 .78rem var(--b);background:color-mix(in srgb,var(--c) 30%,transparent)}
+.heart{font-size:3rem;animation:beat 1.4s ease-in-out infinite}@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.plan{counter-reset:d;list-style:none;padding:0;margin:8px 0 0}.plan li{counter-increment:d;position:relative;padding:8px 10px 8px 46px;margin:6px 0;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px}.plan li::before{content:"Day " counter(d);position:absolute;left:8px;top:9px;font:800 .66rem var(--b);color:var(--a2);width:34px;text-align:center;line-height:1.1}
+</style>
+</head>
+<body>
+<div class="stars"></div><div class="glow3"></div>
+<div class="top"><a href="../">← All tests</a><b>💛 EQ Test · Ages 6–25</b><a href="../../">Home</a></div>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function lsGet(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var ART='<svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 100S18 74 18 45c0-13 10-23 22-23 9 0 16 5 20 12 4-7 11-12 20-12 12 0 22 10 22 23 0 29-42 55-42 55z" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-width="2.5"/><path d="M30 56h14l6-12 9 26 7-18 5 4h19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* five skill areas (Goleman's five domains, which also match the Bar-On model, the WHO life skills used by CBSE, and Indian EI scales) */
+var DOM={
+ sa:{n:'Self-awareness',ico:'🪞',c:'#A855F7',m:'Knowing your own feelings, why they come, and how they change what you do.'},
+ sr:{n:'Managing emotions',ico:'🌊',c:'#38BDF8',m:'Staying calm, handling anger and stress, and thinking before you react.'},
+ mo:{n:'Self-motivation',ico:'🚀',c:'#F59E0B',m:'Keeping going after setbacks, setting goals and staying hopeful.'},
+ em:{n:'Empathy',ico:'🤝',c:'#F43F5E',m:'Understanding how others feel and caring about it.'},
+ so:{n:'Social skills',ico:'🌟',c:'#34D399',m:'Making friends, working in teams, solving disagreements and communicating well.'}};
+var DK=['sa','sr','mo','em','so'];
+
+/* four age-matched forms. L = statement [text, reverse?], S = situation [text, [option, points 0-4]...] — all written originally for Saurabh Eduverse */
+var FORMS={
+J:{name:'Junior form (ages 6–8)',read:true,scale:3,
+ val:['I have never, ever felt angry.','I always share everything, every single time.'],
+ sa:{L:[['I know when I am happy, sad, angry or scared.'],['I can tell what made me upset.'],['I can say my feelings in words, like "I feel sad".'],['Sometimes I feel upset and I don\'t know why.',1]],
+  S:[['You lost a race on Sports Day and your eyes fill with tears. What do you think?',[['I feel sad because I wanted to win, and that is okay.',4],['I feel a little sad, but I tried my best.',3],['I say I\'m not sad, even though I am.',1],['I think I am bad at everything.',0]]],
+     ['Your tummy feels funny before a class test. What is it?',[['I am feeling nervous about the test.',4],['I am a bit worried, so I will revise once more.',3],['I don\'t know. I will just ignore it.',1],['I must be ill, so I should miss school.',0]]]]},
+ sr:{L:[['When I am angry, I take deep breaths or count to calm down.'],['I shout or hit when I am angry.',1],['I can wait for my turn in a game or a line.'],['When something goes wrong, I feel better after a little while.']],
+  S:[['Your friend takes your pencil without asking. What do you do?',[['I calmly say, "Please give my pencil back."',4],['I ask the teacher to help.',3],['I grab it back.',1],['I shout and push my friend.',0]]],
+     ['Mummy says no TV now because it is time to study. What do you do?',[['I feel upset, but I say okay and start studying.',4],['I ask if I can watch after finishing my homework.',3],['I keep complaining for a long time.',1],['I cry loudly and throw my things.',0]]]]},
+ mo:{L:[['I keep trying when something is hard.'],['I give up quickly if I can\'t do something.',1],['I like learning new things.'],['I finish my homework even when I want to play.']],
+  S:[['Your drawing doesn\'t look the way you wanted. What do you do?',[['I try again and keep practising.',4],['I ask someone to show me how.',3],['I leave it half done.',1],['I tear it up and say I can\'t draw.',0]]],
+     ['You are learning to ride a cycle and you fall. What do you do?',[['I get up and try again, more carefully.',4],['I rest a little, then try again.',3],['I stop and don\'t try for many days.',1],['I decide cycling is not for me.',0]]]]},
+ em:{L:[['I notice when a friend looks sad.'],['I try to help someone who is hurt or upset.'],['I laugh when someone falls down.',1],['I think about how others will feel before I say something.']],
+  S:[['A new child in your class is sitting alone at lunch. What do you do?',[['I go and ask them to sit with us.',4],['I smile and say hello.',3],['I keep eating with my friends.',1],['I tell my friends to ignore the new child.',0]]],
+     ['Your little brother is crying because his toy broke. What do you do?',[['I sit with him and say, "I know you are sad."',4],['I help him find another toy.',3],['I tell him to stop crying.',1],['I laugh at him.',0]]]]},
+ so:{L:[['I share and take turns when I play.'],['I say sorry when I make a mistake.'],['I find it hard to make friends.',1],['I listen when others are talking.']],
+  S:[['You and your friend want to play different games. What do you do?',[['We play one game now and the other game next.',4],['I let my friend choose this time.',3],['I go and play alone.',1],['I shout until my friend agrees with me.',0]]],
+     ['You broke your friend\'s crayon by mistake. What do you do?',[['I say sorry and offer one of my crayons.',4],['I say sorry.',3],['I hide it and say nothing.',1],['I say it was already broken.',0]]]]}},
+M:{name:'Middle form (ages 9–12)',scale:5,
+ val:['I have never felt jealous of anyone, not even once.','I always obey every rule, every single time.'],
+ sa:{L:[['I can name what I am feeling, for example nervous, jealous or proud.'],['I understand why I feel the way I do.'],['I know what I am good at and what I need to work on.'],['My feelings often confuse me.',1]],
+  S:[['Before your turn to speak in the school assembly, your hands are shaking.',[['I tell myself, "I\'m nervous, and that\'s normal," and take a slow breath.',4],['I go over my lines once more.',3],['I pretend I\'m fine and hope it goes away.',1],['I tell the teacher I\'m sick so I don\'t have to speak.',0]]],
+     ['You feel grumpy all evening after a friend ignored you at school.',[['I realise I\'m hurt by what my friend did and think about talking to them.',4],['I write or draw about my day to understand it.',3],['I snap at my family without knowing why.',1],['I decide nobody likes me.',0]]]]},
+ sr:{L:[['When I\'m upset, I can calm myself down.'],['I lose my temper over small things.',1],['I think before I act when I\'m angry.'],['I can stay calm when things don\'t go my way.']],
+  S:[['A classmate makes fun of your new haircut.',[['I stay calm and say, "Not funny. Please stop."',4],['I ignore it and talk to a friend about it later.',3],['I make fun of their looks too.',1],['I push them.',0]]],
+     ['You get much lower marks than you expected in a test.',[['I feel disappointed, take a break, then look at my mistakes.',4],['I talk to my parents or teacher about it.',3],['I sulk for days.',1],['I tear up the paper in anger.',0]]]]},
+ mo:{L:[['I set small goals for myself, like reading one book a week.'],['I keep working on hard homework until I finish it.'],['I lose interest quickly when something becomes difficult.',1],['I believe I can get better at things with practice.']],
+  S:[['You were not selected for the school cricket team.',[['I ask the coach what to improve and practise more.',4],['I keep practising with friends and try again next year.',3],['I stop playing cricket.',1],['I say the coach is unfair and give up sports.',0]]],
+     ['There is a science exhibition and you have an idea for a model.',[['I plan the steps and start working on it early.',4],['I ask a friend to team up with me.',3],['I think about it but leave it until the last day.',1],['I decide it is too much work.',0]]]]},
+ em:{L:[['I can tell how a friend feels from their face or voice.'],['I feel bad when I see someone being bullied.'],['Other people\'s problems are not my business.',1],['I try to understand why someone acted the way they did.']],
+  S:[['A classmate is being teased because of the way they speak.',[['I tell the others to stop and stand with my classmate.',4],['I talk kindly to my classmate later.',3],['I stay quiet and watch.',1],['I join in the teasing.',0]]],
+     ['Your friend is very sad because their pet died.',[['I listen and tell them I\'m sorry about their pet.',4],['I make a card to cheer them up.',3],['I tell them it was only a pet.',1],['I change the topic to my new game.',0]]]]},
+ so:{L:[['I can make new friends easily.'],['I can work well in a group project.'],['I argue a lot with my friends.',1],['I can solve a fight with a friend by talking.']],
+  S:[['In a group project, two members are arguing about whose idea to use.',[['I suggest we combine the best parts of both ideas.',4],['I suggest we vote on it.',3],['I just do my part and stay out of it.',1],['I take one side and argue too.',0]]],
+     ['You want to join some children playing football in the park.',[['I ask, "Can I play too?" and join in.',4],['I wait for a break in the game, then ask.',3],['I watch from far away and hope they ask me.',1],['I take the ball so they have to let me play.',0]]]]}},
+T:{name:'Teen form (ages 13–17)',scale:5,
+ val:['I have never been annoyed with anyone in my whole life.','I have never once put off my homework.'],
+ sa:{L:[['I can name exactly what I\'m feeling (for example frustrated, anxious or disappointed).'],['I notice how my mood affects the way I behave with others.'],['I know my strengths and weaknesses well.'],['My feelings often take me by surprise.',1]],
+  S:[['Before a board exam your heart is racing and you can\'t focus.',[['I notice it\'s anxiety, remind myself I\'ve prepared, and breathe slowly.',4],['I keep revising and let the feeling pass.',3],['I scroll on my phone to forget about it.',1],['I panic and decide I\'ll fail anyway.',0]]],
+     ['You feel irritated with everyone at home but can\'t say why.',[['I take some quiet time to work out what is really bothering me.',4],['I talk to a friend or family member about it.',3],['I stay in my room and avoid everyone.',1],['I pick fights with my siblings.',0]]]]},
+ sr:{L:[['I can stay calm under pressure, like during exams or competitions.'],['I say or do things in anger that I regret later.',1],['I can stop and think before reacting when I\'m upset.'],['I bounce back fairly quickly after a disappointment.']],
+  S:[['A friend posts an embarrassing joke about you online.',[['I wait until I\'m calm, then message them privately that it hurt me.',4],['I ask a trusted adult how to handle it.',3],['I ignore it but stay angry for weeks.',1],['I post something worse about them.',0]]],
+     ['Your parents compare your marks with a cousin\'s marks.',[['I stay calm, and later explain how I feel and what I\'m working on.',4],['I listen, then talk it over with someone I trust.',3],['I walk away and slam the door.',1],['I shout back and say hurtful things.',0]]]]},
+ mo:{L:[['I set goals for myself and work steadily towards them.'],['I keep going after a setback or a low mark.'],['I put off important work until the last minute.',1],['I do my work well even when no one is checking.']],
+  S:[['You scored lower than expected in a test you had studied for.',[['I study my mistakes, change how I prepare and ask for help.',4],['I study the same way, but for longer.',3],['I tell myself the test was unfair.',1],['I decide I\'m just bad at this subject.',0]]],
+     ['You want to learn coding, but the free online course feels hard.',[['I break it into small daily lessons and keep going.',4],['I find a friend or a video to help with the hard parts.',3],['I try a few times, then drop it.',1],['I decide coding isn\'t for people like me.',0]]]]},
+ em:{L:[['I can understand a situation from someone else\'s point of view.'],['I notice when a friend is upset even if they don\'t say so.'],['I don\'t really care how others feel.',1],['I listen without judging when someone shares a problem.']],
+  S:[['Your friend has been quiet and withdrawn for a week.',[['I find a private moment, ask how they\'re doing, and listen.',4],['I send a message asking if everything is okay.',3],['I wait for them to come to me.',1],['I tell others they\'re acting weird.',0]]],
+     ['A new student from another state struggles with the local language and some classmates laugh.',[['I help them and ask the others to stop laughing.',4],['I help them quietly after class.',3],['I don\'t get involved.',1],['I laugh along to fit in.',0]]]]},
+ so:{L:[['I can work well in a team, even with people I don\'t usually hang out with.'],['I can disagree with someone without starting a fight.'],['I find it hard to start conversations with new people.',1],['Friends come to me to help sort out disagreements.']],
+  S:[['In a group project, one member isn\'t doing their share.',[['I talk to them calmly, find out why and agree on a fair split.',4],['I tell the teacher what is happening.',3],['I do their part myself and stay annoyed.',1],['I complain about them to the rest of the group.',0]]],
+     ['Your best friend wants you to skip a class with them.',[['I say no kindly and suggest we meet after school.',4],['I say no and explain why I don\'t want to.',3],['I go along so they won\'t be upset with me.',1],['I go and also pressure others to come.',0]]]]}},
+A:{name:'Young adult form (ages 18–25)',scale:5,
+ val:['I have never told even a small lie.','I have never felt jealous of anyone.'],
+ sa:{L:[['I can accurately name my emotions as I experience them.'],['I understand how my emotions affect my decisions.'],['I know my personal strengths and limits.'],['I often find it hard to understand why I feel the way I do.',1]],
+  S:[['You feel unusually restless and irritable during a week of job or college interviews.',[['I recognise it as interview stress and plan both rest and preparation.',4],['I talk it over with a friend or mentor.',3],['I ignore it and push on without any rest.',1],['I blame the people around me for my mood.',0]]],
+     ['A senior criticises your work in front of others and your face feels hot.',[['I notice I feel embarrassed, listen fully, and reflect on it later.',4],['I thank them and ask to discuss it one-on-one.',3],['I go quiet and avoid them afterwards.',1],['I argue back on the spot.',0]]]]},
+ sr:{L:[['I stay composed under pressure at college or work.'],['I react impulsively when I\'m frustrated.',1],['I can calm myself down when I feel anxious.'],['I recover from setbacks within a reasonable time.']],
+  S:[['A teammate takes credit for your work in a meeting.',[['I stay calm, add my part to the discussion, and speak to them privately later.',4],['I raise it with my manager or professor in a measured way.',3],['I say nothing but complain to everyone afterwards.',1],['I accuse them angrily in front of everyone.',0]]],
+     ['Your train is cancelled and you will be late for an important exam.',[['I inform the exam centre, find the quickest option and stay focused.',4],['I take a few deep breaths, then look for another way.',3],['I panic and waste time complaining.',1],['I give up and go home.',0]]]]},
+ mo:{L:[['I set long-term goals and work towards them steadily.'],['Setbacks make me work harder rather than give up.'],['I need someone to push me before I start important work.',1],['I stay hopeful even when things are difficult.']],
+  S:[['You did not clear a competitive exam you prepared a year for.',[['I analyse what went wrong, adjust my plan and decide my next step.',4],['I take a short break, then talk to mentors about my options.',3],['I stop studying and avoid thinking about it.',1],['I decide I am a failure.',0]]],
+     ['You have a big project due in three weeks.',[['I break it into weekly targets and start today.',4],['I start this week and check progress with a friend.',3],['I wait until the last few days.',1],['I hope the deadline gets postponed.',0]]]]},
+ em:{L:[['I can sense how others feel even when they don\'t say it.'],['I try to understand people whose views differ from mine.'],['I get impatient when people talk about their problems.',1],['I am sensitive to the needs of people around me.']],
+  S:[['A friend seems stressed but says, "I\'m fine."',[['I gently say I\'m there if they want to talk, and check in again later.',4],['I offer practical help, like sharing my notes.',3],['I take "I\'m fine" at face value and move on.',1],['I tell them to stop being dramatic.',0]]],
+     ['A new colleague from a different background seems left out.',[['I invite them to lunch and introduce them to others.',4],['I chat with them when I get a chance.',3],['I leave it to the team leader.',1],['I joke about them with others.',0]]]]},
+ so:{L:[['I handle disagreements calmly and look for solutions.'],['I build good working relationships easily.'],['I avoid difficult conversations even when they are needed.',1],['I can get a group to work well together.']],
+  S:[['Two friends in your group stopped talking after a fight.',[['I talk to each one separately, then help them meet and sort it out.',4],['I encourage them to talk to each other directly.',3],['I stay out of it completely.',1],['I take one side and spread the story.',0]]],
+     ['You have to tell a friend you can\'t attend their event.',[['I tell them early and honestly, and suggest another time to meet.',4],['I send a polite message explaining why.',3],['I say nothing and just don\'t go.',1],['I make up an excuse at the last minute.',0]]]]}}};
+function formFor(age){return age<=8?'J':age<=12?'M':age<=17?'T':'A'}
+
+var TIPS={
+ young:{sa:['Make a "feelings chart" and point to how you feel each evening.','When you feel something strong, finish the sentence: "I feel ___ because ___."','Read a story and talk about how each character felt.'],
+  sr:['Practise "smell the flower, blow the candle" breathing: 5 slow breaths.','Make a calm-down corner with a soft toy, water and a drawing book.','Count to 10 before you answer when you are angry.'],
+  mo:['Set one small goal each day and tick it off on a chart.','When something is hard, say "I can\'t do it YET."','Keep a jar of "things I learned" notes and read them when you feel stuck.'],
+  em:['Guess how people feel in photos or cartoons, then check with an adult.','Do one kind thing each day for a classmate or family member.','Ask a friend "How are you feeling?" and really listen.'],
+  so:['Practise taking turns in board games without getting upset.','Learn 3 magic phrases: "please", "sorry" and "can I join?"','Invite someone new to play with you this week.']},
+ older:{sa:['Keep a 5-minute mood journal each night: what you felt, when and why.','Use a wider feelings vocabulary (for example frustrated, anxious, hurt, proud) instead of only "fine" or "bad".','Ask a trusted friend how you come across when you are stressed.'],
+  sr:['Use the 90-second pause: name the feeling, breathe slowly, then decide what to do.','Before exams, practise box breathing (in 4, hold 4, out 4, hold 4).','Sleep 7 to 9 hours, move your body daily and limit late-night phone use; they all steady emotions.'],
+  mo:['Write one long-term goal and break it into weekly steps.','After a setback, list 3 things you learned before planning again.','Track a streak (study, practice, reading) to build steady habits.'],
+  em:['In conversations, listen to understand, not to reply; repeat back what you heard.','Before judging, ask yourself what the other person might be going through.','Volunteer or help someone outside your usual circle.'],
+  so:['Practise "I" statements: "I felt upset when ___; can we ___?"','Join a club, team or group project and take one small role.','In a disagreement, look for one point you both agree on first.']}};
+
+var T=null;
+function home(){T=null;var ages='';for(var a=6;a<=25;a++)ages+='<option value="'+a+'">'+a+' years</option>';var last=lsGet('se_eq_hist',[]);
+ app.innerHTML='<div class="hero">'+ART+'<p class="eye">Personality Test · Emotional intelligence</p><h1>EQ Test</h1><p>How well do you understand and manage feelings, yours and other people\'s? Find out your EQ profile across five life skills, with a report made for you.</p><div class="stats"><span>Ages 6–25</span><span>4 age forms</span><span>32 questions</span><span>8–12 minutes</span></div></div>'+
+ '<div class="card"><h2 style="font-size:1.2rem">Let\'s begin</h2><label class="l" for="nm">Your name</label><input class="in" id="nm" maxlength="40" placeholder="Type your name" value="'+esc(lsGet('se_eq_name',''))+'">'+
+ '<label class="l" for="ag">Age</label><select class="in" id="ag"><option value="">Select age (6–25)</option>'+ages+'</select><p class="dim small" id="fi" style="margin:10px 0 0"></p>'+
+ '<div class="row"><button class="btn" id="go" disabled>Start EQ test 💛</button></div></div>'+
+ '<div class="card" style="margin-top:14px"><h3>The five EQ skills</h3><div class="secs">'+DK.map(function(k){return '<div><b>'+DOM[k].ico+' '+DOM[k].n+'</b>'+DOM[k].m+'</div>'}).join('')+'</div>'+
+ '<h3 style="margin-top:10px">How to answer</h3><ul class="tips"><li>There are no right or wrong answers in Part A. Answer how you really are, not how you wish to be.</li><li>Part B gives real-life situations. Choose what you would most likely do.</li><li>Ages 6–8: an adult can read each sentence aloud; the child chooses the face.</li></ul>'+
+ '<div class="note">This is a self-report practice tool for growth, not a clinical or certified assessment. If you often feel very sad, worried or angry, please talk to a parent, teacher, school counsellor or call Tele-MANAS (14416), the Government of India\'s free mental health helpline.</div></div>'+
+ (last.length?'<div class="card" style="margin-top:14px"><h3>Recent attempts</h3>'+last.slice(-5).reverse().map(function(h){return '<p class="small" style="margin:6px 0">'+esc(h.d)+' · '+esc(h.n||'Student')+' (age '+h.age+') · EQ estimate <b>'+h.eq+'</b></p>'}).join('')+'</div>':'');
+ var ag=document.getElementById('ag'),go=document.getElementById('go'),fi=document.getElementById('fi');var la=lsGet('se_eq_age','');if(la)ag.value=la;
+ function upd(){var a=+ag.value;go.disabled=!a;fi.innerHTML=a?'You will get the <b>'+FORMS[formFor(a)].name+'</b>'+(FORMS[formFor(a)].read?' · an adult can read it aloud':''):'Choose an age to see your form.'}ag.onchange=upd;upd();
+ go.onclick=function(){var a=+ag.value;if(!a)return;var nm=document.getElementById('nm').value.trim();lsSet('se_eq_name',nm);lsSet('se_eq_age',a);start(nm,a)}}
+
+function start(nm,age){var fk=formFor(age),F=FORMS[fk],A=[],B=[];
+ DK.forEach(function(d){F[d].L.forEach(function(x){A.push({t:'L',d:d,q:x[0],r:!!x[1]})});F[d].S.forEach(function(x){B.push({t:'S',d:d,q:x[0],o:shuf(x[1])})})});
+ A=shuf(A);F.val.forEach(function(v,i){A.splice(Math.floor(A.length*(i?0.75:0.35)),0,{t:'V',q:v})});B=shuf(B);
+ T={name:nm,age:age,fk:fk,F:F,items:A.concat(B),nA:A.length,ans:[],i:0,t0:Date.now()};show()}
+
+var FACE5=[['😣','Never'],['🙁','Rarely'],['😐','Sometimes'],['🙂','Often'],['😄','Always']],FACE3=[['🙁','Not like me'],['😐','Sometimes'],['😄','A lot like me']];
+function show(){var it=T.items[T.i],N=T.items.length,partA=T.i<T.nA;var h='<div class="card qanim">';
+ h+='<div class="qhead"><span class="part">'+(partA?'Part A · About me':'Part B · What would you do?')+'</span><span class="dim small">'+(T.i+1)+' / '+N+'</span></div><div class="bar"><i style="width:'+Math.round(T.i/N*100)+'%"></i></div>';
+ h+='<div class="dots" style="margin-top:12px">'+DK.map(function(k){return '<i class="'+(it.d===k?'on':'')+'" title="'+DOM[k].n+'"></i>'}).join('')+'</div>';
+ if(it.t!=='S'){var sc=T.F.scale===3?FACE3:FACE5;h+='<div class="stmt">'+esc(it.q)+'</div><div class="lik f'+sc.length+'">'+sc.map(function(f,k){return '<button class="lk'+(T.ans[T.i]===k?' sel':'')+'" data-k="'+k+'"><span>'+f[0]+'</span>'+f[1]+'</button>'}).join('')+'</div>'}
+ else{h+='<div class="scn">🎬 '+esc(it.q)+'</div><div class="opts">'+it.o.map(function(o,k){return '<button class="opt'+(T.ans[T.i]===k?' sel':'')+'" data-k="'+k+'"><span class="L">'+'ABCD'[k]+'</span><span>'+esc(o[0])+'</span></button>'}).join('')+'</div>'}
+ h+='<div class="row"><button class="btn s" id="pv" '+(T.i?'':'disabled')+'>← Back</button>'+(T.i===N-1?'<button class="btn" id="fin" '+(T.ans[T.i]==null?'disabled':'')+'>See my EQ report 💛</button>':'')+'</div></div>';
+ app.innerHTML=h;
+ [].forEach.call(app.querySelectorAll('.lk,.opt'),function(b){b.onclick=function(){T.ans[T.i]=+b.dataset.k;[].forEach.call(app.querySelectorAll('.lk,.opt'),function(x){x.classList.toggle('sel',x===b)});
+  if(T.i<N-1){setTimeout(function(){T.i++;show()},260)}else{document.getElementById('fin').disabled=false}}});
+ document.getElementById('pv').onclick=function(){if(T.i){T.i--;show()}};var f=document.getElementById('fin');if(f)f.onclick=finish}
+
+function lvl(p){return p>=75?['Well developed','s']:p>=55?['Growing well','a']:['Needs support','d']}
+function radar(sc){var S=360,c=S/2,R=130,pts=function(f){return DK.map(function(k,i){var a=-Math.PI/2+i*2*Math.PI/5,r=R*f(k);return (c+r*Math.cos(a)).toFixed(1)+','+(c+r*Math.sin(a)).toFixed(1)}).join(' ')};
+ var h='<svg class="radar" viewBox="0 0 '+S+' '+S+'"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F43F5E" stop-opacity=".75"/><stop offset="1" stop-color="#F59E0B" stop-opacity=".55"/></linearGradient></defs>';
+ [.25,.5,.75,1].forEach(function(g){h+='<polygon points="'+pts(function(){return g})+'" fill="none" stroke="currentColor" stroke-opacity=".18"/>'});
+ DK.forEach(function(k,i){var a=-Math.PI/2+i*2*Math.PI/5;h+='<line x1="'+c+'" y1="'+c+'" x2="'+(c+R*Math.cos(a))+'" y2="'+(c+R*Math.sin(a))+'" stroke="currentColor" stroke-opacity=".18"/>';
+  var lx=c+(R+30)*Math.cos(a),ly=c+(R+22)*Math.sin(a);h+='<text x="'+lx+'" y="'+ly+'" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">'+DOM[k].ico+' '+DOM[k].n.split(' ')[0]+'</text><text x="'+lx+'" y="'+(ly+15)+'" text-anchor="middle" font-size="12" fill="'+DOM[k].c+'" font-weight="800">'+sc[k]+'%</text>'});
+ h+='<polygon points="'+pts(function(k){return Math.max(.04,sc[k]/100)})+'" fill="url(#rg)" stroke="#FDE68A" stroke-width="2.5"/></svg>';return h}
+
+function finish(){var F=T.F,sum={},mx={},val=0;DK.forEach(function(k){sum[k]=0;mx[k]=0});
+ T.items.forEach(function(it,i){var a=T.ans[i];if(a==null)return;
+  if(it.t==='L'){var v=F.scale===3?[0,2,4][a]:a;if(it.r)v=4-v;sum[it.d]+=v;mx[it.d]+=4}
+  else if(it.t==='S'){sum[it.d]+=it.o[a][1];mx[it.d]+=4}
+  else{var top=F.scale===3?a===2:a>=3;if(top)val++}});
+ var sc={},tot=0,tmx=0;DK.forEach(function(k){sc[k]=mx[k]?Math.round(sum[k]/mx[k]*100):0;tot+=sum[k];tmx+=mx[k]});
+ var p=tot/tmx,eq=Math.round(Math.max(60,Math.min(140,100+15*(p-.66)/.12)));
+ var band=eq>=130?'Exceptional':eq>=115?'High':eq>=85?'Healthy average':eq>=70?'Developing':'Needs support';
+ var date=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});var hist=lsGet('se_eq_hist',[]);hist.push({d:date,n:T.name,age:T.age,eq:eq});lsSet('se_eq_hist',hist.slice(-20));
+ var order=DK.slice().sort(function(a,b){return sc[b]-sc[a]}),best=order[0],grow=order[4],who=esc(T.name||'You'),tips=T.age<=12?TIPS.young:TIPS.older;
+ var plan=[DOM[grow].n+': '+tips[grow][0],DOM[grow].n+': '+tips[grow][1],DOM[order[3]].n+': '+tips[order[3]][0],'Notice and name your feelings three times today.',DOM[grow].n+': '+tips[grow][2],DOM[best].n+': use your strength to help a friend or family member today.','Look back: what felt easier this week? Retake the test in a month to see your growth.'];
+ var h='<div class="hero">'+ART+'<p class="eye">EQ report · Saurabh Eduverse</p><h1>'+esc(T.name||'Your')+(T.name?'\'s':'')+' EQ profile</h1><p>Age '+T.age+' · '+F.name+' · '+date+'</p></div>'+
+ '<div class="card" style="text-align:center"><div class="heart">💛</div><p class="eye">Estimated EQ</p><div class="big grad">'+eq+'</div><p style="margin:8px 0"><span class="pill">'+band+'</span></p><p class="dim small">Average EQ is 100 (most people score between 85 and 115). Overall '+Math.round(p*100)+'% of the highest possible score.</p>'+radar(sc)+
+ (val>=2?'<div class="note">🔎 <b>Honesty check:</b> a couple of answers were "perfect" (for example never feeling angry). Everyone has these feelings sometimes, so this report may look a little higher than real life. That is normal; next time, answer as you really are.</div>':'')+'</div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Your five EQ skills</h3><div class="dm">'+order.map(function(k){var L=lvl(sc[k]),d=DOM[k];return '<div class="dmc" style="--c:'+d.c+'"><h3>'+d.ico+' '+d.n+'<span class="sc">'+sc[k]+'%</span></h3><span class="lvl">'+L[0]+'</span><div class="bar" style="height:8px;margin:6px 0 8px"><i style="width:'+sc[k]+'%;background:'+d.c+'"></i></div><p class="small" style="margin:0 0 6px">'+d.m+'</p><p class="small dim" style="margin:0"><b style="color:var(--ink)">Try:</b> '+esc(tips[k][0])+'</p></div>'}).join('')+'</div></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">🌟 Your superpower and 🌱 your next step</h3><p><b>Strongest skill: '+DOM[best].n+'.</b> '+who+' '+(T.name?'shows':'show')+' real strength in '+DOM[best].m.charAt(0).toLowerCase()+DOM[best].m.slice(1)+' This helps with friendships, studies and handling pressure.</p><p><b>Grow next: '+DOM[grow].n+'.</b> Building this skill will lift the whole EQ profile the most.</p><ul class="tips">'+tips[grow].map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">📅 Your 7-day EQ plan</h3><ol class="plan">'+plan.map(function(t){return '<li class="small">'+esc(t)+'</li>'}).join('')+'</ol></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">For parents and teachers</h3><p class="small">EQ is a set of skills, not a fixed trait: it grows with practice, safe relationships and good role models. Praise effort and honesty about feelings. Talk about emotions at home, in Hindi, English or any home language. '+(sc.sr<55?'Calm-down routines and predictable rules help with managing emotions. ':'')+(sc.em<55?'Stories, role-play and helping activities build empathy. ':'')+'If a child seems persistently sad, anxious or angry for more than two weeks, speak to a school counsellor or a qualified professional.</p></div>'+
+ '<div class="card" style="margin-top:14px"><h3 style="margin-top:0">How this test was built</h3><ul class="tips small">'+
+ '<li><b>Five skill areas</b> follow Daniel Goleman\'s model of emotional intelligence (self-awareness, self-regulation, motivation, empathy, social skills), which overlaps with the <b>Bar-On EQ-i</b> areas and the <b>WHO ten core life skills</b> adopted in CBSE life-skills education.</li>'+
+ '<li><b>Indian EI scales</b> such as the Hyde-Pethe-Dhar Emotional Intelligence Scale, the Mangal Emotional Intelligence Inventory and Singh\'s EI scale use similar self-report areas with Likert ratings; this test uses the same kind of format.</li>'+
+ '<li><b>Two kinds of questions</b>: self-ratings (Part A, some reverse-scored so that agreeing with everything does not inflate the score) and situational judgement questions (Part B, like the MSCEIT and SJT method), where the most emotionally skilled choice scores highest.</li>'+
+ '<li><b>Age-matched forms</b>: four forms with different questions and situations for ages 6–8, 9–12, 13–17 and 18–25, with a simpler 3-face scale for the youngest.</li>'+
+ '<li><b>Honesty check</b>: two "too-perfect" statements, as used in standard personality inventories, flag over-positive answering.</li>'+
+ '<li>Every question was written fresh for Saurabh Eduverse; no item is copied from any published test.</li></ul>'+
+ '<div class="note">The EQ number is an estimate on the familiar 100/15 scale, based on typical self-report answers, not a certified score. Use it to grow, not to label yourself or anyone else.</div></div>'+
+ '<div class="row noprint"><button class="btn" id="pr">🖨️ Print / Save PDF</button><button class="btn s" id="sh">📤 Share</button><button class="btn s" id="ag2">↻ Retake</button><a class="btn s" href="../">More tests →</a></div>';
+ app.innerHTML=h;scrollTo(0,0);
+ document.getElementById('pr').onclick=function(){window.print()};document.getElementById('ag2').onclick=home;
+ document.getElementById('sh').onclick=function(){var t='My EQ profile on Saurabh Eduverse: '+eq+' ('+band+'). My strongest skill is '+DOM[best].n+'! Check yours:',u='https://saurbheduverse.in/personality/eq/';if(navigator.share)navigator.share({title:'EQ Test',text:t,url:u}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(t+' '+u),'_blank')}}
+window.__eqForms=FORMS;window.__eqStart=start;window.__eqT=function(){return T};window.__eqFinish=finish;
+home();
+})();
+</script>
+</body>
+</html>
