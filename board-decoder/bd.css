@@ -57,3 +57,4 @@ a.tile:hover{transform:translateY(-2px)}
 .wmn{font-size:13px;color:var(--dim);margin-top:10px}
 .foot{max-width:1000px;margin:0 auto;padding:4px 16px 30px;font-size:13px;color:var(--dim)}
 @media (prefers-reduced-motion:reduce){.tile{transition:none}}
+.panel:focus{outline:none}
