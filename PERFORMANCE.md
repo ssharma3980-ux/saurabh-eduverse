@@ -27,6 +27,11 @@ Check every change against the numbers below before it goes live.
 - Videos: never start downloading a video that is not on screen (`setupHero` checks `v.isConnected`).
 - Fonts: served from `assets/fonts/` (copies of the Google files). Do not add new Google Fonts `<link>`s to the home page;
   load extra fonts only when the section that needs them opens (as Religion does).
+- Other pages: since Dec 19, 56 pages load their Google fonts from `assets/fonts/g/<hash>.css` (latin, latin-ext,
+  devanagari, gujarati files only; kept a year). A new page should link one of those CSS files, not fonts.googleapis.com.
+- Pages that fill their content with a script (Game Zone, tests hub, worksheets, exam library, pre-board, basic maths
+  and science) carry the `se-noshift` gate so nothing jumps while they load. 3D Labs code lives in `lab/app.js?v=<hash>`
+  (change the hash when the file changes, because the lab's own offline worker keeps old copies).
 
 ## Animations (phones and smart boards)
 
