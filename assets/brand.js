@@ -5,7 +5,7 @@
   var root=me?me.src.replace(/assets\/brand\.js.*$/,''):'/';
   if(document.querySelector('.se-foot'))return;
   var G=[['Learn',[['Practice','?go=practice'],['Library','?go=library'],['English Academy','?go=english'],['Physics World','?go=physics'],['Biology World','?go=biology'],['Basic Maths','practice/basic-maths/'],['Basic Science','practice/basic-science/']]],
-   ['Exams & tests',[['Exams & mocks','?go=exams'],['Exam Library','exam-library/'],['Worksheets','worksheets/'],['Pre-Board Papers','preboard/'],['Personality Tests','personality/'],['Free School Tests','tests/'],['Mega Quiz','competition/mega-quiz.html']]],
+   ['Exams & tests',[['Exams & mocks','?go=exams'],['Exam Library','exam-library/'],['Board Decoder','board-decoder/'],['Worksheets','worksheets/'],['Pre-Board Papers','preboard/'],['Personality Tests','personality/'],['Free School Tests','tests/'],['Mega Quiz','competition/mega-quiz.html']]],
    ['Play & explore',[['Game Zone','games/'],['3D Science Labs','lab/'],['Current Affairs','?go=news']]],
    ['For classrooms',[['E-Class','eclass/'],['Live Quiz','?go=live'],['AI Tutor','chatbot/']]]];
   var here=location.pathname,hi=false;try{hi=JSON.parse(localStorage.getItem('se_lang')||'""')==='hi'}catch(e){}
