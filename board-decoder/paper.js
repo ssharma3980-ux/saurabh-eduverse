@@ -26,7 +26,7 @@ function draw(P){
   var k=+qd.getAttribute('data-k'),i=+li.getAttribute('data-i');qd.classList.add('open');li.classList.add(i===k?'ok':'no');if(i!==k&&k>=0)qd.querySelectorAll('li')[k].classList.add('ok')};
 }
 app.innerHTML='<div class="pw">'+bar()+'<p>'+esc(T.load)+'</p></div>';
-var s=document.createElement('script');s.src='../data/'+sid+'/paper-'+n+'.js?v=1';
+var s=document.createElement('script');s.src='../data/'+sid+'/paper-'+n+'.js?v=2';
 s.onload=function(){var P=(window.BD_PAPER||{})[n];if(P)draw(P);else app.innerHTML='<div class="pw">'+bar()+'<p>'+esc(T.fail)+'</p></div>'};
 s.onerror=function(){app.innerHTML='<div class="pw">'+bar()+'<p>'+esc(T.fail)+'</p></div>'};document.head.appendChild(s);
 })();
