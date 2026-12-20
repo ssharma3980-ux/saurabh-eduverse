@@ -26,3 +26,18 @@ ITEM (only `q` is required):
 
 After editing a data file, bump `?v=` on the data script in `bd.js` (line `../data/'+sid+'.js?v=`), commit to the
 `hostinger` branch, push, then run Hostinger's Git deploy. Never edit files on the server.
+
+## Large subjects: chapter-wise lazy loading (Science)
+
+Science is too big to load at once, so `data/science.js` is only an index and each world and chapter has its own file:
+
+```js
+window.BD_DATA['science']={subject:'science',updated:'2026-12-20',lazy:true,
+ worlds:{m1:[{id:'reactions',name:'Chemical Reactions and Equations',n:10,all:110},...],...},papers:[]};
+// data/science/m1-reactions.js
+window.BD_CH['science/m1/reactions']=[ITEM,...];   // ITEM may also carry credit and tip; sub-items may carry options and why
+```
+
+The page loads a chapter file only when that chapter is opened (`?v=` is the index's `updated`, so change `updated`
+whenever chapter files change). Science files are generated from the analysis workspace by
+`content/science/publish/build_site.py`, which keeps only student-facing fields. Do not hand-edit them.
