@@ -101,7 +101,7 @@ function st(key,Q){var s=QZ[key];if(!s||s.n!==Q.length)s=QZ[key]={n:Q.length,i:0
 function card(x,num,lbl,s,isSub){
  var mcq=x.options&&x.options.length,ai=ansIdx(x),answered=mcq?s.pick!==null:s.self!==null||s.reveal;
  var lv=!isSub&&x.signal==='high'?t('sigH'):!isSub&&x.signal==='medium'?t('sigM'):'';
- var h='<div class="qc '+(s.anim==='in'?'a-in':'')+'"><div class="qc-top"><span>'+esc(lbl)+(x.credit&&!isSub?' · '+esc(x.credit):'')+'</span>'+(lv?'<span class="badge'+(x.signal==='high'?' hi':'')+'">'+esc(lv)+'</span>':'')+'</div>'+
+ var h='<div class="qc '+(s.anim==='in'?'a-in':'')+'"><div class="qc-top"><span>'+(x.credit&&!isSub?esc(x.credit):'')+'</span>'+(lv?'<span class="badge'+(x.signal==='high'?' hi':'')+'">'+esc(lv)+'</span>':'')+'</div>'+
   '<div class="qc-q">'+esc(x.q)+'</div>';
  if(mcq){h+='<div class="opts" role="group">'+x.options.map(function(o,i){var cl='opt';
    if(s.pick!==null){if(i===ai)cl+=' ok'+(s.pick===i&&s.anim==='fb'?' a-pop':'');else if(i===s.pick)cl+=' no'+(s.anim==='fb'?' a-shake':'');else cl+=' dim'}
