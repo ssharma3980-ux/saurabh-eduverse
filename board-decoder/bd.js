@@ -171,7 +171,7 @@ function draw(focus){
   if(focus){var p=document.getElementById('panel');if(p&&p.scrollIntoView){p.focus({preventScroll:true});p.scrollIntoView({block:"start"})}}}
 }
 if(page==='hub'||!S){draw();return}
-var s=document.createElement('script');s.src='../data/'+sid+'.js?v=2';
+var s=document.createElement('script');s.src='../data/'+sid+'.js?v=3';
 s.onload=function(){data=(window.BD_DATA||{})[sid]||null;draw(!!cur)};s.onerror=function(){draw()};
 draw();document.head.appendChild(s);
 })();
