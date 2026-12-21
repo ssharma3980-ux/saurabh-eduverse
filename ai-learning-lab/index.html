@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b43">
+<title>AI Learning Lab | Saurabh Eduverse</title>
+<meta name="description" content="Meet five AI learning agents for tutoring, STEM, quizzes, exam preparation and creative projects. Learn in English, Hindi or Hinglish.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06132f;--panel:#0c2047;--panel2:#102956;--line:#294574;--text:#eef5ff;--muted:#a9bddb;--gold:#f4c75e;--cyan:#64dcff;--purple:#b6a0ff;--green:#6ce2b1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#214d91 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 'DM Sans',sans-serif;min-height:100vh}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 0;border-bottom:1px solid #ffffff1c}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand-mark{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#65e4ff,#a4aaff);color:#071b43;font-size:23px;box-shadow:0 5px 25px #64dcff30}.brand strong{display:block;font:700 17px 'Space Grotesk'}.brand small{color:var(--muted)}
+.back{border:1px solid var(--line);padding:8px 13px;border-radius:99px;text-decoration:none;color:#dbeaff;font-weight:600}
+.hero{padding:42px 0 24px;text-align:center}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px}.hero h1{font:700 clamp(32px,6vw,58px)/1.05 'Space Grotesk';margin:12px auto;max-width:800px;letter-spacing:-.04em}.hero h1 span{background:linear-gradient(90deg,#6de5ff,#d5c0ff,#f4c75e);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:650px;margin:0 auto;font-size:16px}
+.agents{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0 20px}
+.agent{border:1px solid var(--line);background:linear-gradient(155deg,#112b59,#0a1b3b);border-radius:17px;padding:15px 13px;text-align:left;color:var(--text);cursor:pointer;min-height:160px;transition:.18s}
+.agent:hover,.agent.active{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 10px 28px #0005}
+.agent.active{background:linear-gradient(155deg,#153c70,#10234a);outline:1px solid #64dcff66}
+.agent .emoji{font-size:28px;display:block;margin-bottom:10px}.agent b{font:700 15px 'Space Grotesk';display:block}.agent small{color:var(--muted);display:block;margin-top:6px;font-size:12px}
+.workspace{display:grid;grid-template-columns:310px 1fr;gap:16px;margin:16px 0 50px}
+.settings,.chatbox{border:1px solid var(--line);background:#0b1d40eF;border-radius:20px;overflow:hidden}
+.settings{padding:20px;height:max-content}.settings h2{font:700 19px 'Space Grotesk';margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+label{display:block;font-size:12px;font-weight:700;color:#d5e5ff;margin:13px 0 6px}select,input,textarea{font:inherit;color:var(--text);background:#071632;border:1px solid #35527f;border-radius:10px;padding:11px;width:100%;outline:none}select:focus,input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #64dcff1c}
+.tip{margin-top:18px;padding:12px;border-radius:12px;background:#122b52;color:#c3d8f6;font-size:12px}
+.chatbox{display:flex;flex-direction:column;min-height:570px}.chathead{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}.chathead .avatar{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;background:#183c69;font-size:21px}.chathead b{display:block;font:700 15px 'Space Grotesk'}.chathead small{color:var(--muted)}
+.messages{padding:18px;display:flex;flex-direction:column;gap:12px;overflow:auto;flex:1;max-height:490px;min-height:350px}
+.msg{max-width:88%;padding:12px 14px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.msg.bot{background:#142d56;border:1px solid #284775;align-self:flex-start;border-bottom-left-radius:4px}.msg.user{background:#174a77;border:1px solid #2d6c9e;align-self:flex-end;border-bottom-right-radius:4px}.msg .who{font-size:10px;color:#9fc5eb;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.msg p{margin:0}.welcome{color:#c7d9f3;max-width:650px}.quick{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.quick button{border:1px solid #42618d;background:#0b1b39;color:#d8eaff;padding:7px 10px;border-radius:99px;cursor:pointer;font-size:12px}.quick button:hover{border-color:var(--cyan)}
+.composer{border-top:1px solid var(--line);padding:14px;display:flex;gap:9px;align-items:flex-end}.composer textarea{resize:vertical;min-height:48px;max-height:130px}.send{background:linear-gradient(135deg,#63dcff,#9aaeff);color:#071b43;border:0;border-radius:12px;padding:12px 18px;font-weight:800;cursor:pointer;min-width:86px}.send:disabled{opacity:.55;cursor:wait}.status{font-size:12px;color:var(--muted);padding:0 16px 12px;min-height:25px}.foot{text-align:center;color:#8da8ce;font-size:12px;padding:0 0 28px}.foot a{color:#c4dcff}
+@media(max-width:900px){.agents{grid-template-columns:repeat(3,1fr)}.workspace{grid-template-columns:1fr}.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}.settings h2,.settings .sub,.tip{grid-column:1/-1}.settings label{margin-top:6px}}
+@media(max-width:560px){.wrap{width:min(100% - 22px,1120px)}.top{padding:12px 0}.brand strong{font-size:14px}.brand small{font-size:11px}.hero{padding:32px 0 15px}.agents{grid-template-columns:repeat(2,1fr);gap:8px}.agent{min-height:135px;padding:12px}.agent:last-child{grid-column:1/-1}.settings{display:block;padding:15px}.chatbox{min-height:540px}.messages{min-height:330px;padding:12px}.msg{max-width:96%}.composer{padding:10px}.send{min-width:65px;padding:11px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="../"><span class="brand-mark">✦</span><span><strong>SAURABH EDUVERSE</strong><small>AI-powered learning lab</small></span></a><a class="back" href="../">← Main website</a></header>
+<section class="hero"><div class="eyebrow">Your learning, upgraded</div><h1>Meet your <span>AI Learning Team.</span></h1><p>Five specialist learning agents to help you understand concepts, explore science, practise smarter and turn ideas into projects. Ask in English, Hindi or Hinglish.</p></section>
+<section class="agents" aria-label="Choose an AI learning agent">
+<button class="agent active" data-agent="tutor"><span class="emoji">🧠</span><b>Personal Tutor</b><small>Understand any topic with clear explanations.</small></button>
+<button class="agent" data-agent="stem"><span class="emoji">🔬</span><b>Science & STEM</b><small>Experiments, simulations and inventions.</small></button>
+<button class="agent" data-agent="quiz"><span class="emoji">🎯</span><b>Quiz Master</b><small>Practice questions with answers and reasoning.</small></button>
+<button class="agent" data-agent="exam"><span class="emoji">🏆</span><b>Exam Mentor</b><small>Board, JEE, NEET and Olympiad prep.</small></button>
+<button class="agent" data-agent="creative"><span class="emoji">🚀</span><b>Creative Projects</b><small>Build, design and present your ideas.</small></button>
+</section>
+<section class="workspace">
+<aside class="settings"><h2>Set your learning level</h2><p class="sub">The agent adjusts its explanations to your choices.</p>
+<label for="grade">Class / level</label><select id="grade"><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option selected>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option><option>JEE / NEET</option><option>Teacher / Educator</option><option>General learner</option></select>
+<label for="subject">Subject</label><select id="subject"><option>General</option><option>Science</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>Mathematics</option><option>English</option><option>Social Science</option><option>Computer Science</option><option>STEM / Robotics</option></select>
+<label for="language">Reply language</label><select id="language"><option>English</option><option>Hindi</option><option>Hinglish (Roman Hindi)</option></select>
+<div class="tip">💡 <b>Learning tip:</b> Tell the agent what you already know, where you got stuck and what you want to achieve. Never share passwords or personal information.</div></aside>
+<div class="chatbox"><div class="chathead"><span class="avatar" id="agentIcon">🧠</span><span><b id="agentTitle">AI Personal Tutor</b><small id="agentDesc">Your friendly concept coach · English, Hindi & Hinglish</small></span></div>
+<div class="messages" id="messages" aria-live="polite"><div class="welcome">Namaste! 👋 I'm your AI Personal Tutor. What are you learning today?<div class="quick"><button type="button">Explain Newton's laws simply</button><button type="button">Teach me with an example</button><button type="button">Help me understand a difficult topic</button></div></div></div>
+<form class="composer" id="chatForm"><textarea id="prompt" rows="1" maxlength="1800" placeholder="Ask your learning question…" aria-label="Your question" required></textarea><button class="send" id="send" type="submit">Send ↗</button></form><div class="status" id="status" role="status">AI replies are generated live. Please don't share personal or confidential information.</div>
+</div></section>
+<footer class="foot">Made for curious minds · <a href="../">Saurabh Eduverse</a> · AI responses can make mistakes; verify important academic facts.</footer>
+</div>
+<script>
+(()=>{
+const agents={
+ tutor:{icon:'🧠',title:'AI Personal Tutor',desc:'Your friendly concept coach',welcome:'Namaste! 👋 I’m your AI Personal Tutor. Tell me the topic and what feels confusing.',quick:['Explain Newton’s laws simply','Teach me with an example','Help me understand a difficult topic']},
+ stem:{icon:'🔬',title:'AI Science & STEM Mentor',desc:'Explore, experiment and invent',welcome:'Welcome to the STEM Lab! 🔬 What would you like to investigate, build or simulate?',quick:['Suggest a safe home science experiment','Explain an electric motor','Help me plan a hydroponics project']},
+ quiz:{icon:'🎯',title:'AI Quiz Master',desc:'Practise with instant explanations',welcome:'Ready for a challenge? 🎯 Tell me your class, subject and topic and I’ll create a practice quiz.',quick:['Create 5 MCQs on motion','Give me a difficult science quiz','Make a maths practice set']},
+ exam:{icon:'🏆',title:'AI Exam Mentor',desc:'Prepare with a smarter study strategy',welcome:'Let’s prepare strategically. 🏆 Tell me your exam, subject and target chapter.',quick:['Make a 7-day revision plan','Explain a JEE-level physics problem','Give me board exam answer-writing tips']},
+ creative:{icon:'🚀',title:'AI Creative Project Mentor',desc:'Turn ideas into real projects',welcome:'Big ideas start here! 🚀 Tell me what you want to make, who it is for and what materials you have.',quick:['Plan a working science model','Create a school advertisement idea','Help me design a STEM exhibition project']}
+};
+let active='tutor',history=[];
+const $=id=>document.getElementById(id);
+function addMessage(role,text){const box=document.createElement('div');box.className='msg '+(role==='user'?'user':'bot');const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'You':agents[active].title;const body=document.createElement('p');body.textContent=text;box.append(who,body);$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;return body;}
+function renderAgent(){const a=agents[active];$('agentIcon').textContent=a.icon;$('agentTitle').textContent=a.title;$('agentDesc').textContent=a.desc;$('messages').innerHTML='';const w=document.createElement('div');w.className='welcome';w.textContent=a.welcome;const q=document.createElement('div');q.className='quick';a.quick.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{$('prompt').value=t;$('prompt').focus()});q.appendChild(b)});w.appendChild(q);$('messages').appendChild(w);history=[];}
+document.querySelectorAll('.agent').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.agent;document.querySelectorAll('.agent').forEach(x=>x.classList.toggle('active',x===b));renderAgent();}));
+$('chatForm').addEventListener('submit',async e=>{
+ e.preventDefault();const message=$('prompt').value.trim();if(!message)return;
+ $('prompt').value='';addMessage('user',message);const send=$('send');send.disabled=true;send.textContent='Thinking…';$('status').textContent=agents[active].title+' is thinking…';
+ const pending=addMessage('model','Thinking through your question…');
+ try{
+  const res=await fetch('../api/eclass.php?op=public_ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:active,grade:$('grade').value,subject:$('subject').value,language:$('language').value,message,history})});
+  const data=await res.json();if(!res.ok)throw new Error(data.error||'The AI service is temporarily unavailable.');
+  pending.textContent=data.data?.reply||data.reply||'I could not generate a reply. Please try again.';
+  history.push({role:'user',text:message},{role:'model',text:pending.textContent});history=history.slice(-8);
+  $('status').textContent='Reply generated. Ask a follow-up or choose another agent.';
+ }catch(err){pending.textContent='Sorry — '+err.message;$('status').textContent='Check the server-side Gemini setup and try again.';}
+ finally{send.disabled=false;send.textContent='Send ↗';$('prompt').focus();}
+});
+$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatForm').requestSubmit();}});
+renderAgent();
+})();
+</script>
+</body></html>
