@@ -4641,7 +4641,8 @@ function pvGeneric(){pf={...pf,mode:'exam',cat:'',state:'',exam:'',subj:'',sec:'
   startQuiz=function(list,label,opts={}){
     priorStartQuiz(list,label,opts);
     if(!quiz) return;
-    quiz.mode=opts.mode || (view==='test'?'test':'practice');
+    quiz.mode=opts.mode || (opts.mins?'test':view==='test'?'test':'practice');
+    if(quiz.mode==='test' && !/^Test · /.test(quiz.label)) quiz.label='Test · '+quiz.label;
     quiz.feedbackMode=quiz.mode==='practice';
     if(quiz.mode==='test') quiz.kid=false;
     render();
