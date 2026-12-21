@@ -17,8 +17,19 @@ a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
 .hero{padding:42px 0 24px;text-align:center}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px}.hero h1{font:700 clamp(32px,6vw,58px)/1.05 'Space Grotesk';margin:12px auto;max-width:800px;letter-spacing:-.04em}.hero h1 span{background:linear-gradient(90deg,#6de5ff,#d5c0ff,#f4c75e);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:650px;margin:0 auto;font-size:16px}
 .agents{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0 20px}
 .agent{border:1px solid var(--line);background:linear-gradient(155deg,#112b59,#0a1b3b);border-radius:17px;padding:15px 13px;text-align:left;color:var(--text);cursor:pointer;min-height:160px;transition:.18s}
-.agent:hover,.agent.active{border-color:var(--cyan);transform:translateY(-2px);box-shadow:0 10px 28px #0005}
-.agent.active{background:linear-gradient(155deg,#153c70,#10234a);outline:1px solid #64dcff66}
+.agent{--agent-color:#64dcff;--agent-glow:#64dcff24;border-color:color-mix(in srgb,var(--agent-color) 35%,var(--line))}
+.agent[data-agent="tutor"]{--agent-color:#64dcff;--agent-glow:#64dcff24}
+.agent[data-agent="stem"]{--agent-color:#6ce2b1;--agent-glow:#6ce2b124}
+.agent[data-agent="quiz"]{--agent-color:#f4c75e;--agent-glow:#f4c75e24}
+.agent[data-agent="exam"]{--agent-color:#b6a0ff;--agent-glow:#b6a0ff24}
+.agent[data-agent="creative"]{--agent-color:#ff91c8;--agent-glow:#ff91c824}
+.agent:hover,.agent.active{border-color:var(--agent-color);transform:translateY(-2px);box-shadow:0 10px 28px #0005,0 0 0 1px var(--agent-glow)}
+.agent.active{background:linear-gradient(155deg,color-mix(in srgb,var(--agent-color) 18%,#112b59),#0a1b3b);outline:1px solid var(--agent-glow)}
+.agent .emoji{filter:drop-shadow(0 0 10px var(--agent-glow))}
+.chathead .avatar{background:var(--active-agent-glow,#183c69);border:1px solid var(--active-agent-color,#35527f)}
+.chathead{border-bottom-color:var(--active-agent-color,#294574)}
+.msg.bot{border-left:3px solid var(--active-agent-color,#64dcff)}
+.quick button:hover{border-color:var(--active-agent-color,#64dcff)}
 .agent .emoji{font-size:28px;display:block;margin-bottom:10px}.agent b{font:700 15px 'Space Grotesk';display:block}.agent small{color:var(--muted);display:block;margin-top:6px;font-size:12px}
 .workspace{display:grid;grid-template-columns:310px 1fr;gap:16px;margin:16px 0 50px}
 .settings,.chatbox{border:1px solid var(--line);background:#0b1d40eF;border-radius:20px;overflow:hidden}
@@ -38,11 +49,11 @@ label{display:block;font-size:12px;font-weight:700;color:#d5e5ff;margin:13px 0 6
 <header class="top"><a class="brand" href="../"><span class="brand-mark">✦</span><span><strong>SAURABH EDUVERSE</strong><small>AI-powered learning lab</small></span></a><a class="back" href="../">← Main website</a></header>
 <section class="hero"><div class="eyebrow">Your learning, upgraded</div><h1>Meet your <span>AI Learning Team.</span></h1><p>Five specialist learning agents to help you understand concepts, explore science, practise smarter and turn ideas into projects. Ask in English, Hindi or Hinglish.</p></section>
 <section class="agents" aria-label="Choose an AI learning agent">
-<button class="agent active" data-agent="tutor"><span class="emoji">🧠</span><b>Personal Tutor</b><small>Understand any topic with clear explanations.</small></button>
-<button class="agent" data-agent="stem"><span class="emoji">🔬</span><b>Science & STEM</b><small>Experiments, simulations and inventions.</small></button>
-<button class="agent" data-agent="quiz"><span class="emoji">🎯</span><b>Quiz Master</b><small>Practice questions with answers and reasoning.</small></button>
-<button class="agent" data-agent="exam"><span class="emoji">🏆</span><b>Exam Mentor</b><small>Board, JEE, NEET and Olympiad prep.</small></button>
-<button class="agent" data-agent="creative"><span class="emoji">🚀</span><b>Creative Projects</b><small>Build, design and present your ideas.</small></button>
+<button class="agent active" data-agent="tutor"><span class="emoji">🧠</span><b>Aarav · Personal Tutor</b><small>Understand any topic with clear explanations.</small></button>
+<button class="agent" data-agent="stem"><span class="emoji">🔬</span><b>Tara · Science & STEM</b><small>Experiments, simulations and inventions.</small></button>
+<button class="agent" data-agent="quiz"><span class="emoji">🎯</span><b>Quizzy · Quiz Master</b><small>Practice questions with answers and reasoning.</small></button>
+<button class="agent" data-agent="exam"><span class="emoji">🏆</span><b>Arjun · Exam Mentor</b><small>Board, JEE, NEET and Olympiad prep.</small></button>
+<button class="agent" data-agent="creative"><span class="emoji">🚀</span><b>Nova · Creative Projects</b><small>Build, design and present your ideas.</small></button>
 </section>
 <section class="workspace">
 <aside class="settings"><h2>Set your learning level</h2><p class="sub">The agent adjusts its explanations to your choices.</p>
@@ -59,16 +70,16 @@ label{display:block;font-size:12px;font-weight:700;color:#d5e5ff;margin:13px 0 6
 <script>
 (()=>{
 const agents={
- tutor:{icon:'🧠',title:'AI Personal Tutor',desc:'Your friendly concept coach',welcome:'Namaste! 👋 I’m your AI Personal Tutor. Tell me the topic and what feels confusing.',quick:['Explain Newton’s laws simply','Teach me with an example','Help me understand a difficult topic']},
- stem:{icon:'🔬',title:'AI Science & STEM Mentor',desc:'Explore, experiment and invent',welcome:'Welcome to the STEM Lab! 🔬 What would you like to investigate, build or simulate?',quick:['Suggest a safe home science experiment','Explain an electric motor','Help me plan a hydroponics project']},
- quiz:{icon:'🎯',title:'AI Quiz Master',desc:'Practise with instant explanations',welcome:'Ready for a challenge? 🎯 Tell me your class, subject and topic and I’ll create a practice quiz.',quick:['Create 5 MCQs on motion','Give me a difficult science quiz','Make a maths practice set']},
- exam:{icon:'🏆',title:'AI Exam Mentor',desc:'Prepare with a smarter study strategy',welcome:'Let’s prepare strategically. 🏆 Tell me your exam, subject and target chapter.',quick:['Make a 7-day revision plan','Explain a JEE-level physics problem','Give me board exam answer-writing tips']},
- creative:{icon:'🚀',title:'AI Creative Project Mentor',desc:'Turn ideas into real projects',welcome:'Big ideas start here! 🚀 Tell me what you want to make, who it is for and what materials you have.',quick:['Plan a working science model','Create a school advertisement idea','Help me design a STEM exhibition project']}
+ tutor:{icon:'🧠',color:'#64dcff',glow:'#64dcff24',title:'Aarav · Personal Tutor',desc:'Your friendly concept coach',welcome:'Namaste! 👋 I’m your AI Personal Tutor. Tell me the topic and what feels confusing.',quick:['Explain Newton’s laws simply','Teach me with an example','Help me understand a difficult topic']},
+ stem:{icon:'🔬',color:'#6ce2b1',glow:'#6ce2b124',title:'Tara · Science & STEM Mentor',desc:'Explore, experiment and invent',welcome:'Welcome to the STEM Lab! 🔬 What would you like to investigate, build or simulate?',quick:['Suggest a safe home science experiment','Explain an electric motor','Help me plan a hydroponics project']},
+ quiz:{icon:'🎯',color:'#f4c75e',glow:'#f4c75e24',title:'Quizzy · Quiz Master',desc:'Practise with instant explanations',welcome:'Ready for a challenge? 🎯 Tell me your class, subject and topic and I’ll create a practice quiz.',quick:['Create 5 MCQs on motion','Give me a difficult science quiz','Make a maths practice set']},
+ exam:{icon:'🏆',color:'#b6a0ff',glow:'#b6a0ff24',title:'Arjun · Exam Mentor',desc:'Prepare with a smarter study strategy',welcome:'Let’s prepare strategically. 🏆 Tell me your exam, subject and target chapter.',quick:['Make a 7-day revision plan','Explain a JEE-level physics problem','Give me board exam answer-writing tips']},
+ creative:{icon:'🚀',color:'#ff91c8',glow:'#ff91c824',title:'Nova · Creative Project Mentor',desc:'Turn ideas into real projects',welcome:'Big ideas start here! 🚀 Tell me what you want to make, who it is for and what materials you have.',quick:['Plan a working science model','Create a school advertisement idea','Help me design a STEM exhibition project']}
 };
 let active='tutor',history=[];
 const $=id=>document.getElementById(id);
 function addMessage(role,text){const box=document.createElement('div');box.className='msg '+(role==='user'?'user':'bot');const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'You':agents[active].title;const body=document.createElement('p');body.textContent=text;box.append(who,body);$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;return body;}
-function renderAgent(){const a=agents[active];$('agentIcon').textContent=a.icon;$('agentTitle').textContent=a.title;$('agentDesc').textContent=a.desc;$('messages').innerHTML='';const w=document.createElement('div');w.className='welcome';w.textContent=a.welcome;const q=document.createElement('div');q.className='quick';a.quick.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{$('prompt').value=t;$('prompt').focus()});q.appendChild(b)});w.appendChild(q);$('messages').appendChild(w);history=[];}
+function renderAgent(){const a=agents[active];document.documentElement.style.setProperty('--active-agent-color',a.color);document.documentElement.style.setProperty('--active-agent-glow',a.glow);$('agentIcon').textContent=a.icon;$('agentTitle').textContent=a.title;$('agentDesc').textContent=a.desc;$('messages').innerHTML='';const w=document.createElement('div');w.className='welcome';w.textContent=a.welcome;const q=document.createElement('div');q.className='quick';a.quick.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{$('prompt').value=t;$('prompt').focus()});q.appendChild(b)});w.appendChild(q);$('messages').appendChild(w);history=[];}
 document.querySelectorAll('.agent').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.agent;document.querySelectorAll('.agent').forEach(x=>x.classList.toggle('active',x===b));renderAgent();}));
 $('chatForm').addEventListener('submit',async e=>{
  e.preventDefault();const message=$('prompt').value.trim();if(!message)return;
