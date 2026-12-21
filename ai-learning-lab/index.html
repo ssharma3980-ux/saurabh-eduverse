@@ -76,7 +76,7 @@ const agents={
  exam:{icon:'🏆',color:'#b6a0ff',glow:'#b6a0ff24',title:'Arjun · Exam Mentor',desc:'Prepare with a smarter study strategy',welcome:'Let’s prepare strategically. 🏆 Tell me your exam, subject and target chapter.',quick:['Make a 7-day revision plan','Explain a JEE-level physics problem','Give me board exam answer-writing tips']},
  creative:{icon:'🚀',color:'#ff91c8',glow:'#ff91c824',title:'Nova · Creative Project Mentor',desc:'Turn ideas into real projects',welcome:'Big ideas start here! 🚀 Tell me what you want to make, who it is for and what materials you have.',quick:['Plan a working science model','Create a school advertisement idea','Help me design a STEM exhibition project']}
 };
-let active='tutor',history=[];
+const requestedAgent=new URLSearchParams(location.search).get('agent');let active=['tutor','stem','quiz','exam','creative'].includes(requestedAgent)?requestedAgent:'tutor',history=[];
 const $=id=>document.getElementById(id);
 function addMessage(role,text){const box=document.createElement('div');box.className='msg '+(role==='user'?'user':'bot');const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'You':agents[active].title;const body=document.createElement('p');body.textContent=text;box.append(who,body);$('messages').appendChild(box);$('messages').scrollTop=$('messages').scrollHeight;return body;}
 function renderAgent(){const a=agents[active];document.documentElement.style.setProperty('--active-agent-color',a.color);document.documentElement.style.setProperty('--active-agent-glow',a.glow);$('agentIcon').textContent=a.icon;$('agentTitle').textContent=a.title;$('agentDesc').textContent=a.desc;$('messages').innerHTML='';const w=document.createElement('div');w.className='welcome';w.textContent=a.welcome;const q=document.createElement('div');q.className='quick';a.quick.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{$('prompt').value=t;$('prompt').focus()});q.appendChild(b)});w.appendChild(q);$('messages').appendChild(w);history=[];}
@@ -95,7 +95,7 @@ $('chatForm').addEventListener('submit',async e=>{
  finally{send.disabled=false;send.textContent='Send ↗';$('prompt').focus();}
 });
 $('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatForm').requestSubmit();}});
-renderAgent();
+document.querySelectorAll('.agent').forEach(x=>x.classList.toggle('active',x.dataset.agent===active));renderAgent();
 })();
 </script>
 </body></html>
