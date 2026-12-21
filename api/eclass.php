@@ -109,7 +109,16 @@ if ($op === 'public_ai') {
   $siteHost = preg_replace('/:\d+$/', '', (string)($_SERVER['HTTP_HOST'] ?? ''));
   if ($originHost !== '' && $siteHost !== '' && strcasecmp($originHost, $siteHost) !== 0) fail('Cross-site request blocked', 403);
 
-  $key = getenv('GEMINI_API_KEY') ?: (is_file($dir . '/gemini.key') ? trim(file_get_contents($dir . '/gemini.key')) : '');
+  $key = getenv('GEMINI_API_KEY') ?: '';
+  if (!$key) {
+    $keyFiles = [$dir . '/gemini.key', dirname(__DIR__, 2) . '/private/gemini.key', dirname(__DIR__, 3) . '/private/gemini.key'];
+    foreach ($keyFiles as $keyFile) {
+      if (is_file($keyFile) && is_readable($keyFile)) {
+        $candidate = trim((string)file_get_contents($keyFile));
+        if ($candidate !== '') { $key = $candidate; break; }
+      }
+    }
+  }
   if (!$key) fail('AI service is not configured yet. Please try again later.', 503);
   $ipKey = 'pa' . hash('sha256', ip());
   if (throttled($ipKey, 25, 3600)) fail('The public AI limit has been reached for this network. Please try again later.', 429);
