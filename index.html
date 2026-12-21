@@ -4628,5 +4628,53 @@ function pvGeneric(){pf={...pf,mode:'exam',cat:'',state:'',exam:'',subj:'',sec:'
 #eduverse-space-launch small{display:block;color:#b9d7ff;font-size:10px;margin-top:2px}
 @media(max-width:480px){#eduverse-space-launch{right:10px;bottom:12px;padding:9px 12px}}
 </style>
+
+<script>
+/* ===== Practice learning feedback + separate Test mode ===== */
+(function(){
+  if(!NAV.some(x=>x[0]==='test')) NAV.splice(2,0,['test','📝']);
+  Object.assign(T.en,{test:'Test'});
+  if(T.hi) T.hi.test='टेस्ट';
+  if(T.gu) T.gu.test='ટેસ્ટ';
+
+  const priorStartQuiz=startQuiz;
+  startQuiz=function(list,label,opts={}){
+    priorStartQuiz(list,label,opts);
+    if(!quiz) return;
+    quiz.mode=opts.mode || (view==='test'?'test':'practice');
+    quiz.feedbackMode=quiz.mode==='practice';
+    if(quiz.mode==='test') quiz.kid=false;
+    render();
+  };
+
+  V.test=function(){
+    let html=V.practice();
+    html=html.replace('Build your quiz','Build your test')
+      .replace('<h2>'+t('practice')+'</h2>','<h2>'+t('test')+'</h2>')
+      .replace('onclick="startQuiz()"','onclick="startQuiz(null,undefined,{mode:\'test\'})"')
+      .replace('🚀 '+t('start'),'📝 '+(store.get('lang','en')==='hi'?'टेस्ट शुरू करें':store.get('lang','en')==='gu'?'ટેસ્ટ શરૂ કરો':'Start test'));
+    return html;
+  };
+
+  const priorQuizView=V.quiz;
+  V.quiz=function(){
+    let html=priorQuizView();
+    if(!quiz || quiz.done || quiz.mode!=='practice' || quiz.kid) return html;
+    const q=quiz.items[quiz.i];
+    if(!q || !(q.id in quiz.ans)) return html;
+    const selected=quiz.ans[q.id],correct=selected===q.a;
+    html=html.replace(/<button class="opt ([^"]*)" onclick="pick\((\d)\)">/g,function(m,classes,n){
+      const k=Number(n);
+      const state=k===q.a?' right':k===selected?' wrong':'';
+      return '<button class="opt '+classes+state+'" onclick="pick('+k+')">';
+    });
+    const message=correct
+      ? (store.get('lang','en')==='hi'?'सही जवाब!':'Correct answer!')
+      : (store.get('lang','en')==='hi'?'सही उत्तर '+('ABCD'[q.a])+' है।':'Not quite. Correct answer: '+('ABCD'[q.a])+'.');
+    const feedback='<div class="notice '+(correct?'ok':'t')+' small" style="margin:12px 0"><b>'+(correct?'🌟 ':'💡 ')+message+'</b><p style="margin-top:5px">'+(q.ex||'')+'</p></div>';
+    return html.replace('<div class="row" style="margin-top:14px">',feedback+'<div class="row" style="margin-top:14px">');
+  };
+})();
+</script>
 </body>
 </html>
