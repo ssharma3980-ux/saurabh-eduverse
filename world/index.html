@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saurabh Eduverse World</title>
+<meta name="description" content="Saurabh Eduverse World: a science museum for Classes 6 to 12 that opens and plays like a film. Camera moves through realistic halls for physics, chemistry, biology, maths and STEM, with facts on screen, 75 interactive 3D simulations, a walk-in lab, an apparatus gallery, quizzes and progress. Warm, cinematic, photographic look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../app/icons/logo-icon.jpg">
+<meta name="theme-color" content="#0d0a08">
+<link rel="stylesheet" href="css/app.css?v=e4e48dab">
+<link rel="preload" href="data/public.json" as="fetch" crossorigin><link rel="preload" href="film/exterior.bin" as="fetch" crossorigin><link rel="modulepreload" href="js/app.js?v=985cd160"><link rel="canonical" href="https://saurbheduverse.in/world/"><meta property="og:title" content="Saurabh Eduverse World"><meta property="og:description" content="A cinematic science museum for Classes 6 to 12: 75 simulations, 156 practicals and 10 projects."><meta property="og:image" content="https://saurbheduverse.in/world/card.webp"><meta property="og:type" content="website"></head>
+<body>
+<canvas id="gl" aria-label="The museum. Drag to look around."></canvas>
+<div id="labels"></div>
+<div id="fade" class="on"></div>
+<div id="vig"></div><i class="bar t"></i><i class="bar b"></i><div id="cap" aria-live="polite"></div><button id="skip" hidden>Skip</button>
+<div id="strip"></div>
+<header id="top"><button id="home" aria-label="Go to the atrium"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5"/><ellipse cx="16" cy="16" rx="14" ry="6" transform="rotate(-28 16 16)"/></svg><b>Saurabh Eduverse</b></button><span id="where"></span><button id="xp" aria-label="Your progress"></button></header>
+<nav id="dock" aria-label="Main"></nav>
+<div id="joy" hidden aria-label="Move"><i></i></div>
+<aside id="sheet" hidden><header><button id="back" aria-label="Back">‹</button><h2 id="st"></h2><button id="mini" aria-label="Shrink or expand this panel">▾</button><button id="close" aria-label="Close panel">×</button></header><div id="sb" tabindex="-1"></div></aside>
+<section id="intro"><p id="tag">Preparing the film</p><h1>Saurabh<br>Eduverse</h1><p>A living science museum for Classes 6 to 12</p><div id="bar"><i></i></div><div class="row" id="go" hidden><button id="start" class="btn go">Play the film</button><button id="enter" class="btn">Go straight in</button></div></section>
+<div id="tip" hidden></div><div id="toast" role="status"></div>
+<script>window.__STATIC=1</script><script src="js/gsap.min.js"></script>
+<script type="module" src="js/app.js?v=985cd160"></script>
+</body>
+</html>
