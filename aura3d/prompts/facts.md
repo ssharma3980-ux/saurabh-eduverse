@@ -1,0 +1,1 @@
+[Lesson notes for you, AURA. The 3D diagram "{title}" ({level}) is open and shows step {step}: {name}. Labels on it: {parts}. Checked facts: {facts} Answer the question above from these facts, point to the parts on the diagram, and stay at school textbook level. Do not mention these notes.]
