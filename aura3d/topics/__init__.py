@@ -14,6 +14,7 @@ LANGS = ("en", "hi", "hing")          # English, Hindi, Hinglish (Hindi in Engli
 class Step:
     name: tuple[str, str]             # English, Hindi
     say: tuple[str, str, str]         # English, Hindi, Hinglish: shown and spoken
+    more: tuple[str, ...] = ()        # everyday questions this step shows best; the AI answers them beside it
 
 
 @dataclass(frozen=True)
@@ -39,14 +40,15 @@ class Topic:
 TOPICS: dict[str, Topic] = {}
 
 
-def topic(id: str, title, level: str, names: str, also: str, steps, ask: str = "", answers=(), labels=None) -> None:
-    """Adds a lesson. names, also, ask and the questions of an answer are written with | between them."""
+def topic(id: str, title, level: str, names: str, also: str, steps, ask: str = "", answers=(), labels=None, more=None) -> None:
+    """Adds a lesson. names, also, ask and the questions of an answer are written with | between them.
+    more holds everyday questions by step number, like {0: "q|q", 2: "q"}."""
     def cut(text: str) -> tuple[str, ...]:
         return tuple(x.strip() for x in text.split("|") if x.strip())
     if id in TOPICS:
         raise ValueError(f"two lessons are called {id}")
-    TOPICS[id] = Topic(id, tuple(title), level, cut(names), cut(also), tuple(Step((a, b), (c, d, e)) for a, b, c, d, e in steps),
+    TOPICS[id] = Topic(id, tuple(title), level, cut(names), cut(also), tuple(Step((a, b), (c, d, e), cut((more or {}).get(i, ""))) for i, (a, b, c, d, e) in enumerate(steps)),
                        cut(ask), tuple(Answer(cut(q), s, (c, d, e)) for q, s, c, d, e in answers), dict(labels or {}))
 
 
-from . import body, life, motion  # noqa: E402,F401  (each file adds its lessons when it is imported)
+from . import body, forces, life, light, motion  # noqa: E402,F401  (each file adds its lessons when it is imported)

@@ -125,7 +125,7 @@ class Brain:
         self._terms = {k: [words(n) for n in v["names"] + v["also"]] for k, v in lessons.items()}
         self._stored = {k: [(self.vector(q), j) for j, a in enumerate(v["answers"]) for q in a["ask"]] + [(self.vector(q), -1) for q in v["ask"]] for k, v in lessons.items()}
         self._heads = {k: [[[w for w in words(n) if w not in STOP] for n in s["name"]] for s in v["steps"]] for k, v in lessons.items()}
-        self._steps = {k: [Counter(words(" ".join(s["name"] * 2 + s["say"] + s["parts"]))) for s in v["steps"]] for k, v in lessons.items()}
+        self._steps = {k: [Counter(words(" ".join(s["name"] * 2 + s["say"] + s["parts"] + s.get("more", [])))) for s in v["steps"]] for k, v in lessons.items()}
 
     def vector(self, text: str) -> dict[int, float]:
         v = {i: x * float(self.idf[i]) for i, x in features(text).items()}

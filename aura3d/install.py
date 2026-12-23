@@ -5,7 +5,7 @@ server into a folder, then:
 
     python install.py path/to/that/folder
 
-It adds one call to app.js and five script tags to index.html, in place, and can be run again after AURA is rebuilt.
+It adds one call to app.js, if AURA was built without it, and the script tags to index.html. It can be run again after AURA is rebuilt.
 Upload the two files and this folder's web/ as public_html/aura3d/web/. Nothing is uploaded by this script.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent / "web"
-FILES = ("engine.js", "scenes-body.js", "scenes-life.js", "brain.js", "player.js", "aura.js")
+FILES = ("engine.js", "scenes-body.js", "scenes-life.js", "scenes-force.js", "scenes-light.js", "brain.js", "player.js", "aura.js")
 MARK = "/*aura3d*/"
 # in the function that takes every question, just before AURA looks for one of its own boards
 SPOT = "let i=s?null:Ws(n);"
@@ -40,6 +40,8 @@ def version() -> str:
 
 def patch_app(code: str) -> str:
     code = re.sub(re.escape(MARK) + ".*?" + re.escape(MARK), "", code, flags=re.S)
+    if "AuraBrain?.aura?.(" in code:                 # AURA's own source has had the call since 23 December 2026: only the page needs new tags
+        return code
     missing = [k for k, r in NAMES.items() if not re.search(r, code)]
     if missing or code.count(SPOT) != 1:
         raise SystemExit("app.js has changed since this was written. Not found: " + ", ".join(missing or [SPOT]) + ". Nothing was written.")
@@ -54,7 +56,8 @@ def patch_page(html: str, app: str) -> str:
         raise SystemExit("index.html has no single </body>. Nothing was written.")
     # a new address for app.js, so phones do not keep the old copy
     stamp = hashlib.sha256(app.encode()).hexdigest()[:8]
-    html = re.sub(r'(app\.js\?v=)[\w-]+', rf"\g<1>{stamp}", html)
+    if MARK in app:
+        html = re.sub(r'(app\.js\?v=)[\w-]+', rf"\g<1>{stamp}", html)
     return html.replace("</body>", f"<!--aura3d-->{tags}<!--/aura3d-->\n</body>")
 
 
@@ -64,7 +67,7 @@ def main(folder: Path) -> None:
     html = patch_page(page.read_text(encoding="utf-8"), code)
     app.write_text(code, encoding="utf-8")
     page.write_text(html, encoding="utf-8")
-    print("AURA now opens the 3D lessons. Upload aura/app.js, aura/index.html and aura3d/web/.")
+    print("AURA now opens the 3D lessons. Upload aura3d/web/ first, then the files changed in this folder.")
 
 
 if __name__ == "__main__":

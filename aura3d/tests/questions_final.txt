@@ -65,16 +65,16 @@ speed | define displacement
 speed | tvaran kise kehte hain
 circular | what is uniform circular motion
 freefall | why does a stone fall faster than a feather
-none | what is newton second law
+newton | what is newton second law
 none | explain the water cycle
 none | how do i find the lcm of two numbers
 none | tell me about akbar
 none | what is the constitution
-none | bijli kaise banti hai
-none | explain the structure of an atom
+generator | bijli kaise banti hai
+atom | explain the structure of an atom
 none | what is a chemical equation
 none | solar system dikhao
-none | how does a rocket fly
+newton | how does a rocket fly
 none | what is global warming
 none | give me ten mcq on history
 none | पृथ्वी सूर्य के चारों ओर क्यों घूमती है
@@ -83,11 +83,11 @@ none | what is the past tense of go
 none | mera naam rahul hai
 none | how to make a paper boat
 none | explain profit and loss
-none | what is sound made of
+sound | what is sound made of
 none | why do we have day and night
-none | what is a transformer
-none | who discovered gravity
+generator | what is a transformer
+gravitation | who discovered gravity
 none | what is a virus
-none | explain magnetic field lines
-none | what is the density of water
+magnet | explain magnetic field lines
+buoyancy | what is the density of water
 none | aaj kaun sa din hai

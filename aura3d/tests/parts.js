@@ -6,7 +6,7 @@ const { chromium } = require('playwright'), http = require('http'), fs = require
   const srv = http.createServer((q, s) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') { s.setHeader('content-type', 'text/html'); return s.end('<!doctype html><body>'); } fs.readFile(path.join(root, u), (e, b) => { s.writeHead(e ? 404 : 200); s.end(b); }); }).listen(0);
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage();
   await p.goto(`http://localhost:${srv.address().port}/`);
-  for (const f of ['engine', 'scenes-body', 'scenes-life']) await p.addScriptTag({ url: `/aura3d/web/${f}.js` });
+  for (const f of ['engine', 'scenes-body', 'scenes-life', 'scenes-force', 'scenes-light']) await p.addScriptTag({ url: `/aura3d/web/${f}.js` });
   const out = await p.evaluate(async () => {
     const r = {};
     for (const id of Object.keys(AuraBrain.scenes)) {

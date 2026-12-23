@@ -203,4 +203,5 @@ S.freefall = k => {
   return { view: { w: 3.8, h: 4.8 }, sway: .14, update(t) { const s = k.since() % 3.6, i = k.step(), f = cl(s / 1.9), y = top - D * f * f; H.position.set(-1, y, 0); L.position.set(.2, y - .0, 0); gs.forEach(([a, b], j) => { const q = j / 5, z = top - D * q * q; a.position.y = b.position.y = z; a.visible = b.visible = f >= q; }); a1.set([.95, y + 1.1, 0], [.95, y + .55 - .85 * f, 0]); if (i === 2) { const fl = Math.min(1, s / 3.4); fe.position.set(.4 + .35 * sin(s * 4), top - D * fl * .9, 0); fe.rotation.z = 1.1 + .5 * sin(s * 4); } else { fe.position.set(.4, y, 0); fe.rotation.z = .3; } }, steps: [
     { only: ['heavy', 'light', 'gravity'], labels: ['heavy', 'light', 'gravity'] }, { only: ['heavy', 'light', 'gravity', 'strobe'], labels: ['gravity'] }, { only: ['heavy', 'feather', 'air'], labels: ['heavy', 'feather', 'air'] }, { only: ['heavy', 'feather', 'vacuum'], labels: ['heavy', 'feather', 'vacuum'] }] };
 };
+window.AuraBrain.tools = { car, road };          /* scenes-force.js uses them too */
 })();

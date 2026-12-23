@@ -88,39 +88,39 @@ freefall | do heavy and light things fall at the same time
 freefall | feather and ball dropped in vacuum
 freefall | मुक्त पतन में वस्तु कैसे गिरती है
 none | what is photosynthesis in plants
-none | explain newton third law with example
+newton | explain newton third law with example
 none | what is the solar system made of
 none | draw the structure of dna
 none | what is a food web
-none | how does a battery work
+circuit | how does a battery work
 none | difference between acid and base
 none | explain the periodic table groups
 none | how to solve quadratic equations by factorisation
 none | find the area of a circle with radius 7
-none | what is the speed of light in glass
+reflection | what is the speed of light in glass
 none | a car travels 60 km in 2 hours find its speed
 none | who was the first prime minister of india
 none | why did the french revolution happen
 none | what is democracy and why do we need it
 none | भारत की राजधानी क्या है
-none | ओम का नियम क्या है
+ohm | ओम का नियम क्या है
 none | triangle ke prakar
 none | write a letter to the principal
 none | correct this sentence he go to school
 none | aura tum kaun ho
 none | mujhe maths se dar lagta hai
 none | kal mera exam hai help karo
-none | what is an electric cell
-none | what is projectile motion
-none | explain laws of motion
+circuit | what is an electric cell
+projectile | what is projectile motion
+newton | explain laws of motion
 none | what is a noun
-none | how do magnets attract iron
+magnet | how do magnets attract iron
 none | what causes earthquakes
 none | how does rain form
 none | explain ecosystem with example
 none | what is evaporation
-none | why is the sky blue
-none | what is an atom made of
+prism | why is the sky blue
+atom | what is an atom made of
 none | open the quiz
 none | sing me a song
 none | what is the time now
@@ -131,6 +131,87 @@ none | what is budding in yeast
 none | संविधान क्या है
 none | पानी का सूत्र क्या है
 none | simple interest formula batao
-none | what is refraction of light
+refraction | what is refraction of light
 none | which vitamin is found in lemon
 none | aaj ka mausam kaisa hai
+force | what happens when two people push a box from opposite sides
+force | bal lagane se cheez ka shape kaise badalta hai
+force | बल से वस्तु की दिशा कैसे बदलती है
+newton | why do passengers fall forward when brakes are applied
+newton | rocket upar kaise jaata hai action reaction se
+newton | न्यूटन का तीसरा नियम उदाहरण सहित
+friction | why do we slip on a wet floor
+friction | tyre par dhaariyan kyon hoti hain
+friction | पहिए घर्षण कैसे कम करते हैं
+gravitation | why does the moon not fall on the earth
+gravitation | chand par mera weight kitna hoga
+gravitation | पृथ्वी वस्तुओं को अपनी ओर क्यों खींचती है
+pressure | why are the walls of a dam thicker at the bottom
+pressure | hydraulic brake kaise kaam karta hai
+pressure | पानी की गहराई बढ़ने पर दाब क्यों बढ़ता है
+buoyancy | why does wood float on water
+buoyancy | loha paani mein kyon doob jaata hai
+buoyancy | जहाज़ पानी पर कैसे तैरता है
+energy | what energy does a moving car have
+energy | jhoole mein urja kaise badalti hai
+energy | ऊर्जा का रूपांतरण समझाओ
+machines | how does a seesaw work
+machines | kuen se paani nikalne wali pulley
+machines | कैंची किस प्रकार का उत्तोलक है
+projectile | at what angle does a ball go the farthest
+projectile | cannon ball ka raasta kaisa hota hai
+pendulum | does a heavier bob swing slower
+pendulum | ghadi ka pendulum kaise jhoolta hai
+pendulum | लोलक की लंबाई बढ़ाने पर क्या होता है
+sound | why is a womans voice shriller than a mans
+sound | guitar ki string se awaaz kaise nikalti hai
+sound | निर्वात में घंटी की आवाज़ क्यों नहीं आती
+echo | why do we hear our voice again in the mountains
+echo | bats andhere mein kaise udte hain
+echo | समुद्र की गहराई कैसे नापते हैं
+reflection | why do we see our face in a mirror
+reflection | submarine mein periscope kaise kaam karta hai
+reflection | दर्पण में बायाँ दायाँ उल्टा क्यों दिखता है
+mirror | which mirror is used in car headlights
+mirror | dentist kaunsa mirror use karta hai
+mirror | अवतल दर्पण से बना प्रतिबिंब
+refraction | why does a coin in water look raised
+refraction | paani mein pencil tedhi kyon dikhti hai
+refraction | हीरा क्यों चमकता है पूर्ण आंतरिक परावर्तन
+lens | how can a lens burn paper
+lens | chashme mein kaunsa lens hota hai
+lens | उत्तल लेंस से प्रतिबिंब कैसे बनता है
+prism | why does white light split into seven colours
+prism | baarish ke baad indradhanush kyon dikhta hai
+circuit | why does the bulb not glow when the switch is off
+circuit | ghar mein wiring series mein hoti hai ya parallel mein
+circuit | बल्ब कैसे जलता है समझाओ
+ohm | why does a thin wire have more resistance
+ohm | heater ki coil laal kyon ho jaati hai
+ohm | वोल्टता बढ़ाने पर धारा क्यों बढ़ती है
+magnet | why does a compass always point north
+magnet | do north pole ek doosre ko kyon dhakelte hain
+electromagnet | how does a crane lift scrap iron with electricity
+electromagnet | keel par taar lapetkar chumbak kaise banayein
+motor | what makes the coil of a motor turn
+motor | pankhe ki motor kaise ghoomti hai
+motor | विद्युत मोटर में दिक्परिवर्तक का काम
+generator | how does moving a magnet near a coil make current
+generator | dynamo se cycle ki light kaise jalti hai
+generator | ट्रांसफार्मर वोल्टेज कैसे बढ़ाता है
+heat | why does the handle of a steel spoon get hot
+heat | paani ubalte time upar neeche kyon ghoomta hai
+heat | सूर्य की ऊष्मा पृथ्वी तक कैसे पहुँचती है
+atom | what did rutherford find with gold foil
+atom | electron nucleus ke chaaron or kaise ghoomta hai
+none | peer pressure se kaise bachein
+none | my phone battery drains fast
+none | what is the power of 2 raised to 5
+none | who won the match yesterday
+none | mausam ka haal batao
+none | current affairs batao aaj ke
+none | how to focus on my studies
+none | what is a semiconductor
+none | electricity bill kaise bharein
+none | indian air force mein kaise jaayein
+none | parallel lines ka theorem samjhao

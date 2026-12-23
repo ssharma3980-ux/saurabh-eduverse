@@ -30,7 +30,7 @@ def lessons() -> dict:
     out = {}
     for t in TOPICS.values():
         out[t.id] = {"title": list(t.title), "level": t.level, "names": list(t.names), "also": list(t.also), "ask": list(t.ask),
-                     "steps": [{"name": list(s.name), "say": list(s.say), "parts": [x for p in ids for x in {**LABELS, **t.labels}[p]]}
+                     "steps": [{"name": list(s.name), "say": list(s.say), **({"more": list(s.more)} if s.more else {}), "parts": [x for p in ids for x in {**LABELS, **t.labels}[p]]}
                                for s, ids in zip(t.steps, parts[t.id], strict=True)],
                      "answers": [{"ask": list(a.ask), "step": a.step, "say": list(a.say)} for a in t.answers],
                      "labels": {k: list(v) for k, v in t.labels.items()}}
@@ -72,7 +72,7 @@ def rows(rng: random.Random) -> list[tuple[str, str]]:
         put(t.names, t.id, 12)
         put(t.also, t.id, 7)
         out += [(rng.choice(patterns(s)).format(typo(s, rng)), t.id) for s in (*t.names, *t.also) if len(s) > 4 for _ in range(3)]
-        for q in [*t.ask, *(q for a in t.answers for q in a.ask)]:
+        for q in [*t.ask, *(q for s in t.steps for q in s.more), *(q for a in t.answers for q in a.ask)]:
             out += [(q, t.id)] * 4 + [(f"please {q}", t.id), (f"aura {q}", t.id)]
         out += [(x.strip(), t.id) for s in [*t.steps, *t.answers] for say in s.say for x in re.split(r"[.।?!:]", say) if len(x.split()) > 2]
     subjects, whole = others()

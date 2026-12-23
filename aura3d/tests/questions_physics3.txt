@@ -1,0 +1,63 @@
+# Written before the third training. First run: 46 of 61, and 12 of the 15 misses opened no lesson, so AURA answers those
+# in her normal way. Nearly nothing here was added to the samples since, so this is the closest to a fair score.
+force | is pulling a door open a force
+force | kisi ruki hui cheez ko chalane ke liye kya chahiye
+newton | a coin stays when the card under it is flicked away why
+newton | tairte waqt hum paani ko peeche kyon dhakelte hain
+newton | संवेग क्या होता है
+friction | why do footballers wear spikes
+friction | ghaas par gend dheere kyon ho jaati hai
+gravitation | how strong is gravity on the moon compared to earth
+gravitation | पृथ्वी और चंद्रमा के बीच कौन सा बल है
+pressure | why does water flow faster from the lowest tap of a tank
+pressure | हवा का दाब हमें महसूस क्यों नहीं होता
+buoyancy | how does a submarine sink and rise
+buoyancy | आर्किमिडीज ने क्या खोजा
+energy | what type of energy does a flying bird have
+energy | bina hile diwar ko dhakka dene par work done kitna hai
+machines | what kind of machine is a hammer pulling a nail
+machines | उत्तोलक के प्रकार बताओ
+projectile | trajectory of a stone thrown from a hill
+pendulum | who found that a pendulum keeps equal time
+sound | how do our vocal cords make sound
+sound | पतली और मोटी आवाज़ में अंतर
+echo | why must an echo wall be far away
+echo | डॉल्फ़िन कैसे सुनती है पराध्वनि
+reflection | explain diffused reflection
+reflection | दर्पण में प्रतिबिंब कितना पीछे बनता है
+mirror | where is the focus of a concave mirror
+mirror | bada chehra dekhne wala sheesha
+refraction | bending of light when it enters water
+refraction | endoscope mein kaunsi fibre hoti hai
+lens | draw rays through a convex lens
+lens | moti lens aur patli lens mein fark
+prism | order of colours in a spectrum
+prism | इंद्रधनुष में रंगों का क्रम
+circuit | why does christmas lighting go off when one bulb fails
+circuit | bijli ka jhatka current kya hota hai
+ohm | does a thick wire carry more current
+ohm | विभवांतर किसे कहते हैं
+magnet | can a magnet have only one pole
+magnet | लौह चूर्ण से चुंबकीय क्षेत्र कैसे दिखता है
+electromagnet | how to increase the strength of an electromagnet
+electromagnet | विद्युत धारा से चुंबक बनाना
+motor | draw a labelled dc motor
+motor | मोटर में ब्रश का क्या काम है
+generator | how does shaking a magnet torch light it
+generator | step down transformer kya karta hai
+heat | which way does heat flow in a metal rod
+heat | samudra se thandi hawa din mein kyon aati hai
+atom | number of protons is called what
+atom | इलेक्ट्रॉन नीचे आए तो प्रकाश क्यों निकलता है
+none | how do i reset my wifi
+none | wave of inflation in india
+none | current girlfriend movie
+none | light novel recommendation
+none | power bank under 1000
+none | kal cricket match kaun jeeta
+none | how to write a cv
+none | what is the area of a triangle
+none | who is the president of america
+none | रोटी कैसे बनाते हैं
+none | what is a mole in chemistry
+none | explain dna replication

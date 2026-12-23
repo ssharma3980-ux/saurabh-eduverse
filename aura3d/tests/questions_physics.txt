@@ -1,0 +1,90 @@
+# Written before the first training with physics. First run: 62 of 89. Misses then led to new sample questions.
+force | explain force with animation
+force | what is the difference between balanced and unbalanced force
+force | bal kya hota hai class 8
+force | असंतुलित बल का उदाहरण दो
+newton | explain inertia with an example
+newton | why does a gun kick back when fired
+newton | gati ka doosra niyam samjhao
+newton | जड़त्व क्या है
+friction | why do machine parts need oil
+friction | brake lagane par gaadi kyon rukti hai
+friction | घर्षण के लाभ और हानि
+gravitation | what keeps planets in orbit around the sun
+gravitation | seb zameen par hi kyon girta hai
+gravitation | चंद्रमा पर भार कम क्यों होता है
+pressure | why do camels have broad feet
+pressure | straw se juice kaise upar aata hai
+pressure | वायुमंडलीय दाब क्या होता है
+buoyancy | why do we feel lighter in water
+buoyancy | archimedes ka siddhant samjhao
+buoyancy | बर्फ पानी पर क्यों तैरती है
+energy | give the formula of kinetic energy
+energy | pahad par rakhe patthar mein kaunsi urja hoti hai
+energy | कार्य किसे कहते हैं भौतिकी में
+machines | what is a fulcrum
+machines | ramp se saaman chadhana aasan kyon hai
+machines | घिरनी कैसे काम करती है
+projectile | show the path of a kicked football
+projectile | प्रक्षेप्य गति का चित्र दिखाओ
+pendulum | what is time period of a simple pendulum
+pendulum | दोलन किसे कहते हैं
+sound | what are compressions and rarefactions
+sound | loud aur soft sound mein kya fark hai
+sound | आवृत्ति क्या होती है
+echo | what is ultrasound used for
+echo | khaali kamre mein awaaz kyon goonjti hai
+echo | चमगादड़ रास्ता कैसे ढूँढता है
+reflection | what is the angle of incidence
+reflection | samtal darpan mein image kaisi banti hai
+reflection | परावर्तन के दो नियम बताओ
+mirror | which mirror do shopkeepers use to watch the whole shop
+mirror | chammach mein ulta chehra kyon dikhta hai
+mirror | उत्तल दर्पण के उपयोग
+refraction | how does light travel through an optical fibre
+refraction | swimming pool kam gehra kyon dikhta hai
+refraction | क्रांतिक कोण क्या है
+lens | what does a converging lens do
+lens | magnifying glass se cheez badi kaise dikhti hai
+lens | लेंस की क्षमता का मात्रक
+prism | which colour bends the most in a prism
+prism | rainbow mein kitne rang hote hain
+circuit | draw a simple electric circuit with a bulb and switch
+circuit | agar ek bulb fuse ho jaye to doosra kyon bujhta hai
+circuit | विद्युत धारा किसे कहते हैं
+ohm | state the relation between voltage and current
+ohm | press garam kaise hoti hai
+ohm | तार का प्रतिरोध किस पर निर्भर करता है
+magnet | what happens when two south poles are brought together
+magnet | chumbak lohe ko kyon kheenchta hai
+magnet | पृथ्वी चुंबक की तरह क्यों काम करती है
+electromagnet | what is the field inside a solenoid like
+electromagnet | electric bell mein electromagnet ka kaam
+electromagnet | दाएँ हाथ के अंगूठे का नियम
+motor | what is the use of split ring in a motor
+motor | left hand rule batao
+generator | what is electromagnetic induction
+generator | ac current direction kyon badalta hai
+generator | जनित्र और मोटर में क्या अंतर है
+heat | difference between conduction and convection
+heat | dhoop mein garmi kaise lagti hai bina chhue
+heat | चालन क्या है
+atom | what is inside the nucleus of an atom
+atom | proton aur neutron mein antar
+atom | बोर का परमाणु मॉडल समझाओ
+none | what is surface tension
+none | how does a transistor work
+none | nuclear fusion kya hai
+none | sound proof room banane ka kharcha
+none | what is the boiling point of water
+none | force me to study
+none | light bill zyada aaya hai
+none | what is the power set of a set
+none | reflection of a point in coordinate geometry
+none | गरम पानी से नहाने के फायदे
+none | which battery is best for my scooter
+none | who invented the telephone
+none | magnet school admission
+none | mirror kaise saaf karein
+none | energy crisis in the world essay
+none | what is work life balance

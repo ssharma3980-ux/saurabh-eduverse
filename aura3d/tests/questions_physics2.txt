@@ -1,0 +1,82 @@
+# Written before the second training. First run: 53 of 81. Misses then led to new sample questions.
+force | what is meant by net force
+force | table khisakne ke liye kya chahiye push ya pull
+force | दो टीमें रस्सी खींचें तो क्या होगा
+newton | why do we jerk backwards when a car starts
+newton | explain action and reaction using a balloon
+newton | दूसरा नियम F = ma समझाइए
+friction | why do we sprinkle powder on a carrom board
+friction | suitcase mein wheels kyon lagate hain
+friction | माचिस की तीली रगड़ने पर क्यों जलती है
+gravitation | what is the difference between my mass and my weight
+gravitation | upar phenki gend wapas neeche kyon aati hai
+gravitation | दो वस्तुओं के बीच आकर्षण बल का सूत्र
+pressure | why does a needle go into cloth easily
+pressure | gaadi uthane wali hydraulic machine
+pressure | तरल में दाब गहराई के साथ कैसे बदलता है
+buoyancy | why does an egg float in salt water
+buoyancy | life jacket kaise bachati hai doobne se
+buoyancy | उत्प्लावन बल किसे कहते हैं
+energy | is work done when i hold a bag and stand still
+energy | teer kamaan mein kaunsi urja hoti hai
+energy | ऊर्जा संरक्षण का नियम बताइए
+machines | what are the three classes of levers
+machines | pulley se vajan uthana aasan kaise hota hai
+projectile | why does a basketball follow a curved path
+projectile | bhaala phenkne ka sahi kon
+pendulum | why does a swing take the same time for a child and an adult
+pendulum | lolak ka aavart kaal kis par nirbhar hai
+sound | why can astronauts not talk directly on the moon
+sound | table thokne par awaaz kyon aati hai
+sound | आयाम बढ़ने पर आवाज़ कैसी होती है
+echo | how does a submarine detect another ship
+echo | kya kutte ultrasound sun sakte hain
+echo | प्रतिध्वनि सुनने के लिए दीवार कितनी दूर हो
+reflection | how many images are formed by a plane mirror and where
+reflection | deewar mein chehra kyon nahi dikhta sheeshe mein dikhta hai
+mirror | what kind of mirror is the inside of a spoon
+mirror | bike ke side mirror mein kaunsa darpan hota hai
+mirror | फोकस और वक्रता केंद्र क्या हैं
+refraction | why does a fish appear closer to the surface
+refraction | light glass mein jaakar slow kyon hoti hai
+refraction | पूर्ण आंतरिक परावर्तन की शर्तें
+lens | which lens corrects long sightedness
+lens | camera mein image kaise banti hai lens se
+lens | अवतल लेंस किरणों को कैसे फैलाता है
+prism | who showed that sunlight has many colours
+prism | aasman mein sat rang ki patti
+circuit | why do birds sit safely on one wire of a circuit
+circuit | torch mein cell ulta lagane par kya hota hai
+circuit | खुला परिपथ और बंद परिपथ
+ohm | what is the resistance if 6 volts gives 2 amperes
+ohm | geyser paani kaise garam karta hai
+ohm | प्रतिरोध का मात्रक क्या है
+magnet | how can i find north using a magnet
+magnet | magnet ke beech mein keel kyon nahi chipakti
+magnet | चुंबकीय बल रेखाएँ कैसी दिखती हैं
+electromagnet | can we switch a magnet on and off
+electromagnet | oersted ne kya dekha tha
+motor | how does electricity turn into motion
+motor | washing machine ghoomti kaise hai
+generator | how do windmills make electricity
+generator | faraday ne coil aur magnet se kya khoja
+generator | AC और DC धारा क्या है
+heat | why is the freezer at the top of a fridge
+heat | lohe ki chhad garam karne par doosra sira kaise garam hota hai
+heat | ऊष्मा और ताप में क्या अंतर है
+atom | how many electrons does carbon have
+atom | parmanu mein khaali jagah kitni hoti hai
+none | how does a laser work
+none | iss saal ka budget kaisa hai
+none | how to improve my speaking power
+none | sound bite of the prime minister
+none | which car has the best mileage
+none | gym mein weight kaise badhaye
+none | how to make a mirror selfie look good
+none | heat map in excel
+none | what is atomic habits about
+none | current prime minister of india
+none | लाइट नहीं आ रही है घर में
+none | force of nature movie
+none | wave hello in japanese
+none | what is specific heat capacity

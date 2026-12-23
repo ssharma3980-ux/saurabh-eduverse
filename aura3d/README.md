@@ -2,12 +2,17 @@
 
 A student asks a question by voice or text. AURA opens the matching animated 3D diagram at once and explains it step by step, in English, Hindi or Hinglish.
 
-27 lessons, 98 steps, 59 extra stored answers:
+52 lessons, 194 steps, 103 extra stored answers:
 
 - **Body:** human body, heart, lungs, digestion, brain, nerve cell, kidneys, skeleton, muscles, eye, ear, blood
 - **Cells and tissues:** animal cell, plant cell, mitosis, meiosis, animal tissues, plant tissues
 - **Reproduction (NCERT level, organs and cells only):** sexual reproduction, growth of a baby, male system, female system, flower
 - **Motion:** types of motion, speed and acceleration, circular motion, free fall
+- **Forces and energy:** force, Newton's laws, friction, gravitation, pressure, buoyancy, work and energy, simple machines, projectile, pendulum
+- **Sound, light and heat:** sound, echo, reflection, curved mirrors, refraction, lenses, prism and rainbow, heat transfer
+- **Electricity, magnets and the atom:** circuit, Ohm's law, magnets, electromagnet, motor, generator, atom
+
+The physics lessons use the experiments and numbers of the site's own labs (Forcefield, Newton Games, 3D Motion and Forces, Raylight, Lumina Lighthouse, Echo Valley, Volt City, Magnet Quest, Voltagarh, Physics World), redrawn in this viewer.
 
 ## How a question is answered
 
@@ -42,14 +47,14 @@ For AI answers in `server.py`, set `GEMINI_API_KEY` in the environment. Never wr
 
 ## Add a lesson
 
-1. Draw a scene in `web/scenes-life.js` or `web/scenes-body.js`.
-2. Add a `topic(...)` with the same id in `topics/`, one text for each step of the scene, and any new labels in `topics/labels.py`.
+1. Draw a scene in one of the `web/scenes-*.js` files.
+2. Add a `topic(...)` with the same id in `topics/`, one text for each step of the scene, and any new labels in the lesson itself or in `topics/labels.py`.
 3. `node tests/parts.js > topics/parts.json`, then `python build.py`, then the tests.
 
 ## Put it in AURA
 
-Download `aura/index.html` and `aura/app.js` from the server, run `python install.py that-folder`, then upload both files and `web/` as `public_html/aura3d/web/`. Keep a copy of the two old files: putting them back undoes everything. AURA's source is not in this repository, so run it again after AURA is rebuilt.
+Download `aura/index.html` and `aura/app.js` from the server, run `python install.py that-folder`, then upload both files and `web/` as `public_html/aura3d/web/`. Keep a copy of the two old files: putting them back undoes everything. AURA's source is not in this repository. Always start from a fresh download, because AURA may have been rebuilt since. Builds since 23 December 2026 already hold the call, so then only `index.html` changes.
 
 ## Credits
 
-Organ shapes are simplified from BodyParts3D, © DBCLS, and the Human Reference Atlas, HuBMAP (Kristen Browne and Heidi Schlehlein), both CC BY 4.0. See `lab/bio/ATTRIBUTION.md`. The name is shown under each diagram that uses them. Cells, tissues, reproduction close-ups and motion are drawn in code and are not to scale.
+Organ shapes are simplified from BodyParts3D, © DBCLS, and the Human Reference Atlas, HuBMAP (Kristen Browne and Heidi Schlehlein), both CC BY 4.0. See `lab/bio/ATTRIBUTION.md`. The name is shown under each diagram that uses them. Cells, tissues, reproduction close-ups and all physics scenes are drawn in code and are not to scale.
