@@ -60,6 +60,7 @@ window.EDU_GAMES = [
   { cls: 8,  path: 'class-8/forcefield',             title: 'Forcefield: The Push and Pull Arena', ch: 5, topicText: 'Exploring Forces', emoji: '💪' },
   { cls: 8,  path: 'class-8/stormwatch',             title: 'Stormwatch: Cyclone Command', ch: 6, topicText: 'Pressure, Winds, Storms, and Cyclones', emoji: '🌀' },
   { cls: 8,  path: 'class-8/kaushal-bodh-world',      title: 'Kaushal Bodh World',            topicText: 'Skills: hydroponics, smart home, ads', emoji: '🛠️' },
+  { cls: 8,  path: 'class-8/sky-clock',              title: 'Sky Clock: Keeping Time with the Skies', ch: 11, topicText: 'Keeping Time with the Skies: Moon phases, eclipses, calendars', emoji: '🌙' },
   { cls: 9,  path: 'class-9/newton-games-3d',         title: 'Newton Games 3D',               ch: 6,  topic: 'force',   emoji: '🏆' },
   { cls: 9,  path: 'class-9/atom-lab-quest-3d',       title: 'Atom Lab Quest 3D',             ch: 9,  topic: 'atom',    emoji: '⚛️' },
   { cls: 9,  path: 'class-9/earth-system-quest-3d',   title: 'Earth System Quest 3D',         ch: 13, topic: 'earth',   emoji: '🌍' },
