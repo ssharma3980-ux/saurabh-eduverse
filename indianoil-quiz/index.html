@@ -73,6 +73,7 @@ footer{text-align:center;color:var(--mu);font-size:11px;padding:14px}
 .slide input,.slide select{background:#fff;color:#0f2740;border:1px solid #9ccfe3}
 .slide .fb{background:#e8f7ee;border:1px solid #9bd6b0;color:#1b5e3a}
 .slide .btn.gh{background:#cfe7f3;color:#0f2740}
+.slide .opt.good{border-color:#1fa971;background:#dff7ea}.slide .opt.good .k{background:#1fa971;color:#fff}.slide .opt.bad{border-color:#e05555;background:#fde8e8}.slide .opt.bad .k{background:#e05555;color:#fff}
 .mcols{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;position:relative;z-index:1}
 .mrow{display:grid;grid-template-columns:24px 1fr 86px;gap:8px;align-items:center;margin:7px 0;font-size:15px}
 .mrow select{padding:8px}
@@ -102,6 +103,7 @@ footer{text-align:center;color:var(--mu);font-size:11px;padding:14px}
 <div><label for="nm">STUDENT NAME</label><input id="nm" placeholder="Enter name"></div>
 <div><label for="cl">CLASS / SECTION</label><input id="cl" placeholder="e.g. Class 9 A"></div>
 </div>
+<div style="margin:6px 0 14px"><label>MODE</label><div class="row" style="justify-content:flex-start;gap:10px"><button class="btn" id="mTest" type="button">📝 Test mode</button><button class="btn gh" id="mPrac" type="button">💡 Practice mode</button></div><div id="mDesc" style="color:var(--mu);font-size:13px;margin-top:8px"></div></div>
 <div class="row"><span style="color:var(--mu);font-size:13px" id="meta">⏱ 25:00 · 30 marks · Enter to start</span><button class="btn" id="startBtn">START QUIZ →</button></div>
 </section>
 
@@ -172,40 +174,51 @@ var TT=TITLES[TEST]||TITLES[0];
 document.getElementById('h1').textContent=TT[0];document.getElementById('sub').textContent=TT[1];document.title=TT[0]+' | Saurabh Eduverse';
 if(TEST>0){document.getElementById('intro').textContent='Four rounds like a real science quiz: Rapid Fire, Picture Round, AV Round (watch the animation) and Match the Columns. Answers stay hidden during the test. After you submit you will see your score, round-wise result and the full answer key with explanations. This is a practice resource, not an official IndianOil question paper.';document.getElementById('meta').textContent='⏱ 30:00 · 30 marks · Enter to start'}
 var QS=[],TOTAL=0,MARKS=30,TOKEN='',A=[],idx=0,endAt=0,tk=null,fin=false,who='',tabs=0,busy=false;
-var LET="ABCDE";
+var LET="ABCDE",PRAC=false,CK=[];
+function setMode(p){PRAC=p;$('mTest').className='btn'+(p?' gh':'');$('mPrac').className='btn'+(p?'':' gh');
+$('mDesc').textContent=p?'Practice: check each answer straight away and read the explanation. No timer. Results are not sent to the teacher.':'Test: timed, answers hidden until you submit, and your marks go to the teacher.';
+$('meta').textContent=(p?'No time limit':'⏱ '+(TEST>0?'30:00':'25:00'))+' · '+(TEST>0?'30':'30')+' marks · Enter to start'}
+
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function post(b){return fetch(API+'/api/io-quiz.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 
-$('startBtn').onclick=start;
+$('startBtn').onclick=start;$('mTest').onclick=function(){setMode(false)};$('mPrac').onclick=function(){setMode(true)};setMode(false);
 ['nm','cl'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter')start()})});
 function start(){
 if(busy||tk)return;
 var n=$('nm').value.trim();
 if(!n){$('nm').focus();alert('Please type your name to start.');return}
 busy=true;$('startBtn').disabled=true;$('startBtn').textContent='Preparing your questions…';
-post({action:'start',name:n,cls:$('cl').value.trim(),test:TEST}).then(function(d){
+post({action:'start',name:n,cls:$('cl').value.trim(),test:TEST,mode:PRAC?'practice':'test'}).then(function(d){
  if(!d||!d.ok)throw 0;
- QS=d.questions;TOTAL=QS.length;MARKS=d.marks||TOTAL;TOKEN=d.token;A=new Array(TOTAL);
+ QS=d.questions;TOTAL=QS.length;CK=new Array(TOTAL);MARKS=d.marks||TOTAL;TOKEN=d.token;A=new Array(TOTAL);
  who=[n,$('cl').value.trim()].filter(Boolean).join(' · ');
  endAt=Date.now()+d.time*1000;
  $('marks').textContent=MARKS;
  $('setup').classList.add('hide');$('quiz').classList.remove('hide');
- tk=setInterval(tick,500);tick();show();
+ if(PRAC){tk=true;$('timer').textContent='∞';$('submit').textContent='FINISH PRACTICE'}else{tk=setInterval(tick,500);tick()}show();
 }).catch(function(){alert('Could not start the quiz. Please check the internet connection and try again.')}).then(function(){busy=false;$('startBtn').disabled=false;$('startBtn').textContent='START QUIZ →'});
 }
 function left(){return Math.max(0,Math.round((endAt-Date.now())/1000))}
-function tick(){var s=left(),m=Math.floor(s/60),r=s%60;$('timer').textContent=(m<10?'0':'')+m+':'+(r<10?'0':'')+r;$('timer').classList.toggle('warn',s<=300);if(s<=0&&!fin){clearInterval(tk);finish(true)}}
+function tick(){var s=left(),m=Math.floor(s/60),r=s%60;$('timer').textContent=(m<10?'0':'')+m+':'+(r<10?'0':'')+r;$('timer').classList.toggle('warn',s<=300);if(!PRAC&&s<=0&&!fin){clearInterval(tk);finish(true)}}
 document.addEventListener('visibilitychange',function(){if(document.hidden&&tk&&!fin)tabs++});
-window.addEventListener('beforeunload',function(e){if(tk&&!fin){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',function(e){if(tk&&!fin&&!PRAC){e.preventDefault();e.returnValue=''}});
 
 function got(i){var q=QS[i],v=A[i];if(!q)return false;if(q.type==='match')return Array.isArray(v)&&v.some(function(x){return x!==null&&x!==undefined});if(q.type==='short')return !!v;return v!==undefined&&v!==null}
-function pick(i){if(fin)return;A[idx]=i;show()}
+function pick(i){if(fin||(PRAC&&CK[idx]))return;A[idx]=i;show()}
 function saveShort(){if(fin||!QS[idx]||QS[idx].type!=='short')return;var v=$('sin').value.trim();A[idx]=v||undefined;stats();nav()}
 function go(n){if(n<0||n>=TOTAL||fin)return;saveShort();idx=n;show()}
-function next(){saveShort();if(idx<TOTAL-1)go(idx+1);else doSubmit()}
-function doSubmit(){saveShort();var un=0;for(var i=0;i<TOTAL;i++)if(!got(i))un++;if(un&&!confirm('You still have '+un+' unanswered question(s). Submit anyway?'))return;finish(false)}
-function savedMsg(){$('fb').innerHTML=got(idx)?'<div class="fb">✓ Answer saved. You can change it any time before you submit.</div>':''}
+function next(){saveShort();if(PRAC&&got(idx)&&!CK[idx]){chk();return}if(idx<TOTAL-1)go(idx+1);else doSubmit()}
+function doSubmit(){saveShort();var un=0;for(var i=0;i<TOTAL;i++)if(!got(i))un++;if(!PRAC&&un&&!confirm('You still have '+un+' unanswered question(s). Submit anyway?'))return;finish(false)}
+function chk(){if(!PRAC||CK[idx]||!got(idx)||busy)return;var k=idx;saveShort();busy=true;
+post({action:'check',token:TOKEN,i:k,v:A[k]}).then(function(d){if(!d||!d.ok)throw 0;CK[k]=d;busy=false;if(idx===k)show()}).catch(function(){busy=false;$('fb').innerHTML='<div class="fb">Could not check. Try again.</div>'})}
+function fbHtml(c,Q){var h='<div class="fb" style="background:'+(c.right?'#e8f7ee':'#fdecec')+';border-color:'+(c.right?'#9bd6b0':'#f0a8a8')+';color:'+(c.right?'#1b5e3a':'#7a1f1f')+'"><b>'+(c.right?'✓ Correct!':'✗ Not quite.')+'</b>';
+if(c.type==='mcq'&&!c.right)h+=' Correct answer: <b>'+LET[c.correct]+'. '+esc(Q.o[c.correct])+'</b>';
+if(c.type==='short'&&!c.right)h+=' Correct answer: <b>'+esc(c.correct)+'</b>';
+if(c.type==='match'){h+=' '+c.sc+' / '+c.m+' correct.';c.rows.forEach(function(w,j){h+='<div style="margin-top:4px">'+(j+1)+'. '+esc(w.l)+' → <b>'+LET[w.ci]+'. '+esc(w.correct)+'</b> '+(w.ok?'✓':'✗')+'</div>'})}
+return h+'<div style="margin-top:8px;font-size:14px">💡 '+esc(c.x)+'</div></div>'}
+function savedMsg(){if(PRAC){var c=CK[idx];$('fb').innerHTML=c?fbHtml(c,QS[idx]):(got(idx)?'<div class="fb">Press <b>Check answer</b> (or Enter) to see if you are right.</div>':'');return}$('fb').innerHTML=got(idx)?'<div class="fb">✓ Answer saved. You can change it any time before you submit.</div>':''}
 
 function show(){
 if(fin)return;
@@ -216,7 +229,7 @@ $('q').textContent=Q.q;
 $('slide').classList.toggle('haspic',!!Q.pic);
 $('pic').innerHTML=(Q.av?'<div class="avb">▶ AV CLUE · WATCH THE ANIMATION</div>':'')+(Q.pic||'');
 var h='';
-if(ty==='mcq'){Q.o.forEach(function(t,i){h+='<button class="opt'+(M===i?' sel':'')+'" data-i="'+i+'"><span class="k">'+LET[i]+'</span><span>'+esc(t)+'</span></button>'})}
+if(ty==='mcq'){Q.o.forEach(function(t,i){var c0=PRAC&&CK[idx];h+='<button class="opt'+(c0&&i===c0.correct?' good':c0&&M===i?' bad':M===i?' sel':'')+'" data-i="'+i+'"><span class="k">'+LET[i]+'</span><span>'+esc(t)+'</span></button>'})}
 $('opts').innerHTML=h;$('opts').classList.toggle('hide',ty!=='mcq');
 $('sarea').classList.toggle('hide',ty!=='short');
 if(ty==='short'){var inp=$('sin');inp.value=M||'';setTimeout(function(){inp.focus()},0)}
@@ -229,7 +242,7 @@ if(ty==='match'){
 $('marea').innerHTML=ma;$('marea').classList.toggle('hide',ty!=='match');
 savedMsg();
 $('prev').disabled=idx===0;
-$('next').textContent=idx===TOTAL-1?'Finish →':'Next →';
+$('next').textContent=PRAC&&!CK[idx]&&got(idx)?'Check answer':(idx===TOTAL-1?'Finish →':'Next →');var lk=PRAC&&CK[idx];$('sin').disabled=!!lk;$('marea').querySelectorAll('select').forEach(function(s){s.disabled=!!lk});
 stats();nav();
 if(ty==='mcq'){var b=document.activeElement;if(b&&b.blur)b.blur()}
 }
