@@ -59,6 +59,7 @@ window.EDU_GAMES = [
   { cls: 8,  path: 'class-8/voltagarh',              title: 'Voltagarh: The City of Currents', ch: 4, topicText: 'Electricity: Magnetic and Heating Effects', emoji: '⚡' },
   { cls: 8,  path: 'class-8/forcefield',             title: 'Forcefield: The Push and Pull Arena', ch: 5, topicText: 'Exploring Forces', emoji: '💪' },
   { cls: 8,  path: 'class-8/stormwatch',             title: 'Stormwatch: Cyclone Command', ch: 6, topicText: 'Pressure, Winds, Storms, and Cyclones', emoji: '🌀' },
+  { cls: 8,  path: 'class-8/raylight',               title: 'Raylight: The Mirrors & Lenses Lab', ch: 10, topicText: 'Light: Mirrors and Lenses', emoji: '🔦' },
   { cls: 8,  path: 'class-8/kaushal-bodh-world',      title: 'Kaushal Bodh World',            topicText: 'Skills: hydroponics, smart home, ads', emoji: '🛠️' },
   { cls: 9,  path: 'class-9/newton-games-3d',         title: 'Newton Games 3D',               ch: 6,  topic: 'force',   emoji: '🏆' },
   { cls: 9,  path: 'class-9/atom-lab-quest-3d',       title: 'Atom Lab Quest 3D',             ch: 9,  topic: 'atom',    emoji: '⚛️' },
