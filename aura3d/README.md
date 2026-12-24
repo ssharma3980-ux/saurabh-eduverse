@@ -2,7 +2,7 @@
 
 A student asks a question by voice or text. AURA opens the matching animated 3D diagram at once and explains it step by step, in English, Hindi or Hinglish.
 
-78 lessons, 287 steps, 151 extra stored answers:
+78 lessons, 287 steps, 152 extra stored answers:
 
 - **Body:** human body, heart, lungs, digestion, brain, nerve cell, kidneys, skeleton, muscles, eye, ear, blood
 - **Cells and tissues:** animal cell, plant cell, mitosis, meiosis, animal tissues, plant tissues

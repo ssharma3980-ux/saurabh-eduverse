@@ -73,7 +73,7 @@ function use(data) {
   B = { buckets: m.buckets, classes: m.classes, bias: m.bias, idf: Float64Array.from(idf, x => x * m.idf.scale), weights: bytes(m.weights.data), scale: m.weights.scale, endings: m.endings, stop: new Set(m.stop), wide: new Set(m.wide), lessons: data.lessons, exact: new Map() };       /* exact: questions written in a lesson word for word always open that lesson */
   for (const L of Object.values(B.lessons)) {
     L.nameWords = L.names.map(words); L.alsoWords = [...new Set(L.also.flatMap(words))]; L.terms = [...L.names, ...L.also].map(words);
-    L.heads = L.steps.map(s => s.name.map(n => words(n).filter(w => !B.stop.has(w))));
+    L.heads = L.steps.map(s => [...s.name, ...(s.names || [])].map(n => words(n).filter(w => !B.stop.has(w))));
     L.stored = [...L.answers.flatMap((a, j) => a.ask.map(q => [vector(q), j])), ...L.ask.map(q => [vector(q), -1])];
     L.words = L.steps.map(s => { const n = new Map(); for (const w of words([...s.name, ...s.name, ...s.say, ...s.parts, ...(s.more || [])].join(' '))) n.set(w, (n.get(w) || 0) + 1); return [...n]; });
   }

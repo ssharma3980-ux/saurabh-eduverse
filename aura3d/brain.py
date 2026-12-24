@@ -125,7 +125,7 @@ class Brain:
         self._terms = {k: [words(n) for n in v["names"] + v["also"]] for k, v in lessons.items()}
         self._stored = {k: [(self.vector(q), j) for j, a in enumerate(v["answers"]) for q in a["ask"]] + [(self.vector(q), -1) for q in v["ask"]] for k, v in lessons.items()}
         self._exact = self._exactly()          # a question that is written in a lesson word for word always opens that lesson
-        self._heads = {k: [[[w for w in words(n) if w not in STOP] for n in s["name"]] for s in v["steps"]] for k, v in lessons.items()}
+        self._heads = {k: [[[w for w in words(n) if w not in STOP] for n in [*s["name"], *s.get("names", [])]] for s in v["steps"]] for k, v in lessons.items()}
         self._steps = {k: [Counter(words(" ".join(s["name"] * 2 + s["say"] + s["parts"] + s.get("more", [])))) for s in v["steps"]] for k, v in lessons.items()}
 
     def _exactly(self) -> dict[str, str]:

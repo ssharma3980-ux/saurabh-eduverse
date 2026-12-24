@@ -61,7 +61,7 @@ def test_naming_a_lesson_plays_all_of_it():
 
 
 def test_naming_a_step_opens_that_step():
-    for q, want in {"what is acceleration": ("speed", 2), "what is fertilisation": ("fertilisation", 1), "metaphase kya hai": ("mitosis", 1), "त्वरण क्या है": ("speed", 2), "what is mitochondria": ("cell", 2)}.items():
+    for q, want in {"what is acceleration": ("speed", 2), "what is fertilisation": ("fertilisation", 1), "metaphase kya hai": ("mitosis", 1), "त्वरण क्या है": ("speed", 2), "what is mitochondria": ("cell", 2), "what is redox reaction": ("reactiontype", 4), "tyndall effect kya hai": ("solution", 2), "what is a micelle": ("soap", 1), "isomers": ("hydrocarbon", 2), "what is a triple bond": ("covalent", 1), "फुलरीन क्या है": ("carbon", 3)}.items():
         m = tutor().brain.ask(q)
         assert (m.topic, m.kind, m.step) == (want[0], "step", want[1]), q
 

@@ -30,7 +30,7 @@ def lessons() -> dict:
     out = {}
     for t in TOPICS.values():
         out[t.id] = {"title": list(t.title), "level": t.level, "names": list(t.names), "also": list(t.also), "ask": list(t.ask),
-                     "steps": [{"name": list(s.name), "say": list(s.say), **({"more": list(s.more)} if s.more else {}), "parts": [x for p in ids for x in {**LABELS, **t.labels}[p]]}
+                     "steps": [{"name": list(s.name), "say": list(s.say), **({"more": list(s.more)} if s.more else {}), **({"names": list(s.names)} if s.names else {}), "parts": [x for p in ids for x in {**LABELS, **t.labels}[p]]}
                                for s, ids in zip(t.steps, parts[t.id], strict=True)],
                      "answers": [{"ask": list(a.ask), "step": a.step, "say": list(a.say)} for a in t.answers],
                      "labels": {k: list(v) for k, v in t.labels.items()}}
