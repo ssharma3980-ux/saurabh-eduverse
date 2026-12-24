@@ -169,10 +169,11 @@ var TEST=parseInt(new URLSearchParams(location.search).get('test')||'0',10)||0;
 var TITLES={0:['IndianOil Science Quiz 4.0 · 30-Question Live Practice','Saurabh Eduverse · Part A: 20 MCQs · Part B: 10 short answers · 25 minutes · 1 mark each · no negative marking'],
 1:['IndianOil Science Quiz · Mock Test 1','Saurabh Eduverse · Rapid Fire · Picture Round · AV Round · Match the Columns · 30 marks · 30 minutes'],
 2:['IndianOil Science Quiz · Mock Test 2','Saurabh Eduverse · Rapid Fire · Picture Round · AV Round · Match the Columns · 30 marks · 30 minutes'],
+4:['IndianOil Science Quiz 4.0 · Sample Practice Set','Saurabh Eduverse · 200-question bank · 30 random questions each time · Part A: 20 MCQs · Part B: 10 short answers · 30 minutes'],
 3:['IndianOil Science Quiz · Mock Test 3','Saurabh Eduverse · Rapid Fire · Picture Round · AV Round · Match the Columns · 30 marks · 30 minutes']};
 var TT=TITLES[TEST]||TITLES[0];
 document.getElementById('h1').textContent=TT[0];document.getElementById('sub').textContent=TT[1];document.title=TT[0]+' | Saurabh Eduverse';
-if(TEST>0){document.getElementById('intro').textContent='Four rounds like a real science quiz: Rapid Fire, Picture Round, AV Round (watch the animation) and Match the Columns. Answers stay hidden during the test. After you submit you will see your score, round-wise result and the full answer key with explanations. This is a practice resource, not an official IndianOil question paper.';document.getElementById('meta').textContent='⏱ 30:00 · 30 marks · Enter to start'}
+if(TEST===4){document.getElementById('intro').textContent='Inspired by the IndianOil Science Quiz 4.0 sample questions: everyday science, clue-based stories, inventions, Indian firsts and acronyms. A bank of 200 original questions; every attempt gets 30 random ones (20 MCQs + 10 short answers of 2–3 words). Use Practice mode to learn from detailed answers as you go, or Test mode for a timed run with a full answer analysis at the end. Not an official IndianOil paper.'}else if(TEST>0){document.getElementById('intro').textContent='Four rounds like a real science quiz: Rapid Fire, Picture Round, AV Round (watch the animation) and Match the Columns. Answers stay hidden during the test. After you submit you will see your score, round-wise result and the full answer key with explanations. This is a practice resource, not an official IndianOil question paper.';document.getElementById('meta').textContent='⏱ 30:00 · 30 marks · Enter to start'}
 var QS=[],TOTAL=0,MARKS=30,TOKEN='',A=[],idx=0,endAt=0,tk=null,fin=false,who='',tabs=0,busy=false;
 var LET="ABCDE",PRAC=false,CK=[];
 function setMode(p){PRAC=p;$('mTest').className='btn'+(p?' gh':'');$('mPrac').className='btn'+(p?'':' gh');
@@ -295,7 +296,7 @@ $('rsc').textContent=c+'/'+T;$('rpct').textContent=p+'%';
 $('rmsg').textContent=p>=85?'Outstanding science champion! 🏆':p>=70?'Excellent effort! Keep going! 🌟':p>=50?'Good progress. Strengthen the weaker topics. 💪':'Every attempt is a learning step. Practise and try again! 🚀';
 var um=Math.floor(d.used/60),us=d.used%60;
 $('rdet').textContent='Marks '+c+' of '+T+' · Wrong '+d.wrong+' · Unanswered '+d.skipped+' · Time used '+um+'m '+us+'s';
-$('rounds').innerHTML=bars(group(d.review,'r'));$('topics').innerHTML=bars(group(d.review,'t'));
+var gt=group(d.review,'t').filter(function(e){return e[1].n&&e[1].c/e[1].n<0.6}).map(function(e){return e[0]});$('rounds').innerHTML=bars(group(d.review,'r'))+(gt.length?'<div class="fb" style="background:#2a2412;color:#f5b942;margin-top:10px">📌 Revise these topics: <b>'+gt.map(esc).join(', ')+'</b></div>':'<div class="fb" style="background:#0d2a21;color:#34d399;margin-top:10px">Great balance: no topic below 60%.</div>');$('topics').innerHTML=bars(group(d.review,'t'));
 var v='';
 d.review.forEach(function(r,i){
  var col,st;
