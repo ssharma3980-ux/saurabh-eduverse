@@ -51,4 +51,4 @@ def topic(id: str, title, level: str, names: str, also: str, steps, ask: str = "
                        cut(ask), tuple(Answer(cut(q), s, (c, d, e)) for q, s, c, d, e in answers), dict(labels or {}))
 
 
-from . import body, forces, life, light, motion  # noqa: E402,F401  (each file adds its lessons when it is imported)
+from . import acids, body, bonds, forces, life, light, matter, motion  # noqa: E402,F401  (each file adds its lessons when it is imported)

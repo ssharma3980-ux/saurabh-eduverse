@@ -1,0 +1,86 @@
+# A second unseen set: how students really type, with everyday words.
+molecule | co2 mein kaun kaun se atom hote hain
+molecule | anu kya hota hai
+molecule | is brass a pure substance
+states | steam banne ke baad paani kahan jaata hai
+states | why does sweat cool us
+states | kapoor khule mein gayab kyun ho jaata hai
+separation | gande paani ko saaf kaise karein science se
+separation | nail polish chromatography
+separation | sea water se drinking water kaise banta hai
+solution | cheeni paani mein kahan gayab ho jaati hai
+solution | why can we see a beam of light in a dusty room
+reaction | patakhe jalne par chamak kyun aati hai
+reaction | equation balance karna sikhao
+reaction | does mass change in a chemical reaction
+reactiontype | chuna aur paani milane par garam kyun hota hai
+reactiontype | loha copper sulphate mein daalne se rang kyun badalta hai
+reactiontype | oxidation and reduction
+electrolysis | paani mein bijli dene par kya hota hai
+electrolysis | gold plating kaise hoti hai
+acid | antacid kaise kaam karta hai
+acid | nimbu khatta kyun hota hai
+acid | why does lime water turn milky
+acid | haldi ka daag sabun se laal kyun hota hai
+ph | soil ka ph kaise check karein
+ph | phenolphthalein turns pink
+ph | tooth decay and ph
+ionic | namak kaise banta hai atoms se
+ionic | why do ionic compounds have high melting points
+covalent | methane mein bonding kaise hoti hai
+covalent | electron sharing
+metals | taar copper ki kyun banti hai
+metals | sodium paani mein daalne se kya hota hai
+extraction | why is gold found free in nature
+rust | bicycle ki chain mein tel kyun lagate hain
+rust | लोहे पर जंग क्यों लगती है
+rust | why are iron gates painted
+extraction | aluminium kaise nikala jaata hai
+extraction | what is slag
+carbon | heera itna sakht kyun hota hai
+carbon | why is graphite slippery
+carbon | buckyball
+hydrocarbon | lpg mein kaun si gas hoti hai
+hydrocarbon | plastic kaise banta hai
+ethanol | sirka aur baking soda milane se bulbule
+ethanol | perfume and fruit smell chemicals
+soap | shampoo se tel kaise nikalta hai
+soap | difference between soap and detergent
+periodic | noble gases kya hote hain
+periodic | total kitne elements hain
+periodic | mendeleev ne kya kiya
+gaslaw | why does a tyre burst in summer
+gaslaw | pv = nrt
+rate | khaana fridge mein kharab kyun nahi hota
+rate | why do we chew food into small pieces chemistry
+flame | mombatti kaise jalti hai
+flame | paani se tel ki aag kyun nahi bujhti
+flame | why does a yellow flame make soot
+salttest | aatishbaazi mein rang kahan se aate hain
+salttest | co2 gas ka test
+mole | 18 gram paani mein kitne molecules hain
+mole | molar mass kaise nikalte hain
+shapes | ammonia ka shape kya hai
+shapes | bond angle of water
+orbital | s p d f kya hai
+orbital | electron cloud
+none | gas problem in stomach home remedy
+none | lpg subsidy kaise check kare
+none | hair colour kaise kare
+none | silver price today
+none | plastic ban essay
+none | perfume price
+none | shampoo for hair fall
+none | what is a noble prize
+none | group discussion tips
+none | period pain remedy
+none | bus rate from delhi to agra
+none | table tennis rules
+none | diamond ring price
+none | salt lake city
+none | solution for hair fall
+none | chain snatching news
+none | matter kya hai bhai
+none | tel ka daam
+none | candle light dinner
+none | rusted relationship meaning

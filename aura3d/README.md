@@ -2,7 +2,7 @@
 
 A student asks a question by voice or text. AURA opens the matching animated 3D diagram at once and explains it step by step, in English, Hindi or Hinglish.
 
-52 lessons, 194 steps, 103 extra stored answers:
+78 lessons, 287 steps, 151 extra stored answers:
 
 - **Body:** human body, heart, lungs, digestion, brain, nerve cell, kidneys, skeleton, muscles, eye, ear, blood
 - **Cells and tissues:** animal cell, plant cell, mitosis, meiosis, animal tissues, plant tissues
@@ -11,8 +11,14 @@ A student asks a question by voice or text. AURA opens the matching animated 3D 
 - **Forces and energy:** force, Newton's laws, friction, gravitation, pressure, buoyancy, work and energy, simple machines, projectile, pendulum
 - **Sound, light and heat:** sound, echo, reflection, curved mirrors, refraction, lenses, prism and rainbow, heat transfer
 - **Electricity, magnets and the atom:** circuit, Ohm's law, magnets, electromagnet, motor, generator, atom
+- **Matter and mixtures:** states of matter, elements and compounds, separation, solutions, mole, gas laws
+- **Reactions, acids and metals:** chemical reactions, types of reactions, speed of a reaction, flame, electrolysis, acids and bases, pH and titration, salt analysis, metals, rusting, getting metals from ores
+- **Atoms and bonds:** periodic table, orbitals, ionic bond, covalent bond, shapes of molecules
+- **Carbon:** forms of carbon, hydrocarbons and polymers, ethanol and ethanoic acid, soap
 
-The physics lessons use the experiments and numbers of the site's own labs (Forcefield, Newton Games, 3D Motion and Forces, Raylight, Lumina Lighthouse, Echo Valley, Volt City, Magnet Quest, Voltagarh, Physics World), redrawn in this viewer.
+The physics lessons use the experiments and numbers of the site's own labs (Forcefield, Newton Games, 3D Motion and Forces, Raylight, Lumina Lighthouse, Echo Valley, Volt City, Magnet Quest, Voltagarh, Physics World), redrawn in this viewer. The chemistry lessons do the same with Chemistry Lab, Periodic Table 3D, Reaction Express, pH Rainbow Isles, Metal Mountain Mine, Carbon Citadel, Litmus Lab, Atom Lab Quest and Separation Island. Content stays within the NCERT books, and steps with acids, sodium or flames carry a safety line.
+
+First-run scores on chemistry questions the matcher had never seen: 125 of 139, 64 of 85 and, after fixing those misses, 78 of 100 on a fresh set. Most misses open no lesson, so the AI answers them as before.
 
 ## How a question is answered
 
@@ -57,4 +63,4 @@ Download `aura/index.html` and `aura/app.js` from the server, run `python instal
 
 ## Credits
 
-Organ shapes are simplified from BodyParts3D, © DBCLS, and the Human Reference Atlas, HuBMAP (Kristen Browne and Heidi Schlehlein), both CC BY 4.0. See `lab/bio/ATTRIBUTION.md`. The name is shown under each diagram that uses them. Cells, tissues, reproduction close-ups and all physics scenes are drawn in code and are not to scale.
+Organ shapes are simplified from BodyParts3D, © DBCLS, and the Human Reference Atlas, HuBMAP (Kristen Browne and Heidi Schlehlein), both CC BY 4.0. See `lab/bio/ATTRIBUTION.md`. The name is shown under each diagram that uses them. Cells, tissues, reproduction close-ups and all physics and chemistry scenes are drawn in code and are not to scale.

@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parent / "web"
-FILES = ("engine.js", "scenes-body.js", "scenes-life.js", "scenes-force.js", "scenes-light.js", "brain.js", "player.js", "aura.js")
+FILES = ("engine.js", "scenes-body.js", "scenes-life.js", "scenes-force.js", "scenes-light.js", "scenes-chem.js", "brain.js", "player.js", "aura.js")
 MARK = "/*aura3d*/"
 # in the function that takes every question, just before AURA looks for one of its own boards
 SPOT = "let i=s?null:Ws(n);"

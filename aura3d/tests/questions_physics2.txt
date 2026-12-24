@@ -64,7 +64,7 @@ generator | AC और DC धारा क्या है
 heat | why is the freezer at the top of a fridge
 heat | lohe ki chhad garam karne par doosra sira kaise garam hota hai
 heat | ऊष्मा और ताप में क्या अंतर है
-atom | how many electrons does carbon have
+carbon | how many electrons does carbon have
 atom | parmanu mein khaali jagah kitni hoti hai
 none | how does a laser work
 none | iss saal ka budget kaisa hai

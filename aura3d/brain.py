@@ -124,8 +124,16 @@ class Brain:
         self._names = {k: [words(n) for n in v["names"]] for k, v in lessons.items()}
         self._terms = {k: [words(n) for n in v["names"] + v["also"]] for k, v in lessons.items()}
         self._stored = {k: [(self.vector(q), j) for j, a in enumerate(v["answers"]) for q in a["ask"]] + [(self.vector(q), -1) for q in v["ask"]] for k, v in lessons.items()}
+        self._exact = self._exactly()          # a question that is written in a lesson word for word always opens that lesson
         self._heads = {k: [[[w for w in words(n) if w not in STOP] for n in s["name"]] for s in v["steps"]] for k, v in lessons.items()}
         self._steps = {k: [Counter(words(" ".join(s["name"] * 2 + s["say"] + s["parts"] + s.get("more", [])))) for s in v["steps"]] for k, v in lessons.items()}
+
+    def _exactly(self) -> dict[str, str]:
+        out: dict[str, str] = {}
+        for k, v in self.lessons.items():
+            for q in [*v["names"], *v["ask"], *(q for a in v["answers"] for q in a["ask"]), *(q for s in v["steps"] for q in s.get("more", []))]:
+                out.setdefault(" ".join(words(q)), k)
+        return out
 
     def vector(self, text: str) -> dict[int, float]:
         v = {i: x * float(self.idf[i]) for i, x in features(text).items()}
@@ -146,6 +154,8 @@ class Brain:
             return Match(None)
         p, every, idf = self.scores(text), words(text), [float(self.idf[bucket("w:" + w)]) for w in ws]
         none = float(p[self.classes.index(NONE)])
+        if (known := self._exact.get(" ".join(every))):
+            return self._inside(known, float(p[self.classes.index(known)]), text, ws)
         found = Match(None, none)
         best = 0.0
         for i, topic in enumerate(self.classes):

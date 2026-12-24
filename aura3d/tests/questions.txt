@@ -93,8 +93,8 @@ none | what is the solar system made of
 none | draw the structure of dna
 none | what is a food web
 circuit | how does a battery work
-none | difference between acid and base
-none | explain the periodic table groups
+acid | difference between acid and base
+periodic | explain the periodic table groups
 none | how to solve quadratic equations by factorisation
 none | find the area of a circle with radius 7
 reflection | what is the speed of light in glass
@@ -118,7 +118,7 @@ magnet | how do magnets attract iron
 none | what causes earthquakes
 none | how does rain form
 none | explain ecosystem with example
-none | what is evaporation
+states | what is evaporation
 prism | why is the sky blue
 atom | what is an atom made of
 none | open the quiz
@@ -129,7 +129,7 @@ none | what is a cell phone tower
 none | how many states are there in india
 none | what is budding in yeast
 none | संविधान क्या है
-none | पानी का सूत्र क्या है
+molecule | पानी का सूत्र क्या है
 none | simple interest formula batao
 refraction | what is refraction of light
 none | which vitamin is found in lemon

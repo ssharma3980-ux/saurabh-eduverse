@@ -35,13 +35,13 @@ def asked(name):
     return [(t.strip(), q.strip()) for t, q in rows]
 
 
-@pytest.mark.parametrize("name,least", [("questions.txt", 0.95), ("questions_final.txt", 0.93), ("questions_physics.txt", 0.93), ("questions_physics2.txt", 0.9), ("questions_physics3.txt", 0.72)])
+@pytest.mark.parametrize("name,least", [("questions.txt", 0.95), ("questions_final.txt", 0.93), ("questions_physics.txt", 0.93), ("questions_physics2.txt", 0.9), ("questions_physics3.txt", 0.72), ("questions_chem.txt", 0.93), ("questions_chem2.txt", 0.88), ("questions_chem3.txt", 0.85)])
 def test_opens_the_right_lesson(name, least):
     rows = asked(name)
     assert len(rows) > 50, name
     wrong = [(q, t, got) for t, q in rows if (got := tutor().brain.ask(q).topic or NONE) != t]
     assert len(wrong) <= (1 - least) * len(rows), wrong
-    assert len([w for w in wrong if w[1] == NONE]) <= (1 if "physics" in name else 0), "a lesson opened for a question it does not cover"
+    assert len([w for w in wrong if w[1] == NONE]) <= (0 if name in ("questions.txt", "questions_final.txt") else 1), "a lesson opened for a question it does not cover"
 
 
 def test_every_stored_question_finds_its_own_answer():
@@ -67,7 +67,7 @@ def test_naming_a_step_opens_that_step():
 
 
 def test_an_everyday_question_shows_the_right_step():
-    for q, want in {"how does a bat fly in the dark": ("echo", 2), "how do ships find the depth of the sea": ("echo", 1), "why do we wear seat belts": ("newton", 0), "how does a transformer raise the voltage": ("generator", 3), "how does the sun warm us": ("heat", 2)}.items():
+    for q, want in {"how does a bat fly in the dark": ("echo", 2), "how do ships find the depth of the sea": ("echo", 1), "why do we wear seat belts": ("newton", 0), "how does a transformer raise the voltage": ("generator", 3), "how does the sun warm us": ("heat", 2), "why does a pencil leave a mark on paper": ("carbon", 2), "geele kapde kaise sookhte hain": ("states", 2), "why does an iron nail turn brown in copper sulphate": ("reactiontype", 2)}.items():
         m = tutor().brain.ask(q)
         assert (m.topic, m.step) == want and m.kind in ("ask", "step"), q
 
@@ -100,7 +100,7 @@ def test_brain_json_was_built_from_these_lessons():
 @pytest.mark.skipif(not shutil.which("node"), reason="needs Node.js")
 def test_browser_gives_the_same_result():
     subjects, whole = build.others()
-    qs = [q for n in ("questions.txt", "questions_final.txt", "questions_physics.txt", "questions_physics2.txt", "questions_physics3.txt") for _, q in asked(n)] + [q for t in TOPICS.values() for q in [*t.names, *t.also, *t.ask, *(q for s in t.steps for q in s.more), *(q for a in t.answers for q in a.ask)]] + subjects + whole + ["", "😀 heart", "HEART?!", "aorta’s job"]
+    qs = [q for n in ("questions.txt", "questions_final.txt", "questions_physics.txt", "questions_physics2.txt", "questions_physics3.txt", "questions_chem.txt", "questions_chem2.txt", "questions_chem3.txt") for _, q in asked(n)] + [q for t in TOPICS.values() for q in [*t.names, *t.also, *t.ask, *(q for s in t.steps for q in s.more), *(q for a in t.answers for q in a.ask)]] + subjects + whole + ["", "😀 heart", "HEART?!", "aorta’s job"]
     out = json.loads(subprocess.run(["node", str(HERE / "match.js")], input=json.dumps(qs), capture_output=True, text=True, check=True, timeout=60).stdout)
     for q, js in zip(qs, out, strict=True):
         m = tutor().brain.ask(q)

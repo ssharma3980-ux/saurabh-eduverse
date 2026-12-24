@@ -4,8 +4,8 @@
 'use strict';
 const A = window.AuraBrain, holo = document.getElementById('holo'), hv = document.getElementById('hv');
 A.version = (document.currentScript.src.split('?v=')[1] || '');
-/* a page built before the physics lessons has no tags for their scenes: fetch what is missing */
-for (const f of ['scenes-force.js', 'scenes-light.js']) if (!document.querySelector(`script[src*="${f}"]`)) { const s = document.createElement('script'); s.src = A.base + f + (A.version ? '?v=' + A.version : ''); document.head.append(s); }
+/* a page built before the physics or chemistry lessons has no tags for their scenes: fetch what is missing */
+for (const f of ['scenes-force.js', 'scenes-light.js', 'scenes-chem.js']) if (!document.querySelector(`script[src*="${f}"]`)) { const s = document.createElement('script'); s.src = A.base + f + (A.version ? '?v=' + A.version : ''); document.head.append(s); }
 /* on a phone the lesson ends where the app's bottom panel starts, and that panel grows and shrinks with its caption */
 const panel = document.getElementById('board'); let fitting = 0;
 const fit = () => { if (!panel.classList.contains('open')) { const top = panel.getBoundingClientRect().top; if (top > innerHeight * .4) document.body.style.setProperty('--ab-bottom', Math.round(innerHeight - top + 6) + 'px'); } };

@@ -44,12 +44,13 @@ select{margin-left:auto;min-height:44px;padding:0 10px;border:1px solid #3d5c98;
 <script src="scenes-life.js"></script>
 <script src="scenes-force.js"></script>
 <script src="scenes-light.js"></script>
+<script src="scenes-chem.js"></script>
 <script src="brain.js"></script>
 <script src="player.js"></script>
 <script>
 const A = AuraBrain, $ = id => document.getElementById(id), view = $('view'), synth = window.speechSynthesis;
 let lang = 'auto', voice = !!synth, kept = null;
-const SETS = [['Human body', 'body heart lungs digestion brain neuron kidney skeleton muscle eye ear blood'], ['Cells and tissues', 'cell plantcell mitosis meiosis tissue planttissue'], ['Reproduction', 'fertilisation embryo male female flower'], ['Motion and forces', 'motion speed circular freefall projectile force newton friction gravitation pressure buoyancy energy machines pendulum'], ['Sound, light and heat', 'sound echo reflection mirror refraction lens prism heat'], ['Electricity, magnets and the atom', 'circuit ohm magnet electromagnet motor generator atom']];
+const SETS = [['Human body', 'body heart lungs digestion brain neuron kidney skeleton muscle eye ear blood'], ['Cells and tissues', 'cell plantcell mitosis meiosis tissue planttissue'], ['Reproduction', 'fertilisation embryo male female flower'], ['Motion and forces', 'motion speed circular freefall projectile force newton friction gravitation pressure buoyancy energy machines pendulum'], ['Sound, light and heat', 'sound echo reflection mirror refraction lens prism heat'], ['Electricity, magnets and the atom', 'circuit ohm magnet electromagnet motor generator atom'], ['Matter and mixtures', 'states molecule separation solution mole gaslaw'], ['Reactions, acids and metals', 'reaction reactiontype rate flame electrolysis acid ph salttest metals rust extraction'], ['Atoms and bonds', 'periodic orbital ionic covalent shapes'], ['Carbon', 'carbon hydrocarbon ethanol soap']];
 const hush = () => { kept = null; synth && synth.cancel(); };
 const speak = (text, done, l) => {
   hush(); if (!voice) return done();

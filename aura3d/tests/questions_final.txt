@@ -72,12 +72,12 @@ none | tell me about akbar
 none | what is the constitution
 generator | bijli kaise banti hai
 atom | explain the structure of an atom
-none | what is a chemical equation
+reaction | what is a chemical equation
 none | solar system dikhao
 newton | how does a rocket fly
 none | what is global warming
 none | give me ten mcq on history
-none | पृथ्वी सूर्य के चारों ओर क्यों घूमती है
+gravitation | पृथ्वी सूर्य के चारों ओर क्यों घूमती है
 none | समीकरण हल करो 3x + 5 = 20
 none | what is the past tense of go
 none | mera naam rahul hai

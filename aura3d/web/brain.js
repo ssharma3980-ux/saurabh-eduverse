@@ -42,6 +42,7 @@ function match(text) {
   if (!B) return nothing();
   const every = words(text); let ws = every.filter(w => !B.stop.has(w)); if (!ws.length) ws = every; if (!ws.length || ws.length > 24) return nothing();
   const p = scores(text), none = p[B.classes.indexOf('none')], idf = ws.map(w => B.idf[bucket('w:' + w)]), all = idf.reduce((a, b) => a + b, 0);
+  const written = B.exact.get(every.join(' ')); if (written) return inside(written, B.lessons[written], p[B.classes.indexOf(written)], text, every, ws);
   let best = 0, found = nothing(none);
   B.classes.forEach((id, c) => {
     if (id === 'none' || p[c] < SURE) return;
@@ -69,13 +70,14 @@ function inside(topic, L, p, text, every, ws) {
 const bytes = s => Int8Array.from(atob(s), c => c.charCodeAt(0));
 function use(data) {
   const m = data.model, idf = bytes(m.idf.data);
-  B = { buckets: m.buckets, classes: m.classes, bias: m.bias, idf: Float64Array.from(idf, x => x * m.idf.scale), weights: bytes(m.weights.data), scale: m.weights.scale, endings: m.endings, stop: new Set(m.stop), wide: new Set(m.wide), lessons: data.lessons };
+  B = { buckets: m.buckets, classes: m.classes, bias: m.bias, idf: Float64Array.from(idf, x => x * m.idf.scale), weights: bytes(m.weights.data), scale: m.weights.scale, endings: m.endings, stop: new Set(m.stop), wide: new Set(m.wide), lessons: data.lessons, exact: new Map() };       /* exact: questions written in a lesson word for word always open that lesson */
   for (const L of Object.values(B.lessons)) {
     L.nameWords = L.names.map(words); L.alsoWords = [...new Set(L.also.flatMap(words))]; L.terms = [...L.names, ...L.also].map(words);
     L.heads = L.steps.map(s => s.name.map(n => words(n).filter(w => !B.stop.has(w))));
     L.stored = [...L.answers.flatMap((a, j) => a.ask.map(q => [vector(q), j])), ...L.ask.map(q => [vector(q), -1])];
     L.words = L.steps.map(s => { const n = new Map(); for (const w of words([...s.name, ...s.name, ...s.say, ...s.parts, ...(s.more || [])].join(' '))) n.set(w, (n.get(w) || 0) + 1); return [...n]; });
   }
+  for (const [id, L] of Object.entries(B.lessons)) for (const q of [...L.names, ...L.ask, ...L.answers.flatMap(a => a.ask), ...L.steps.flatMap(s => s.more || [])]) { const w = words(q).join(' '); if (!B.exact.has(w)) B.exact.set(w, id); }
   A.data = data; return data;
 }
 const load = () => loading || (loading = (A.inline ? Promise.resolve(A.inline) : fetch(A.base + 'brain.json' + (A.version ? '?v=' + A.version : '')).then(r => { if (!r.ok) throw new Error('brain.json ' + r.status); return r.json(); })).then(use).catch(e => { loading = null; throw e; }));
