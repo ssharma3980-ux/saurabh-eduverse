@@ -39,6 +39,7 @@ window.EDU_GAMES = [
   { cls: 3,  path: 'class-3/haris-zero-waste-village', title: "Hari's Zero Waste Village", ch: 12, topicText: "Taking Charge of Waste", emoji: '♻️' },
   { cls: 3,  path: 'class-3/bubbly-healthy-island-3d',title: "Bubbly's Healthy Happy Island 3D", ch: 9, topic: 'health', emoji: '🫧' },
   { cls: 3,  path: 'class-3/birbal-crow-count',       title: "Birbal's Crow Count",           ch: 0,  topic: 'hund',    emoji: '🐦' },
+  { cls: 3,  path: 'class-3/golus-give-take-bazaar', title: "Golu's Give and Take Bazaar 3D", ch: 12, topicText: 'Give and Take (Maths Mela): add, subtract, money & estimation', emoji: '🐘', files: ['../../vendor/three-r128/three.min.js','style.css?v=1','world.js?v=1','game.js?v=1','bazaar.bin','ground.webp','hero.webp'] },
   { cls: 4,  path: 'class-4/jungle-gyaan-quest', title: 'Jungle Gyaan Quest', ch: 0, topicText: 'Maths, English, Hindi & EVS quiz adventure', emoji: '🐒' },
   { cls: 5,  path: 'class-5/patang-sky-quest', title: 'Patang Sky Quest', ch: 0, topicText: 'Maths, English, Hindi & EVS quiz adventure', emoji: '🪁' },
   { cls: 6,  path: 'class-6/bharat-ki-yatra-3d',      title: 'Bharat ki Yatra 3D',            ch: 9,  topic: 'sep',     emoji: '🚂' },
