@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Eduverse Craft — build, explore, discover science</title>
+<meta name="description" content="Eduverse Craft: a free 3D block-building sandbox from Saurabh Eduverse. Dig, build, craft, survive the night and discover real science: rocks and minerals, circuits, molecules and the layers of the Earth.">
+<meta name="theme-color" content="#0d1830">
+<link rel="stylesheet" href="../../../assets/fonts/g/70159083e4.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Eduverse Craft game view"></canvas>
+<div id="fx-vignette"></div>
+<div id="fx-water"></div>
+<div id="fx-hurt"></div>
+
+<div id="hud" hidden>
+  <div id="crosshair"><i></i><i></i></div>
+  <div id="mine-ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/></svg></div>
+  <div id="top-left">
+    <div id="clock" class="chip"><span id="clock-ico">☀</span><span id="clock-txt"></span></div>
+    <div id="layer" class="chip" hidden></div>
+  </div>
+  <div id="mission-mini" class="chip" hidden></div>
+  <div id="target" class="chip" hidden></div>
+  <div id="toasts"></div>
+  <div id="fps" hidden></div>
+  <div id="bottom">
+    <div id="bars">
+      <div class="bar hp"><b>❤</b><div class="track"><div class="fill" id="hp-fill"></div></div></div>
+      <div class="bar air" id="air-bar" hidden><b>◌</b><div class="track"><div class="fill" id="air-fill"></div></div></div>
+      <div class="bar en"><b>⚡</b><div class="track"><div class="fill" id="en-fill"></div></div></div>
+    </div>
+    <div id="sel-name"></div>
+    <div id="hotbar"></div>
+  </div>
+  <div id="pickups"></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><div id="stick-knob"></div></div>
+  <div id="tbtns">
+    <button id="t-jump" aria-label="Jump">▲</button>
+    <button id="t-down" aria-label="Down" hidden>▼</button>
+    <button id="t-mode" aria-label="Break or place"></button>
+  </div>
+  <div id="ttop">
+    <button id="t-inv" aria-label="Inventory">▦</button>
+    <button id="t-fly" aria-label="Fly" hidden>✈</button>
+    <button id="t-menu" aria-label="Menu">❚❚</button>
+  </div>
+</div>
+
+<div id="screens">
+  <section id="s-loading" class="screen show">
+    <div class="logo"><span class="l1">EDUVERSE</span><span class="l2">CRAFT</span></div>
+    <div class="progress"><div id="load-fill"></div></div>
+    <p id="load-txt" class="muted">Loading…</p>
+    <p id="load-tip" class="tip"></p>
+  </section>
+
+  <section id="s-title" class="screen">
+    <div class="title-wrap">
+      <div class="logo big"><span class="l1">EDUVERSE</span><span class="l2">CRAFT</span><span class="l3" data-t="tagline"></span></div>
+      <div class="menu-col">
+        <button class="btn gold" data-go="worlds" data-t="play"></button>
+        <button class="btn" data-go="howto" data-t="howTo"></button>
+        <button class="btn" data-go="settings" data-t="settings"></button>
+        <div class="row2">
+          <button class="btn sm" id="lang-btn"></button>
+          <a class="btn sm" href="../../index.html" data-t="backZone"></a>
+        </div>
+      </div>
+      <p class="credit">Saurabh Eduverse · <span data-t="byline"></span></p>
+    </div>
+  </section>
+
+  <section id="s-worlds" class="screen">
+    <div class="panel">
+      <h2 data-t="worlds"></h2>
+      <div id="world-list" class="list"></div>
+      <div class="row2"><button class="btn gold" data-go="create" data-t="newWorld"></button><button class="btn" data-go="title" data-t="back"></button></div>
+    </div>
+  </section>
+
+  <section id="s-create" class="screen">
+    <div class="panel">
+      <h2 data-t="newWorld"></h2>
+      <label class="field"><span data-t="worldName"></span><input id="c-name" maxlength="28"></label>
+      <div class="modes" id="c-modes">
+        <button class="mode on" data-mode="survival"><b data-t="survival"></b><small data-t="survivalD"></small></button>
+        <button class="mode" data-mode="creative"><b data-t="creative"></b><small data-t="creativeD"></small></button>
+        <button class="mode" data-mode="lab"><b data-t="lab"></b><small data-t="labD"></small></button>
+      </div>
+      <label class="field"><span data-t="seed"></span><input id="c-seed" maxlength="24" data-tp="seedHint"></label>
+      <div class="row2"><button class="btn gold" id="c-go" data-t="create"></button><button class="btn" data-go="worlds" data-t="cancel"></button></div>
+    </div>
+  </section>
+
+  <section id="s-settings" class="screen">
+    <div class="panel">
+      <h2 data-t="settings"></h2>
+      <div class="set"><span data-t="renderDist"></span><input type="range" id="o-rd" min="2" max="10"><output id="o-rd-v"></output></div>
+      <div class="set"><span data-t="fov"></span><input type="range" id="o-fov" min="55" max="100"><output id="o-fov-v"></output></div>
+      <div class="set"><span data-t="sens"></span><input type="range" id="o-sens" min="1" max="20"><output id="o-sens-v"></output></div>
+      <div class="set"><span data-t="volume"></span><input type="range" id="o-vol" min="0" max="10"><output id="o-vol-v"></output></div>
+      <div class="set"><span data-t="music"></span><button class="tog" id="o-music"></button></div>
+      <div class="set"><span data-t="quality"></span><button class="tog" id="o-quality"></button></div>
+      <div class="set"><span data-t="showFps"></span><button class="tog" id="o-fps"></button></div>
+      <div class="set"><span data-t="language"></span><button class="tog" id="o-lang"></button></div>
+      <button class="btn gold" id="set-done" data-t="done"></button>
+    </div>
+  </section>
+
+  <section id="s-howto" class="screen">
+    <div class="panel wide">
+      <h2 data-t="howTo"></h2>
+      <div class="howto" id="howto-body"></div>
+      <button class="btn gold" id="howto-done" data-t="done"></button>
+    </div>
+  </section>
+
+  <section id="s-pause" class="screen dim">
+    <div class="panel">
+      <h2 data-t="paused"></h2>
+      <div class="menu-col">
+        <button class="btn gold" id="p-resume" data-t="resume"></button>
+        <button class="btn" id="p-book" data-t="sciBook"></button>
+        <button class="btn" data-go="settings" data-t="settings"></button>
+        <button class="btn" data-go="howto" data-t="howTo"></button>
+        <button class="btn" id="p-quit" data-t="saveQuit"></button>
+      </div>
+      <p class="muted" id="p-info"></p>
+    </div>
+  </section>
+
+  <section id="s-inv" class="screen dim">
+    <div class="panel inv">
+      <div class="tabs" id="inv-tabs"></div>
+      <div id="inv-body"></div>
+      <div class="inv-foot"><div id="inv-hotbar" class="grid9"></div><button class="btn sm" id="inv-close" data-t="done"></button></div>
+      <div id="cursor-item"></div>
+    </div>
+  </section>
+
+  <section id="s-dead" class="screen dim red">
+    <div class="panel">
+      <h2 data-t="youDied"></h2>
+      <p class="muted" data-t="deadHint"></p>
+      <button class="btn gold" id="d-respawn" data-t="respawn"></button>
+    </div>
+  </section>
+  <div id="nogl" class="screen"><div class="panel"><h2>3D not available</h2><p>Eduverse Craft needs WebGL. Please try Chrome or update your browser.</p><a class="btn" href="../../index.html">Back to Game Zone</a></div></div>
+</div>
+
+<script src="../../vendor/three-r128/three.min.js"></script>
+<script src="js/noise.js?v=1"></script>
+<script src="js/blocks.js?v=1"></script>
+<script src="js/gen.js?v=1"></script>
+<script src="js/textures.js?v=1"></script>
+<script src="js/world.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+<script src="js/audio.js?v=1"></script>
+<script src="js/recipes.js?v=1"></script>
+<script src="js/science.js?v=1"></script>
+<script src="js/mobs.js?v=1"></script>
+<script src="js/game.js?v=1"></script>
+</body>
+</html>

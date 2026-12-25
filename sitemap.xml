@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://saurbheduverse.in/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://saurbheduverse.in/space-mission/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://saurbheduverse.in/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/lab/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/lab/chemlab/</loc><lastmod>2026-12-11</lastmod></url>
@@ -10,10 +9,11 @@
   <url><loc>https://saurbheduverse.in/eclass/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/english/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/practice/basic-maths/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://saurbheduverse.in/practice/3d-shapes/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://saurbheduverse.in/practice/basic-science/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/competition/mega-quiz.html</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/apps/xray-mirror/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/aerotech/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/sports-quiz/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-1/plant-explorer-3d/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-1/festival-islands-3d/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-1/helper-town-express/</loc><lastmod>2026-12-11</lastmod></url>
@@ -51,6 +51,10 @@
   <url><loc>https://saurbheduverse.in/games/class-6/separation-island-3d/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-6/taapu-temperature-trek/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-8/microverse/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/games/class-8/arogyam/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/games/class-8/voltagarh/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/games/class-8/forcefield/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/games/class-8/stormwatch/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-8/kaushal-bodh-world/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-9/newton-games-3d/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-9/atom-lab-quest-3d/</loc><lastmod>2026-12-11</lastmod></url>
@@ -90,5 +94,31 @@
   <url><loc>https://saurbheduverse.in/games/class-7/ocean-explorer-quest/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-11/orbit-quest-11/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saurbheduverse.in/games/class-12/quantum-quest-12/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/board-decoder/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://saurbheduverse.in/board-decoder/science/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://saurbheduverse.in/board-decoder/maths/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://saurbheduverse.in/board-decoder/social-science/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://saurbheduverse.in/board-decoder/english/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://saurbheduverse.in/board-decoder/hindi/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://saurbheduverse.in/exam-library/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/worksheets/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/preboard/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/iq/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/eq/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/aptitude/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/big-five/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/career/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/grit/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/mindset/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/memory/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/personality/schools/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/tests/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/tests/olympiad/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/tests/diagnostic/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/tests/reading/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/tests/study-skills/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/chatbot/</loc></url>
+  <url><loc>https://saurbheduverse.in/privacy/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://saurbheduverse.in/terms/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>

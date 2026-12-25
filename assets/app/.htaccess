@@ -1,0 +1,7 @@
+# App code is checked for changes on every visit (a tiny 304 when unchanged), so edits show at once without bumping ?v=.
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  Header set Cache-Control "no-cache"
+</IfModule>

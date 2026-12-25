@@ -1,0 +1,33 @@
+/* Saurabh Eduverse · Free school tests · additions on top of ../personality/pt.css */
+.tt-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-weight:800}
+.tt-sec{font-size:.92rem}
+.tt-tm{font:800 1rem var(--d);padding:5px 12px;border-radius:999px;background:var(--sf);border:1px solid var(--line)}
+.tt-tm.low{color:#FCA5A5;border-color:#F87171;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 0 4px rgba(248,113,113,.25)}}
+.tt-q{white-space:pre-line}
+.tt-pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tt-pal button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--sf);color:var(--ink);font:800 .8rem var(--b);cursor:pointer}
+.tt-pal button.ok{background:color-mix(in srgb,var(--a2) 28%,transparent);border-color:var(--a2)}
+.tt-pal button.cur{outline:2px solid var(--a3);outline-offset:1px}
+.tt-pass{margin:10px 0 4px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.2);padding:10px 14px}
+.tt-pass summary{cursor:pointer;font:800 1rem var(--d)}
+.tt-ptext{white-space:pre-line;margin-top:8px;line-height:1.75;max-height:46vh;overflow:auto}
+.tt-mis{color:#FDE68A}
+.tt-lq{font:700 clamp(1.15rem,4.4vw,1.5rem)/1.4 var(--d);text-align:center;margin:26px 6px 24px;min-height:3em;display:flex;align-items:center;justify-content:center}
+.tt-lk{display:grid;gap:8px}
+.lkb{border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:18px;padding:12px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:800 .74rem var(--b);transition:transform .15s}
+.lkb span{font-size:1.8rem;line-height:1}
+.lkb:hover{transform:translateY(-3px)}
+.lkb.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 30%,transparent)}
+.tt-row{display:grid;grid-template-columns:minmax(110px,180px) 1fr 54px;align-items:center;gap:10px;margin:10px 0;font-size:.92rem}
+.tt-row b{text-align:right;font-family:var(--d)}
+@media(max-width:520px){.tt-row{grid-template-columns:96px 1fr 46px;font-size:.82rem}}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:8px}
+.pick button{border:1.5px solid var(--line);background:var(--sf);color:var(--ink);border-radius:16px;padding:14px 8px;font:800 .95rem var(--b);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.pick button span{font-size:1.6rem}
+.pick button:hover{transform:translateY(-2px)}
+.pick button.on{border-color:var(--a2);background:color-mix(in srgb,var(--a2) 22%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--a2) 22%,transparent)}
+.chip{display:inline-block;padding:4px 10px;border-radius:999px;font:800 .75rem var(--b);border:1px solid var(--line);background:var(--sf);margin:2px}
+.chip.s{color:var(--ok);border-color:rgba(52,211,153,.5)}.chip.d{color:#FBBF24;border-color:rgba(251,191,36,.5)}.chip.w{color:#FCA5A5;border-color:rgba(248,113,113,.5)}
+.mis{border-left:4px solid #FBBF24;background:rgba(251,191,36,.08);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:.92rem}
+.top #ttLang{margin-left:auto}

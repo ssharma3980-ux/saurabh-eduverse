@@ -1,0 +1,28 @@
+:root{--ink:#0f172a;--dim:#475569;--line:#e2e8f0;--acc:#2563eb}
+*{box-sizing:border-box}body{margin:0;background:#f1f5ff;color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif}
+body:after{content:"Saurabh Eduverse";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-30deg);font:800 clamp(56px,11vw,120px) Georgia,serif;color:#2563eb;opacity:.06;white-space:nowrap;pointer-events:none;z-index:5}
+.pw{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.bar a{color:var(--acc);font-weight:700;text-decoration:none}.bar .b{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
+.btn.s{background:#fff;color:#7c3aed;border:2px solid #a78bfa}.btn:active{transform:scale(.97)}
+.sheet{background:#fff;border-radius:18px;box-shadow:0 8px 26px rgba(37,99,235,.12);padding:22px;position:relative;overflow:hidden}
+.sheet:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#2563eb,#06b6d4,#22c55e,#facc15,#f97316,#db2777)}
+.ph{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:12px}
+.ph img{width:54px;height:54px;border-radius:12px}.ph h1{margin:0;font:800 24px Georgia,serif}.ph p{margin:2px 0 0;color:var(--dim);font-weight:600}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:800;margin:12px 0}
+.ins{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}.ins ol{margin:6px 0 0;padding-left:20px}
+.sec{margin:20px 0 6px;padding:8px 12px;border-radius:12px;background:linear-gradient(135deg,#eff6ff,#faf5ff);font:800 18px Georgia,serif;display:flex;justify-content:space-between}
+.q{display:grid;grid-template-columns:42px 1fr 40px;gap:6px;padding:10px 0;border-bottom:1px dashed var(--line);break-inside:avoid}
+.q .n{font-weight:800;color:#7c3aed}.q .m{text-align:right;font-weight:800;color:var(--dim)}.q .t{white-space:pre-wrap}
+.q ol{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:6px}
+.q li{border:2px solid var(--line);border-radius:12px;padding:6px 10px;cursor:pointer}.q li b{color:#2563eb;margin-right:6px}
+.q li.ok{border-color:#16a34a;background:#dcfce7}.q li.no{border-color:#dc2626;background:#fee2e2}
+.ans{display:none;margin-top:8px;padding:8px 12px;border-radius:12px;background:#f0fdf4;border:2px solid #86efac;white-space:pre-wrap;font-size:15px}
+.ans b{color:#15803d}.show .ans,.q.open .ans{display:block}
+.ch{font-size:12.5px;color:var(--dim);margin-top:4px}
+.ft{text-align:center;color:var(--dim);font-size:13px;margin:14px 0}
+@media (max-width:560px){.sheet{padding:14px}.q{grid-template-columns:34px 1fr 30px}.ph h1{font-size:20px}}
+@media print{@page{margin:14mm}body{background:#fff}body:after{opacity:.09}.bar,.ch,.noprint{display:none!important}.sheet{box-shadow:none;padding:0}.q li{border:0;padding:0 0 0 4px}.q li.ok,.q li.no{background:none}
+ .pfoot{position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:11px;color:#64748b}}
+.pfoot{display:none}@media print{.pfoot{display:block}}
