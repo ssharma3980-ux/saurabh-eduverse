@@ -2,8 +2,8 @@
    Pages and the games list: network first (always fresh when online), saved copy when offline.
    Games, pictures and other site files: saved the first time they open, so a game played once also works offline.
    Google Sheet data and other outside sites always go to the network. */
-const V='eduverse-v241';let old=false;
-const CORE=['./','./index.html','./manifest.webmanifest','./app/icons/icon-192.png','./app/icons/icon-512.png','./app/icons/logo.webp','./home/hero-scene.webp','./home/hero-scene-m.webp','./home/hs-globe.webp','./home/hs-text.webp','./home/hs-dna.webp','./home/hs-logo.webp'];
+const V='eduverse-v242';let old=false;
+const CORE=['./','./index.html','./manifest.webmanifest','./app/icons/icon-192.png','./app/icons/icon-512.png','./app/icons/logo.webp','./home/hero-lab.webp','./home/hero-lab-m.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>{old=ks.some(k=>k!==V&&k.startsWith('eduverse-'));return ks}).then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.registration.navigationPreload&&self.registration.navigationPreload.enable().catch(()=>{})).then(()=>self.clients.claim())
   /* a new version just replaced an old one: show it at once on the home page the visitor is looking at */

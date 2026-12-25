@@ -180,7 +180,6 @@ function fReader(R,B,h,L,hero,seg){const d=fBook(B.data);
 
 /* Live Quiz moved under Practice */
 {const k=NAV.findIndex(n=>n[0]==='live');if(k>=0)NAV.splice(k,1)}
-{const _p=V.practice;V.practice=function(){const h=store.get('lang','en')==='hi';return `<div class="card" style="display:flex;gap:14px;align-items:center;margin-bottom:16px;cursor:pointer" onclick="go('live')"><span style="font-size:2.2rem" aria-hidden="true">🎮</span><span style="flex:1"><b>${h?'लाइव क्विज़':'Live Quiz'}</b><br><span class="small dim">${h?'PIN से पूरी class एक साथ quiz खेले':'Host a quiz with a PIN — the whole class plays together'}</span></span><button class="btn p sm" style="flex:0">${h?'खोलें':'Open'}</button></div>`+_p.apply(this,arguments)}}
 
 /* ===== Home redesign (Explore your universe) ===== */
 const UXT=[['news','Current Affairs','करंट अफेयर्स','news'],['compete','Competition Quiz Live','प्रतियोगिता क्विज़ लाइव','compete'],['practice','Practice','अभ्यास','practice'],['exams','Exams','परीक्षा','exams'],['live','Live Quiz','लाइव क्विज़','live'],['games','Game Zone','गेम ज़ोन','games'],['english','English Academy','इंग्लिश अकादमी','english'],['kaushal','Kaushal Bodh','कौशल बोध','kaushal'],['langhub','Languages','भाषाएँ','languages'],['nios','NIOS Open School','एनआईओएस','nios'],['faith','Religion','धर्म','religion'],['progress','Progress','प्रगति','progress']];

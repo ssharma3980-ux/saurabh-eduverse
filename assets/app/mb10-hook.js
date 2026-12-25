@@ -9,12 +9,6 @@ var _ld=null;
 function mbLoad(){if(window.MB10)return Promise.resolve();if(_ld)return _ld;
  _ld=new Promise(function(res,rej){var s=document.createElement('script');s.src=DATA;s.onload=res;s.onerror=function(){_ld=null;rej()};document.head.appendChild(s)}).then(function(){if(view==='live')render()},function(){LQ.mbErr=1;if(view==='live')render()});return _ld}
 
-/* ---------- Practice: tile ---------- */
-var _pv=V.practice;V.practice=function(){var h=_pv.apply(this,arguments);if(typeof pf!=='undefined'&&pf.mode==='exam')return h;var H=hi();
- var tile='<a class="card tile" style="--c:#C9962B;text-decoration:none;color:inherit" href="'+PAGE+'"><div class="ico">📐</div><div><p class="eye" style="color:#C9962B">'+(H?'कक्षा 10 · गणित':'Class 10 · Maths')+'</p><h3>'+(H?'गणित अभ्यास पुस्तिका':'Maths Practice Book')+'</h3></div><p class="dim small">'+(H?'275 MCQ · 13 अध्याय · हल सहित':'275 MCQs · 13 chapters · worked answers')+'</p></a>';
- var g='<div class="grid" style="margin-bottom:16px">';
- return h.indexOf(g)>=0?h.replace(g,g+tile):'<div class="grid" style="margin-bottom:16px">'+tile+'</div>'+h};
-
 /* ---------- Live Quiz: source ---------- */
 function chosen(){var c=LQ.set.mbCh;return c&&c.length?c:null}
 function pool(){if(!window.MB10)return[];var D=MB10,c=chosen();
