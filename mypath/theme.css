@@ -1,0 +1,41 @@
+/* Eduverse MyPath look: a kite-festival sky. Loaded by every MyPath page. */
+html:root{color-scheme:light;--bg:#a5e0fa;--panel:#fff;--line:#b9d3e6;--ink:#1b1f4b;--soft:#3d4a70;--cy:#0b5fa5;--am:#b5125a}
+html body{background:#a5e0fa url(sky.svg) center bottom/cover fixed no-repeat;color:var(--ink);font-family:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;min-height:100vh}
+html body h1,html body h2,html body .brand,html body .go,html body summary,html body label{font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif;font-weight:800;letter-spacing:0}
+html body h1{line-height:1.12}
+html body header{background:none}html body .brand{font-size:22px;display:flex;align-items:center;gap:10px}html body .brand::before{content:"";width:20px;height:26px;background:linear-gradient(#ffc21a 46%,#d81e6a 46%);clip-path:polygon(50% 0,100% 46%,50% 100%,0 46%);transform:rotate(14deg)}
+html body button,html body .alt a,html body select{border:2px solid var(--line);border-bottom-width:5px;background:#fff;color:var(--ink);border-radius:16px}html body button:hover,html body .alt a:hover{border-color:#0b5fa5}html body button:active,html body a.go:active{transform:translateY(3px)}
+html body .go,html body button.go,html body #enter{background:#d81e6a;border:0;border-bottom:6px solid #9c0f49;color:#fff;border-radius:18px;text-align:center}html body .go:hover{background:#c4155d;border-color:#9c0f49}
+html body header button,html body #help{border-radius:999px;padding:6px 18px;border-bottom-width:4px;color:var(--ink)!important;border-color:var(--line)!important}html body #help{background:#ffc21a;border-color:#d39a00!important}
+html body :focus-visible{outline:4px solid #5b3fd1;outline-offset:2px}
+html body main{background:#fff;border-radius:30px;padding:clamp(20px,3.4vw,44px);width:min(940px,calc(100% - 24px));max-width:none;margin:10px auto 90px;box-shadow:0 14px 0 #1b1f4b1f;min-height:0}
+html body main>p:only-child{margin:0}
+html body .soft{color:var(--soft)}html body .am{color:var(--am)}
+html body .notes p,html body .say,html body .note,html body .gps,html body .st p{background:#e3f5ff;color:var(--ink)}html body .notes .ex,html body .note.am,html body .note.w,html body .st.r p{background:#fff0c2}
+html body .notes p{border-radius:20px;padding:18px 20px}
+html body .opts button{font-size:1.1em;padding:14px 18px}html body .opts .yes{background:#d6f5df;border-color:#1b7f4d;color:#0d4a2c}html body .opts .no{background:#ffe6e1;border-color:#e2a093;color:#6d2a1d}html body .num{color:#1b7f4d}
+html body [aria-pressed=true]{background:#fff0c2;border-color:#d39a00}
+html body .list a{background:#f2faff;border:2px solid #cfe5f3;border-radius:16px;margin-bottom:10px;padding:14px 18px}html body .list a:hover{border-color:#0b5fa5}html body .list .next{background:#fff0c2;border-color:#e6b52c}
+html body .grid a{background:#ffc21a;color:var(--ink)}html body .grid b{color:var(--ink);font-family:"Baloo 2",system-ui}
+html body .pic{background:linear-gradient(#8fd6f5,#d3f0fd);border-radius:24px}html body .pic text{font-family:"Baloo 2","Noto Sans Devanagari",system-ui;font-weight:600}
+html body input[type=range]{accent-color:#d81e6a}html body summary::after{color:#d81e6a}
+html body .bar,html body #dots{overflow:visible;display:block;position:relative;height:6px;border-radius:6px;background:#1b1f4b2b;padding:0;margin:26px 24px}
+html body #dots{width:min(820px,calc(100% - 90px));margin:20px auto 26px;background:#ffffffb0}html body #dots:empty{display:none}
+html body .bar i,html body #dots i{display:block;position:relative;height:6px;border-radius:6px;background:#1b1f4b;transition:width .5s}html body .bar i+i{display:none}
+html body .bar i:first-child::after,html body #dots i::after{content:"";position:absolute;right:-17px;top:-20px;width:34px;height:44px;background:linear-gradient(#ffc21a 46%,#d81e6a 46%);clip-path:polygon(50% 0,100% 46%,50% 100%,0 46%);transform:rotate(18deg)}
+html body .rig{--ink:#eaf6ff;--soft:#c4d8e8;--am:#ffc21a;background:radial-gradient(circle at 50% 25%,#2b3a86,#1b1f4b 75%);color:#eaf6ff}
+html body nav button{background:none!important;border:0;border-top:7px solid #fff;border-radius:0;color:var(--ink)}html body nav button.past{border-color:#1b7f4d}html body nav button[aria-current]{border-color:#d81e6a}
+html body footer{border:0;background:#1b1f4b;color:#fff}html body footer a{color:#fff}
+html body #helpbox{background:#fff;color:var(--ink);border-radius:28px}html body #helpbox button{background:#d81e6a;color:#fff}
+/* front page */
+html body.home{background:#4bb9f0}.home .scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+html body.home main{background:none;box-shadow:none;padding:0;width:100%;margin:0;min-height:calc(100vh - 150px)}
+html body.home .hero{background:none;display:block;padding-block:clamp(8px,4vh,56px) 220px}
+html body.home h1{font-size:clamp(38px,6vw,72px);color:#1b1f4b}html body.home form{background:#fff;border-radius:28px;padding:20px 22px 24px;max-width:460px;box-shadow:0 12px 0 #1b1f4b26;margin-top:14px;gap:4px}
+html body.home select{min-height:54px;background:#f2faff}html body.home label{margin-top:6px}html body.home #enter{min-height:62px;margin-top:18px;font-size:1.5em}
+html body.home footer{position:relative;padding-block:14px}
+.fly{animation:fly 5s ease-in-out infinite alternate}@keyframes fly{to{transform:translate(10px,-12px)}}
+@media(max-width:600px){html body.home h1{font-size:40px}html body main{border-radius:24px}}
+@media (prefers-reduced-motion:reduce){.fly{animation:none}}
+html body h1:focus{outline:0}html body header{position:relative;z-index:1}html body .brand{white-space:nowrap}
+@media(max-width:600px){html body .brand{font-size:18px;gap:7px}html body header{gap:7px}html body header button,html body #help{padding:6px 13px}.home .scene{transform:translateY(150px)}}
