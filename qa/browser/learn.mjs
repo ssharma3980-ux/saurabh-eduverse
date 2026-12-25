@@ -6,7 +6,7 @@ import { chromium } from 'playwright';
 const BASE=process.env.BASE||'http://127.0.0.1:8099';
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox']});
 const errors=[];
-async function open(path='/',c){c=c||await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',acceptDownloads:true});const g=await c.newPage();g.on('pageerror',e=>errors.push(e.message));
+async function open(path='/',c){c=c||await b.newContext({viewport:{width:390,height:844},serviceWorkers:'block',acceptDownloads:true});await c.addInitScript(()=>{localStorage.se_who='"school"';localStorage.se_cls=localStorage.se_cls||'10'});const g=await c.newPage();g.on('pageerror',e=>errors.push(e.message));
  await g.goto(BASE+path,{waitUntil:'load'});await g.waitForFunction(()=>window.HOME&&window.LEARN&&document.querySelector('#app>*'));return g}
 const test=(g,n=5,mins=10,cls='Class 10')=>g.evaluate(async([n,mins,cls])=>{await loadBanks();startQuiz(db.qs().filter(q=>q.cls===cls&&q.subj==='Science').slice(0,n),'Test · Check',{mins,test:true})},[n,mins,cls]);
 const answer=(g,right)=>g.evaluate(r=>pick(r?quiz.items[quiz.i].a:(quiz.items[quiz.i].a+1)%4),right);

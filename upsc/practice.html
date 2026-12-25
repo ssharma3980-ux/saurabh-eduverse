@@ -33,9 +33,9 @@ try{H=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const subs=[...new Set(B.map(q=>q[0]))];
 function home(){const n=Object.keys(H).length,c=Object.values(H).filter(Boolean).length,pc=Math.round(n*100/B.length),names=["All subjects",...subs];
 m.innerHTML=`<div class=top><a class=back href="./">← Model Paper</a></div>
-<section class=hero><small>CIVIL SERVICES / PRELIMS</small><h1>UPSC Practice Bank</h1><p>${B.length.toLocaleString()} questions · 20 per set · Instant answers</p><button onclick="start(-1)">Start practice →</button></section>
+<section class=hero><small>CIVIL SERVICES / PRELIMS</small><h1>UPSC Practice Bank</h1><p>Choose a subject. Every answer is explained straight away.</p><button onclick="start(-1)">Start practice →</button></section>
 <div class=prog><div class=ring style="--p:${pc}">${pc}%</div><div class=line><b>Your progress</b><div><i style="width:${pc}%"></i></div></div><span><b>${n}</b> Attempted</span><span><b>${c}</b> Correct</span></div>
-<h2>Choose a subject</h2><div class=grid>${names.map((s,k)=>`<button class="tile c${k}" onclick="start(${k-1})"><b>${s}</b><span>${(k?B.filter(q=>q[0]==s).length:B.length).toLocaleString()} questions</span></button>`).join("")}</div>`}
+<h2>Choose a subject</h2><div class=grid>${names.map((s,k)=>`<button class="tile c${k}" onclick="start(${k-1})"><b>${s}</b></button>`).join("")}</div>`}
 function start(k){const all=B.map((q,j)=>j).filter(j=>k<0||B[j][0]==subs[k]);const sh=a=>{for(let x=a.length-1;x>0;x--){const y=Math.random()*(x+1)|0;[a[x],a[y]]=[a[y],a[x]]}return a};
 L=[...sh(all.filter(j=>!(j in H))),...sh(all.filter(j=>j in H))].slice(0,20);i=0;score=0;show()}
 let score=0;

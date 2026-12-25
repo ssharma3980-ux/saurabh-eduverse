@@ -6,12 +6,13 @@ Last run on 25 December 2026 on this branch, on a local copy (PHP built-in serve
 |---|---|---|
 | Server rules | `node --test qa/tests/*.test.mjs` | 26 passed, 0 failed |
 | Main journeys: home, class, chapter practice, results, language, theme | `node qa/browser/flow.mjs` | passed |
+| First choice, five homes and menus, direct links, no question counts, English, Hindi and Gujarati | `node qa/browser/who.mjs` | passed |
 | Revision, tests, results and library | `node qa/browser/learn.mjs` | passed |
 | Pages open cleanly, 390 and 1366 wide | `node qa/browser/smoke.mjs` | passed |
 | Every page and game (135 routes), 390 wide | same, with paths | passed, apart from the notes below |
 | Space Mission facts, languages and questions | `node qa/browser/space.mjs` | passed |
 | First view and early taps | `node qa/browser/early-home.mjs --check` | passed |
-| Accessibility rules, 44 views and pages, light and dark | `node qa/browser/axe.mjs` | no problems after the last fixes |
+| Accessibility rules, 54 views and pages, light and dark | `node qa/browser/axe.mjs` | no problems after the last fixes |
 | Class index and file stamps | `node qa/browser/class-index.mjs --check`, `node tools/stamp.mjs --check` | current |
 
 Browser checks need `BASE`, `CHROME` and Playwright; start the local server with

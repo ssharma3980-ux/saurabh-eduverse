@@ -393,10 +393,10 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
  if(pf.mode!=='exam'){
   const n=+pf.cls.replace(/\D/g,'');const subs=subjectsFor(pf.cls,pf.stream);
   const extra=uniq(qs.filter(q=>q.cls===pf.cls).map(q=>q.subj)).filter(s=>!subs.includes(s));
-  const subOpts=[...subs,...extra].map(s=>{const c=qCount(q=>q.cls===pf.cls&&q.subj===s);return[s,`${s}  ${c?'· '+c+' Q':'· coming soon'}`]});
+  const subOpts=[...subs,...extra].map(s=>{const c=qCount(q=>q.cls===pf.cls&&q.subj===s);return[s,c?s:s+'  · coming soon']});
   const chs=uniq(qs.filter(q=>q.cls===pf.cls&&(!pf.subj||q.subj===pf.subj)&&(!pf.sec||secOf(q)===pf.sec)).map(q=>q.chap));
   sel=`<div class="row">
-   <div>${dd('cls','Class',Array.from({length:12},(_,i)=>{const c='Class '+(i+1);const k=qCount(q=>q.cls===c);return[c,c+(k?'  · '+k+' Q':'')]}),'Select class (1–12)')}</div>
+   <div>${dd('cls','Class',Array.from({length:12},(_,i)=>'Class '+(i+1)),'Select class (1–12)')}</div>
    ${n>=11?`<div>${dd('stream','Stream',Object.keys(STREAMS),'All streams')}</div>`:''}
    <div>${pf.cls?dd('subj','Subject',subOpts,'All subjects'):'<label>Subject</label><select disabled aria-label="Subject"><option>Select a class first</option></select>'}</div>
    <div>${pf.cls?dd('chap','Chapter',chs,chs.length?'All chapters':'No chapters added yet'):'<label>Chapter</label><select disabled aria-label="Chapter"><option>—</option></select>'}</div></div>${pf.cls==='Class 10'&&pf.subj==='Science'?`<div class="fld" style="margin-top:10px"><b>Section (as in CBSE paper)</b><div class="chips">${chip('sec','','All Science')}${chip('sec','Biology','🧬 Biology')}${chip('sec','Chemistry','🧪 Chemistry')}${chip('sec','Physics','⚛️ Physics')}</div></div>`:''}`;
@@ -405,7 +405,7 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
   const st=stateOf(pf.state);const subs=uniq(qs.filter(q=>q.cls===pf.exam).map(q=>q.subj));
   sel=`<div class="row"><div>${dd('cat','Exam category',cats,'Select category')}</div>
    ${pf.cat==='State PSC'?`<div>${dd('state','Your state',STATES.map(s=>[s.state,s.state+' · '+s.short]),'Select state')}</div>`:''}
-   <div>${ex.length?dd('exam','Exam',ex.map(e=>[e,e+(qCount(q=>q.cls===e)?'  · '+qCount(q=>q.cls===e)+' Q':'')]),'Select exam'):`<label>Exam</label><select disabled aria-label="Exam"><option>${pf.cat==='State PSC'?'Select your state first':'Select a category first'}</option></select>`}</div>
+   <div>${ex.length?dd('exam','Exam',ex,'Select exam'):`<label>Exam</label><select disabled aria-label="Exam"><option>${pf.cat==='State PSC'?'Select your state first':'Select a category first'}</option></select>`}</div>
    ${pf.exam&&subs.length?`<div>${dd('subj','Section / subject',subs,'All sections')}</div>`:''}</div>`;
   const c=XCAT[pf.cat];
   if(st)info=`<div class="notice t small" style="margin-top:12px">🗺️ <b>${esc(st.name)}</b> (${esc(st.short)}) · <a href="${st.url}" target="_blank" rel="noopener">${st.url.replace('https://','')} ↗</a><br>The website link is not yet verified, so check it before use. Many states also have a separate subordinate services board for Class 3 posts.</div>`;
@@ -422,7 +422,7 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
   <div class="fld" style="margin:0"><b>${t('timed')}</b><div class="chips">${chip('time',0,'∞ '+t('untimed'))}${[10,20,30].map(x=>chip('time',x,'⏱ '+x+' '+t('min'))).join('')}</div></div>
  </div>
  <div class="card" style="position:sticky;top:130px;display:flex;flex-direction:column;gap:12px">
-  <p class="eye">Your quiz</p><div style="font:700 2.6rem var(--d);color:var(--pri)">${ready?Math.min(n,pf.num):0}</div><p class="dim small" style="margin-top:-8px">${ready?`questions of ${n} ${t('avail')}`:'Choose an exam to begin'}</p>
+  <p class="eye">Your quiz</p><div style="font:700 2.6rem var(--d);color:var(--pri)">${ready?Math.min(n,pf.num):0}</div><p class="dim small" style="margin-top:-8px">${ready?(n<pf.num?'questions ready':'questions in your set'):'Choose an exam to begin'}</p>
   <div class="small">${[pf.mode==='exam'?pf.state:'',pf.mode==='exam'?pf.exam:pf.cls,pf.stream,pf.subj,pf.chap].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('')||'<span class="pill">Mixed</span>'} ${pf.diff?`<span class="pill p">${t(pf.diff)}</span>`:''} <span class="pill t">${pf.time?pf.time+' '+t('min'):t('untimed')}</span></div>
   <button class="btn" ${ready&&n?'':'disabled'} onclick="startQuiz()">🚀 ${t('start')}</button>
   ${ready&&!n?`<p class="small dim">Questions for <b>${esc(pf.mode==='exam'?pf.exam:pf.cls)}</b>${pf.subj?' · '+esc(pf.subj):''} are being prepared. Pick another subject or class above, or try a mock test from Exams.</p>`:''}</div></div>`};
@@ -502,9 +502,8 @@ const sylFor=e=>SYL[sylKey(e)]||null;
 const _prac=V.practice;
 V.practice=()=>{let h=_prac();if(pf.mode!=='exam'||!pf.exam)return h;const s=sylFor(pf.exam);if(!s)return h;
  const secs=Object.keys(s);const tops=pf.subj&&s[pf.subj]?s[pf.subj]:[];
- const cnt=(sec,top)=>qCount(q=>q.cls===pf.exam&&q.subj===sec&&(!top||q.chap===top));
- const sel=`<div class="row" style="margin-top:4px"><div>${dd('subj','Section / subject',secs.map(x=>[x,x+(cnt(x)?'  · '+cnt(x)+' Q':'')]),'All sections')}</div>
-  <div>${pf.subj?dd('chap','Topic',tops.map(x=>[x,x+(cnt(pf.subj,x)?'  · '+cnt(pf.subj,x)+' Q':'')]),'All topics'):'<label>Topic</label><select disabled aria-label="Topic"><option>Select a section first</option></select>'}</div></div>
+ const sel=`<div class="row" style="margin-top:4px"><div>${dd('subj','Section / subject',secs,'All sections')}</div>
+  <div>${pf.subj?dd('chap','Topic',tops,'All topics'):'<label>Topic</label><select disabled aria-label="Topic"><option>Select a section first</option></select>'}</div></div>
   <p class="small dim" style="margin-top:6px">📋 Syllabus outline: verify it against the latest official notification.</p>`;
  return h.replace(/<div>\s*<label for="dd_subj">Section \/ subject<\/label>[\s\S]*?<\/select><\/div>/,'').replace('<br>\n  <div class="fld"><b>',sel+'<br>\n  <div class="fld"><b>')};
 
@@ -590,7 +589,7 @@ const PATNOTE='<br><span class="small">Source: CBSE Sample Question Papers 2026-
 const _prac2=V.practice;
 V.practice=()=>{let h=_prac2();if(pf.mode==='exam'||!pf.cls)return h;const n=+pf.cls.replace(/\D/g,'');
  if(pf.subj){const qs=db.qs().filter(q=>q.cls===pf.cls&&q.subj===pf.subj&&(!pf.sec||secOf(q)===pf.sec));const list=uniq([...chapFor(pf.cls,pf.subj).filter(c=>!pf.sec||!SEC10[c]||SEC10[c]===pf.sec),...qs.map(q=>q.chap)]);
-  const base=chapFor(pf.cls,pf.subj);const opts=list.map((c,i)=>{const k=qs.filter(q=>q.chap===c).length;const bi=base.indexOf(c);const num=bi>=0&&!c.includes('(topic)');return [c,(num?'Ch '+(bi+1)+' · ':'')+c+(k?'  · '+k+' Q':'  · coming soon')]});
+  const base=chapFor(pf.cls,pf.subj);const opts=list.map((c,i)=>{const k=qs.filter(q=>q.chap===c).length;const bi=base.indexOf(c);const num=bi>=0&&!c.includes('(topic)');return [c,(num?'Ch '+(bi+1)+' · ':'')+c+(k?'':'  · coming soon')]});
   const book=(BOOKS[n]||{})[pf.subj];
   h=h.replace(/<label for="dd_chap">Chapter<\/label><select[\s\S]*?<\/select>/,dd('chap','Chapter',opts,'All chapters'));
   if(pf.cls==='Class 10'&&PAT10[pf.subj])h=h.replace('<br>\n  <div class="fld"><b>',`<div class="notice t small" style="margin-top:12px">📝 <b>Board exam pattern 2026-27</b><br>${PAT10[pf.subj]}${PATNOTE}</div><br>\n  <div class="fld"><b>`);
@@ -2046,7 +2045,7 @@ V.live=()=>{lqRoom();const L=LQ;const mute=store.get('lqMute',false);const head=
   </div><h3 style="margin-top:14px">Question level</h3><div class="lqlvs">${LQLV.map(([k,ic,n,d])=>`<button class="lqlv${(s.lv||'')===k?' on':''}" onclick="lqSet('lv','${k}')"><span>${ic}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div><div class="lqgrid">
   <label>Questions<select class="sel" onchange="lqSet('n',this.value)">${[5,10,15,20].map(n=>`<option ${n===s.n?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>Time per question<select class="sel" onchange="lqSet('T',this.value)">${[10,20,30,60].map(n=>`<option value="${n}" ${n===s.T?'selected':''}>${n} seconds</option>`).join('')}</select></label></div>
-  <p class="dim small">${pool.length} questions available for this choice${pool.length<s.n?` — the game will use all ${pool.length}`:''}.</p>
+  <p class="dim small">${pool.length<s.n?`This choice has ${pool.length} questions, so the game will use all of them.`:'Questions are ready.'}</p>
   <h3 style="margin-top:14px">Game mode</h3><div class="lqmodes"><button class="lqmode${s.mode==='room'?' on':''}" onclick="lqSet('mode','room')" ${LQR?'':'disabled'}><span>📱</span><b>Phones join with PIN</b><small>${LQR?'Each student answers on their own phone':'Not available on this page'}</small></button>
   <button class="lqmode${s.mode==='team'||!LQR?' on':''}" onclick="lqSet('mode','team')"><span>👥</span><b>Team mode · one screen</b><small>No phones needed</small></button></div>
   <button class="btn p lqgo" onclick="${!LQR&&s.mode==='room'?"LQ.set.mode='team';":''}lqHost()" ${pool.length?'':'disabled'}>🚀 Create game</button></div>`}
@@ -2457,7 +2456,7 @@ function gkAnswer(k){if(!GKS||GKS.res)return;clearInterval(GKS.tick);const it=GK
 function gkLvBar(){return `<div class="gklv">${GKL.map(([n,c,e],i)=>`<span class="${i===GKS.lv?'on':i<GKS.lv?'past':''}" style="--c:${c}">${e} ${n}</span>`).join('<i>➜</i>')}</div>`}
 function gkView(){const L=LQ;const head=`<div class="lqhead"><h2>🧠 GK Challenge</h2><div class="row" style="flex:0 0 auto;gap:8px"><button class="iconbtn" onclick="store.set('lqMute',${!store.get('lqMute',false)});render()" title="Sound">${store.get('lqMute',false)?'🔇':'🔊'}</button><button class="btn ghost sm" onclick="if(GKS)clearInterval(GKS.tick);LQ.v='home';render()">✕ Exit</button></div></div>`;
  if(L.v==='gk'){const sel=L.gkSel||[];return head+`<div class="gkhero"><h1>🧠 What are you curious about?</h1><p>Pick one or more topics. Questions start <b>easy</b> and climb to <b>standard</b> and <b>hard</b> as you get them right.</p></div>
-  <div class="gktopics">${GK.map(t=>`<button class="gktopic${sel.includes(t.id)?' on':''}" style="--g1:${t.c[0]};--g2:${t.c[1]}" onclick="gkToggle('${t.id}')"><span>${t.ic}</span><b>${t.n}</b><small>${t.q.length} questions</small>${sel.includes(t.id)?'<i>✓</i>':''}</button>`).join('')}</div>
+  <div class="gktopics">${GK.map(t=>`<button class="gktopic${sel.includes(t.id)?' on':''}" style="--g1:${t.c[0]};--g2:${t.c[1]}" onclick="gkToggle('${t.id}')"><span>${t.ic}</span><b>${t.n}</b>${sel.includes(t.id)?'<i>✓</i>':''}</button>`).join('')}</div>
   <div class="card gkopts"><div class="row" style="flex-wrap:wrap;gap:8px;align-items:center"><b style="flex:0 0 auto">Questions:</b>${[10,15,20].map(n=>`<button class="chip${(L.gkN||10)===n?' on':''}" style="flex:0 0 auto" onclick="LQ.gkN=${n};render()">${n}</button>`).join('')}<span style="flex:1"></span>
   <button class="btn ghost sm" style="flex:0 0 auto" onclick="gkSurprise()">🎲 Surprise me</button></div>
   <p class="dim small" style="margin-top:8px">${sel.length?`Selected: ${sel.map(id=>GK.find(t=>t.id===id).n).join(', ')}`:'No topic selected — you\'ll get a mix of all topics.'}</p>

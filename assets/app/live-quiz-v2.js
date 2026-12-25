@@ -124,7 +124,7 @@ function setup(){const s=LQ.set;if(!s.src)s.src='school';if(s.src==='eng')eaLoad
   <div class="lq2bottom"><label><b>Questions</b><select class="lq2sel" onchange="lqSet('n',this.value)">${[5,10,15,20,25,30,40,50,75,100].map(n=>`<option ${n===s.n?'selected':''}>${n}</option>`).join('')}</select></label><span class="lq2div"></span>
   <label><b>Time per question</b><select class="lq2sel" onchange="lqSet('T',this.value)">${[10,20,30,60].map(n=>`<option value="${n}" ${n===s.T?'selected':''}>${n} seconds</option>`).join('')}</select></label>
   <button class="lq2go" onclick="${!LQR&&s.mode==='room'?"LQ.set.mode='team';":''}lqHost()" ${pool.length&&!LQ.fileBusy?'':'disabled'}>Continue <span>→</span></button></div>
-  <p class="dim small" style="margin-top:8px">${pool.length} questions available for this choice${pool.length&&pool.length<s.n?` — the game will use all ${pool.length}`:''}.</p>
+  <p class="dim small" style="margin-top:8px">${pool.length?(pool.length<s.n?`This choice has ${pool.length} questions, so the game will use all of them.`:'Questions are ready.'):'No questions for this choice yet. Try another one.'}</p>
  </div></div>`}
 const _lv=V.live;setTimeout(function f(){},0);V.live=function(){if(LQ.ddOpen){LQ.ddOpen=0;setTimeout(()=>{const d=document.getElementById('lqEngDD');if(d){d.open=true}},0)}lqRoom();if(!LQ.v||LQ.v==='home')return home();if(LQ.v==='setup')return head()+setup();return _lv.apply(this,arguments)};
 })();

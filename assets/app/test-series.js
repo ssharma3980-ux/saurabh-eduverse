@@ -25,6 +25,7 @@ const TS=[
  {key:'ca-p4',icon:'📈',title:'CA Foundation Paper 4 · Business Economics',sub:'100 MCQ · all 10 chapters',mins:120,mk:[1,0.25],
   tests:Array.from({length:10},(_,i)=>i+1).map(n=>({n,file:'ca-foundation-p4-model'+n+'.js',v:'CAF_P4_MODEL_'+n,name:'CA Foundation Paper 4 · Model Paper '+n}))},
 ];
+TS.forEach(g=>g.tests.forEach(t=>t.name=t.name.replace(/ · \d+ Q$/,'')));
 const TS_LOADED={},TSQ={};const tsAll=()=>Object.values(TSQ);
 function tsLoad(t){if(TS_LOADED[t.v])return Promise.resolve(TS_LOADED[t.v]);
  return new Promise((ok,bad)=>{const s=document.createElement('script');s.src='data/'+t.file+'?v='+TS_VER;
@@ -44,7 +45,7 @@ V.tseries=()=>{const hi=uxHi(),L=(e,h)=>hi?h:e;
  return `<div class="ds"><section><button class="ds-link" onclick="go('exams')">${L('Back to all exams','सभी परीक्षाओं पर वापस')}</button>
  <h1 style="font-size:clamp(1.9rem,3.4vw,2.9rem)">${L('Full-length tests','पूरे टेस्ट')}</h1>
  <p class="lead">${L('Timed NEET, JEE and CA Foundation papers with exam marking and a score for each section. These are original papers by Saurabh Eduverse, not official NTA or ICAI papers.','NEET, JEE और CA Foundation के समयबद्ध पेपर, परीक्षा जैसी मार्किंग और हर भाग के अंक के साथ। ये Saurabh Eduverse के अपने पेपर हैं, NTA या ICAI के आधिकारिक पेपर नहीं।')}</p></section>
- ${TS.map(g=>`<section id="ts-${g.key}" style="scroll-margin-top:90px"><div class="ds-head"><div><h2>${esc(g.title.replace(' · ',': '))}</h2><p class="lead">${esc(g.sub.replace(/ · \+4\/−1/,'').replace(/ Q\b/,' questions').replace(/\s·\s/g,', '))}</p></div><p class="ds-tsm"><b>${g.mins}</b> ${L('minutes','मिनट')}<br><b>+${g.mk?g.mk[0]:4}</b> ${L('right','सही')}, <b>−${g.mk?g.mk[1]:1}</b> ${L('wrong','गलत')}</p></div>
+ ${TS.map(g=>`<section id="ts-${g.key}" style="scroll-margin-top:90px"><div class="ds-head"><div><h2>${esc(g.title.replace(' · ',': '))}</h2><p class="lead">${esc(g.sub.replace(/ · \+4\/−1/,'').replace(/(^| · )[\d to]+ (Q|MCQ)(?= · |$)/g,'').replace(/^ · /,'').replace(/\s·\s/g,', '))}</p></div><p class="ds-tsm"><b>${g.mins}</b> ${L('minutes','मिनट')}<br><b>+${g.mk?g.mk[0]:4}</b> ${L('right','सही')}, <b>−${g.mk?g.mk[1]:1}</b> ${L('wrong','गलत')}</p></div>
   <div class="ds-tsg">${g.tests.map(t=>`<button class="ds-btn alt" onclick="startTS('${g.key}',${t.n})" aria-label="${L('Start','शुरू करें')} ${esc(t.name||g.title+' '+t.n)}">${L('Test','टेस्ट')} ${t.n}</button>`).join('')}</div></section>`).join('')}</div>`};
 /* Numerical-answer input for JEE Section B */
 {const _q=V.quiz;V.quiz=function(){let h=_q.apply(this,arguments);if(!quiz||quiz.done)return h;const q=quiz.items[quiz.i];if(!q||!q.nvt)return h;

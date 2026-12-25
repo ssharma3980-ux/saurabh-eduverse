@@ -10,6 +10,8 @@ Branch `update/opus-advanced-redesign`. Read PROJECT_STATUS.md first, then this.
 3. Changed the menu or the top of the home page: `node qa/browser/early-home.mjs`
 4. Run the checks in TESTING_REPORT.md
 
+**Known small fault:** 20 Chemistry questions for Class 11 carry the class as a number and do not show under Class 11.
+
 **Next, in order**
 1. The owner reviews the pull request, then the release steps in DEPLOYMENT_GUIDE.md with a new admin PIN.
 2. Test on a real phone, a smart board, Safari and Firefox.

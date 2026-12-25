@@ -98,7 +98,7 @@ function home(){
   ttl.textContent='Basic Mathematics';document.title='Basic Mathematics Practice · Class 1–8 · Saurabh Eduverse';
   var pr=lsGet(),counts={};BM_Q.forEach(function(q){counts[q.t]=(counts[q.t]||0)+1});
   var nfig=BM_Q.filter(function(q){return q.f}).length;
-  var h='<div class="hero"><h1>🧮 Basic Mathematics</h1><p>Class 1 to 8 · MCQ practice with instant feedback and explanations</p><div class="stats"><span>'+BM_Q.length+' questions</span><span>'+BM_TOPICS.length+' topics</span><span>'+nfig+' with figures</span></div></div>';
+  var h='<div class="hero"><h1>🧮 Basic Mathematics</h1><p>Class 1 to 8 · MCQ practice with instant feedback and explanations</p><div class="stats"><span>'+BM_TOPICS.length+' topics</span><span>'+nfig+' with figures</span></div></div>';
   h+='<div class="card"><label class="l">Class level</label><div class="chips" id="cb">'+BANDS.map(function(b){return '<button class="chip '+(S.band===b[0]?'on':'')+'" data-b="'+b[0]+'">'+b[1]+'</button>'}).join('')+'</div>';
   h+='<label class="l">Difficulty</label><div class="chips" id="cd">'+[['all','Mixed'],['e','Easy'],['m','Medium'],['h','Hard']].map(function(d){return '<button class="chip '+(S.diff===d[0]?'on':'')+'" data-d="'+d[0]+'">'+d[1]+'</button>'}).join('')+'</div>';
   h+='<label class="l">Number of questions</label><div class="chips" id="cl">'+[10,20,30,50].map(function(n){return '<button class="chip '+(S.len===n?'on':'')+'" data-l="'+n+'">'+n+'</button>'}).join('')+'</div></div>';
@@ -106,7 +106,7 @@ function home(){
   h+='<h2 style="margin:22px 0 10px;font-size:1.2rem">Choose a topic</h2><div class="grid" id="tg">';
   BM_TOPICS.forEach(function(name,i){
     var t=i+1,b=pr[t];S.topic=t;var n=pool().length;
-    h+='<button class="card tile" data-t="'+t+'" style="--c:'+COL[i%COL.length]+'"><span class="n">'+t+'</span><span><h3>'+esc(name)+'</h3><span class="m">'+n+' questions</span></span>'+(b!=null?'<span class="best">Best '+b+'%</span>':'')+'</button>';
+    h+='<button class="card tile" data-t="'+t+'" style="--c:'+COL[i%COL.length]+'"><span class="n">'+t+'</span><span><h3>'+esc(name)+'</h3></span>'+(b!=null?'<span class="best">Best '+b+'%</span>':'')+'</button>';
   });
   S.topic=0;
   app.innerHTML=h+'</div>';
