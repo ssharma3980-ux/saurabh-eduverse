@@ -7,3 +7,9 @@ window.ECLASS_CONFIG = {
   SUPABASE_URL: '',
   SUPABASE_ANON_KEY: ''
 };
+/* Shared E-Class database = api/eclass.php on saurbheduverse.in.
+   Any other copy of the site (GitHub Pages mirror, previews) talks to that same server,
+   so teachers and students on different devices and addresses see the same classes. */
+if (!/(^|\.)saurbheduverse\.in$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.ECLASS_CONFIG.API_URL = 'https://saurbheduverse.in/api/eclass-cors.php';
+}

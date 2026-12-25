@@ -153,10 +153,10 @@ const OFFICIAL_PAPERS=[
  ['Sample paper archive (earlier years)','https://cbseacademic.nic.in/sqp_archive.html'],
  ['CBSE previous years’ question papers','https://www.cbse.gov.in/cbsenew/question-paper.html']];
 function offPapersHTML(){return `<section class="reveal card"><p class="eye">Past papers · official sources</p><h3 style="font-size:1.25rem">📄 CBSE sample papers and previous years’ papers</h3><p class="dim small">These open on CBSE’s own websites. Our board-pattern questions are original practice in the same design: MCQs, Assertion–Reason, case-based and competency questions.</p><div class="offp">${OFFICIAL_PAPERS.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div></section>`}
-const PENDING=/^(s29_|s30_|s31_|gm9_|ss9_|sci10_|hot10_)/;
+const PENDING=/^(s29_|s30_|s31_|s32_|s35_|gm9_|ss9_|sci10_|hot10_)/;
 const revCls=a=>a.map(x=>!PENDING.test(x.id||'')&&/^Draft/.test(x.status||'')&&!x.userAdded?{...x,status:'Teacher reviewed'}:x);
 const db={
- qs:()=>window._qsc||(window._qsc=dedupQs((localStorage.getItem('se_qs')!==null?(d=>store.get('qs',d)):(d=>d))(revCls([...SEED,...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...(typeof SEED12!=='undefined'?SEED12:[]),...SEED13,...SEED14,...SEED15,...SEED16,...SEED17,...SEED18,...(typeof SEED19!=='undefined'?SEED19:[]),...(typeof SEED20!=='undefined'?SEED20:[]),...(typeof SEED21!=='undefined'?SEED21:[]),...(typeof SEED22!=='undefined'?SEED22:[]),...(typeof SEED23!=='undefined'?SEED23:[]),...(typeof SEED24!=='undefined'?SEED24:[]),...(typeof SEED25!=='undefined'?SEED25:[]),...(typeof SEED26!=='undefined'?SEED26:[]),...(typeof SEED27!=='undefined'?SEED27:[]),...(typeof SEED28!=='undefined'?SEED28:[]),...(typeof SEED30!=='undefined'?SEED30:[]),...(typeof SEED31!=='undefined'?SEED31:[]),...(typeof SEED29!=='undefined'?SEED29:[]),...(typeof SEED_KV9!=='undefined'?SEED_KV9:[]),...(typeof SEED_CAF!=='undefined'?SEED_CAF:[]),...(typeof SEED_GM9!=='undefined'?SEED_GM9:[]),...(typeof SEED_SS9!=='undefined'?SEED_SS9:[]),...(typeof SEED_SCI10!=='undefined'?SEED_SCI10:[]),...(typeof SEED_HOT10!=='undefined'?SEED_HOT10:[]),...(typeof SEED_JEE_PYQ!=='undefined'?SEED_JEE_PYQ:[]),...(typeof SEED_JEE_ORIG!=='undefined'?SEED_JEE_ORIG:[]),...(typeof SEED_NEET_PYQ!=='undefined'?SEED_NEET_PYQ:[]),...(typeof SEED_NEET_EXPERT!=='undefined'?SEED_NEET_EXPERT:[])])))),saveQs:v=>store.set('qs',v),
+ qs:()=>window._qsc||(window._qsc=dedupQs((localStorage.getItem('se_qs')!==null?(d=>store.get('qs',d)):(d=>d))(revCls([...SEED,...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...(typeof SEED12!=='undefined'?SEED12:[]),...SEED13,...SEED14,...SEED15,...SEED16,...SEED17,...SEED18,...(typeof SEED19!=='undefined'?SEED19:[]),...(typeof SEED20!=='undefined'?SEED20:[]),...(typeof SEED21!=='undefined'?SEED21:[]),...(typeof SEED22!=='undefined'?SEED22:[]),...(typeof SEED23!=='undefined'?SEED23:[]),...(typeof SEED24!=='undefined'?SEED24:[]),...(typeof SEED25!=='undefined'?SEED25:[]),...(typeof SEED26!=='undefined'?SEED26:[]),...(typeof SEED27!=='undefined'?SEED27:[]),...(typeof SEED28!=='undefined'?SEED28:[]),...(typeof SEED30!=='undefined'?SEED30:[]),...(typeof SEED31!=='undefined'?SEED31:[]),...(typeof SEED32!=='undefined'?SEED32:[]),...(typeof SEED32B!=='undefined'?SEED32B:[]),...(typeof SEED33!=='undefined'?SEED33:[]),...(typeof SEED34!=='undefined'?SEED34:[]),...(typeof SEED35!=='undefined'?SEED35:[]),...(typeof SEED29!=='undefined'?SEED29:[]),...(typeof SEED_KV9!=='undefined'?SEED_KV9:[]),...(typeof SEED_CAF!=='undefined'?SEED_CAF:[]),...(typeof SEED_GM9!=='undefined'?SEED_GM9:[]),...(typeof SEED_SS9!=='undefined'?SEED_SS9:[]),...(typeof SEED_SCI10!=='undefined'?SEED_SCI10:[]),...(typeof SEED_HOT10!=='undefined'?SEED_HOT10:[]),...(typeof SEED_JEE_PYQ!=='undefined'?SEED_JEE_PYQ:[]),...(typeof SEED_JEE_ORIG!=='undefined'?SEED_JEE_ORIG:[]),...(typeof SEED_NEET_PYQ!=='undefined'?SEED_NEET_PYQ:[]),...(typeof SEED_NEET_EXPERT!=='undefined'?SEED_NEET_EXPERT:[])])))),saveQs:v=>store.set('qs',v),
  lib:()=>store.get('lib',DRIVE),saveLib:v=>store.set('lib',v),
  exams:()=>store.get('exams',EXAMS),saveExams:v=>store.set('exams',v),
  brand:()=>store.get('brand',{name:'Saurabh Eduverse',tag:'Practice Smarter. Learn Better. Achieve More.',pri:'#2f8fe8',logo:''}),
@@ -212,33 +212,12 @@ function homeSubjTiles(qs){const all=[...homeTally(qs).sets.values()];const cn=c
 function homeNums(qs){const T=homeTally(qs);const g=(window.EDU_GAMES||[]).length;const m=typeof MOCKS!=='undefined'?MOCKS.length:0;const f=n=>n.toLocaleString('en-IN');
  return `<div><b>${f(qs.length)}${window.banksReady?'':'+'}</b><small>practice questions</small></div><div><b>${f(T.sets.size)}</b><small>subject sets</small></div><div><b>${g}</b><small>learning games</small></div><div><b>${m}</b><small>board mock tests</small></div>`}
 function homeRefresh(){const n=document.getElementById('hNums');if(n)n.innerHTML=homeNums(db.qs());if(typeof view!=='undefined'&&view!=='home')return;const qs=db.qs(); /* speed: draw the two big home lists in separate short steps so taps are never kept waiting */setTimeout(function(){if(view!=='home')return;const a=document.getElementById('hCls');if(a)a.innerHTML=homeClsChips(qs);setTimeout(function(){if(view!=='home')return;const b=document.getElementById('hSubjWrap');if(b)b.innerHTML=homeSubjTiles(qs)},0)},0)}
-V.home=()=>{const qs=db.qs(),b=db.brand(),u=db.user();const sets=uniq(qs.map(q=>q.cls+'|'+q.subj));
- const clsCount=c=>qs.filter(q=>q.cls==='Class '+c).length;
- return `<section class="hero">
-  <div class="orb" style="width:260px;height:260px;right:-80px;bottom:-90px;background:rgba(255,255,255,.08)"></div><div class="orb" style="width:120px;height:120px;left:-40px;top:-40px;background:rgba(255,216,107,.18)"></div>
-  <div style="position:relative"><p class="eye">${u?t('hello')+', '+esc(u.name.split(' ')[0])+' 👋':esc(b.name)}</p>
-  <h1>${t('heroA')}<br>${t('heroB')}<br><em>${t('heroC')}</em></h1><p class="lead">${t('heroP')}</p>
-  <div class="row"><button class="btn" onclick="go('practice')">✍️ ${t('start')}</button><button class="btn ghost" onclick="go('exams')">🎯 ${t('mock')}</button></div>
-  <div class="hstats"><div><b>${qs.length}</b><small>questions</small></div><div><b>${sets.length}</b><small>subject sets</small></div><div><b>${db.lib().length}</b><small>chapter PDFs</small></div><div><b>${MOCKS.length}</b><small>board mocks</small></div></div></div>
-  <img class="illus hlogo" src="${db.brand().logoFull||LOGO_FULL}" alt="${esc(b.name)} logo"></section>
-
- <section class="reveal"><div class="sechead"><div><p class="eye">How it works</p><h2>Four steps to better scores</h2></div></div><br>
-  <div class="steps"><div><b>Choose</b><p>Class, subject, chapter and level</p></div><div><b>Practise</b><p>Timed or untimed, any number of questions</p></div><div><b>Analyse</b><p>Chapter-wise score and every explanation</p></div><div><b>Improve</b><p>Retry mistakes and track weak areas</p></div></div></section>
-
- <section class="reveal"><div class="sechead"><div><p class="eye">School</p><h2>Pick your class</h2><p>Free chapter-wise practice from Class 1 to Class 12, with an explanation for every answer.</p></div></div><div class="hnums" id="hNums">${homeNums(qs)}</div>
-  <div class="chips" id="hCls">${homeClsChips(qs)}</div></section>
-
- <section class="reveal"><div class="sechead"><div><p class="eye">Available now</p><h2>Start with a subject</h2><p>School subjects first, then exam papers. Tap any card to practise chapter-wise.</p></div></div><br>
-  <div id="hSubjWrap">${homeSubjTiles(qs)}</div></section>
-
- <section class="reveal card" style="background:linear-gradient(135deg,var(--t2),var(--t1))">
-  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="font-size:3rem">🏆</div><div style="flex:1;min-width:220px"><p class="eye" style="color:var(--pur)">Board exam mocks</p><h3 style="font-size:1.35rem">CBSE objective sections, in the sample paper pattern</h3><p class="dim small">Timed, with the same mix of MCQs and Assertion–Reason questions as Section A of the official sample papers.</p></div></div>
-  <div class="mockrow">${MOCKS.map(m=>{const n=Object.values(m.plan).reduce((a,b)=>a+b,0);return `<button class="btn ghost sm" onclick="startMock('${m.id}')"><b>${esc(m.name.replace('CBSE ','').replace(' – Objective section',''))}</b><small>${n} Q · ${m.mins} min</small></button>`}).join('')}</div></section>
- ${offPapersHTML()}`};
+V.home=()=>''; /* the home page is built in assets/app/home.js */
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function pool(){return db.qs().filter(q=>(!pf.cls||q.cls===pf.cls)&&(!pf.subj||q.subj===pf.subj)&&(!pf.chap||q.chap===pf.chap)&&(!pf.diff||q.diff===pf.diff))}
-function runTimer(){clearInterval(timerId);if(!quiz.end)return;const tick=()=>{const el=document.getElementById('timer');const left=quiz.end-Date.now();if(left<=0){finish();return}if(el){el.textContent='⏱ '+Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0');if(left<60000)el.style.background='#FEE2E2'}};tick();timerId=setInterval(tick,1000)}
+function leftText(){const s=Math.max(0,Math.floor((quiz.end-Date.now())/1000));return '⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function runTimer(){clearInterval(timerId);if(!quiz.end)return;const tick=()=>{const el=document.getElementById('timer');const left=quiz.end-Date.now();if(left<=0){finish();return}if(el){el.textContent=leftText();if(left<60000)el.style.background='#FEE2E2'}};tick();timerId=setInterval(tick,1000)}
 function startQuiz(list,label,opts={}){let p=list||pool();if(!p.length){alert(t('noQ'));return}
  const n=list?p.length:Math.min(pf.num,p.length);const mins=opts.mins??(list?0:pf.time);
  const lab=label||(pf.mode==='exam'?[pf.exam,pf.subj]:[pf.cls,pf.subj,pf.chap]).filter(Boolean).join(' · ')||'Mixed practice';
@@ -246,63 +225,32 @@ function startQuiz(list,label,opts={}){let p=list||pool();if(!p.length){alert(t(
  go('quiz');runTimer()}
 function startMock(id){const m=MOCKS.find(x=>x.id===id);const all=db.qs().filter(q=>q.cls===m.cls&&q.subj===m.subj);let items=[],short=[];
  Object.entries(m.plan).forEach(([sec,n])=>{const f=sec==='AR'?q=>q.type==='Assertion–Reason':sec==='CASE'?q=>/Case-based|Source-based/.test(q.type||''):sec==='MCQ'?q=>!/Assertion|Case|Source|Picture/.test(q.type||''):q=>q.sec===sec;const p=shuffle(all.filter(f));if(p.length<n)short.push(sec+' ('+p.length+'/'+n+')');items.push(...p.slice(0,n))});
- if(short.length)alert('Not enough questions yet: '+short.join(', ')+'. Add more in Admin.');if(!items.length)return;
- startQuiz(items,m.name,{mins:m.mins,keep:true,note:m.note})}
+ if(!items.length)return;
+ startQuiz(items,m.name,{mins:m.mins,keep:true,note:m.note});quiz.test=true;render()}
 V.quiz=()=>{if(!quiz)return V.practice();if(quiz.done)return V.result();const q=quiz.items[quiz.i],N=quiz.items.length,bm=db.bm();const ansN=Object.keys(quiz.ans).length;
  return `<div class="qwrap"><div class="card">
-  <div class="qtop"><div><p class="eye">${esc(quiz.label)}</p><b style="font-family:var(--d)">Question ${quiz.i+1} <span class="dim">/ ${N}</span></b></div>${quiz.end?`<span class="timer" id="timer">⏱</span>`:`<span class="pill t">${t('untimed')}</span>`}</div>
+  <div class="qtop"><div><p class="eye">${esc(quiz.label)}</p><b style="font-family:var(--d)">${uxHi()?'प्रश्न':'Question'} ${quiz.i+1} <span class="dim">/ ${N}</span></b></div>${quiz.end?`<span class="timer" id="timer">${leftText()}</span>`:`<span class="pill t">${t('untimed')}</span>`}</div>
   <div class="bar" style="margin:12px 0"><i style="width:${ansN/N*100}%"></i></div>
   ${quiz.note&&quiz.i===0?`<div class="notice small">${quiz.note}</div>`:''}
   <div class="small">${q.sec?`<span class="pill" style="border-color:${SEC[q.sec]||'var(--line)'};color:${SEC[q.sec]||'var(--dim)'}">${q.sec}</span>`:''}<span class="pill">${esc(q.chap)}</span><span class="pill p">${t(q.diff)}</span>${q.type?'<span class="pill t">'+q.type+'</span>':''}<span class="tag ${q.status.startsWith('Draft')?'warn':'ok'}">${esc(q.status)}</span></div>
   <div class="qq">${q.q}</div>
   ${q.o.map((o,k)=>`<button class="opt ${quiz.ans[q.id]===k?'sel':''}" onclick="pick(${k})"><span class="L">${'ABCD'[k]}</span><span>${o}</span></button>`).join('')}
-  <div class="row" style="margin-top:14px"><button class="btn ghost" style="flex:0" onclick="mv(-1)" ${quiz.i?'':'disabled'}>← ${t('prev')}</button>
-   <button class="btn ghost sm" style="flex:0" onclick="toggleMark()">${quiz.marked[q.id]?'🟣':'⚪'} ${t('mark')}</button>
-   <button class="btn ghost sm" style="flex:0" onclick="toggleBm('${q.id}')">${bm.includes(q.id)?'★':'☆'} ${t('bookmark')}</button><span style="flex:1"></span>
-   ${quiz.i<N-1?`<button class="btn p" style="flex:0" onclick="mv(1)">${t('next')} →</button>`:`<button class="btn" style="flex:0" onclick="finish()">✅ ${t('submit')}</button>`}</div></div>
- <div class="card"><p class="eye">Question palette</p><br><div class="pal">${quiz.items.map((x,k)=>`<button class="${quiz.marked[x.id]?'m':x.id in quiz.ans?'a':''} ${k===quiz.i?'cur':''}" onclick="quiz.i=${k};render()">${k+1}</button>`).join('')}</div>
-  <div class="legend"><span style="--c:var(--teal)">Answered</span><span style="--c:var(--pur)">Marked</span><span style="--c:var(--line)">Not answered</span></div><br>
-  <p class="small dim">${ansN} of ${N} answered</p><br><button class="btn" style="width:100%;justify-content:center" onclick="finish()">✅ ${t('submit')}</button></div></div>`};
+  <div class="qnav"><button class="btn ghost" onclick="mv(-1)" ${quiz.i?'':'disabled'}>${t('prev')}</button>
+   <button class="btn ghost" aria-pressed="${!!quiz.marked[q.id]}" onclick="toggleMark()">${quiz.marked[q.id]?uxHi()?'चिह्न हटाएँ':'Unmark':uxHi()?'बाद में देखें':'Mark for review'}</button>
+   <button class="btn ghost" aria-pressed="${bm.includes(q.id)}" onclick="toggleBm('${q.id}')">${bm.includes(q.id)?'★':'☆'} ${t('bookmark')}</button>
+   ${quiz.i<N-1?`<button class="btn p" onclick="mv(1)">${t('next')}</button>`:`<button class="btn p" onclick="finish()">${t('submit')}</button>`}</div></div>
+ <div class="card qside"><h2>${uxHi()?'प्रश्न':'Questions'}</h2><p class="small dim">${uxHi()?`${N} में से ${ansN} के उत्तर दिए`:`${ansN} of ${N} answered`}</p><div class="pal">${quiz.items.map((x,k)=>`<button class="${quiz.marked[x.id]?'m':x.id in quiz.ans?'a':''} ${k===quiz.i?'cur':''}" onclick="quiz.i=${k};render()">${k+1}</button>`).join('')}</div>
+  <div class="legend"><span style="--c:var(--teal)">${uxHi()?'उत्तर दिया':'Answered'}</span><span style="--c:var(--pur)">${uxHi()?'बाद में देखें':'Marked'}</span><span style="--c:var(--line)">${uxHi()?'बाकी':'Not answered'}</span></div>
+  <button class="btn" onclick="finish()">${t('submit')}</button></div></div>`};
 function pick(k){const id=quiz.items[quiz.i].id;if(quiz.ans[id]===k)delete quiz.ans[id];else quiz.ans[id]=k;render()}
 function mv(d){quiz.i=Math.max(0,Math.min(quiz.items.length-1,quiz.i+d));render()}
 function toggleMark(){const id=quiz.items[quiz.i].id;quiz.marked[id]=!quiz.marked[id];render()}
 function toggleBm(id){let b=db.bm();b=b.includes(id)?b.filter(x=>x!==id):[...b,id];store.set('bm',b);render()}
-function finish(){clearInterval(timerId);if(!quiz||quiz.done)return;quiz.done=true;const r=quiz.items.map(q=>({id:q.id,chap:q.chap,subj:q.subj,ok:quiz.ans[q.id]===q.a,skip:!(q.id in quiz.ans)}));
- const a=db.attempts();a.unshift({at:Date.now(),label:quiz.label,secs:Math.round((Date.now()-quiz.start)/1000),r});store.set('attempts',a.slice(0,200));render();scrollTo(0,0)}
-V.result=()=>{const it=quiz.items,ok=it.filter(q=>quiz.ans[q.id]===q.a).length,sk=it.filter(q=>!(q.id in quiz.ans)).length,wr=it.length-ok-sk,pct=Math.round(ok/it.length*100);
- const byCh={};it.forEach(q=>{byCh[q.chap]=byCh[q.chap]||[0,0];byCh[q.chap][1]++;if(quiz.ans[q.id]===q.a)byCh[q.chap][0]++});
- const wrong=it.filter(q=>quiz.ans[q.id]!==q.a);const secs=Math.round((Date.now()-quiz.start)/1000);
- const msg=pct>=85?['🌟','Outstanding work!']:pct>=60?['💪','Good going — keep it up!']:pct>=40?['📘','Nice effort. Review the explanations below.']:['🌱','Every attempt builds the base. Retry your mistakes.'];
- return `<section class="res"><div class="ring" style="--v:${pct}"><span>${pct}%</span></div><div><p class="eye" style="color:#CFE4FF">${esc(quiz.label)}</p><h2>${msg[0]} ${msg[1]}</h2><p style="margin-top:6px">${t('score')}: <b>${ok} / ${it.length}</b> · Time ${Math.floor(secs/60)}m ${secs%60}s</p>
-  <div class="row" style="margin-top:16px">${wrong.length?`<button class="btn" style="flex:0" onclick='startQuiz(db.qs().filter(q=>${JSON.stringify(wrong.map(q=>q.id))}.includes(q.id)),"Mistake practice")'>🔁 ${t('retry')}</button>`:''}<button class="btn ghost" style="flex:0;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)" onclick="go('practice')">New quiz</button></div></div></section>
- <div class="g4"><div class="card stat" style="--c:var(--ok)"><b>${ok}</b><small>Correct</small></div><div class="card stat" style="--c:var(--bad)"><b>${wr}</b><small>Wrong</small></div><div class="card stat" style="--c:var(--dim)"><b>${sk}</b><small>Skipped</small></div><div class="card stat" style="--c:var(--pur)"><b>${Math.round(secs/it.length)}s</b><small>Avg per question</small></div></div>
- <div class="card"><p class="eye">Chapter-wise performance</p>${Object.entries(byCh).map(([c,[a,b]])=>`<div class="hb"><span>${esc(c)}</span><div class="bar"><i style="width:${a/b*100}%;${a/b<.5?'background:var(--bad)':''}"></i></div><em>${a}/${b}</em></div>`).join('')}</div>
- <div><p class="eye">${t('review')}</p>${it.map((q,n)=>{const st=quiz.ans[q.id]===q.a?['✅','ok']:!(q.id in quiz.ans)?['⏭️','']:['❌','nc'];return `<div class="card" style="margin:12px 0"><div class="row between"><b style="flex:0 0 auto">${st[0]} Q${n+1}</b><span class="tag ${st[1]}" style="flex:0 0 auto">${esc(q.chap)}</span></div><div class="qq" style="font-size:1.05rem">${q.q}</div>${q.o.map((o,k)=>`<div class="opt ${k===q.a?'right':quiz.ans[q.id]===k?'wrong':''}" style="cursor:default"><span class="L">${'ABCD'[k]}</span><span>${o}</span></div>`).join('')}<div class="notice t small"><b>Explanation:</b> ${q.ex}</div></div>`}).join('')}</div>`};
+function finish(){clearInterval(timerId);if(!quiz||quiz.done)return;quiz.done=true;const r=quiz.items.map(q=>({id:q.id,cls:q.cls,chap:q.chap,subj:q.subj,ok:quiz.ans[q.id]===q.a,skip:!(q.id in quiz.ans)}));
+ const a=db.attempts();a.unshift({at:Date.now(),label:quiz.label,secs:quiz.secs=Math.round((Date.now()-quiz.start)/1000),r});store.set('attempts',a.slice(0,200));render();scrollTo(0,0)}
+/* the results and progress pages are built in assets/app/learn.js */
 
-V.library=()=>{const l=db.lib();return `${offPapersHTML()}<br><div class="sechead"><div><p class="eye">Library</p><h2>Chapter PDFs</h2><p>Linked from your Google Drive. A file opens if you are signed in to a Google account that can view it.</p></div></div>
- <div class="grid">${l.map(x=>{const[e,col]=sIco(x.subj);return `<div class="card tile" style="--c:${col}"><div class="row between"><div class="ico" style="flex:0 0 48px">${x.title.match(/SQP|sample/i)?'📝':e}</div><span class="pill" style="flex:0 0 auto">${esc(x.cls)}</span></div><h3>${esc(x.title)}</h3><p class="dim small">${esc(x.subj)} · ${esc(x.src||'')}</p><a class="btn ghost sm" style="align-self:flex-start" href="${esc(x.url)}" target="_blank" rel="noopener">📄 Open PDF ↗</a></div>`}).join('')}</div>`};
-V.progress=()=>{const a=db.attempts();if(!a.length)return `<div class="card" style="text-align:center;padding:40px"><div style="font-size:3rem">📈</div><h2>No attempts yet</h2><p class="dim">Take your first quiz and your progress will appear here.</p><br><button class="btn" onclick="go('practice')">${t('start')}</button></div>`;
- const ch={};a.forEach(x=>x.r.forEach(r=>{ch[r.chap]=ch[r.chap]||[0,0];ch[r.chap][1]++;if(r.ok)ch[r.chap][0]++}));
- const weak=Object.entries(ch).map(([c,[o,n]])=>[c,o/n,n]).sort((x,y)=>x[1]-y[1]);const bm=db.qs().filter(q=>db.bm().includes(q.id));
- const avg=Math.round(a.reduce((s,x)=>s+x.r.filter(r=>r.ok).length/x.r.length,0)/a.length*100);const tot=a.reduce((s,x)=>s+x.r.length,0);
- return `<div class="sechead"><div><p class="eye">${t('progress')}</p><h2>Your learning journey</h2></div></div>
- <div class="g4"><div class="card stat" style="--c:var(--pri)"><b>${a.length}</b><small>Quizzes taken</small></div><div class="card stat" style="--c:var(--teal)"><b>${avg}%</b><small>Average score</small></div><div class="card stat" style="--c:var(--pur)"><b>${tot}</b><small>Questions attempted</small></div><div class="card stat" style="--c:#E0A106"><b>${bm.length}</b><small>Bookmarked</small></div></div>
- ${bm.length?`<button class="btn p" style="align-self:flex-start" onclick='startQuiz(db.qs().filter(q=>db.bm().includes(q.id)),"Bookmarked questions")'>★ Practise bookmarked questions</button>`:''}
- <div class="card"><p class="eye">Areas for improvement (weakest first)</p>${weak.map(([c,p,n])=>`<div class="hb"><span>${esc(c)} <small class="dim">(${n})</small></span><div class="bar"><i style="width:${p*100}%;${p<.5?'background:var(--bad)':''}"></i></div><em>${Math.round(p*100)}%</em></div>`).join('')}</div>
- <div class="card tbl"><p class="eye">History</p><table><tr><th>Date</th><th>Quiz</th><th>Score</th><th>Time</th></tr>${a.slice(0,30).map(x=>`<tr><td>${new Date(x.at).toLocaleString()}</td><td>${esc(x.label)}</td><td><b>${x.r.filter(r=>r.ok).length}/${x.r.length}</b></td><td>${Math.floor(x.secs/60)}m ${x.secs%60}s</td></tr>`).join('')}</table></div>`};
-
-/* ============ AUTH (local dev mode) ============ */
-V.login=()=>`<div class="card" style="max-width:520px;margin:0 auto;width:100%"><div style="text-align:center"><img src="${db.brand().logoFull||LOGO_FULL}" alt="logo" style="width:150px;border-radius:22px;box-shadow:0 12px 30px rgba(10,30,80,.35);margin-bottom:10px"><h2>Welcome to ${esc(db.brand().name)}</h2><p class="dim">Log in to save your progress</p></div><br>
- <div class="notice small"><b>Local development mode.</b> This is not real sign-in. Accounts stay in this browser only. Email verification and Google sign-in are <b>not configured</b> yet (see Admin → Integrations).</div>
- <label>Name</label><input id="lName" autocomplete="name"><label>Class or exam goal</label><input id="lGoal" placeholder="e.g. Class 9 CBSE / NEET">
- <label>Preferred language</label><select id="lLang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${store.get('lang','en')===k?'selected':''}>${v}</option>`).join('')}</select>
- <label style="display:flex;gap:8px;align-items:flex-start;font-weight:600"><input type="checkbox" id="lMinor" style="width:auto;margin-top:3px"> I am under 18, and a parent or guardian has agreed to my using this platform.</label>
- <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lAdmin" style="width:auto" onchange="pinBox.classList.toggle('hide',!this.checked)"> Log in as admin (teacher)</label>
- <div id="pinBox" class="hide"><label>Admin PIN</label><input id="lPin" type="password"></div>
- <br><button class="btn p" style="width:100%;justify-content:center" onclick="doLogin()">Continue →</button>
- <p class="small dim" style="text-align:center;margin-top:10px">We store only your name, goal and language. There are no phone numbers or addresses.</p></div>`;
-function doLogin(){const n=lName.value.trim();if(!n)return alert('Please enter your name');const adm=lAdmin.checked;if(adm&&!pinOk(lPin.value))return alert('Wrong admin PIN');
- store.set('user',{name:n,goal:lGoal.value,lang:lLang.value,minor:lMinor.checked,admin:adm});store.set('lang',lLang.value);go(adm?'admin':'home')}
+/* ============ AUTH ============ (sign-in screens are further down: SIGN UP / LOG IN) */
 function logout(){if(confirm('Log out?')){store.set('user',null);go('home')}}
 
 /* ============ ADMIN ============ */
@@ -321,13 +269,17 @@ A.questions=()=>{const qs=db.qs(),e=qs.find(q=>q.id===editId)||{cls:'',subj:'',c
  <label>Explanation</label><textarea id="eEx" rows="2">${esc(e.ex)}</textarea><label>Source / reference</label><input id="eSrc" value="${esc(e.src)}">
  <br><br><button class="btn" onclick="saveQ()">Save</button> ${editId?`<button class="btn ghost" onclick="editId=null;render()">Cancel</button>`:''}</div>
  <div class="card" style="margin-top:14px"><div class="row"><h3 style="margin:0">Question bank (${qs.length})</h3><button class="btn ghost sm" style="flex:0" onclick="exportQs()">Export JSON</button><label class="btn ghost sm" style="flex:0;margin:0;color:var(--ink)">Import JSON<input type="file" accept=".json" class="hide" onchange="importQs(this)"></label><button class="btn red sm" style="flex:0" onclick="if(confirm('Reset to the starter bank?')){db.saveQs([...SEED,...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...SEED12,...SEED13,...SEED14,...SEED15,...SEED16,...SEED17,...SEED18]);render()}">Reset</button></div>
- <input placeholder="Search…" oninput="filterTbl(this.value)" style="margin:10px 0"><table id="qTbl"><tr><th>Question</th><th>Class/Subject/Chapter</th><th>Status</th><th></th></tr>${qs.map(q=>`<tr><td>${q.q}</td><td>${esc(q.cls)} · ${esc(q.subj)}<br><small>${esc(q.chap)} · ${q.diff}</small></td><td><span class="tag ${q.status.startsWith('Draft')?'warn':'ok'}">${esc(q.status)}</span></td><td style="white-space:nowrap"><button class="btn sm" onclick="editId='${q.id}';render();scrollTo(0,0)">Edit</button> <button class="btn red sm" onclick="delQ('${q.id}')">✕</button></td></tr>`).join('')}</table></div>`};
+ <input placeholder="Search question, class, subject or chapter…" aria-label="Search questions" oninput="clearTimeout(window._qft);window._qft=setTimeout(()=>filterTbl(this.value),200)" style="margin:10px 0"><div id="qTblBox">${qRows(qs,'')}</div></div>`};
 function saveQ(){const o=[0,1,2,3].map(k=>document.getElementById('eO'+k).value.trim());const a=document.querySelector('input[name=eA]:checked');
  if(!eQ.value.trim()||o.some(x=>!x)||!a)return alert('Fill the question, all 4 options, and mark the correct answer.');
  const q={id:editId||'q'+Date.now(),cls:eCls.value.trim(),subj:eSubj.value.trim(),chap:eChap.value.trim(),sec:eSec.value.trim(),diff:eDiff.value,lang:eLang.value,q:eQ.value.trim(),o,a:+a.value,ex:eEx.value.trim(),status:eStat.value,src:eSrc.value.trim()};
  const qs=db.qs().filter(x=>x.id!==q.id);qs.unshift(q);db.saveQs(qs);editId=null;render()}
 function delQ(id){if(confirm('Delete this question?')){db.saveQs(db.qs().filter(q=>q.id!==id));render()}}
-function filterTbl(s){s=s.toLowerCase();[...qTbl.rows].slice(1).forEach(r=>r.style.display=r.textContent.toLowerCase().includes(s)?'':'none')}
+/* Only the first 60 matches are drawn: the bank has thousands of questions and drawing them all froze the page. */
+const Q_SHOW=60;
+function qRows(qs,s){s=s.trim().toLowerCase();const m=s?qs.filter(q=>[q.q,q.cls,q.subj,q.chap,q.status].join(' ').toLowerCase().includes(s)):qs;
+ return `<p class="small dim">${m.length>Q_SHOW?`Showing the first ${Q_SHOW} of ${m.length}. Search to narrow the list.`:m.length+' question'+(m.length===1?'':'s')}</p><table id="qTbl"><tr><th>Question</th><th>Class/Subject/Chapter</th><th>Status</th><th></th></tr>${m.slice(0,Q_SHOW).map(q=>`<tr><td>${q.q}</td><td>${esc(q.cls)} · ${esc(q.subj)}<br><small>${esc(q.chap)} · ${esc(q.diff)}</small></td><td><span class="tag ${String(q.status).startsWith('Draft')?'warn':'ok'}">${esc(q.status)}</span></td><td style="white-space:nowrap"><button class="btn sm" onclick="editId='${esc(q.id)}';render();scrollTo(0,0)">Edit</button> <button class="btn red sm" aria-label="Delete question" onclick="delQ('${esc(q.id)}')">✕</button></td></tr>`).join('')}</table>`}
+function filterTbl(s){document.getElementById('qTblBox').innerHTML=qRows(db.qs(),s)}
 function exportQs(){dl('eduverse-questions.json',JSON.stringify(db.qs(),null,1))}
 function importQs(inp){const f=inp.files[0];if(!f)return;f.text().then(tx=>{try{const arr=JSON.parse(tx);if(!Array.isArray(arr))throw 0;const ok=arr.filter(q=>q.q&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a));
  db.saveQs([...ok.map(q=>({id:q.id||'q'+Math.random().toString(36).slice(2),status:'Draft – needs teacher review',diff:'std',lang:'en',ex:'',src:'',...q})),...db.qs()]);alert(ok.length+' questions imported');render()}catch(e){alert('Invalid JSON file')}})}
@@ -336,7 +288,7 @@ A.branding=()=>{const b=db.brand();return `<div class="card"><h3>Branding</h3><d
  <label>Primary colour</label><div class="row"><input type="color" id="bPri" value="${b.pri}" style="flex:0 0 70px;height:40px"><div class="pal">${['#2f8fe8','#0ea5e9','#7a5af8','#14b8a6','#1d4ed8','#e0a106'].map(c=>`<button style="background:${c}" onclick="bPri.value='${c}'" aria-label="${c}"></button>`).join('')}</div></div>
  <label>Header logo / favicon (square works best, PNG/JPG under 300 KB). Your Saurabh's Eduverse logo is already in use</label><input type="file" accept="image/*" id="bLogo">
  <br><br><button class="btn" onclick="saveBrand()">Save branding</button> <button class="btn ghost" onclick="store.set('brand',undefined);mem.brand=undefined;localStorage.removeItem('se_brand');delete mem.brand;render()">Restore defaults</button>
- <h3 style="margin-top:18px">Admin PIN (dev mode)</h3><input id="newPin" type="password" placeholder="New PIN"><br><br><button class="btn ghost" onclick="if(newPin.value.length>=4){store.set('pin',newPin.value);alert('PIN updated')}">Update PIN</button></div>`};
+ <h3 style="margin-top:18px">Change admin PIN</h3><label>Current PIN</label><input id="curPin" type="password" autocomplete="current-password"><label>New PIN (at least 8 characters)</label><input id="newPin" type="password" autocomplete="new-password"><label>New PIN again</label><input id="newPin2" type="password" autocomplete="new-password"><br><br><button class="btn ghost" onclick="adminSetPin()">Update PIN</button></div>`};
 function saveBrand(){const b={...db.brand(),name:bName.value,tag:bTag.value,pri:bPri.value};const f=bLogo.files[0];
  const fin=()=>{store.set('brand',b);setFav(b.logo);render()};if(f){if(f.size>300000)return alert('Logo is too large');const r=new FileReader();r.onload=()=>{b.logo=r.result;fin()};r.readAsDataURL(f)}else fin()}
 function setFav(src){let l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}if(src)l.href=src}
@@ -441,19 +393,19 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
  if(pf.mode!=='exam'){
   const n=+pf.cls.replace(/\D/g,'');const subs=subjectsFor(pf.cls,pf.stream);
   const extra=uniq(qs.filter(q=>q.cls===pf.cls).map(q=>q.subj)).filter(s=>!subs.includes(s));
-  const subOpts=[...subs,...extra].map(s=>{const c=qCount(q=>q.cls===pf.cls&&q.subj===s);return[s,`${s}  ${c?'· '+c+' Q':'· coming soon'}`]});
+  const subOpts=[...subs,...extra].map(s=>{const c=qCount(q=>q.cls===pf.cls&&q.subj===s);return[s,c?s:s+'  · coming soon']});
   const chs=uniq(qs.filter(q=>q.cls===pf.cls&&(!pf.subj||q.subj===pf.subj)&&(!pf.sec||secOf(q)===pf.sec)).map(q=>q.chap));
   sel=`<div class="row">
-   <div>${dd('cls','Class',Array.from({length:12},(_,i)=>{const c='Class '+(i+1);const k=qCount(q=>q.cls===c);return[c,c+(k?'  · '+k+' Q':'')]}),'Select class (1–12)')}</div>
+   <div>${dd('cls','Class',Array.from({length:12},(_,i)=>'Class '+(i+1)),'Select class (1–12)')}</div>
    ${n>=11?`<div>${dd('stream','Stream',Object.keys(STREAMS),'All streams')}</div>`:''}
-   <div>${pf.cls?dd('subj','Subject',subOpts,'All subjects'):'<label>Subject</label><select disabled><option>Select a class first</option></select>'}</div>
-   <div>${pf.cls?dd('chap','Chapter',chs,chs.length?'All chapters':'No chapters added yet'):'<label>Chapter</label><select disabled><option>—</option></select>'}</div></div>${pf.cls==='Class 10'&&pf.subj==='Science'?`<div class="fld" style="margin-top:10px"><b>Section (as in CBSE paper)</b><div class="chips">${chip('sec','','All Science')}${chip('sec','Biology','🧬 Biology')}${chip('sec','Chemistry','🧪 Chemistry')}${chip('sec','Physics','⚛️ Physics')}</div></div>`:''}`;
+   <div>${pf.cls?dd('subj','Subject',subOpts,'All subjects'):'<label>Subject</label><select disabled aria-label="Subject"><option>Select a class first</option></select>'}</div>
+   <div>${pf.cls?dd('chap','Chapter',chs,chs.length?'All chapters':'No chapters added yet'):'<label>Chapter</label><select disabled aria-label="Chapter"><option>—</option></select>'}</div></div>${pf.cls==='Class 10'&&pf.subj==='Science'?`<div class="fld" style="margin-top:10px"><b>Section (as in CBSE paper)</b><div class="chips">${chip('sec','','All Science')}${chip('sec','Biology','🧬 Biology')}${chip('sec','Chemistry','🧪 Chemistry')}${chip('sec','Physics','⚛️ Physics')}</div></div>`:''}`;
  }else{
   const cats=Object.entries(XCAT).map(([k,v])=>[k,v.ico+' '+k]);const ex=examsFor(pf.cat,pf.state);
   const st=stateOf(pf.state);const subs=uniq(qs.filter(q=>q.cls===pf.exam).map(q=>q.subj));
   sel=`<div class="row"><div>${dd('cat','Exam category',cats,'Select category')}</div>
    ${pf.cat==='State PSC'?`<div>${dd('state','Your state',STATES.map(s=>[s.state,s.state+' · '+s.short]),'Select state')}</div>`:''}
-   <div>${ex.length?dd('exam','Exam',ex.map(e=>[e,e+(qCount(q=>q.cls===e)?'  · '+qCount(q=>q.cls===e)+' Q':'')]),'Select exam'):`<label>Exam</label><select disabled><option>${pf.cat==='State PSC'?'Select your state first':'Select a category first'}</option></select>`}</div>
+   <div>${ex.length?dd('exam','Exam',ex,'Select exam'):`<label>Exam</label><select disabled aria-label="Exam"><option>${pf.cat==='State PSC'?'Select your state first':'Select a category first'}</option></select>`}</div>
    ${pf.exam&&subs.length?`<div>${dd('subj','Section / subject',subs,'All sections')}</div>`:''}</div>`;
   const c=XCAT[pf.cat];
   if(st)info=`<div class="notice t small" style="margin-top:12px">🗺️ <b>${esc(st.name)}</b> (${esc(st.short)}) · <a href="${st.url}" target="_blank" rel="noopener">${st.url.replace('https://','')} ↗</a><br>The website link is not yet verified, so check it before use. Many states also have a separate subordinate services board for Class 3 posts.</div>`;
@@ -470,26 +422,13 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
   <div class="fld" style="margin:0"><b>${t('timed')}</b><div class="chips">${chip('time',0,'∞ '+t('untimed'))}${[10,20,30].map(x=>chip('time',x,'⏱ '+x+' '+t('min'))).join('')}</div></div>
  </div>
  <div class="card" style="position:sticky;top:130px;display:flex;flex-direction:column;gap:12px">
-  <p class="eye">Your quiz</p><div style="font:700 2.6rem var(--d);color:var(--pri)">${ready?Math.min(n,pf.num):0}</div><p class="dim small" style="margin-top:-8px">${ready?`questions of ${n} ${t('avail')}`:'Choose an exam to begin'}</p>
+  <p class="eye">Your quiz</p><div style="font:700 2.6rem var(--d);color:var(--pri)">${ready?Math.min(n,pf.num):0}</div><p class="dim small" style="margin-top:-8px">${ready?(n<pf.num?'questions ready':'questions in your set'):'Choose an exam to begin'}</p>
   <div class="small">${[pf.mode==='exam'?pf.state:'',pf.mode==='exam'?pf.exam:pf.cls,pf.stream,pf.subj,pf.chap].filter(Boolean).map(x=>`<span class="pill">${esc(x)}</span>`).join('')||'<span class="pill">Mixed</span>'} ${pf.diff?`<span class="pill p">${t(pf.diff)}</span>`:''} <span class="pill t">${pf.time?pf.time+' '+t('min'):t('untimed')}</span></div>
   <button class="btn" ${ready&&n?'':'disabled'} onclick="startQuiz()">🚀 ${t('start')}</button>
   ${ready&&!n?`<p class="small dim">Questions for <b>${esc(pf.mode==='exam'?pf.exam:pf.cls)}</b>${pf.subj?' · '+esc(pf.subj):''} are being prepared. Pick another subject or class above, or try a mock test from Exams.</p>`:''}</div></div>`};
 
 /* ---- exams page with category + state dropdowns ---- */
-let xf={cat:'',state:'',q:''};
-V.exams=()=>{const cats=Object.entries(XCAT);const sel=xf.cat?[[xf.cat,XCAT[xf.cat]]]:cats;const qq=(xf.q||'').toLowerCase();const hit=e=>!qq||e.toLowerCase().includes(qq);
- const card=(e,col,url)=>{const n=qCount(q=>q.cls===e);return `<div class="card ecard" style="--c:${col}"><h3>${esc(e)}</h3><div><span class="tag ${n?'ok':''}">${n?n+' questions':'Official info'}</span> </div><div class="row" style="margin-top:6px;flex-wrap:wrap;gap:6px">${typeof EXPAT!=='undefined'&&EXPAT[e]?`<button class="btn p sm" style="flex:0" onclick="openExMock('${esc(e)}')">📝 Mock test</button>`:''}${n?`<button class="btn p sm" style="flex:0" onclick="pf={...pf,mode:'exam',exam:'${esc(e)}'};startQuiz()">Practise</button>`:''}${url?`<a class="btn ghost sm" style="flex:0" href="${url}" target="_blank" rel="noopener">Official site ↗</a>`:''}</div></div>`};
- return `<div class="sechead"><div><p class="eye">Exams</p><h2>Board, entrance, government & international</h2></div></div>
- <div class="card"><div class="row"><div><label>Search exams</label><input id="xsearch" placeholder="e.g. NDA, CAT, CLAT, CTET" value="${esc(xf.q||'')}" oninput="xf.q=this.value;clearTimeout(window._xs);window._xs=setTimeout(()=>{render();const s=document.getElementById('xsearch');s.focus();s.setSelectionRange(s.value.length,s.value.length)},250)"></div><div><label>Category</label><select onchange="xf={cat:this.value,state:'',q:xf.q};render()"><option value="">All categories</option>${cats.map(([k,v])=>`<option value="${esc(k)}" ${xf.cat===k?'selected':''}>${v.ico} ${esc(k)}</option>`).join('')}</select></div>
-  ${xf.cat==='State PSC'?`<div><label>Your state</label><select onchange="xf.state=this.value;render()"><option value="">All states</option>${STATES.map(s=>`<option ${xf.state===s.state?'selected':''}>${esc(s.state)}</option>`).join('')}</select></div>`:''}</div></div>
- <div class="notice">An exam opens for mock tests only after its pattern is checked against the official notice. Always confirm dates and syllabus on the official website.</div>
- ${!xf.cat&&hit('CBSE Class 10 Science')?`<section><h3 style="margin-bottom:12px">🏫 Board exam</h3><div class="grid"><div class="card ecard" style="--c:var(--ok)"><h3>CBSE Class 10 Science</h3><p class="dim small">CBSE</p><div><span class="tag ok">✓ Pattern verified (SQP 2025-26)</span></div><div class="row" style="margin-top:6px"><button class="btn p sm" style="flex:0" onclick="startMock('cbse10sci')">Start mock</button><a class="btn ghost sm" style="flex:0" href="https://cbseacademic.nic.in" target="_blank" rel="noopener">Official site ↗</a></div></div></div></section>`:''}
- ${sel.map(([k,c])=>{if(k==='State PSC'){const ss=(xf.state?[stateOf(xf.state)]:STATES).filter(s=>s.exams.some(hit)||(qq&&s.state.toLowerCase().includes(qq)));if(!ss.length)return '';return `<section><h3 style="margin-bottom:6px">${c.ico} State PSC</h3><p class="dim small" style="margin-bottom:12px">${xf.state?'':'Choose your state above to see only its exams. '}Commission names are from the official list. Website links are not yet verified.</p>${ss.map(s=>`<div style="margin-bottom:14px"><p class="eye" style="color:${c.col}">${esc(s.state)} · ${esc(s.name)}</p><div class="grid" style="margin-top:8px">${s.exams.filter(hit).map(e=>card(e,c.col,s.url)).join('')}</div></div>`).join('')}</section>`}
-  if(!c.exams.some(hit))return '';return `<section><h3 style="margin-bottom:6px">${c.ico} ${esc(k)}</h3><p class="dim small" style="margin-bottom:12px">${esc(c.body)}${c.note?' · '+esc(c.note):''}</p><div class="grid">${c.exams.filter(hit).map(e=>card(e,c.col,c.url)).join('')}</div></section>`}).join('')}`};
-
 /* home: exam category tiles use the catalog */
-const _home=V.home;V.home=()=>_home().replace(/<div class="g4">\$?[\s\S]*?<\/section>$/,'')+`<section class="reveal"><div class="sechead"><div><p class="eye">Beyond school</p><h2>Exam preparation</h2><p>SSC, Railways, UPSC, your State PSC, banking, defence, teaching and more.</p></div><button class="btn ghost sm" onclick="go('exams')">See all exams →</button></div><br>
- <div class="grid">${Object.entries(XCAT).map(([k,v])=>`<div class="card tile" style="--c:${v.col}" onclick="pf={...pf,mode:'exam',cat:'${esc(k)}',state:'',exam:'',subj:'',chap:''};go('practice')"><div class="ico">${v.ico}</div><h3>${esc(k)}</h3><p class="dim small">${k==='State PSC'?STATES.length+' states':v.exams.length+' exams'}</p></div>`).join('')}</div></section>`;
 
 /* ============ EXAM SYLLABUS OUTLINES (sections → topics) ============
    Topic lists only. No marks, question counts or timings are claimed.
@@ -563,21 +502,15 @@ const sylFor=e=>SYL[sylKey(e)]||null;
 const _prac=V.practice;
 V.practice=()=>{let h=_prac();if(pf.mode!=='exam'||!pf.exam)return h;const s=sylFor(pf.exam);if(!s)return h;
  const secs=Object.keys(s);const tops=pf.subj&&s[pf.subj]?s[pf.subj]:[];
- const cnt=(sec,top)=>qCount(q=>q.cls===pf.exam&&q.subj===sec&&(!top||q.chap===top));
- const sel=`<div class="row" style="margin-top:4px"><div>${dd('subj','Section / subject',secs.map(x=>[x,x+(cnt(x)?'  · '+cnt(x)+' Q':'')]),'All sections')}</div>
-  <div>${pf.subj?dd('chap','Topic',tops.map(x=>[x,x+(cnt(pf.subj,x)?'  · '+cnt(pf.subj,x)+' Q':'')]),'All topics'):'<label>Topic</label><select disabled><option>Select a section first</option></select>'}</div></div>
+ const sel=`<div class="row" style="margin-top:4px"><div>${dd('subj','Section / subject',secs,'All sections')}</div>
+  <div>${pf.subj?dd('chap','Topic',tops,'All topics'):'<label>Topic</label><select disabled aria-label="Topic"><option>Select a section first</option></select>'}</div></div>
   <p class="small dim" style="margin-top:6px">📋 Syllabus outline: verify it against the latest official notification.</p>`;
  return h.replace(/<div>\s*<label for="dd_subj">Section \/ subject<\/label>[\s\S]*?<\/select><\/div>/,'').replace('<br>\n  <div class="fld"><b>',sel+'<br>\n  <div class="fld"><b>')};
 
 /* exams page: "Syllabus" button opens an outline panel */
-let sylOpen='';
+let sylOpen='',xf={cat:'',state:'',q:''};
 function showSyl(e){sylOpen=sylOpen===e?'':e;render()}
-const _ex=V.exams;
-V.exams=()=>{let h=_ex();if(sylOpen){const s=sylFor(sylOpen);h=`<div class="card" style="border-top:5px solid var(--pri)"><div class="row between"><div style="flex:1"><p class="eye">Syllabus outline</p><h2 style="font-size:1.4rem">${esc(sylOpen)}</h2></div><button class="btn ghost sm" style="flex:0" onclick="showSyl('')">✕ Close</button></div>
- <div class="notice small" style="margin:10px 0">These are section and topic names only, to organise practice. Check the latest official notification for the exact syllabus, marks and pattern.</div>
- ${s?`<div class="grid">${Object.entries(s).map(([sec,tops])=>{const n=qCount(q=>q.cls===sylOpen&&q.subj===sec);return `<div class="card" style="box-shadow:none"><div class="row between"><h3 style="flex:1">${esc(sec)}</h3><span class="tag ${n?'ok':''}" style="flex:0 0 auto">${n} Q</span></div><div class="chips" style="margin-top:8px">${tops.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div></div>`}).join('')}</div>`:'<p class="dim">No outline added yet.</p>'}
- <br><button class="btn p sm" onclick="pf={...pf,mode:'exam',exam:'${esc(sylOpen)}',subj:'',chap:''};go('practice')">Practise this exam →</button></div>`+h}
- return h.replace(/<div class="card ecard" style="--c:([^"]*)"><h3>([^<]*)<\/h3>/g,(m,c,name)=>{const raw=name.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"');return sylFor(raw)?m.replace('</h3>',`</h3><button class="btn ghost sm" style="align-self:flex-start;padding:3px 10px" onclick="showSyl(this.dataset.e);scrollTo(0,0)" data-e="${esc(raw)}">📋 Syllabus</button>`):m})};
+/* the exams page itself is in assets/app/pages.js */
 
 /* admin: suggest section/topic names while typing */
 const _aq=A.questions;
@@ -656,7 +589,7 @@ const PATNOTE='<br><span class="small">Source: CBSE Sample Question Papers 2026-
 const _prac2=V.practice;
 V.practice=()=>{let h=_prac2();if(pf.mode==='exam'||!pf.cls)return h;const n=+pf.cls.replace(/\D/g,'');
  if(pf.subj){const qs=db.qs().filter(q=>q.cls===pf.cls&&q.subj===pf.subj&&(!pf.sec||secOf(q)===pf.sec));const list=uniq([...chapFor(pf.cls,pf.subj).filter(c=>!pf.sec||!SEC10[c]||SEC10[c]===pf.sec),...qs.map(q=>q.chap)]);
-  const base=chapFor(pf.cls,pf.subj);const opts=list.map((c,i)=>{const k=qs.filter(q=>q.chap===c).length;const bi=base.indexOf(c);const num=bi>=0&&!c.includes('(topic)');return [c,(num?'Ch '+(bi+1)+' · ':'')+c+(k?'  · '+k+' Q':'  · coming soon')]});
+  const base=chapFor(pf.cls,pf.subj);const opts=list.map((c,i)=>{const k=qs.filter(q=>q.chap===c).length;const bi=base.indexOf(c);const num=bi>=0&&!c.includes('(topic)');return [c,(num?'Ch '+(bi+1)+' · ':'')+c+(k?'':'  · coming soon')]});
   const book=(BOOKS[n]||{})[pf.subj];
   h=h.replace(/<label for="dd_chap">Chapter<\/label><select[\s\S]*?<\/select>/,dd('chap','Chapter',opts,'All chapters'));
   if(pf.cls==='Class 10'&&PAT10[pf.subj])h=h.replace('<br>\n  <div class="fld"><b>',`<div class="notice t small" style="margin-top:12px">📝 <b>Board exam pattern 2026-27</b><br>${PAT10[pf.subj]}${PATNOTE}</div><br>\n  <div class="fld"><b>`);
@@ -1063,40 +996,13 @@ const exFr=x=>{if(!x)return'0';const r=Math.round(x*100)/100;if(Math.abs(x*100-M
 function exAvail(E){const qs=db.qs();return EXPAT[E].secs.map(s=>qs.filter(q=>exMatch(q,E,s[1])).length)}
 function exPlan(E,full){const P=EXPAT[E],tot=P.secs.reduce((a,s)=>a+s[2],0),k=full?1:25/tot;return P.secs.map(s=>Math.max(1,Math.round(s[2]*k)))}
 function openExMock(E){EXM=E;go('exmock')}
-V.exmock=()=>{const E=EXM,P=EXPAT[E];if(!P)return V.exams();const av=exAvail(E),u=db.user();
- const totQ=P.secs.reduce((a,s)=>a+s[2],0),totM=P.secs.reduce((a,s)=>a+s[2]*s[3],0);
- const mini=exPlan(E,false),full=exPlan(E,true);const miniQ=mini.reduce((a,b)=>a+b,0);
- const negs=[...new Set(P.secs.map(s=>s[4]))];
- const fullShort=P.secs.map((s,i)=>av[i]&&av[i]<s[2]?`${s[0]}: ${av[i]}/${s[2]}`:'').filter(Boolean);
- return `<button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('exams')">← All exams</button>
- <div class="card"><p class="eye">${esc(P.stage)}</p><h2 style="margin:4px 0 8px">${esc(E)}</h2>
- 
- <div style="overflow-x:auto;margin-top:14px"><table class="xpt"><thead><tr><th>Section</th><th>Qs</th><th>Marks</th><th>−ve</th><th>Bank</th></tr></thead><tbody>
- ${P.secs.map((s,i)=>`<tr><td>${esc(s[0])}</td><td>${s[2]}</td><td>${exFr(s[3])}</td><td>${s[4]?'−'+exFr(s[4]):'0'}</td><td>${av[i]?av[i]:'<span class="dim">Coming soon</span>'}</td></tr>`).join('')}
- <tr class="tot"><td>Total · ${P.mins} min</td><td>${totQ}</td><td>${Math.round(totM)}</td><td colspan="2"></td></tr></tbody></table></div>
- ${P.note?`<p class="small dim" style="margin-top:10px">ℹ️ ${esc(P.note)}</p>`:''}
- <p class="small dim" style="margin-top:6px">Source: ${esc(P.yr)} · <a href="${P.src}" target="_blank" rel="noopener">${esc(P.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])} ↗</a>. Always check the latest notice before the exam.</p>
- <div class="row" style="margin-top:14px;flex-wrap:wrap;gap:8px">
-  <button class="btn p" style="flex:0" onclick="startExMock(EXM,false)">📝 Mini mock · ${miniQ} Q · ${Math.max(5,Math.round(P.mins*miniQ/totQ))} min</button>
-  <button class="btn ${fullShort.length?'ghost':'p'}" style="flex:0" onclick="startExMock(EXM,true)">🏁 Full-length mock · ${totQ} Q · ${P.mins} min</button></div>
- <p class="small dim" style="margin-top:8px">The mini mock keeps the same section mix, marks and negative marking at a smaller size.${fullShort.length?' Full-length mock is not complete yet: '+esc(fullShort.join(' · '))+'. It will use the questions available.':''}</p>
- ${u&&u.admin?`<div class="row" style="margin-top:12px"><button class="btn ghost sm" style="flex:0" onclick="exToggleOK(EXM)">${exOK(E)?'Mark pattern as needing re-check':'Mark pattern verified (teacher checked)'}</button></div>`:''}</div>`};
 function exToggleOK(E){const l=store.get('expatNo',[])||[];store.set('expatNo',l.includes(E)?l.filter(x=>x!==E):[...l,E]);render()}
 function startExMock(E,full){const P=EXPAT[E],plan=exPlan(E,full),qs=db.qs(),used=new Set(),items=[],mk={},miss=[];
  P.secs.forEach((s,i)=>{const pool=qs.filter(q=>exMatch(q,E,s[1])&&!used.has(q.id));if(!pool.length){miss.push(s[0]+' (coming soon)');return}const p=shuffle(pool).slice(0,plan[i]);if(p.length<plan[i])miss.push(s[0]+' '+p.length+'/'+plan[i]);p.forEach(q=>{used.add(q.id);items.push(q);mk[q.id]=[s[3],s[4],s[0]]})});
  if(!items.length){alert('No questions yet for this exam.');return}
- if(miss.length)alert('Not enough questions yet, so this mock is shorter: '+miss.join(', ')+'.');
+ 
  const totQ=P.secs.reduce((a,s)=>a+s[2],0),mins=full?P.mins:Math.max(5,Math.round(P.mins*items.length/totQ));
- startQuiz(items,E+' · '+(full?'Full-length':'Mini')+' mock',{mins,keep:true,note:'Pattern: '+P.yr+'. Marks: '+P.secs.map(s=>s[0].replace(/^Session \d · /,'')+' +'+exFr(s[3])+(s[4]?'/−'+exFr(s[4]):'')).join(', ')});quiz.mk=mk}
-/* Marks-based result with negative marking (added on top of the normal result) */
-const _exRes=V.result;
-V.result=()=>{const base=_exRes();if(!quiz||!quiz.mk)return base;const mk=quiz.mk,by={};let sc=0,mx=0;
- quiz.items.forEach(q=>{const [p,n,s]=mk[q.id]||[1,0,'Other'];by[s]=by[s]||{sc:0,mx:0,ok:0,wr:0,sk:0};mx+=p;by[s].mx+=p;
-  if(!(q.id in quiz.ans))by[s].sk++;else if(quiz.ans[q.id]===q.a){sc+=p;by[s].sc+=p;by[s].ok++}else{sc-=n;by[s].sc-=n;by[s].wr++}});
- const f=x=>Math.round(x*100)/100;
- return `<div class="card" style="margin-bottom:14px"><p class="eye">Exam-style score (with negative marking)</p><h2 style="margin:4px 0">${f(sc)} / ${f(mx)} marks</h2>
- <div style="overflow-x:auto;margin-top:10px"><table class="xpt"><thead><tr><th>Section</th><th>✓</th><th>✗</th><th>Skipped</th><th>Marks</th></tr></thead><tbody>${Object.entries(by).map(([s,v])=>`<tr><td>${esc(s)}</td><td>${v.ok}</td><td>${v.wr}</td><td>${v.sk}</td><td><b>${f(v.sc)}</b> / ${f(v.mx)}</td></tr>`).join('')}</tbody></table></div></div>`+base};
-const _xcss=document.createElement('style');_xcss.textContent='.xpt{width:100%;border-collapse:collapse;font-size:.92rem}.xpt th,.xpt td{padding:8px 6px;border-bottom:1px solid var(--line,#e3ecf7);text-align:left}.xpt th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}.xpt tr.tot td{font-weight:700;border-bottom:0}';document.head.appendChild(_xcss);
+ startQuiz(items,E+' · '+(full?'Full-length':'Mini')+' mock',{mins,keep:true,note:'Pattern: '+P.yr+'. Marks: '+P.secs.map(s=>s[0].replace(/^Session \d · /,'')+' +'+exFr(s[3])+(s[4]?'/−'+exFr(s[4]):'')).join(', ')});quiz.mk=mk;quiz.test=true;render()}
 
 /* ============ BOARDS + SKILL EDUCATION (Kaushal Bodh / Kaushal Vikas) ============ */
 const BOARDS=[['CBSE','CBSE (NCERT books)'],['CISCE','ICSE / ISC (CISCE)'],['IB','IB (International Baccalaureate)'],['CAIE','Cambridge (CAIE)'],['STATE','State Board'],['NIOS','NIOS (Open Schooling)']];
@@ -1156,39 +1062,8 @@ V.practice=()=>{let h=_prac3();if(pf.mode==='exam')return h;
  const row=`<div class="row" style="margin-bottom:4px"><div>${dd('board','Board',BOARDS,'Select board').replace('<option value="">Select board</option>','')}</div>${pf.board==='STATE'?`<div>${dd('sboard','Your state',STATE_BOARDS.map(x=>[x[0],x[0]]),'Select state')}</div>`:''}</div>${boardNote()?`<div class="notice small" style="margin:8px 0">${boardNote()}</div>`:''}`;
  return h.replace('<div class="row">\n   <div><label for="dd_cls">',row+'<div class="row">\n   <div><label for="dd_cls">')};
 /* Login: remember board */
-const _login=V.login;V.login=()=>_login().replace('<label>Preferred language</label>',`<label>Board</label><select id="lBoard">${BOARDS.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select><label>Preferred language</label>`);
-const _doLogin=doLogin;doLogin=function(){const b=document.getElementById('lBoard');if(b){pf.board=b.value;store.set('board',b.value)}_doLogin()};
 if(store.get('board',null))pf.board=store.get('board','CBSE');
 
-/* ============ VIDEO HERO (background video: landscape on desktop, portrait on mobile) ============ */
-const _homeV=V.home;
-V.home=()=>{const h=_homeV();const i=h.indexOf('<section class="hero">');const j=h.indexOf('</section>',i)+10;if(i<0)return h;
- const old=h.slice(i,j);const m=old.match(/<div style="position:relative">([\s\S]*?)<\/div>\s*<img class="illus hlogo"/);const inner=m?m[1]:'';
- return h.slice(0,i)+`<section class="vhero" aria-label="Welcome">
-  <video id="heroVid" class="vbg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-  <div class="vshade"></div>
-  <div class="vin">${inner}</div>
-  <div class="vctl"><button class="vbtn vsnd pulse" id="vSound" onclick="heroSound()" aria-label="Unmute video">🔇 Tap for sound</button><button class="vbtn" id="vPlay" onclick="heroToggle()" aria-label="Pause video">Pause</button></div>
- </section>`+h.slice(j)};
-function heroSrc(){const tall=matchMedia('(max-width: 820px) and (orientation: portrait)').matches;return tall?['media/hero_tall.mp4','media/poster_tall.jpg']:['media/hero_wide.mp4','media/poster_wide.jpg']}
-function setupHero(){const v=document.getElementById('heroVid');if(!v)return;const [src,poster]=heroSrc();
- v.poster=poster;
- const conn=navigator.connection;if(conn&&conn.saveData){soundLabel();return}
- const start=()=>{
-  if(!v.isConnected)return; /* speed: the home page swapped this video out; do not download it */
-  if(v.dataset.src!==src){v.dataset.src=src;v.src=src}
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{const b=document.getElementById('vPlay');if(b)b.textContent='Play'}soundLabel()};
- /* Video is ~3 MB: start it only after the page has finished loading, so text and images appear first */
- if(document.readyState==='complete')setTimeout(start,300);else addEventListener('load',()=>setTimeout(start,300),{once:true})}
-function heroSound(){const v=document.getElementById('heroVid');if(!v)return;v.muted=!v.muted;store.set('heroSound',!v.muted);if(!v.muted){v.volume=.8;v.play().catch(()=>{})}soundLabel()}
-function soundLabel(){const v=document.getElementById('heroVid'),b=document.getElementById('vSound');if(!v||!b)return;
- b.textContent=v.muted?'🔇 Tap for sound':'🔊 Mute';b.setAttribute('aria-label',v.muted?'Unmute video':'Mute video');b.classList.toggle('pulse',v.muted);b.classList.toggle('on',!v.muted)}
-/* If the visitor turned sound on before, unmute on their first tap anywhere (browsers need a tap before playing sound) */
-addEventListener('pointerdown',function once(){if(store.get('heroSound',false)){const v=document.getElementById('heroVid');if(v&&v.muted){v.muted=false;v.volume=.8;v.play().catch(()=>{});soundLabel()}}removeEventListener('pointerdown',once)},{passive:true});
-function heroToggle(){const v=document.getElementById('heroVid');if(!v)return;const b=document.getElementById('vPlay');if(v.paused){v.play().catch(()=>{});b.textContent='Pause'}else{v.pause();b.textContent='Play'}}
-const _renderV=render;render=function(){_renderV();setupHero()};
-let _vr;addEventListener('resize',()=>{clearTimeout(_vr);_vr=setTimeout(setupHero,300)});
 
 /* ============ PICTURE & ANIMATED QUESTIONS (Class 1–5) ============ */
 const VQ=s=>`<div class="vq">${s}</div>`;
@@ -1227,19 +1102,12 @@ const _vq=V.quiz;V.quiz=()=>{let h=_vq();if(!quiz||quiz.done||!quiz.kid)return h
  const ok=quiz.ans[q.id]===q.a;let k=-1;
  h=h.replace(/<button class="opt ([^"]*)" onclick="pick\((\d)\)">/g,(m,c,n)=>{n=+n;const cls=n===q.a?'right':n===quiz.ans[q.id]?'wrong':'';return `<div class="opt ${cls}" style="cursor:default">`}).replace(/<\/span><\/button>/g,'</span></div>');
  const fb=`<div class="kidfb ${ok?'ok':'no'}"><div class="kidemo">${ok?'🌟':'💪'}</div><div><b>${ok?['Well done!','Super!','Excellent!','You got it!'][quiz.i%4]:'Nice try! The correct answer is '+'ABCD'[q.a]+'.'}</b><p class="small" style="margin-top:4px">${q.ex}</p></div>${ok?'<div class="confetti">'+Array.from({length:14},(_,i)=>`<i style="left:${(i*7.3)%100}%;animation-delay:${(i%5)*.08}s;background:${['#F6C343','#2F8FE8','#7A5AF8','#14B8A6','#F472B6'][i%5]}"></i>`).join('')+'</div>':''}</div>`;
- return h.replace('<div class="row" style="margin-top:14px">',fb+'<div class="row" style="margin-top:14px">')};
+ return h.replace('<div class="qnav">',fb+'<div class="qnav">')};
 
 /* admin PIN check: only a SHA-256 hash of the default PIN is in the public code */
-function sha256s(ascii){var i,j;function rr(v,a){return(v>>>a)|(v<<(32-a))}var mw=Math.pow(2,32),res='',words=[],bl=ascii.length*8,hash=[],k=[],pc=0,isC={};
- for(var c=2;pc<64;c++){if(!isC[c]){for(i=0;i<313;i+=c)isC[i]=c;hash[pc]=(Math.pow(c,.5)*mw)|0;k[pc++]=(Math.pow(c,1/3)*mw)|0}}
- hash=hash.slice(0,8);ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return '';words[i>>2]|=j<<((3-i)%4)*8}
- words[words.length]=((bl/mw)|0);words[words.length]=bl;
- for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
-  var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
-  var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
- for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
-const PIN_HASH='af7b703f4db6a0aba5c8bfd78f267e9f94fa4b6f2a1c1ab8ec8ca8215769cc8d';
-function pinOk(p){const own=store.get('pin',null);if(own&&own!=='1234')return p===own;return sha256s(String(p||''))===PIN_HASH}
+/* Admin PIN: checked on the server only (api/admin-check.php). No PIN or hash is kept in this file. */
+async function adminApi(body,pin){try{const r=await fetch((window.EV_API||'')+'api/admin-check.php',{method:'POST',headers:{'Content-Type':'application/json',...(pin?{'X-Admin-PIN':pin}:{})},body:JSON.stringify(body),cache:'no-store'});const j=await r.json();return{status:r.status,...j}}catch(e){return{status:0,ok:false,error:'offline'}}}
+const PIN_MSG={locked:'Too many wrong attempts. Please wait 15 minutes and try again.',offline:'The server could not be reached. Please check your internet connection.',pin:'Wrong admin PIN.',not_allowed:'That setup code or current PIN is not correct.',not_set:'No admin PIN has been set on the server yet. Enter your one-time setup code to choose one.'};
 
 /* ============ SIGN UP / LOG IN (Google · Phone OTP · Email) ============
    Real Google, phone-OTP and email verification use Firebase Authentication once its config is pasted in Admin → Integrations
@@ -1273,15 +1141,20 @@ async function authEmail(){const email=document.getElementById('aEmail').value.t
 async function authForgot(){const email=(document.getElementById('aEmail').value||'').trim();if(!email)return setAuthMsg('Type your email above first, then tap “Forgot password?”.');
  if(fbCfg()){try{await loadFirebase();await firebase.auth().sendPasswordResetEmail(email);setAuthMsg('Password reset link sent to '+esc(email)+'.','ok')}catch(e){setAuthMsg(esc(e.message||e))}}
  else setAuthMsg('Password reset by email needs Firebase (Admin → Integrations). In local test mode, ask your teacher to reset your account.')}
-function adminLogin(){if((store.get('pinLock',0)||0)>Date.now())return render();const pin=document.getElementById('aPin').value;if(!pinOk(pin)){const n=(store.get('pinFails',0)||0)+1;store.set('pinFails',n);if(n>=5){store.set('pinLock',Date.now()+60000);store.set('pinFails',0);setTimeout(render,61000);authMsg='';return render()}return setAuthMsg('Wrong admin PIN. '+(5-n)+' attempt(s) left.')}store.set('pinFails',0);authTab='login';authMsg='';store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
+let pinSetup=false;
+async function adminLogin(){const b=document.querySelector('.amain'),pin=document.getElementById('aPin').value;if(!pin)return setAuthMsg('Please enter your admin PIN.');if(b)b.disabled=true;const r=await adminApi({action:'check'},pin);if(b)b.disabled=false;
+ if(!r.ok){if(r.error==='not_set'){pinSetup=true;authMsg='';render()}return setAuthMsg(PIN_MSG[r.error]||'Could not check the PIN. Please try again.')}
+ authTab='login';authMsg='';store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
+async function adminSetPin(){const g=x=>(document.getElementById(x)||{}).value||'',n=g('newPin'),say=m=>document.getElementById('aMsg')?setAuthMsg(m):alert(m);if(n.length<8)return say('Please use at least 8 characters.');if(n!==g('newPin2'))return say('The two PINs are not the same.');
+ const r=await adminApi({action:'set',pin:n,code:g('setCode').trim()},g('curPin'));if(!r.ok)return say(PIN_MSG[r.error]||r.error||'Could not save the PIN.');
+ pinSetup=false;alert('Your admin PIN is saved.');if(document.getElementById('aMsg')){authMsg='';render()}else['curPin','newPin','newPin2'].forEach(x=>{const e=document.getElementById(x);if(e)e.value=''})}
 function setTab(t){authTab=t;authMsg='';phoneStep=0;render()}
 V.login=()=>{const b=db.brand(),cfg=!!fbCfg(),su=authTab==='signup';
- if(authTab==='admin'){const lk=Math.max(0,Math.ceil(((store.get('pinLock',0)||0)-Date.now())/1000));return `<div class="ascene"><div class="adl"></div><div class="adr"></div><span class="aorb o1"></span><span class="aorb o2"></span><span class="aorb o3"></span>
+ if(authTab==='admin'){return `<div class="ascene"><div class="adl"></div><div class="adr"></div><span class="aorb o1"></span><span class="aorb o2"></span><span class="aorb o3"></span>
  <div class="acard"><div style="text-align:center"><img src="${b.logoFull||LOGO_FULL}" alt="logo" class="alogo"><div class="abadge">🛡️ ADMIN ACCESS</div><h2 class="ahead">Admin Login</h2><div class="asub"><i></i><span>For the ${esc(b.name)} team</span><i></i></div></div>
  <div id="aMsg" role="alert">${authMsg}</div>
- <label class="alab">Admin PIN</label><div class="ainp"><svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><input id="aPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your admin PIN" onkeydown="if(event.key==='Enter')adminLogin()" ${lk?'disabled':''}><button type="button" class="aeye" aria-label="Show PIN" onclick="const i=document.getElementById('aPin');i.type=i.type==='password'?'text':'password'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
- ${lk?`<div class="notice small" style="margin-top:10px">Too many wrong attempts. Please wait ${lk} seconds.</div>`:''}
- <button class="amain" onclick="adminLogin()" ${lk?'disabled style="opacity:.6"':''}>Enter Admin Panel <span>→</span></button>
+${pinSetup?`<label class="alab">One-time setup code</label><div class="ainp"><input id="setCode" autocomplete="off"></div><label class="alab">New admin PIN (at least 8 characters)</label><div class="ainp"><input id="newPin" type="password" autocomplete="new-password"></div><label class="alab">New PIN again</label><div class="ainp"><input id="newPin2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')adminSetPin()"></div><button class="amain" onclick="adminSetPin()">Save PIN <span>→</span></button>`:` <label class="alab">Admin PIN</label><div class="ainp"><svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><input id="aPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your admin PIN" onkeydown="if(event.key==='Enter')adminLogin()"><button type="button" class="aeye" aria-label="Show PIN" onclick="const i=document.getElementById('aPin');i.type=i.type==='password'?'text':'password'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+ <button class="amain" onclick="adminLogin()">Enter Admin Panel <span>→</span></button>`}
  <ul class="aadmi"><li>📝 Add &amp; review questions, exams and notes</li><li>🎨 Change logo, name and colours</li><li>🔐 Set up Google sign-in (Firebase)</li></ul>
  <p class="anew"><a href="#" onclick="event.preventDefault();setTab('login')">← Back to student login</a></p>
  </div><div class="aped"></div></div>`}
@@ -1335,8 +1208,8 @@ function sendFeedback(){const t=document.getElementById('fbText').value.trim(),n
  if(!fbStars&&!t)return alert('Please give a star rating or write a few words.');
  const list=store.get('feedback',[]);list.unshift({at:Date.now(),stars:fbStars,text:t,name:n||'Anonymous',role:r,user:(db.user()||{}).name||''});store.set('feedback',list.slice(0,500));
  document.getElementById('fbForm').innerHTML=`<div class="kidfb ok" style="margin:0"><div class="kidemo">🙏</div><div><b>Thank you${n?', '+esc(n.split(' ')[0]):''}!</b><p class="small" style="margin-top:4px">Your feedback means a lot to me. I read every message and use it to make Saurabh Eduverse better. — Saurabh Sir</p></div></div>`;fbStars=0}
-const _homeF=V.home;V.home=()=>_homeF()+`<section class="founder reveal" aria-labelledby="fmTitle">
- <div class="fphoto"><div class="fblob"></div><div class="fdots"></div><div class="fframe"><img src="media/founder.jpg" alt="Saurabh Sharma, Founder of Saurabh Eduverse" loading="lazy"><div class="ftag"><b>Saurabh Sharma</b><span>Founder · PGT Physics</span></div></div></div>
+const homeFounder=()=>`<section class="founder reveal" aria-labelledby="fmTitle">
+ <div class="fphoto"><div class="fblob"></div><div class="fdots"></div><div class="fframe"><img src="media/founder-2.jpg" alt="Saurabh Sharma, Founder of Saurabh Eduverse" loading="lazy"><div class="ftag"><b>Saurabh Sharma</b><span>Founder · PGT Physics</span></div></div></div>
  <div class="fmsg"><p class="eye">A message from the founder</p><h2 id="fmTitle">“Every child deserves a fair chance to practise, make mistakes, and grow.”</h2>
   <div class="fbody">${FOUNDER_MSG}</div>
   <div class="fsign"><span class="sig">Saurabh Sharma</span><small>Founder, ${esc(db.brand().name)} · PGT Physics</small></div>
@@ -1626,13 +1499,12 @@ Tutor:`,{cache:false,onText:({text})=>{b.textContent=text;box.scrollTop=box.scro
 V.langhub=()=>{llInitCaps();const s=llS();let body;
  if(!s.def||LL.v==='setup1')body=llSetup(1);else if(!s.tgt||LL.v==='setup2')body=llSetup(2);else if(LL.v==='run'&&!LL.run)body=LLV.home(s);else body=(LLV[LL.v]||LLV.home)(s);
  const D=LLL(s.def||'en');if(s.def)llFont(s.def);
- return `<section class="wrap ll" dir="${D[5]&&s.def?'rtl':'ltr'}" lang="${s.def||'en'}" style="${s.def?ffam(s.def):''}"><div class="llhead"><h1>🗣️ ${esc(lt('hub'))}</h1><p class="dim">${esc(lt('hubS'))}</p></div>${body}</section>`};
+ return `<section class="wrap ll" dir="${D[5]&&s.def?'rtl':'ltr'}" lang="${s.def||'en'}" style="${s.def?ffam(s.def):''}"><div class="llhead"><h1>${esc(lt('hub'))}</h1><p class="dim">${esc(lt('hubS'))}</p></div>${body}</section>`};
 const _llR=render;render=function(){_llR.apply(this,arguments);if(view==='langhub')llTraceInit()};
 NAV.splice(4,0,['langhub','🗣️']);
 Object.assign(T.en,{langhub:'Languages'});if(T.hi)T.hi.langhub='भाषाएँ';if(T.gu)T.gu.langhub='ભાષાઓ';
 llInitCaps();
 /* home promo */
-const _homeLL=V.home;V.home=()=>{const h=_homeLL();const i=h.indexOf('</section>');const promo=`<section class="reveal"><div class="card llpromo" onclick="go('langhub')" role="button" tabindex="0"><div><p class="eye">New · Language Learning Hub</p><h2>Learn any language in <em>your</em> language 🗣️</h2><p class="dim">Hindi, Gujarati, Urdu, Tamil… English, French, Japanese and more. Reading, writing, listening and speaking with an AI tutor.</p></div><div class="llfl"><span>अ</span><span>A</span><span>ગ</span><span>ع</span><span>あ</span><span>한</span></div></div></section>`;return i<0?h+promo:h.slice(0,i+10)+promo+h.slice(i+10)};
 /* admin: optional AI endpoint for self-hosting */
 if(typeof A!=='undefined'&&A.integrations){const _aiLL=A.integrations;A.integrations=()=>_aiLL()+`<div class="card" style="margin-top:14px"><h3>🗣️ Language Hub AI</h3>
 <p>Status: <b>${LLC.sample?'✅ Connected (Claude, in this private preview)':store.get('aiEndpoint','')?'⚙️ Custom endpoint set':'❌ Not configured'}</b></p>
@@ -1727,7 +1599,7 @@ const _llHub=V.langhub;V.langhub=()=>{const h=_llHub();const s=llS();
  const glyphs=['अ','A','ક','ع','あ','한','中','ß','ਕ','த','Ж','ñ','অ','ಕ'];
  const fl=glyphs.map((g,i)=>`<i style="left:${(i*7.3+3)%96}%;top:${(i*37)%80+5}%;animation-delay:${(i%7)*.6}s;font-size:${1+(i%4)*.35}rem">${g}</i>`).join('');
  const hello=LLHELLO.map((w,i)=>`<span style="animation-delay:${i*2}s">${w}</span>`).join('');
- const banner=`<div class="llbanner"><div class="llfloat" aria-hidden="true">${fl}</div><div class="llbtxt"><h1>🗣️ ${esc(lt('hub'))}</h1><p>${esc(lt('hubS'))}</p></div><div class="llmwrap">${LLMASCOT}<div class="llhello" aria-hidden="true">${hello}</div></div>
+ const banner=`<div class="llbanner"><div class="llfloat" aria-hidden="true">${fl}</div><div class="llbtxt"><h1>${esc(lt('hub'))}</h1><p>${esc(lt('hubS'))}</p></div><div class="llmwrap">${LLMASCOT}<div class="llhello" aria-hidden="true">${hello}</div></div>
  <svg class="llwave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C150 40 300 0 450 18 S750 40 900 16 1100 6 1200 20 V40 H0z" fill="var(--bg)"/></svg></div>`;
  return h.replace(/<div class="llhead">[\s\S]*?<\/div>/,banner)};
 
@@ -2076,25 +1948,6 @@ const _gFin=finish;finish=function(){if(!quiz||quiz.done)return _gFin();
  quiz.prev=db.attempts().filter(a=>a.label===quiz.label&&a.r&&a.r.length).map(a=>Math.round(100*a.r.filter(x=>x.ok).length/a.r.length));
  _gFin();const perfect=pct===100&&it.length>=5;
  quiz.gx=gAward(ok*10+(att?5:0)+(perfect?20:0),{q:att,c:ok,quiz:1,pct,subj:uniq(it.map(q=>q.subj)),daily:quiz.daily?1:0,perfect:perfect?1:0});render()};
-const _gRes=V.result;V.result=()=>{const h=_gRes();const it=quiz.items,tq=quiz.tq||{};const att=it.filter(q=>q.id in quiz.ans),ok=it.filter(q=>quiz.ans[q.id]===q.a);
- const acc=att.length?Math.round(100*ok.length/att.length):0;const sec=q=>Math.round((tq[q.id]||0)/1000);const avg=a=>a.length?Math.round(a.reduce((s,q)=>s+sec(q),0)/a.length):0;
- const wrong=att.filter(q=>quiz.ans[q.id]!==q.a);const slow=it.map((q,n)=>({q,n,s:sec(q)})).sort((a,b)=>b.s-a.s).slice(0,3);const pct=Math.round(100*ok.length/it.length);
- const byCh={};it.forEach(q=>{byCh[q.chap]=byCh[q.chap]||[0,0];byCh[q.chap][1]++;if(quiz.ans[q.id]===q.a)byCh[q.chap][0]++});
- const strong=Object.entries(byCh).filter(([,[a,b]])=>a/b>=.75).map(([c])=>c),weak=Object.entries(byCh).filter(([,[a,b]])=>a/b<.5).map(([c])=>c);
- const prev=quiz.prev||[];const gx=quiz.gx;
- const extra=`${gx?`<div class="card gxbar"><span class="gxb">⭐ +${gx.xp} XP</span><span class="gxb f">🔥 ${gx.streak}-day streak</span>${gx.badges.map(b=>`<span class="gxb b">${b[1]} ${esc(b[2])}</span>`).join('')}${gx.quests.map(q=>`<span class="gxb q">🎁 ${esc(q.t)}</span>`).join('')}</div>`:''}
- <div class="card gan"><p class="eye">📊 Test analysis</p><div class="ganrow">
-  <div class="gant" style="--c:#14B8A6"><b>${acc}%</b><small>Accuracy (correct ÷ attempted)</small></div>
-  <div class="gant" style="--c:#2F8FE8"><b>${att.length}/${it.length}</b><small>Attempted</small></div>
-  <div class="gant" style="--c:#16A34A"><b>${avg(ok)}s</b><small>Avg time · correct</small></div>
-  <div class="gant" style="--c:#DC2626"><b>${avg(wrong)}s</b><small>Avg time · wrong</small></div></div>
-  ${prev.length?`<div class="gcmp"><span>📈 This attempt <b>${pct}%</b></span><span>Last time <b>${prev[0]}%</b></span><span>Your best before <b>${Math.max(...prev)}%</b></span>${pct>Math.max(...prev)?'<span class="gnew">🎉 New personal best!</span>':''}</div>`:`<p class="dim small" style="margin-top:10px">First attempt at this test — retake it later to compare.</p>`}
-  <div class="gslow"><p class="small"><b>⏳ Questions that took longest</b></p>${slow.map(x=>`<span class="gchip">${quiz.ans[x.q.id]===x.q.a?'✅':x.q.id in quiz.ans?'❌':'⏭️'} Q${x.n+1} · ${x.s}s</span>`).join('')}</div>
-  ${strong.length?`<p class="small" style="margin-top:10px"><b>💪 Strong:</b> ${strong.map(c=>`<span class="gchip ok">${esc(c)}</span>`).join('')}</p>`:''}
-  ${weak.length?`<p class="small" style="margin-top:6px"><b>🛠️ Needs work:</b> ${weak.map(c=>`<span class="gchip bad">${esc(c)}</span>`).join('')}</p>`:''}
-  <p class="dim small" style="margin-top:10px">Comparison is with your own earlier attempts on this device. There is no all-India rank here — that needs many students' results on a shared server.</p></div>`;
- const k=h.indexOf('<div class="card"><p class="eye">Chapter-wise performance');return k<0?h+extra:h.slice(0,k)+extra+h.slice(k)};
-
 /* ---------- home: "Your day" panel ---------- */
 function gRing(p,inner){const r=52,c=2*Math.PI*r;return `<svg viewBox="0 0 128 128" class="gringsvg" aria-hidden="true"><defs><linearGradient id="grg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FACC15"/><stop offset=".5" stop-color="#FB923C"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs>
  <circle cx="64" cy="64" r="${r}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="64" cy="64" r="${r}" fill="none" stroke="url(#grg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,p))}" transform="rotate(-90 64 64)" style="transition:stroke-dashoffset .8s"/></svg><div class="gringc">${inner}</div>`}
@@ -2105,16 +1958,15 @@ function gDayPanel(){const g=gS(),d=g.days[gDay()]||{xp:0,q:0,c:0,best:0,subj:[]
  <div class="gquests"><h3>🎯 Today's quests</h3>${qs.map(q=>{const v=Math.min(q.n,q.v(d)),done=d.claimed.includes(q.id);return `<div class="gqrow${done?' done':''}"><span class="gqi">${done?'✅':q.ic}</span><div><b>${q.t}</b><div class="gqbar"><i style="width:${100*v/q.n}%"></i></div></div><em>${done?'+20':v+'/'+q.n}</em></div>`}).join('')}</div>
  <div class="gplay"><button class="gpbtn d" onclick="startDaily()"><span>🗓️</span><b>Daily Quiz</b><small>${d.daily?`Done today · ${d.dailyPct}%`:'10 questions · new every day'}</small></button>
  <button class="gpbtn l" onclick="go('live')"><span>🎮</span><b>Live Quiz</b><small>Play with your class</small></button></div></div></div></section>`}
-const _gHome=V.home;V.home=()=>{const h=_gHome();const i=h.indexOf('</section>');return i<0?gDayPanel()+h:h.slice(0,i+10)+gDayPanel()+h.slice(i+10)};
 
 /* ---------- achievements page ---------- */
-V.achieve=()=>{const g=gS();const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=gDay(d);days.push([d.toLocaleDateString('en-IN',{weekday:'narrow'}),(g.days[k]||{}).xp||0,i===0])}
- const mx=Math.max(g.goal,...days.map(x=>x[1]));
- return `<div class="sechead"><div><p class="eye">Achievements</p><h2>🏆 Your trophy room</h2><p>XP, streaks and badges are saved on this device${db.user()?' for '+esc(db.user().name):''}.</p></div></div>
- <div class="g4 gstats"><div class="card stat" style="--c:#F59E0B"><b>⭐ ${g.xp}</b><small>Total XP</small></div><div class="card stat" style="--c:#EF4444"><b>🔥 ${g.st.n}</b><small>Current streak (best ${g.st.best})</small></div><div class="card stat" style="--c:#0EA5E9"><b>🧊 ${g.st.fz}</b><small>Streak freezes (earn 1 every 7 days, max 2)</small></div><div class="card stat" style="--c:#7A5AF8"><b>✍️ ${g.tot.q}</b><small>Questions answered</small></div></div>
- <div class="card"><h3>🎚️ Daily goal</h3><p class="dim small">How much XP do you want to earn each day?</p><div class="chips" style="margin-top:10px">${[[20,'🙂 Casual'],[50,'😊 Regular'],[100,'😎 Serious'],[150,'🚀 Intense']].map(([n,l])=>`<button class="chip${g.goal===n?' on':''}" onclick="gSetGoal(${n})">${l} · ${n} XP</button>`).join('')}</div>
- <h3 style="margin-top:18px">📅 Last 14 days</h3><div class="gbars">${days.map(([l,v,today])=>`<div class="gbarc${today?' t':''}" title="${v} XP"><i style="height:${Math.max(3,100*v/mx)}%;${v>=g.goal?'':'opacity:.55'}"></i><small>${l}</small></div>`).join('')}<span class="ggoal" style="bottom:calc(22px + ${Math.round(138*g.goal/mx)}px)">goal</span></div></div>
- <div class="card"><h3>🏅 Badges · ${Object.keys(g.badges).length}/${GB.length}</h3><div class="gbadges">${GB.map((b,i)=>{const got=g.badges[b[0]];return `<div class="gbadge${got?' got':''}" style="--h:${(i*37)%360}"><span>${got?b[1]:'🔒'}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small>${got?`<em>${got}</em>`:''}</div>`}).join('')}</div></div>`};
+V.achieve=()=>{const g=gS(),H=uxHi(),L=(e,h)=>H?h:e;const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([d.toLocaleDateString(H?'hi-IN':'en-IN',{weekday:'narrow'}),(g.days[gDay(d)]||{}).xp||0,i===0,d.toLocaleDateString(H?'hi-IN':'en-IN',{day:'numeric',month:'short'})])}
+ const mx=Math.max(g.goal,...days.map(x=>x[1])),got=Object.keys(g.badges).length;
+ return `<div class="ds"><section><h1>${L('Your achievements','आपकी उपलब्धियाँ')}</h1><p class="lead">${L('XP, streaks and badges are saved on this device','XP, लगातार दिन और बैज इसी डिवाइस पर सहेजे जाते हैं')}${db.user()?L(' for ',' · ')+esc(db.user().name):''}${H?'।':'.'}</p></section>
+ <section class="ds-form"><div><h2>${L('Last 14 days','पिछले 14 दिन')}</h2><div class="gbars">${days.map(([l,v,today,dt])=>`<div class="gbarc${today?' t':''}" title="${dt}: ${v} XP"><i style="height:${Math.max(3,100*v/mx)}%;${v>=g.goal?'':'opacity:.55'}"></i><small>${l}</small></div>`).join('')}<span class="ggoal" style="bottom:calc(22px + ${Math.round(138*g.goal/mx)}px)">${L('goal','लक्ष्य')}</span></div>
+ <div class="ds-fld"><b id="gGoal">${L('Daily goal','रोज़ का लक्ष्य')}</b><div class="ds-chips" role="group" aria-labelledby="gGoal">${[[20,L('Light','हल्का')],[50,L('Regular','नियमित')],[100,L('Serious','गंभीर')],[150,L('Intense','कठिन')]].map(([n,l])=>`<button aria-pressed="${g.goal===n}" onclick="gSetGoal(${n})">${l}, ${n} XP</button>`).join('')}</div></div></div>
+ <div class="ds-sum"><h2>${L(`${g.st.n} day streak`,`लगातार ${g.st.n} दिन`)}</h2><p>${L('Meet your goal every day to keep it going. A streak freeze covers one missed day, and you earn one every 7 days.','इसे बनाए रखने के लिए रोज़ लक्ष्य पूरा करें। स्ट्रीक फ़्रीज़ एक छूटे दिन को बचाता है और हर 7 दिन में एक मिलता है।')}</p><dl><div><dt>${L('Best streak','सबसे लंबा सिलसिला')}</dt><dd>${g.st.best}</dd></div><div><dt>${L('Streak freezes','स्ट्रीक फ़्रीज़')}</dt><dd>${g.st.fz} / 2</dd></div><div><dt>${L('Total XP','कुल XP')}</dt><dd>${g.xp}</dd></div><div><dt>${L('Questions answered','हल किए प्रश्न')}</dt><dd>${g.tot.q}</dd></div></dl><button class="ds-btn gold" onclick="go('practice')">${L('Practise now','अभी अभ्यास करें')}</button></div></section>
+ <section><div class="ds-head"><h2>${L('Badges','बैज')}</h2><span class="ds-note">${got} / ${GB.length}</span></div><div class="ds-grid">${GB.map(b=>{const d=g.badges[b[0]];return `<div class="ds-t gb${d?' got':''}"><span class="ds-ic">${d?b[1]:''}</span><span><b>${esc(b[2])}</b><small>${esc(b[3])}</small>${d?`<small>${L('Earned','मिला')} ${d}</small>`:''}</span></div>`}).join('')}</div></section></div>`};
 
 /* ---------- 3. LIVE QUIZ ---------- */
 let LQ={v:'home',set:{cls:'',subj:'',n:10,T:20,mode:'room'}};let LQR=null,_lqP=null;
@@ -2193,7 +2045,7 @@ V.live=()=>{lqRoom();const L=LQ;const mute=store.get('lqMute',false);const head=
   </div><h3 style="margin-top:14px">Question level</h3><div class="lqlvs">${LQLV.map(([k,ic,n,d])=>`<button class="lqlv${(s.lv||'')===k?' on':''}" onclick="lqSet('lv','${k}')"><span>${ic}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div><div class="lqgrid">
   <label>Questions<select class="sel" onchange="lqSet('n',this.value)">${[5,10,15,20].map(n=>`<option ${n===s.n?'selected':''}>${n}</option>`).join('')}</select></label>
   <label>Time per question<select class="sel" onchange="lqSet('T',this.value)">${[10,20,30,60].map(n=>`<option value="${n}" ${n===s.T?'selected':''}>${n} seconds</option>`).join('')}</select></label></div>
-  <p class="dim small">${pool.length} questions available for this choice${pool.length<s.n?` — the game will use all ${pool.length}`:''}.</p>
+  <p class="dim small">${pool.length<s.n?`This choice has ${pool.length} questions, so the game will use all of them.`:'Questions are ready.'}</p>
   <h3 style="margin-top:14px">Game mode</h3><div class="lqmodes"><button class="lqmode${s.mode==='room'?' on':''}" onclick="lqSet('mode','room')" ${LQR?'':'disabled'}><span>📱</span><b>Phones join with PIN</b><small>${LQR?'Each student answers on their own phone':'Not available on this page'}</small></button>
   <button class="lqmode${s.mode==='team'||!LQR?' on':''}" onclick="lqSet('mode','team')"><span>👥</span><b>Team mode · one screen</b><small>No phones needed</small></button></div>
   <button class="btn p lqgo" onclick="${!LQR&&s.mode==='room'?"LQ.set.mode='team';":''}lqHost()" ${pool.length?'':'disabled'}>🚀 Create game</button></div>`}
@@ -2232,7 +2084,7 @@ lqRoom();
 /* ---------- styles ---------- */
 (function(){const st=document.createElement('style');st.textContent=`
 #gtoasts{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92vw,420px)}
-.gtoast{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#7A5AF8,#EC4899);color:#fff;padding:10px 18px;border-radius:18px;box-shadow:0 12px 28px rgba(122,90,248,.35);font-weight:700;animation:gtin .45s cubic-bezier(.3,1.6,.5,1)}
+.gtoast{display:flex;align-items:center;gap:10px;background:#13245A;color:#fff;border:1px solid #E3A52F;padding:10px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(10,18,48,.28);font-weight:700;animation:gtin .45s cubic-bezier(.3,1.6,.5,1)}
 .gtoast span{font-size:1.5rem}.gtoast.out{opacity:0;transform:translateY(-10px);transition:.35s}@keyframes gtin{from{opacity:0;transform:translateY(-16px) scale(.9)}}
 .gday{position:relative;border-radius:28px;padding:22px;background:linear-gradient(135deg,#FFF7ED,#FDF2F8 45%,#EEF2FF);box-shadow:0 14px 34px rgba(236,72,153,.12);margin-top:18px;overflow:hidden}
 [data-theme=dark] .gday{background:linear-gradient(135deg,#2A1E10,#2A1530 45%,#1A1F45)}
@@ -2259,7 +2111,7 @@ lqRoom();
 .gstats .stat b{font-size:1.5rem}
 .gbars{position:relative;display:flex;align-items:flex-end;gap:6px;height:160px;margin-top:10px;padding-bottom:22px}.gbarc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
 .gbarc i{display:block;width:100%;max-width:34px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#FB923C,#EC4899);transition:height .6s}.gbarc small{position:absolute;bottom:-20px;color:var(--dim);font-weight:700}.gbarc.t small{color:var(--pri)}
-.ggoal{position:absolute;left:0;right:0;border-top:2px dashed #F59E0B;font-size:.7rem;color:#B45309;text-align:end;font-weight:800}
+.ggoal{position:absolute;left:0;right:0;border-top:2px dashed #F59E0B;font-size:.7rem;color:var(--ink);text-align:end;font-weight:800}
 .gbadges{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}@media(min-width:640px){.gbadges{grid-template-columns:repeat(4,1fr)}}
 .gbadge{position:relative;text-align:center;border-radius:20px;padding:16px 10px;background:var(--sf2);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:4px}
 .gbadge span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:var(--line);filter:grayscale(1);opacity:.6}.gbadge small{color:var(--dim);font-size:.78rem}.gbadge em{font-style:normal;font-size:.7rem;color:var(--dim)}
@@ -2407,7 +2259,6 @@ function pwaCard(){if(PWA.standalone||store.get('pwaHide',0))return '';if(!PWA.e
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA.ev=e;pwaBtn();if(view==='home')render()});
 window.addEventListener('appinstalled',()=>{PWA.ev=null;PWA.standalone=true;pwaBtn()});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-{const _h=V.home;V.home=function(){return pwaCard()+_h.apply(this,arguments)}}
 {const p=new URLSearchParams(location.search).get('go');if(p&&V[p])setTimeout(()=>go(p),0)}
 setTimeout(pwaBtn,0);
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -2605,7 +2456,7 @@ function gkAnswer(k){if(!GKS||GKS.res)return;clearInterval(GKS.tick);const it=GK
 function gkLvBar(){return `<div class="gklv">${GKL.map(([n,c,e],i)=>`<span class="${i===GKS.lv?'on':i<GKS.lv?'past':''}" style="--c:${c}">${e} ${n}</span>`).join('<i>➜</i>')}</div>`}
 function gkView(){const L=LQ;const head=`<div class="lqhead"><h2>🧠 GK Challenge</h2><div class="row" style="flex:0 0 auto;gap:8px"><button class="iconbtn" onclick="store.set('lqMute',${!store.get('lqMute',false)});render()" title="Sound">${store.get('lqMute',false)?'🔇':'🔊'}</button><button class="btn ghost sm" onclick="if(GKS)clearInterval(GKS.tick);LQ.v='home';render()">✕ Exit</button></div></div>`;
  if(L.v==='gk'){const sel=L.gkSel||[];return head+`<div class="gkhero"><h1>🧠 What are you curious about?</h1><p>Pick one or more topics. Questions start <b>easy</b> and climb to <b>standard</b> and <b>hard</b> as you get them right.</p></div>
-  <div class="gktopics">${GK.map(t=>`<button class="gktopic${sel.includes(t.id)?' on':''}" style="--g1:${t.c[0]};--g2:${t.c[1]}" onclick="gkToggle('${t.id}')"><span>${t.ic}</span><b>${t.n}</b><small>${t.q.length} questions</small>${sel.includes(t.id)?'<i>✓</i>':''}</button>`).join('')}</div>
+  <div class="gktopics">${GK.map(t=>`<button class="gktopic${sel.includes(t.id)?' on':''}" style="--g1:${t.c[0]};--g2:${t.c[1]}" onclick="gkToggle('${t.id}')"><span>${t.ic}</span><b>${t.n}</b>${sel.includes(t.id)?'<i>✓</i>':''}</button>`).join('')}</div>
   <div class="card gkopts"><div class="row" style="flex-wrap:wrap;gap:8px;align-items:center"><b style="flex:0 0 auto">Questions:</b>${[10,15,20].map(n=>`<button class="chip${(L.gkN||10)===n?' on':''}" style="flex:0 0 auto" onclick="LQ.gkN=${n};render()">${n}</button>`).join('')}<span style="flex:1"></span>
   <button class="btn ghost sm" style="flex:0 0 auto" onclick="gkSurprise()">🎲 Surprise me</button></div>
   <p class="dim small" style="margin-top:8px">${sel.length?`Selected: ${sel.map(id=>GK.find(t=>t.id===id).n).join(', ')}`:'No topic selected — you\'ll get a mix of all topics.'}</p>
@@ -2802,7 +2653,7 @@ let _pend=null;window.confirm=m=>{if(_pend===m){_pend=null;return true}_pend=m;a
 function dl(name,data){app.insertAdjacentHTML('afterbegin',`<div class="card" id="expBox"><b>Export (${name})</b><p>Copy this text and save it as a .json file.</p><textarea rows="6">${esc(data)}</textarea><br><button class="btn sm" onclick="navigator.clipboard.writeText(this.previousElementSibling.previousElementSibling.value).then(()=>alert('Copied')).catch(()=>alert('Select the text and copy it manually'))">Copy</button> <button class="btn ghost sm" onclick="expBox.remove()">Close</button></div>`);scrollTo(0,0)}
 
 /* ============ INIT ============ */
-function mergeSeeds(){const q=S.get('qs',null);if(q){const ids=new Set(q.map(x=>x.id));const add=[...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...SEED12,...SEED13,...SEED14,...SEED15,...SEED16,...SEED17,...SEED18,...(typeof SEED19!=='undefined'?SEED19:[]),...(typeof SEED20!=='undefined'?SEED20:[]),...(typeof SEED21!=='undefined'?SEED21:[]),...(typeof SEED22!=='undefined'?SEED22:[]),...(typeof SEED23!=='undefined'?SEED23:[]),...(typeof SEED24!=='undefined'?SEED24:[]),...(typeof SEED25!=='undefined'?SEED25:[]),...(typeof SEED26!=='undefined'?SEED26:[]),...(typeof SEED27!=='undefined'?SEED27:[]),...(typeof SEED28!=='undefined'?SEED28:[]),...(typeof SEED30!=='undefined'?SEED30:[]),...(typeof SEED31!=='undefined'?SEED31:[]),...(typeof SEED29!=='undefined'?SEED29:[]),...(typeof SEED_KV9!=='undefined'?SEED_KV9:[]),...(typeof SEED_CAF!=='undefined'?SEED_CAF:[]),...(typeof SEED_GM9!=='undefined'?SEED_GM9:[]),...(typeof SEED_SS9!=='undefined'?SEED_SS9:[]),...(typeof SEED_SCI10!=='undefined'?SEED_SCI10:[]),...(typeof SEED_HOT10!=='undefined'?SEED_HOT10:[])].filter(x=>!ids.has(x.id)&&!store.get('seeded_'+x.id.split('_')[0],false)).map(x=>/^Class \d+$/.test(x.cls||'')&&!PENDING.test(x.id||'')&&/^Draft/.test(x.status||'')?{...x,status:'Teacher reviewed'}:x);if(add.length)store.set('qs',[...q,...add])}store.set('seeded_s10',true);store.set('seeded_x3',true);store.set('seeded_p5',true);store.set('seeded_m8',true);store.set('seeded_h6',true);store.set('seeded_k12',true);store.set('seeded_e9',true);store.set('seeded_cq',true);store.set('seeded_sk',true);store.set('seeded_iq',true);store.set('seeded_cx',true);store.set('seeded_c68',true);store.set('seeded_u14',true);store.set('seeded_v15',true);store.set('seeded_w16',true);store.set('seeded_z17',true);store.set('seeded_b18',true);store.set('seeded_s19',true);store.set('seeded_s20',true);store.set('seeded_s21',true);store.set('seeded_s22',true);store.set('seeded_s23',true);store.set('seeded_s24',true);store.set('seeded_s25',true);store.set('seeded_s26',true);store.set('seeded_s27',true)}mergeSeeds();
+function mergeSeeds(){const q=S.get('qs',null);if(q){const ids=new Set(q.map(x=>x.id));const add=[...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...SEED12,...SEED13,...SEED14,...SEED15,...SEED16,...SEED17,...SEED18,...(typeof SEED19!=='undefined'?SEED19:[]),...(typeof SEED20!=='undefined'?SEED20:[]),...(typeof SEED21!=='undefined'?SEED21:[]),...(typeof SEED22!=='undefined'?SEED22:[]),...(typeof SEED23!=='undefined'?SEED23:[]),...(typeof SEED24!=='undefined'?SEED24:[]),...(typeof SEED25!=='undefined'?SEED25:[]),...(typeof SEED26!=='undefined'?SEED26:[]),...(typeof SEED27!=='undefined'?SEED27:[]),...(typeof SEED28!=='undefined'?SEED28:[]),...(typeof SEED30!=='undefined'?SEED30:[]),...(typeof SEED31!=='undefined'?SEED31:[]),...(typeof SEED32!=='undefined'?SEED32:[]),...(typeof SEED32B!=='undefined'?SEED32B:[]),...(typeof SEED33!=='undefined'?SEED33:[]),...(typeof SEED34!=='undefined'?SEED34:[]),...(typeof SEED35!=='undefined'?SEED35:[]),...(typeof SEED29!=='undefined'?SEED29:[]),...(typeof SEED_KV9!=='undefined'?SEED_KV9:[]),...(typeof SEED_CAF!=='undefined'?SEED_CAF:[]),...(typeof SEED_GM9!=='undefined'?SEED_GM9:[]),...(typeof SEED_SS9!=='undefined'?SEED_SS9:[]),...(typeof SEED_SCI10!=='undefined'?SEED_SCI10:[]),...(typeof SEED_HOT10!=='undefined'?SEED_HOT10:[])].filter(x=>!ids.has(x.id)&&!store.get('seeded_'+x.id.split('_')[0],false)).map(x=>/^Class \d+$/.test(x.cls||'')&&!PENDING.test(x.id||'')&&/^Draft/.test(x.status||'')?{...x,status:'Teacher reviewed'}:x);if(add.length)store.set('qs',[...q,...add])}store.set('seeded_s10',true);store.set('seeded_x3',true);store.set('seeded_p5',true);store.set('seeded_m8',true);store.set('seeded_h6',true);store.set('seeded_k12',true);store.set('seeded_e9',true);store.set('seeded_cq',true);store.set('seeded_sk',true);store.set('seeded_iq',true);store.set('seeded_cx',true);store.set('seeded_c68',true);store.set('seeded_u14',true);store.set('seeded_v15',true);store.set('seeded_w16',true);store.set('seeded_z17',true);store.set('seeded_b18',true);store.set('seeded_s19',true);store.set('seeded_s20',true);store.set('seeded_s21',true);store.set('seeded_s22',true);store.set('seeded_s23',true);store.set('seeded_s24',true);store.set('seeded_s25',true);store.set('seeded_s26',true);store.set('seeded_s27',true)}mergeSeeds();
 if(!store.get('rev_s19',false)){const q=S.get('qs',null);if(q){store.set('qs',q.map(x=>/^s19_/.test(x.id)&&/^Draft/.test(x.status||'')?{...x,status:'Teacher reviewed'}:x))}store.set('rev_s19',true)}
 
 /* 1 Dec 2026: teacher reviewed every built-in question (school + exams) */

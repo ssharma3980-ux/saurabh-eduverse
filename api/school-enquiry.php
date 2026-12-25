@@ -2,22 +2,17 @@
 // School package enquiries from personality/schools/. Saved outside the public web folder and emailed to the teacher.
 header('Content-Type: application/json'); header('Cache-Control: no-store');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') { http_response_code(405); echo json_encode(['ok'=>false,'error'=>'POST only']); exit; }
-$dir = dirname(__DIR__, 2) . '/eduverse-data';
-if (!is_dir($dir)) @mkdir($dir, 0700, true);
-if (!is_writable($dir)) { $dir = __DIR__ . '/data'; if (!is_dir($dir)) { @mkdir($dir, 0700, true); file_put_contents($dir.'/.htaccess', "Require all denied\nDeny from all\n"); } }
+require __DIR__ . '/se-lib.php';
+$dir = se_data_dir();
 $in = json_decode((string)file_get_contents('php://input'), true);
 if (!is_array($in)) { http_response_code(400); echo json_encode(['ok'=>false,'error'=>'Bad request']); exit; }
 if (!empty($in['website'])) { echo json_encode(['ok'=>true]); exit; } // honeypot: bots fill the hidden field
-$clean = function($k, $max) use ($in) { $v = trim((string)($in[$k] ?? '')); $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v); return mb_substr($v, 0, $max); };
+$clean = function($k, $max) use ($in) { $v = is_scalar($in[$k] ?? null) ? trim((string)$in[$k]) : ''; $v = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v); return mb_substr($v, 0, $max); };
 $r = ['at'=>gmdate('c'), 'school'=>$clean('school',120), 'name'=>$clean('name',80), 'role'=>$clean('role',40), 'email'=>$clean('email',120), 'phone'=>$clean('phone',20), 'city'=>$clean('city',60), 'students'=>$clean('students',10), 'tests'=>$clean('tests',200), 'message'=>$clean('message',1500)];
 if ($r['school'] === '' || $r['name'] === '' || ($r['phone'] === '' && $r['email'] === '')) { http_response_code(422); echo json_encode(['ok'=>false,'error'=>'Please give the school name, your name and a phone number or email.']); exit; }
 if ($r['email'] !== '' && !filter_var($r['email'], FILTER_VALIDATE_EMAIL)) { http_response_code(422); echo json_encode(['ok'=>false,'error'=>'Please check the email address.']); exit; }
 // rate limit: 5 enquiries per visitor per hour
-$rf = $dir . '/rate-school.json'; $k = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '0') . 'se'), 0, 16); $now = time();
-$d = is_file($rf) ? (json_decode((string)@file_get_contents($rf), true) ?: []) : [];
-foreach ($d as $kk => $arr) { $d[$kk] = array_values(array_filter($arr, function ($t) use ($now) { return $t > $now - 3600; })); if (!$d[$kk]) unset($d[$kk]); }
-if (count($d[$k] ?? []) >= 5) { http_response_code(429); echo json_encode(['ok'=>false,'error'=>'Too many enquiries. Please try again later.']); exit; }
-$d[$k][] = $now; if (count($d) > 5000) $d = []; @file_put_contents($rf, json_encode($d), LOCK_EX);
+if (se_rate('school', 5, 3600, true, 'se')) { http_response_code(429); echo json_encode(['ok'=>false,'error'=>'Too many enquiries. Please try again later.']); exit; }
 @file_put_contents($dir . '/school-enquiries.jsonl', json_encode($r, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
 // email (daily cap shared with other site mails)
 $cap = $dir . '/mail-count.json'; $day = gmdate('Y-m-d');

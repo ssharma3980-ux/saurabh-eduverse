@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UPSC Prep Hub | Saurabh Eduverse</title><link rel="stylesheet" href="art.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#fdf5ea;color:#0b1440;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:10px 14px 30px}h1,h2{font-family:Georgia,serif;line-height:1.15}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.logo{width:min(316px,54vw);aspect-ratio:416/48;background-position:left center;background-size:contain;background-repeat:no-repeat}
+.back{border:2px solid #0b1440;border-radius:10px;padding:8px 14px;color:#0b1440;text-decoration:none;font-weight:700;white-space:nowrap}
+.hero{position:relative;overflow:hidden;border-radius:22px;background:#0a1438;color:#fff;min-height:320px;padding:42px clamp(18px,3.4vw,40px)}
+.hero:before{content:"";position:absolute;inset:0;background:var(--art) right center/auto 100% no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1438 30%,#0a143800 46%)}
+.hero>*{position:relative;z-index:1}.hero small{color:#ffb81c;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(1.9rem,3.8vw,2.9rem);margin:10px 0}
+.hero p{margin:0 0 22px;font-size:1.1rem}
+button{border:0;border-radius:10px;background:#0b1440;color:#fff;font:700 1rem system-ui;padding:11px 18px;margin:4px 4px 4px 0;cursor:pointer}
+.hero button,button.go{background:#ffa60f;color:#0b1440;font-size:1.15rem;padding:14px 30px}
+.prog{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:14px 22px;margin:16px 0;box-shadow:0 6px 18px #0b14401a}
+.ring{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:radial-gradient(#fff 58%,#0000 60%),conic-gradient(#ffa60f calc(var(--p)*1%),#e8e1d6 0)}
+.line{flex:1;min-width:120px}.line div{height:14px;border-radius:9px;background:#e8e1d6;overflow:hidden}.line i{display:block;height:100%;background:#ffa60f}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{position:relative;height:200px;margin:0;border-radius:14px;background-color:#0a1438;background-size:cover;background-position:center;text-align:left;padding:14px 56px 14px 18px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:#fff;transition:transform .15s}
+.tile:before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#061030e6)}
+.tile:hover{transform:translateY(-3px)}.tile b,.tile span{position:relative}.tile b{font-size:1.25rem;line-height:1.2}.tile span{font-weight:400}
+.tile:after{content:"\2192";position:absolute;right:14px;bottom:16px;width:34px;height:34px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+.paper{background:#fff;border-radius:16px;padding:18px;max-width:820px;margin:12px auto;box-shadow:0 6px 18px #0b14401a}
+.q{white-space:pre-line;font:18px/1.6 Georgia,serif}
+.paper label{display:block;padding:12px 14px;margin:9px 0;border:2px solid #d9dee9;border-radius:12px;cursor:pointer}.paper label:hover{border-color:#ffa60f}
+#bar{background:#0a1438;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;max-width:820px;margin:auto}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:10px}.tile{height:170px;padding:10px 44px 10px 12px}.tile b{font-size:.95rem}.tile span{font-size:.85rem}.tile:after{right:8px;bottom:10px;width:28px;height:28px}
+.hero{min-height:0;padding:20px 16px 0}.hero:before{position:relative;display:block;order:2;inset:auto;margin:-10px -16px 0;aspect-ratio:748/316;background-size:cover;background-position:center}.hero{display:flex;flex-direction:column;align-items:flex-start}.hero:after{display:none}.hero h1{font-size:2rem}.hero p{font-size:.95rem;margin-bottom:14px}.hero button{font-size:1rem;padding:11px 18px;margin-bottom:14px}.hero:before{align-self:stretch;z-index:0}
+.prog{gap:8px;padding:12px;font-size:.9rem}.prog>span{flex:1;text-align:center}.tile b{overflow-wrap:anywhere}.ring{width:52px;height:52px}.line{min-width:100px}}
+</style><style>
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 6px 18px #0b14401a;overflow-x:auto}.card h2{margin-top:0}
+table{border-collapse:collapse;width:100%}th{background:#0b1440;color:#fff}td,th{border:1px solid #e8e1d6;padding:7px;text-align:left;vertical-align:top}a{color:#0b1440}
+.stat{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}.tile:disabled{opacity:.6;cursor:default;transform:none}.tile:disabled:after{content:"\1F512";border:0}
+.paper h2{text-align:center}.paper label:has(:checked){border-color:#138808;background:#eaf7e8;font-weight:600}input[type=radio]{accent-color:#138808;margin-right:8px}input#n{padding:11px;border:2px solid #0b1440;border-radius:10px;margin-bottom:6px}
+#bar{position:sticky;top:8px;z-index:2}#pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+#pal button{margin:0;padding:8px 0;background:#eee8de;color:#0b1440}#pal .done{background:#138808;color:#fff}#pal .rev{background:#ffa60f}#pal .cur{outline:3px solid #0b1440}
+button:disabled{cursor:default}.ok{color:#087a2f}.no{color:#b00020}@media print{button{display:none}}
+</style><link rel="icon" href="/app/icons/logo-icon.jpg"><style>.brand{max-width:1180px;margin:auto;padding:10px 14px 0;display:flex;align-items:center;gap:10px;font:700 1.35rem Georgia,serif;color:#0b1440}.brand img{width:48px;height:48px;border-radius:50%}.top{justify-content:flex-end}</style><header class=brand><img src="/app/icons/logo-icon.jpg" alt="">Saurabh Eduverse</header><main id="m"></main><script src="bank1.js"></script><script src="bank2.js"></script><script src="bank3.js"></script><script src="bank4.js"></script><script src="bank5.js"></script><script>
+const RAW=`#Polity
+The words 'Socialist' and 'Secular' were added to the Preamble by the|42nd Amendment|44th Amendment|24th Amendment|52nd Amendment|Added by the 42nd Amendment, 1976.
+S2|With reference to the Rajya Sabha, consider the statements:~1. It is not subject to dissolution.~2. It can introduce a Money Bill.|A|Money Bills start only in the Lok Sabha (Art. 110).
+The writ literally meaning 'by what authority' is|Quo warranto|Mandamus|Certiorari|Prohibition|Quo warranto tests the right to hold a public office.
+S2|Consider the statements about Fundamental Duties:~1. They were inserted on the Swaran Singh Committee's recommendation.~2. They are directly enforceable by writ.|A|Part IVA is not directly enforceable.
+The final authority to decide whether a Bill is a Money Bill is the|Speaker of Lok Sabha|President|Chairman of Rajya Sabha|Finance Minister|Art. 110(3).
+H3|Consider the following:~1. Right to equality before law (Art. 14)~2. Protection of life and personal liberty (Art. 21)~3. Freedom of speech (Art. 19)~How many of these are available to citizens as well as foreigners?|B|Art. 14 and 21 apply to all persons; Art. 19 only to citizens.
+The 73rd Constitutional Amendment deals with|Panchayati Raj|Municipalities|Cooperative societies|Anti-defection|74th is for municipalities.
+The Eleventh Schedule lists how many subjects for Panchayats?|29|18|52|66|29 subjects; Twelfth Schedule has 18.
+S2|Consider the statements about the Governor:~1. The same person can be Governor of two or more States.~2. The Governor is elected by the State Legislature.|A|Appointed by the President (Art. 155).
+The Comptroller and Auditor General is removed in the same manner as a|Supreme Court Judge|Governor|Attorney General|Cabinet Secretary|Art. 148(1).
+Which body is constitutional?|Finance Commission|NITI Aayog|National Human Rights Commission|Central Vigilance Commission|Art. 280.
+The quorum of the Lok Sabha is|One-tenth of total membership|One-fourth of total membership|One-third of total membership|One-sixth of total membership|Art. 100(3).
+S2|Consider the statements about a National Emergency:~1. It can be proclaimed on grounds of armed rebellion.~2. Arts. 20 and 21 can be suspended during it.|A|44th Amendment protects Arts. 20 and 21.
+The Tenth Schedule relates to|Disqualification for defection|Land reforms|Official languages|Tribal areas|Added by the 52nd Amendment.
+The joint sitting of Parliament is presided over by the|Speaker of Lok Sabha|President|Vice-President|Prime Minister|Art. 118(4).
+The Basic Structure doctrine was laid down in|Kesavananda Bharati case|Golaknath case|Minerva Mills case|Shankari Prasad case|1973.
+The minimum age to be a member of the Rajya Sabha is|30 years|25 years|35 years|21 years|Art. 84.
+#History and Culture
+The 'Great Bath' was found at|Mohenjo-daro|Harappa|Lothal|Kalibangan|In Sindh.
+A dockyard of the Harappan civilisation was excavated at|Lothal|Dholavira|Rakhigarhi|Banawali|In Gujarat.
+The Gayatri Mantra occurs in the|Rigveda|Samaveda|Yajurveda|Atharvaveda|Third Mandala.
+S2|Consider the statements:~1. The Buddha gave his first sermon at Sarnath.~2. The First Buddhist Council was held at Vaishali.|A|First Council: Rajagriha.
+Which Ashokan edict describes the Kalinga war?|Major Rock Edict XIII|Major Rock Edict VII|Pillar Edict IV|Minor Rock Edict I|Records Ashoka's remorse.
+The Allahabad Pillar inscription praising Samudragupta was composed by|Harisena|Kalidasa|Banabhatta|Ravikirti|Prayaga Prashasti.
+The rock-cut Kailasa temple at Ellora was built under the|Rashtrakutas|Chalukyas|Pallavas|Cholas|Krishna I.
+The Chola village assembly system is best known from inscriptions at|Uttaramerur|Aihole|Hampi|Junagadh|Parantaka I's period.
+The market regulation system is associated with|Alauddin Khalji|Muhammad bin Tughlaq|Balban|Iltutmish|To maintain a large army.
+The 'Mansabdari' system was introduced by|Akbar|Babur|Sher Shah Suri|Shah Jahan|Ranked officials by zat and sawar.
+The Permanent Settlement of 1793 was introduced by|Lord Cornwallis|Lord Wellesley|Thomas Munro|Lord Bentinck|Bengal, Bihar, Orissa.
+S2|Consider the statements:~1. The Indian National Congress was founded in 1885.~2. Its first session was presided over by A. O. Hume.|A|W. C. Bonnerjee presided.
+The Lucknow Pact (1916) was between the Congress and the|Muslim League|Hindu Mahasabha|Justice Party|British Government|Accepted separate electorates.
+Gandhi's first Satyagraha in India was at|Champaran|Kheda|Ahmedabad|Bardoli|1917, indigo cultivators.
+The 'Poona Pact' was concluded in|1932|1930|1935|1942|Gandhi and Ambedkar.
+Sattriya dance belongs to|Assam|Manipur|Odisha|Kerala|Vaishnava monasteries (sattras).
+'Rani ki Vav' stepwell is located at|Patan|Modhera|Adalaj|Junagadh|UNESCO site in Gujarat.
+#Geography
+The Tropic of Cancer does NOT pass through|Odisha|Gujarat|Tripura|Mizoram|It passes through 8 States.
+The longest river of peninsular India is the|Godavari|Krishna|Narmada|Mahanadi|About 1,465 km.
+S2|Consider the statements:~1. The Narmada flows westward through a rift valley.~2. The Tapi drains into the Bay of Bengal.|A|Tapi also drains into the Arabian Sea.
+Black soil is especially suited to|Cotton|Tea|Jute|Coffee|Retains moisture.
+The Ten Degree Channel separates|Andaman from Nicobar|India from Sri Lanka|Lakshadweep from Maldives|North from Middle Andaman|10° N.
+Winter rainfall in north-west India is mainly due to|Western disturbances|South-west monsoon|Retreating monsoon|Tropical cyclones|Helps the wheat crop.
+The Coriolis force is zero at the|Equator|Poles|Tropic of Cancer|Arctic Circle|So cyclones rarely form there.
+The ozone layer lies mainly in the|Stratosphere|Troposphere|Mesosphere|Thermosphere|About 15–35 km.
+S2|Consider the statements:~1. The Kuroshio is a warm current.~2. The Labrador is a warm current.|A|Labrador is cold.
+The Strait of Hormuz connects the Persian Gulf with the|Gulf of Oman|Red Sea|Caspian Sea|Mediterranean Sea|Key oil route.
+Which river crosses the Equator twice?|Congo|Nile|Amazon|Niger|Central Africa.
+Loktak Lake is in|Manipur|Meghalaya|Assam|Sikkim|Known for phumdis.
+The highest peak of peninsular India is|Anamudi|Doddabetta|Mahendragiri|Guru Shikhar|2,695 m, Kerala.
+S2|Consider the statements:~1. The earth is closest to the Sun in early January.~2. Seasons are caused mainly by changes in that distance.|A|Seasons come from axial tilt.
+The Great Barrier Reef lies off the coast of|Australia|Indonesia|Brazil|South Africa|Queensland.
+#Economy
+The Repo Rate is the rate at which|RBI lends to banks against securities|banks lend to RBI|banks lend to prime customers|government borrows from the public|A key policy rate.
+S2|Consider the statements:~1. An increase in CRR reduces banks' lendable funds.~2. Banks earn interest from RBI on CRR balances.|A|CRR balances earn no interest.
+India's headline inflation target for monetary policy is based on|CPI (Combined)|WPI|GDP deflator|CPI for Industrial Workers|4% with a ±2% band.
+Fiscal deficit equals total expenditure minus|total receipts excluding borrowings|revenue receipts only|tax revenue only|total receipts including borrowings|Shows borrowing need.
+Primary deficit is fiscal deficit minus|interest payments|capital expenditure|subsidies|grants|Excludes past debt burden.
+Goods and Services Tax came into force on|1 July 2017|1 April 2017|1 January 2018|1 April 2016|101st Amendment enabled it.
+S2|Consider the statements about the GST Council:~1. It is chaired by the Union Finance Minister.~2. The Centre's vote has a weight of two-thirds.|A|Centre one-third, States two-thirds.
+The Finance Commission is constituted generally every|five years|three years|four years|ten years|Art. 280.
+'Open Market Operations' refer to RBI's|purchase and sale of government securities|lending to foreign banks|printing of currency|regulation of stock markets|Manages liquidity.
+A rise in the price of a 'Giffen good' tends to|raise its quantity demanded|lower its quantity demanded|leave demand unchanged|make demand zero|Exception to the law of demand.
+Which is a capital receipt?|Disinvestment proceeds|Income tax|Dividend from PSUs|Interest received|It reduces government assets.
+The Gini coefficient measures|income inequality|inflation|unemployment|poverty line|0 is perfect equality.
+The Minimum Support Price is recommended by the|Commission for Agricultural Costs and Prices|Food Corporation of India|NABARD|Finance Commission|CCEA approves it.
+NABARD was established in|1982|1969|1975|1991|Apex rural development bank.
+S2|Consider the statements:~1. FDI generally involves lasting management interest.~2. FPI is usually more volatile than FDI.|C|Both correct.
+Depreciation of the rupee, other things equal, makes|Indian exports cheaper abroad|imports cheaper in India|foreign travel cheaper|foreign debt smaller in rupees|Price effect.
+#Environment
+India's first national park was|Jim Corbett|Kaziranga|Gir|Kanha|1936, as Hailey National Park.
+The only natural habitat of the Asiatic lion is in|Gujarat|Rajasthan|Madhya Pradesh|Maharashtra|Gir landscape.
+The Ramsar Convention concerns|wetlands|ozone depletion|hazardous waste|desertification|1971.
+The Montreal Protocol deals with|ozone-depleting substances|greenhouse gas trading|biosafety|persistent organic pollutants|1987.
+S2|Consider the statements:~1. The Cartagena Protocol deals with biosafety.~2. The Nagoya Protocol deals with access and benefit sharing.|C|Both under the CBD.
+Which is a primary pollutant?|Carbon monoxide|Ozone at ground level|Peroxyacetyl nitrate|Sulphuric acid|Emitted directly.
+The Kigali Amendment aims to phase down|HFCs|CFCs|methane|nitrous oxide|2016.
+'Eutrophication' is caused mainly by excess|nitrogen and phosphorus|heavy metals|sulphur dioxide|plastics|Leads to algal blooms.
+H3|Consider the following:~1. Western Ghats and Sri Lanka~2. Indo-Burma~3. Thar Desert~How many are recognised global biodiversity hotspots?|B|Thar is not a hotspot.
+The Wildlife (Protection) Act was enacted in|1972|1980|1986|2002|Forest Conservation 1980; EPA 1986.
+The Great Indian Bustard is most closely associated with|grasslands|mangroves|alpine meadows|evergreen forests|Critically Endangered.
+'Blue carbon' is carbon stored in|coastal and marine ecosystems|glaciers|boreal forests|the upper atmosphere|Mangroves, seagrass, salt marsh.
+S2|Consider the statements:~1. Energy flow in an ecosystem is unidirectional.~2. The pyramid of energy can be inverted.|A|Energy pyramid is always upright.
+Project Tiger was launched in|1973|1972|1980|1992|Began with nine reserves.
+The headquarters of IUCN is in|Gland|Nairobi|Bonn|Montreal|Switzerland.
+#Science and Technology
+S2|Consider the statements about mRNA vaccines:~1. They deliver instructions to make a protein.~2. They alter the DNA in the cell nucleus.|A|mRNA does not enter the nucleus or change DNA.
+CRISPR-Cas9 is used for|genome editing|nuclear fusion|data compression|water desalination|Targets DNA sequences.
+India's Chandrayaan-3 landed near the|lunar south polar region|lunar north pole|lunar equator on the far side|Sea of Tranquility|23 August 2023.
+Aditya-L1 is placed around a Lagrange point to study the|Sun|Moon|Mars|Venus|Halo orbit at L1.
+A geostationary orbit is at an altitude of about|36,000 km|2,000 km|20,000 km|400 km|Period of 24 hours.
+S2|Consider the statements:~1. Nuclear fission powers the Sun.~2. Fusion joins light nuclei.|B|The Sun runs on fusion.
+Optical fibres work on the principle of|total internal reflection|diffraction|scattering|polarisation|Light stays in the core.
+'Qubit' is the basic unit of|quantum computing|blockchain|5G communication|nanofabrication|Can be in superposition.
+Antibiotics are ineffective against|viral infections|bacterial infections|tuberculosis|typhoid|Viruses lack the targets.
+Which gas is chiefly used in hydrogen fuel cells with hydrogen?|Oxygen|Nitrogen|Carbon dioxide|Methane|Output is water.
+The main semiconductor used in computer chips is|silicon|copper|graphite|aluminium|Band gap about 1.1 eV.
+H3|Consider the following diseases:~1. Malaria~2. Dengue~3. Cholera~How many are spread by mosquitoes?|B|Cholera is water-borne.
+#Governance and International Relations
+The headquarters of the International Court of Justice is at|The Hague|Geneva|New York|Vienna|Principal judicial organ of the UN.
+How many permanent members does the UN Security Council have?|Five|Ten|Fifteen|Seven|Total membership is 15.
+S2|Consider the statements:~1. The African Union became a permanent G20 member during India's presidency.~2. India held that presidency in 2023.|C|New Delhi Summit.
+The Right to Information Act was passed in|2005|2002|2009|2013|Came into force that year.
+MGNREGA, 2005 provided a legal guarantee of at least|100 days of wage employment|150 days of wage employment|200 days of wage employment|50 days of wage employment|Per rural household a year.
+BIMSTEC's secretariat is located in|Dhaka|Bangkok|Kathmandu|Colombo|Bay of Bengal grouping.
+The Right to Education Act covers children aged|6 to 14 years|3 to 14 years|6 to 18 years|5 to 15 years|Art. 21A.
+The Lokpal Act was enacted in|2013|2005|2011|2016|Lokpal and Lokayuktas Act.`;
+const CODES={S2:["1 only","2 only","Both 1 and 2","Neither 1 nor 2"],H3:["Only one","Only two","All three","None"]};
+let sub="",Q=[];RAW.trim().split("\n").forEach(l=>{if(l[0]=="#"){sub=l.slice(1);return}
+const p=l.split("|");let q,o,a,e;
+if(CODES[p[0]]){q=p[1];o=CODES[p[0]];a="ABCD".indexOf(p[2]);e=p[3];if(p[0]=="S2")q+="\nWhich of the statements given above is/are correct?"}
+else{q=p[0];e=p[5];a=(Q.length*7+3)%4;o=p.slice(2,5);o.splice(a,0,p[1])}
+Q.push({s:sub,q:q.replace(/~/g,"\n"),o,a,e})});
+let KEY="se_upsc_p1";const $=s=>document.querySelector(s),m=$("#m");let S,T;
+const P1=Q.slice();let PN=1,MK=2;
+function rng(s){return()=>(s=(s*48271)%2147483647)/2147483647}
+function mix(a,R){a=a.slice();for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function fromBank(n){const R=rng(911),need={"Polity":17,"History and Culture":17,"Geography":15,"Economy":16,"Environment":15,"Science and Technology":12,"Governance and International Relations":8},out=[];
+for(const s in need){const all=(window.BK||[]).slice(100).filter(q=>q[0]==s),pr=mix(all.filter(q=>q[1].startsWith("Consider")),R),ot=mix(all.filter(q=>!q[1].startsWith("Consider")),R);
+let pool=[];while(pr.length||ot.length){if(pr.length)pool.push(pr.shift());if(ot.length)pool.push(ot.shift())}
+const k=need[s];out.push(...pool.slice((n-2)*k,(n-1)*k))}
+return out.map(q=>({s:q[0],q:q[1],o:q[2],a:q[3],e:q[4]}))}
+function csat(){const R=rng(4242),r=(a,b)=>a+(R()*(b-a+1)|0),out=[];
+const add=(s,q,ans,wr,e)=>{const set=[ans];for(const w of wr)if(set.length<4&&!set.includes(w)&&!(typeof w=="number"&&w<0))set.push(w);for(let d=1;set.length<4;d++)if(!set.includes(ans+d))set.push(ans+d);const o=mix(set,R);out.push({s,q,o:o.map(String),a:o.indexOf(ans),e})};
+const G=[
+()=>{const p=r(2,18)*5,n=r(3,40)*20,x=p*n/100;add("Numeracy",`What is ${p}% of ${n}?`,x,[x+p,x-5,x+10],`${p}/100 × ${n} = ${x}`)},
+()=>{const a=r(2,7),b=a+r(1,5),k=r(6,30),t=(a+b)*k;add("Numeracy",`${t} is divided in the ratio ${a} : ${b}. What is the larger share?`,b*k,[a*k,b*k+k,t/2|0],`${t} × ${b}/${a+b} = ${b*k}`)},
+()=>{const m=r(20,80),d=r(2,6),v=[m-2*d,m-d,m,m+d,m+2*d];add("Numeracy",`The average of ${v.join(", ")} and x is ${m+d}. What is x?`,m+6*d,[m+5*d,m+d,m+3*d],`x = 6 × ${m+d} − ${5*m} = ${m+6*d}`)},
+()=>{const s=r(8,24)*5,t=r(2,6);add("Numeracy",`A car covers ${s*t} km in ${t} hours. How far will it go in ${t+2} hours at the same speed?`,s*(t+2),[s*(t+1),s*(t+3),s*t+s],`Speed ${s} km/h; ${s} × ${t+2} = ${s*(t+2)}`)},
+()=>{const k=r(2,9),a=3*k,b=6*k;add("Numeracy",`A can do a job in ${a} days and B in ${b} days. Working together they take how many days?`,2*k,[3*k,4*k,k],`1/${a} + 1/${b} = 1/${2*k}`)},
+()=>{const c=r(4,40)*50,p=r(1,8)*5,sp=c*(100+p)/100;add("Numeracy",`An article bought for Rs ${c} is sold at a profit of ${p}%. What is the selling price?`,sp,[c+p,sp+50,c*(100-p)/100],`${c} × ${100+p}/100 = ${sp}`)},
+()=>{const a=r(2,9),d=r(2,6),t=[a];for(let i=1;i<5;i++)t.push(t[i-1]+d*i);const nx=t[4]+5*d;add("Reasoning",`Find the next term: ${t.join(", ")}, ?`,nx,[t[4]+4*d,nx+d,nx-1],`Differences are ${d}, ${2*d}, ${3*d}, ${4*d}, then ${5*d}`)},
+()=>{const W=["INDIA","PLANT","RIVER","CHAIR","BRAIN","SOLAR","METAL","OCEAN"],w=W[out.length%8],k=r(1,4),f=(x,k)=>[...x].map(c=>String.fromCharCode((c.charCodeAt(0)-65+k)%26+65)).join(""),x=W[(out.length+3)%8];add("Reasoning",`In a code, ${w} is written as ${f(w,k)}. How is ${x} written?`,f(x,k),[f(x,k+1),f(x,k+2),f(x,26-k)],`Each letter moves ${k} step(s) forward.`)},
+()=>{const k=r(1,9),a=3*k,b=4*k;add("Reasoning",`A person walks ${a} km north and then ${b} km east. How far is the person from the start?`,5*k,[a+b,b,5*k+k+1],`√(${a}² + ${b}²) = ${5*k}`)},
+()=>{const s=r(8,30),m=r(3,5),y=r(2,8),f=m*s;add("Reasoning",`A father is ${m} times as old as his son, who is ${s}. After ${y} years, what is the sum of their ages?`,f+s+2*y,[f+s+y,f+s,f+s+3*y],`${f+y} + ${s+y} = ${f+s+2*y}`)}];
+for(let i=0;i<56;i++)G[i%10]();for(const c of [{"s":"Comprehension","q":"Passage: Groundwater supports much of India's irrigation. Because a farmer who pumps more bears only a small part of the cost of a falling water table, each has a reason to draw as much as possible. Cheap or free electricity strengthens this reason.\n\nThe main problem described is that","o":["private gain from pumping is not matched by private cost","irrigation has no role in agriculture","electricity is too costly for farmers","rainfall has stopped"],"e":"The passage supports: private gain from pumping is not matched by private cost."},{"s":"Comprehension","q":"Passage: Groundwater supports much of India's irrigation. Because a farmer who pumps more bears only a small part of the cost of a falling water table, each has a reason to draw as much as possible. Cheap or free electricity strengthens this reason.\n\nWhich step follows most logically from the passage?","o":["Pricing power so that extra pumping carries a cost","Making electricity free for longer hours","Stopping all farming","Giving each farmer a bigger pump"],"e":"The passage supports: Pricing power so that extra pumping carries a cost."},{"s":"Comprehension","q":"Passage: Groundwater supports much of India's irrigation. Because a farmer who pumps more bears only a small part of the cost of a falling water table, each has a reason to draw as much as possible. Cheap or free electricity strengthens this reason.\n\nCheap electricity, according to the passage,","o":["strengthens the incentive to over-pump","raises the water table","reduces irrigation","has no effect"],"e":"The passage supports: strengthens the incentive to over-pump."},{"s":"Comprehension","q":"Passage: A law gives citizens rights, but a right that people do not know about is rarely used. Legal literacy therefore matters as much as legislation. Without it, those who most need protection are often the last to claim it.\n\nThe central idea is that","o":["awareness is needed for rights to be effective","laws are unnecessary","only courts can protect people","literacy replaces legislation"],"e":"The passage supports: awareness is needed for rights to be effective."},{"s":"Comprehension","q":"Passage: A law gives citizens rights, but a right that people do not know about is rarely used. Legal literacy therefore matters as much as legislation. Without it, those who most need protection are often the last to claim it.\n\nWhich assumption underlies the passage?","o":["People claim rights more when they know them","Every citizen already knows the law","Rights cannot be written down","Protection is needed by no one"],"e":"The passage supports: People claim rights more when they know them."},{"s":"Comprehension","q":"Passage: A law gives citizens rights, but a right that people do not know about is rarely used. Legal literacy therefore matters as much as legislation. Without it, those who most need protection are often the last to claim it.\n\nWho suffers most from a lack of legal literacy?","o":["Those who most need protection","Those who make laws","Judges","No particular group"],"e":"The passage supports: Those who most need protection."},{"s":"Comprehension","q":"Passage: Cities are often warmer than the land around them. Concrete and asphalt store heat by day and release it at night, while the loss of trees removes shade and cooling through transpiration.\n\nThe passage mainly explains","o":["why urban areas tend to be hotter","how trees are planted","why villages are crowded","how concrete is made"],"e":"The passage supports: why urban areas tend to be hotter."},{"s":"Comprehension","q":"Passage: Cities are often warmer than the land around them. Concrete and asphalt store heat by day and release it at night, while the loss of trees removes shade and cooling through transpiration.\n\nNight-time warmth in cities is linked to","o":["release of stored heat","more sunlight at night","higher rainfall","transpiration by concrete"],"e":"The passage supports: release of stored heat."},{"s":"Comprehension","q":"Passage: Cities are often warmer than the land around them. Concrete and asphalt store heat by day and release it at night, while the loss of trees removes shade and cooling through transpiration.\n\nWhich measure is most consistent with the passage?","o":["Increasing tree cover","Paving more open ground","Removing parks","Painting roads black"],"e":"The passage supports: Increasing tree cover."},{"s":"Comprehension","q":"Passage: Scientific knowledge is provisional. A theory is accepted because it explains the evidence and survives testing, not because it is beyond question. New evidence can lead to its revision, and this openness is a strength.\n\nAccording to the passage, a theory is accepted when it","o":["explains evidence and survives tests","is very old","cannot be questioned","is popular"],"e":"The passage supports: explains evidence and survives tests."},{"s":"Comprehension","q":"Passage: Scientific knowledge is provisional. A theory is accepted because it explains the evidence and survives testing, not because it is beyond question. New evidence can lead to its revision, and this openness is a strength.\n\nThe author regards revision of theories as","o":["a strength of science","a failure of science","impossible","unnecessary"],"e":"The passage supports: a strength of science."},{"s":"Comprehension","q":"Passage: Scientific knowledge is provisional. A theory is accepted because it explains the evidence and survives testing, not because it is beyond question. New evidence can lead to its revision, and this openness is a strength.\n\nWhich statement would the author reject?","o":["A good theory can never change","Evidence matters","Testing is important","Knowledge can improve"],"e":"The passage supports: A good theory can never change."},{"s":"Comprehension","q":"Passage: Microcredit helps a household start a small activity, but a loan alone does not create a market. Where buyers are few and roads are poor, borrowers may use credit for consumption and struggle to repay.\n\nThe passage suggests that credit works best when","o":["there is also access to markets","loans are used only for consumption","roads are absent","buyers are few"],"e":"The passage supports: there is also access to markets."},{"s":"Comprehension","q":"Passage: Microcredit helps a household start a small activity, but a loan alone does not create a market. Where buyers are few and roads are poor, borrowers may use credit for consumption and struggle to repay.\n\nThe author's view of microcredit is that it is","o":["useful but not sufficient","harmful in every case","a complete solution","irrelevant to households"],"e":"The passage supports: useful but not sufficient."},{"s":"Comprehension","q":"Passage: Microcredit helps a household start a small activity, but a loan alone does not create a market. Where buyers are few and roads are poor, borrowers may use credit for consumption and struggle to repay.\n\nPoor roads matter because they","o":["limit the reach of small businesses","increase the number of buyers","cancel loans","raise household income"],"e":"The passage supports: limit the reach of small businesses."},{"s":"Comprehension","q":"Passage: Public trust in statistics depends on independence. If numbers appear to change with the wishes of those in power, even accurate figures will be doubted, and policy loses a common basis for debate.\n\nThe key requirement for trusted statistics is","o":["independence of those who produce them","frequent changes","secrecy","agreement with government wishes"],"e":"The passage supports: independence of those who produce them."},{"s":"Comprehension","q":"Passage: Public trust in statistics depends on independence. If numbers appear to change with the wishes of those in power, even accurate figures will be doubted, and policy loses a common basis for debate.\n\nA likely result of doubted figures is","o":["debate without a shared factual basis","better policy at once","an end to all debate","more accurate surveys"],"e":"The passage supports: debate without a shared factual basis."},{"s":"Comprehension","q":"Passage: Public trust in statistics depends on independence. If numbers appear to change with the wishes of those in power, even accurate figures will be doubted, and policy loses a common basis for debate.\n\nThe passage implies that accuracy alone","o":["may not ensure trust","guarantees trust","is unimportant","is impossible"],"e":"The passage supports: may not ensure trust."},{"s":"Comprehension","q":"Passage: Sleep is not idle time for the brain. During it, memories from the day are sorted and strengthened. A student who trades sleep for extra hours of revision may therefore remember less.\n\nThe passage argues that sleep","o":["helps consolidate memory","wastes study time","stops brain activity","replaces studying"],"e":"The passage supports: helps consolidate memory."},{"s":"Comprehension","q":"Passage: Sleep is not idle time for the brain. During it, memories from the day are sorted and strengthened. A student who trades sleep for extra hours of revision may therefore remember less.\n\nThe advice most consistent with the passage is to","o":["revise and also sleep adequately","study all night","stop revising","sleep instead of studying"],"e":"The passage supports: revise and also sleep adequately."},{"s":"Comprehension","q":"Passage: Sleep is not idle time for the brain. During it, memories from the day are sorted and strengthened. A student who trades sleep for extra hours of revision may therefore remember less.\n\nThe word 'therefore' links memory loss to","o":["reduced sleep","extra food","too much sleep","short lessons"],"e":"The passage supports: reduced sleep."},{"s":"Comprehension","q":"Passage: Migration can ease poverty through money sent home, yet it may also leave villages short of young workers. Its effect depends on how the earnings are used and who remains behind.\n\nThe passage presents migration as having","o":["both benefits and costs","only benefits","only costs","no effect"],"e":"The passage supports: both benefits and costs."},{"s":"Comprehension","q":"Passage: Migration can ease poverty through money sent home, yet it may also leave villages short of young workers. Its effect depends on how the earnings are used and who remains behind.\n\nThe effect of migration depends partly on","o":["the use of the money sent home","the height of migrants","the colour of houses","nothing at all"],"e":"The passage supports: the use of the money sent home."},{"s":"Comprehension","q":"Passage: Migration can ease poverty through money sent home, yet it may also leave villages short of young workers. Its effect depends on how the earnings are used and who remains behind.\n\nA possible cost to villages is","o":["a shortage of young workers","more money","higher literacy","better roads"],"e":"The passage supports: a shortage of young workers."}]){const o=mix(c.o,R);out.push({s:c.s,q:c.q,o,a:o.indexOf(c.o[0]),e:c.e})}return out}
+
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function home(){clearInterval(T);PN=1;KEY="se_upsc_p1";const d=Math.max(0,Math.ceil((new Date("2027-05-23T09:30:00+05:30")-Date.now())/864e5)),x=load();
+m.innerHTML=`<div class=top><a class=back href="../">← Home</a></div>
+<section class=hero><small>CIVIL SERVICES / PRELIMS</small><h1>UPSC Model Papers</h1><p>100 questions · 200 marks · 2 hours</p><button onclick="intro(1)">${x&&!x.over?"Resume":"Start"} Paper 1 →</button></section>
+<div class="prog stat"><span><b>${d}</b> days to Prelims (23 May 2027)</span><span>Notification: <b>13 January 2027</b></span><span><b>+2</b> correct · <b>−0.66</b> wrong · <b>0</b> blank</span></div>
+<h2>Choose a paper</h2><div class=grid>${[1,2,3,4,5,6].map(n=>`<button class="tile c${n%8}" onclick="intro(${n})"><b>${n==6?"CSAT Paper II":"Model Paper "+n}</b><span>${n==6?"80 questions · qualifying":n==1?"GS Paper I · 100 questions":"GS revision · 100 questions"}</span></button>`).join("")}<button class="tile c0" onclick="location.href='practice.html'"><b>Practice Bank</b><span>All subjects</span></button><button class="tile c7" onclick="mains()"><b>Mains Writing</b><span>Essay and GS I–IV</span></button></div>
+<div class=card><h2>Previous Year Papers</h2><p><a href="https://upsc.gov.in/examinations/previous-question-papers" target=_blank rel=noopener>Official papers on upsc.gov.in</a>. Solve one every Sunday.</p></div>
+<div class=card><h2>Exam Pattern</h2><table><tr><th>Stage<th>Papers<th>Note<tr><td>Prelims<td>GS I (100 Q, 200) + CSAT (80 Q, 200)<td>CSAT: 33% to qualify<tr><td>Mains<td>Essay, GS I–IV, 2 Optional, 2 language<td>Written, 3 hours each<tr><td>Interview<td>Personality Test<td>Added to Mains for rank</table></div>
+<div class=card><h2>Study Plan</h2><table><tr><th>When<th>Focus<tr><td>Now–Jan<td>Polity, Modern History, Geography (NCERT first), optional subject<tr><td>Feb<td>Economy, Environment, Science &amp; Tech<tr><td>Mar<td>Art &amp; Culture, Ancient/Medieval, current affairs, first revision<tr><td>Apr–23 May<td>Full mocks, previous papers, error book, second revision<tr><td>June–Aug<td>Mains: answer writing, essay, ethics, optional</table>
+<p><b>Daily with a school job (4 h):</b> 1.5 h subject, 1 h newspaper + notes, 45 min MCQ, 45 min CSAT or one Mains answer.</p></div>
+<div class=card><h2>Syllabus Tracker</h2>${["Indian Polity","History and Culture","Geography","Economy","Environment","Science and Technology","Current Affairs","CSAT","Essay","Ethics (GS IV)","Optional"].map((t,i)=>`<label><input type=checkbox data-i="${i}"> ${t}</label><br>`).join("")}</div>
+`;
+let c={};try{c=JSON.parse(localStorage.getItem(KEY+"t"))||{}}catch(e){}
+m.querySelectorAll("[data-i]").forEach(b=>{b.checked=!!c[b.dataset.i];b.onchange=()=>{c[b.dataset.i]=b.checked;try{localStorage.setItem(KEY+"t",JSON.stringify(c))}catch(e){}}})}
+
+const MQ={"Essay":["Technology is a good servant but a poor master.","The strength of a nation lies in its classrooms.","Forests precede civilisations and deserts follow them."],
+"GS I":["Discuss the role of women in India's freedom struggle.","Why are Indian monsoons becoming less predictable?","Examine the impact of urbanisation on the joint family."],
+"GS II":["Is the office of the Governor in need of reform? Discuss.","How has the 73rd Amendment changed rural governance?","Assess the relevance of multilateral institutions for India."],
+"GS III":["Examine the causes of jobless growth in India.","How can India balance development with forest conservation?","Discuss the security challenges posed by cyber attacks."],
+"GS IV":["What does integrity mean for a civil servant? Give an example.","Can emotional intelligence improve public administration?","A senior asks you to backdate a file. What will you do, and why?"]};
+function mains(){clearInterval(T);scrollTo(0,0);let D={};try{D=JSON.parse(localStorage.getItem("se_upsc_mains"))||{}}catch(e){}
+m.innerHTML=`<div class=top><button onclick="home()">← Papers</button></div><h1>Mains Answer Writing</h1><p>Essay: 1000–1200 words. GS answers: 150–250 words. Answers are saved on this device.</p>`+Object.entries(MQ).map(([g,a])=>`<div class=card><h2>${g}</h2>${a.map((q,i)=>`<p><b>${i+1}. ${q}</b></p><textarea data-k="${g}${i}" rows=5 style="width:100%;padding:10px;border:2px solid #e8e1d6;border-radius:10px;font:inherit"></textarea><small></small>`).join("")}</div>`).join("");
+m.querySelectorAll("textarea").forEach(t=>{const count=()=>t.nextElementSibling.textContent=(t.value.trim()?t.value.trim().split(/\s+/).length:0)+" words";t.value=D[t.dataset.k]||"";count();t.oninput=()=>{D[t.dataset.k]=t.value;count();try{localStorage.setItem("se_upsc_mains",JSON.stringify(D))}catch(e){}}})}
+function intro(n){PN=n||1;KEY="se_upsc_p"+PN;Q=PN==1?P1:PN==6?csat():fromBank(PN);MK=PN==6?2.5:2;scrollTo(0,0);m.innerHTML=`<div class=paper><h2>SAURABH EDUVERSE<br>Model Test Booklet · ${PN==6?"CSAT Paper II":"General Studies Paper I · Model Paper "+PN}</h2><p><b>Time Allowed: Two Hours &nbsp; Maximum Marks: 200${PN>1&&PN<6?"<br>Revision paper drawn from the practice bank":""}</b><p><b>INSTRUCTIONS</b><ol><li>This booklet contains ${Q.length} questions. Each has four responses; choose only one.<li>Each correct answer carries ${MK} marks.<li>One-third of the marks of a question (${PN==6?"0.83":"0.66"}) is deducted for each wrong answer.<li>A question left blank carries no penalty.<li>The paper is submitted automatically when time ends. The clock keeps running if you close the page.</ol><p>Practice test made by Saurabh Eduverse. Not an official UPSC paper.</p>
+<input id=n placeholder="Candidate name"> <button onclick="start()">Start / Resume</button> <button onclick="home()">Back</button></div>`}
+function start(){const x=load();S=x&&!x.over?x:{n:$("#n").value||"Candidate",end:Date.now()+72e5,i:0,r:{},v:{}};save();paper();T=setInterval(tick,1000);tick()}
+function tick(){const t=Math.max(0,Math.round((S.end-Date.now())/1000));const el=$("#t");if(el)el.textContent=[t/3600,t/60%60,t%60].map(v=>String(v|0).padStart(2,"0")).join(":");if(!t)finish()}
+function paper(){const i=S.i,q=Q[i];m.innerHTML=`<div id=bar>⏱ <span id=t></span> · ${S.n.replace(/</g,"&lt;")} · Attempted ${Object.keys(S.r).length}/${Q.length}</div>
+<div class=paper><b>Q ${i+1}.</b> <div class=q>${q.q}</div>${q.o.map((o,k)=>`<label><input type=radio name=o ${S.r[i]===k?"checked":""} onchange="S.r[${i}]=${k};save();paper();tick()"> (${"abcd"[k]}) ${o}</label>`).join("")}
+<button onclick="go(${i-1})">Previous</button><button onclick="go(${i+1})">Next</button><button onclick="S.v[${i}]=!S.v[${i}];save();paper();tick()">Mark for review</button><button onclick="delete S.r[${i}];save();paper();tick()">Clear</button><button onclick="confirm('Submit the paper?')&&finish()">Submit</button></div>
+<div class=paper id=pal style="margin-top:8px">${Q.map((_,k)=>`<button class="${S.v[k]?"rev":S.r[k]!==undefined?"done":""} ${k==i?"cur":""}" onclick="go(${k})">${k+1}</button>`).join("")}</div>`}
+function go(k){if(k<0||k>=Q.length)return;S.i=k;save();paper();tick()}
+function finish(){clearInterval(T);S.over=true;save();let c=0,w=0,by={};Q.forEach((q,i)=>{const b=by[q.s]||(by[q.s]=[0,0,0]);b[2]++;if(S.r[i]===undefined)return;if(S.r[i]===q.a){c++;b[0]++}else{w++;b[1]++}});
+scrollTo(0,0);m.innerHTML=`<div class=paper><h2>Result: ${(c*MK-w*MK/3).toFixed(2)} / 200${PN==6?(c*MK-w*MK/3>=66?" · Qualified":" · Not qualified (need 66)"):""}</h2><p>Correct ${c} · Wrong ${w} · Unattempted ${Q.length-c-w}<table><tr><th>Subject<th>Correct<th>Wrong<th>Total</tr>${Object.entries(by).map(([s,b])=>`<tr><td>${s}<td>${b[0]}<td>${b[1]}<td>${b[2]}`).join("")}</table>
+<button onclick="home()">Home</button><button onclick="print()">Print</button><h3>Answer key</h3>${Q.map((q,i)=>`<p class=q><b>${i+1}.</b> ${q.q}
+<span class="${S.r[i]===q.a?"ok":"no"}">Your answer: ${S.r[i]===undefined?"—":q.o[S.r[i]]}</span>
+<b>Correct: ${q.o[q.a]}</b>. ${q.e}</p>`).join("")}</div>`}
+home();
+</script></html>

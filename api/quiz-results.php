@@ -1,31 +1,11 @@
 <?php
 // Live competition quiz results store. Data kept outside the public web folder.
+require __DIR__ . '/se-lib.php';
 header('Content-Type: application/json'); header('Cache-Control: no-store');
-// Allow the GitHub Pages copy of the site to send results here too.
-$__o = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($__o, ['https://ssharma3980-ux.github.io','https://saurbheduverse.in','https://www.saurbheduverse.in'], true)) {
-  header('Access-Control-Allow-Origin: ' . $__o); header('Vary: Origin');
-  header('Access-Control-Allow-Methods: GET, POST, OPTIONS'); header('Access-Control-Allow-Headers: Content-Type, X-Admin-PIN, X-Confirm'); header('Access-Control-Max-Age: 86400');
-}
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
-$dir = dirname(__DIR__, 2) . '/eduverse-data';
-if (!is_dir($dir)) @mkdir($dir, 0700, true);
-if (!is_writable($dir)) { $dir = __DIR__ . '/data'; if (!is_dir($dir)) { @mkdir($dir, 0700, true); file_put_contents($dir.'/.htaccess', "Require all denied\nDeny from all\n"); } }
+se_cors(); // the GitHub Pages copy of the site sends results here too
+$dir = se_data_dir();
 $file = $dir . '/quiz-results.jsonl';
-// Admin PIN hash: put the sha256 of the PIN in the file <data folder>/admin.pin (outside the public repo).
-// Until that file exists the old hash below is used; it is public in GitHub, so replace it soon.
-$PIN_HASH = 'af7b703f4db6a0aba5c8bfd78f267e9f94fa4b6f2a1c1ab8ec8ca8215769cc8d';
-if (is_file($dir . '/admin.pin')) { $h = trim((string)@file_get_contents($dir . '/admin.pin')); if (preg_match('/^[a-f0-9]{64}$/', $h)) $PIN_HASH = $h; }
-function pin_ok($p){ global $PIN_HASH; return is_string($p) && hash_equals($PIN_HASH, hash('sha256', $p)); }
-// Simple per-visitor rate limit kept in a small file (visitor = hashed IP).
-function rate($name, $max, $win, $hit) {
-  global $dir; $f = $dir . '/rate-' . $name . '.json'; $k = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '0') . 'qr'), 0, 16); $now = time();
-  $d = is_file($f) ? (json_decode((string)@file_get_contents($f), true) ?: []) : [];
-  foreach ($d as $kk => $arr) { $d[$kk] = array_values(array_filter($arr, function ($t) use ($now, $win) { return $t > $now - $win; })); if (!$d[$kk]) unset($d[$kk]); }
-  $over = count($d[$k] ?? []) >= $max; if ($hit && !$over) { $d[$k][] = $now; }
-  if (count($d) > 5000) $d = [];
-  @file_put_contents($f, json_encode($d), LOCK_EX); return $over;
-}
+// The admin PIN is checked by se-lib.php against <data folder>/admin.pin. Without that file nobody can read results.
 // Email each finished quiz to the teacher (one email per submission; a Live Quiz game = one email with all players).
 function notify_email($rows) {
   global $dir; if (!$rows) return;
@@ -98,20 +78,23 @@ function notify_admin($ok) {
   @mail($to, '=?UTF-8?B?'.base64_encode($subj).'?=', $body, $headers, '-fnoreply@saurbheduverse.in');
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  if (rate('post', 300, 3600, true)) { http_response_code(429); echo '{"ok":false}'; exit; }
+  if (se_rate('post', 300, 3600, true, 'qr')) { http_response_code(429); echo '{"ok":false}'; exit; }
   $raw = file_get_contents('php://input', false, null, 0, 60000);
   $d = json_decode($raw, true);
   if (!is_array($d)) { http_response_code(400); echo '{"ok":false}'; exit; }
-  $clean = function($v,$n){ return mb_substr(trim(strip_tags((string)$v)),0,$n); };
+  $clean = function($v,$n){ return is_scalar($v) ? mb_substr(trim(strip_tags((string)$v)),0,$n) : ''; };
+  $int = function($v,$max){ return is_numeric($v) ? (int)max(0, min($max, $v)) : 0; };
+  // These quizzes are marked in the browser, so a score is only as honest as the device that sent it. Keep it in range.
   // One result, or a batch {rows:[...]} sent by the Live Quiz host at the end of a game.
   $list = (isset($d['rows']) && is_array($d['rows'])) ? array_slice($d['rows'], 0, 200) : [$d];
   $out = ''; $saved = [];
   foreach ($list as $x) {
     if (!is_array($x)) continue;
+    $total = $int($x['total']??0, 501); $score = $int($x['score']??0, $total); $wrong = $int($x['wrong']??0, $total - $score);
     $row = [
       'quiz'=>$clean($x['quiz']??'',80),'name'=>$clean($x['name']??'',40),'cls'=>$clean($x['cls']??'',10),'sec'=>$clean($x['sec']??'',5),
-      'score'=>intval($x['score']??0),'total'=>intval($x['total']??0),'wrong'=>intval($x['wrong']??0),'skipped'=>intval($x['skipped']??0),
-      'used'=>intval($x['used']??0),'tabs'=>intval($x['tabs']??0),'pts'=>intval($x['pts']??0),'date'=>$clean($x['date']??'',40),'at'=>gmdate('c')
+      'score'=>$score,'total'=>$total,'wrong'=>$wrong,'skipped'=>$int($x['skipped']??0, $total - $score - $wrong),
+      'used'=>$int($x['used']??0, 86400),'tabs'=>$int($x['tabs']??0, 999),'pts'=>$int($x['pts']??0, 1000000),'date'=>$clean($x['date']??'',40),'at'=>gmdate('c')
     ];
     if ($row['name']==='' || $row['total']<=0 || $row['total']>500) continue;
     $out .= json_encode($row, JSON_UNESCAPED_UNICODE)."\n"; $saved[] = $row;
@@ -123,10 +106,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   echo '{"ok":true}'; exit;
 }
 $pin = $_SERVER['HTTP_X_ADMIN_PIN'] ?? '';
-if (rate('pin', 8, 900, false)) { http_response_code(429); echo '{"ok":false,"error":"locked"}'; exit; }
-if (!pin_ok($pin)) { rate('pin', 8, 900, true); notify_admin(false); http_response_code(403); echo '{"ok":false,"error":"pin"}'; exit; }
+if (se_pin_hash() === '') { http_response_code(503); echo '{"ok":false,"error":"not_set"}'; exit; }
+if (se_rate('pin', 8, 900, false, 'qr')) { http_response_code(429); echo '{"ok":false,"error":"locked"}'; exit; }
+if (!se_pin_ok($pin)) { se_rate('pin', 8, 900, true, 'qr'); notify_admin(false); http_response_code(403); echo '{"ok":false,"error":"pin"}'; exit; }
 notify_admin(true);
-if (($_GET['action'] ?? '') === 'clear' && ($_SERVER['HTTP_X_CONFIRM'] ?? '') === 'yes') { @unlink($file); echo '{"ok":true}'; exit; }
+if (($_GET['action'] ?? '') === 'clear' && ($_SERVER['HTTP_X_CONFIRM'] ?? '') === 'yes') {
+  // Cleared results are kept as a dated archive in the private folder, so a slip can be undone.
+  $ok = !is_file($file) || @rename($file, $dir . '/quiz-results-cleared-' . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(2)) . '.jsonl');
+  if (!$ok) http_response_code(500); echo json_encode(['ok' => $ok]); exit;
+}
 $rows = [];
 if (file_exists($file)) foreach (file($file, FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if ($r) $rows[] = $r; }
 echo json_encode(['ok'=>true,'rows'=>$rows], JSON_UNESCAPED_UNICODE);

@@ -28,6 +28,7 @@
     --border: rgba(15, 23, 42, 0.1);
     --text: #111827;
     --muted: #5b6478;
+    --danger: #c4264c;
     --shadow: 0 18px 50px -24px rgba(30, 41, 90, 0.35);
     color-scheme: light;
   }
