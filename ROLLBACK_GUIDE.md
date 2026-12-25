@@ -2,8 +2,8 @@
 
 The release changes files only. No table is changed, so going back does not touch student data.
 
-1. **Note the commit** that is live before the release. On 25 December 2026 it was `300c5cb` on `hostinger`.
-2. **Go back:** make a new commit on `hostinger` that undoes the merge (`git revert -m 1 <merge>`), push, and deploy. Do not rewrite the branch's history.
+1. **Note the commit** that is live before the release. Before the release of 26 December 2026 it was `ac9bf73` on `hostinger`.
+2. **Go back:** make a new commit on `hostinger` that undoes the merge (`git revert -m 1 <merge>`), push, and deploy. Do not rewrite the branch's history. The release took over 68 pages that only the server had (AURA, NCERT, UPSC, Articles and others), and undoing it would delete them. So before you commit the revert, run `git checkout 662c846 -- <those paths>`; the paths are the ones the commit "List server-only pages…" added to `.gitignore`.
 3. **Change `V` in `sw.js` again**, or phones keep showing the withdrawn version.
 4. **If Git cannot help:** Hostinger, Files, Backups, restore `public_html` only. Do not restore `eduverse-data` or `eduverse-eclass`, or newer results are lost.
 5. Check home, one practice set, E-Class login and one game.

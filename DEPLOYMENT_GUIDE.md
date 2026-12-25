@@ -10,6 +10,8 @@
 4. In Hostinger, confirm there is a file backup from today, and download `eduverse-data` and `eduverse-eclass`.
 5. Compare tracked files on the server with `hostinger`. The Git deploy overwrites edits made on the server. This happened on 25 December 2026: a push for new games put an older home page back, and the AURA, NCERT, UPSC, World and Articles links and 17 games left the live menus. Their files are still on the server, and this branch brings the links back.
 
+6. If the release adds a file that the server already has and `hostinger` does not, Git refuses the whole pull and the old site stays. First push a commit to `hostinger` that lists those files in `.gitignore`, check that it arrived, then release.
+
 ## Release
 
 1. Merge the pull request into `hostinger`.
