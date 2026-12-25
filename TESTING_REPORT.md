@@ -27,3 +27,7 @@ Browser checks need `BASE`, `CHROME` and Playwright; start the local server with
 - Looked at by eye: home and class pages at 3840×2160, Practice at 1920×1080.
 
 **Not tested:** real phones and smart boards, Safari and Firefox, a screen reader, live AI answers, email delivery, video rooms, many users at once.
+
+## Live check after the release (26 December 2026, India time)
+Opened in a cloud browser at desktop and narrow width: first choice, Class 9 home and Practice, SSC home and one practice question with its explanation, Games, AURA, MyPath, NCERT Solutions, E-Class and Space Mission. All loaded. That browser has no 3D support, so Space Mission showed its text version; the 3D view was tested only before release. The internal docs address returns "not found". The server error log had no new entries.
+Not tried live: logins, AI answers, email, real phones, smart boards, Safari and Firefox.

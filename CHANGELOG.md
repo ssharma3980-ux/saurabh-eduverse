@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released: advanced redesign (25 December 2026)
+## Released 26 December 2026 (India time): advanced redesign, commit 2fb4f5e
 
 **New**
 - A first choice: school student, competitive exam student, teacher, parent or guest. The home page, menu, Practice and More then show only what fits (docs/VISITOR_CHOICE.md). The visitor, class and exam are picked from drop-down menus.
