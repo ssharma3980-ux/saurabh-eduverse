@@ -2,7 +2,7 @@
    Loaded only when a matching explanation is on screen. Uses the three.js copy the games already use (games/vendor/three-r128).
    Topic3D.mount(box,id) draws one scene; opening another one, or leaving the page, frees the old one. */
 window.Topic3D=(function(){
-const SRC='games/vendor/three-r128/three.min.js';
+const SRC=(window.SITE_BASE||'')+'games/vendor/three-r128/three.min.js';
 let lib=null,cur=null,T;
 const C={blue:0x3b82f6,sky:0x7dd3fc,red:0xef4444,gold:0xfbbf24,green:0x22c55e,pink:0xf472b6,vio:0xa78bfa,teal:0x2dd4bf,grey:0x94a3b8,white:0xf1f5f9,brown:0xa16207,dark:0x334155};
 function load(){if(window.THREE)return Promise.resolve();return lib||(lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src=SRC;s.onload=ok;s.onerror=()=>{lib=null;no()};document.head.appendChild(s)}))}
