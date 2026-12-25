@@ -2,7 +2,7 @@
 
 Branch `update/opus-advanced-redesign`. Read PROJECT_STATUS.md first, then this.
 
-**Rules that hold:** no direct commits to `main`; no merge or release without the owner's yes; a push to `hostinger` may go live; fetch before pushing, because other sessions work here too; keep addresses and existing content; no secrets or student data in Git; never change questions silently.
+**Rules that hold:** no direct commits to `main`; no merge or release without the owner's yes; a push to `hostinger` goes live by itself; fetch before pushing, because other sessions work here too; keep addresses and existing content; no secrets or student data in Git; never change questions silently.
 
 **After a change**
 1. Changed a script or style: `node tools/stamp.mjs`

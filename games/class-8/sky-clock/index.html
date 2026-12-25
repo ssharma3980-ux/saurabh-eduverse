@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<title>Sky Clock · Keeping Time with the Skies · Class 8 Science · Saurabh's Eduverse</title>
+<meta name="description" content="Sky Clock: five Class 8 Science missions on phases of the Moon, moonrise, eclipses, the solar day and calendars, with live sky simulations. Saurabh's Eduverse.">
+<link rel="preload" href="img/hero.webp" as="image">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#04050c;color:#eef1ff;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+#gl,#c2{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#c2{display:none}
+.scr{position:fixed;inset:0;display:none;z-index:5}
+.scr.on{display:block}
+/* home */
+#home{background:#04050c url(img/hero.webp) center/cover no-repeat;overflow:auto}
+#home:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(3,4,12,.92) 0%,rgba(3,4,12,.65) 45%,rgba(3,4,12,.1) 100%);pointer-events:none}
+.hwrap{position:relative;max-width:1180px;margin:0 auto;padding:28px 26px 40px}
+.brand{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#ffcf7a;font-weight:700}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.02;margin:10px 0 6px;font-weight:800;letter-spacing:-.01em}
+h1 span{background:linear-gradient(90deg,#ffe2a6,#ffb347 45%,#9fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#c6cdf0;font-size:clamp(15px,1.6vw,19px);max-width:560px}
+.chip{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);font-size:13px;color:#dfe4ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px;max-width:860px}
+.card{position:relative;text-align:left;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(160deg,rgba(28,34,70,.78),rgba(10,12,28,.82));border:1px solid rgba(150,170,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .18s,border-color .18s,box-shadow .18s;min-height:150px}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,200,120,.55);box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 1px rgba(255,190,100,.2)}
+.card .n{font-size:12px;letter-spacing:.16em;color:#9fb2ff;font-weight:700}
+.card .t{font-size:20px;font-weight:750;margin:6px 0 6px}
+.card .d{font-size:14px;color:#b8c0e6;line-height:1.4}
+.card .ic{position:absolute;right:14px;top:14px;width:46px;height:46px;border-radius:50%;background-size:cover}
+.stars{margin-top:10px;font-size:18px;letter-spacing:3px;color:#59607f}
+.stars b{color:#ffc94d;font-weight:400}
+.foot{margin-top:26px;color:#8c95c0;font-size:13px}
+.badge{display:none;margin-top:18px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,rgba(255,190,80,.22),rgba(120,170,255,.18));border:1px solid rgba(255,200,120,.5);font-weight:650;max-width:560px}
+/* hud */
+#hud{position:fixed;left:0;right:0;top:0;z-index:8;display:none;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(180deg,rgba(3,4,12,.85),rgba(3,4,12,0));pointer-events:none}
+#hud>*{pointer-events:auto}
+.hb{padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-weight:650;font-size:15px}
+.hb:hover{background:rgba(255,255,255,.18)}
+#mtitle{font-weight:750;font-size:18px;text-shadow:0 2px 8px #000}
+#mprog{margin-left:auto;font-size:15px;color:#ffd98a;font-weight:700;text-shadow:0 2px 6px #000}
+/* panel */
+#panel{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;width:min(780px,calc(100% - 20px));display:none;padding:14px 16px 14px;border-radius:18px;background:rgba(9,12,30,.84);border:1px solid rgba(150,170,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#q{font-size:clamp(15px,1.7vw,19px);line-height:1.4;font-weight:600}
+#q small{display:block;font-weight:400;color:#aeb7e2;font-size:.82em;margin-top:3px}
+#ctl{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{padding:10px 14px;border-radius:12px;background:rgba(120,140,255,.16);border:1px solid rgba(150,170,255,.32);font-weight:600;font-size:15px}
+.opt:hover{background:rgba(120,140,255,.3)}
+.opt.ok{background:rgba(60,200,120,.35);border-color:#5fe39a}
+.opt.no{background:rgba(240,80,80,.3);border-color:#ff7b7b}
+.go{padding:10px 16px;border-radius:12px;background:linear-gradient(180deg,#ffbf55,#f08a24);color:#1d1203;font-weight:800;font-size:15px}
+.rng{flex:1 1 260px;display:flex;align-items:center;gap:10px;font-size:14px;color:#cdd3f5}
+.rng input{flex:1;accent-color:#ffb347;height:28px}
+.rd{min-width:92px;font-weight:700;color:#ffd98a;font-variant-numeric:tabular-nums}
+#fb{margin-top:8px;font-size:14.5px;line-height:1.45;color:#d9def8;display:none}
+#fb.ok{color:#9ff0c2}#fb.no{color:#ffb0a8}
+/* readout */
+#ro{position:fixed;right:14px;top:62px;z-index:7;display:none;min-width:210px;padding:10px 12px;border-radius:14px;background:rgba(9,12,30,.72);border:1px solid rgba(150,170,255,.2);font-size:14px;line-height:1.55;backdrop-filter:blur(6px)}
+#ro b{color:#ffd98a}
+#inset{position:fixed;z-index:6;display:none;border-radius:14px;border:2px solid rgba(255,200,120,.7);box-shadow:0 0 0 4px rgba(0,0,0,.35);pointer-events:none}
+#inset span{position:absolute;left:8px;top:6px;font-size:12px;font-weight:700;color:#ffd98a;text-shadow:0 1px 3px #000}
+#lbls{position:fixed;inset:0;z-index:6;pointer-events:none}
+#lbls div{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap}
+/* modal */
+#modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(2,3,10,.7);backdrop-filter:blur(4px)}
+#modal .box{width:min(560px,92vw);padding:24px 22px;border-radius:22px;background:linear-gradient(160deg,#18204a,#0a0d22);border:1px solid rgba(255,200,120,.45);text-align:center}
+#modal h2{font-size:26px;margin-bottom:6px}
+#modal .big{font-size:42px;letter-spacing:8px;color:#ffc94d;margin:6px 0 10px}
+#modal ul{text-align:left;margin:10px 0 16px 20px;color:#ccd3f5;line-height:1.5;font-size:15px}
+.cards{display:flex;gap:10px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.cards img{width:110px;height:110px;border-radius:14px;background:#000;border:1px solid rgba(255,255,255,.15)}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:30;padding:10px 18px;border-radius:99px;font-weight:700;display:none}
+@media (max-width:640px){#ro{top:auto;bottom:auto;right:8px;top:56px;font-size:12px;min-width:160px}.hb{padding:7px 10px;font-size:13px}#mtitle{font-size:15px}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="c2"></canvas>
+<div id="lbls"></div>
+<div id="inset"><span id="insetT">View from Earth</span></div>
+
+<section id="home" class="scr on">
+ <div class="hwrap">
+  <div class="brand">Saurabh's Eduverse · Class 8 Science · Chapter 11</div>
+  <h1><span>Sky Clock</span><br>Keeping Time with the Skies</h1>
+  <p class="sub">Move the Moon, run the sky, hunt eclipses and build a calendar. Every picture moves by the same rules as the real sky.</p>
+  <div class="chip">5 missions · 3 stars each · works on smart boards</div>
+  <div class="grid" id="grid"></div>
+  <div class="badge" id="badge">🏅 Sky Master! You finished all five missions. Show this screen to your teacher.</div>
+  <p class="foot">Art rendered in Blender for Saurabh's Eduverse. Sizes and distances in the space views are not to scale.</p>
+ </div>
+</section>
+
+<div id="hud"><button class="hb" id="bHome">⟵ Missions</button><div id="mtitle"></div><div id="mprog"></div></div>
+<div id="ro"></div>
+<div id="panel"><div id="q"></div><div id="ctl"></div><div id="fb"></div></div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script src="../../vendor/three-r128/three.min.js"></script>
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s), D2R=Math.PI/180, R2D=180/Math.PI;
+const SYN=29.53, TROP=365.24, LUNY=354.37;
+const SK='skyclock8'; let SAVE={};
+try{SAVE=JSON.parse(localStorage.getItem(SK)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(SK,JSON.stringify(SAVE))}catch(e){}}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function hhmm(t){t=((t%24)+24)%24;let h=Math.floor(t),m=Math.round((t-h)*60);if(m==60){h=(h+1)%24;m=0}const ap=h<12?'AM':'PM';const h12=h%12||12;return h12+':'+String(m).padStart(2,'0')+' '+ap}
+let AC=null;
+function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);const t=AC.currentTime;o.type='sine';
+ if(ok){o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(880,t+.09)}else{o.frequency.setValueAtTime(220,t);o.frequency.setValueAtTime(170,t+.12)}
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.start(t);o.stop(t+.3)}catch(e){}}
+function toast(msg,ok){const t=$('#toast');t.textContent=msg;t.style.display='block';t.style.background=ok?'rgba(40,170,100,.92)':'rgba(200,60,60,.92)';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',1400)}
+
+const PH=[
+ {k:'new',n:'New Moon (Amavasya)',a:0},
+ {k:'waxing-crescent',n:'Waxing Crescent',a:45},
+ {k:'first-quarter',n:'First Quarter (half Moon)',a:90},
+ {k:'waxing-gibbous',n:'Waxing Gibbous',a:135},
+ {k:'full',n:'Full Moon (Purnima)',a:180},
+ {k:'waning-gibbous',n:'Waning Gibbous',a:225},
+ {k:'last-quarter',n:'Last Quarter (half Moon)',a:270},
+ {k:'waning-crescent',n:'Waning Crescent',a:315}];
+function phaseOf(e){e=((e%360)+360)%360;return PH[Math.round(e/45)%8]}
+function litPct(e){return Math.round((1-Math.cos(e*D2R))/2*100)}
+
+/* ================= UI plumbing ================= */
+const panel=$('#panel'),Q=$('#q'),CTL=$('#ctl'),FB=$('#fb');
+function ask(html){Q.innerHTML=html;CTL.innerHTML='';FB.style.display='none';FB.className=''}
+function fb(html,ok){FB.innerHTML=html;FB.style.display='block';FB.className=ok===true?'ok':ok===false?'no':''}
+function btn(label,cls,fn){const b=document.createElement('button');b.className=cls;b.innerHTML=label;b.onclick=fn;CTL.appendChild(b);return b}
+function slider(label,min,max,step,val,fmt,fn){const w=document.createElement('label');w.className='rng';w.innerHTML='<span>'+label+'</span>';const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=val;const r=document.createElement('span');r.className='rd';r.textContent=fmt(+val);i.oninput=()=>{r.textContent=fmt(+i.value);fn(+i.value)};w.appendChild(i);w.appendChild(r);CTL.appendChild(w);return {i,set(v){i.value=v;r.textContent=fmt(+v)}}}
+/* multiple choice: opts [[label,correct,explain]] -> cb(correctFirstTry) */
+function mcq(opts,cb){let tried=false;shuffle(opts).forEach(o=>{const b=btn(o[0],'opt',()=>{if(b.disabled)return;
+ if(o[1]){b.classList.add('ok');beep(true);fb('✔ '+(o[2]||'Correct!'),true);CTL.querySelectorAll('.opt').forEach(x=>x.disabled=true);const first=!tried;setTimeout(()=>cb(first),1500)}
+ else{tried=true;b.classList.add('no');beep(false);fb('✘ '+(o[2]||'Not quite, try again.'),false)}})})}
+let M=null; /* current mission */
+function setProg(t){$('#mprog').textContent=t}
+function startMission(m){M=m;$('#home').classList.remove('on');$('#hud').style.display='flex';panel.style.display='block';$('#mtitle').textContent=m.title;m.mistakes=0;m.start()}
+function endMission(id,learned){const m=M;const stars=m.mistakes<=1?3:m.mistakes<=3?2:1;SAVE[id]=Math.max(SAVE[id]||0,stars);save();
+ $('#mbox').innerHTML='<h2>Mission complete!</h2><div class="big">'+'★'.repeat(stars)+'<span style="color:#3a4166">'+'★'.repeat(3-stars)+'</span></div><b>What you found out</b><ul>'+learned.map(x=>'<li>'+x+'</li>').join('')+'</ul><button class="go" id="mOK">Back to missions</button> <button class="opt" id="mAgain">Play again</button>';
+ $('#modal').style.display='flex';$('#mOK').onclick=()=>{$('#modal').style.display='none';goHome()};$('#mAgain').onclick=()=>{$('#modal').style.display='none';const mm=M;stopAll();startMission(mm)}}
+function stopAll(){if(M&&M.stop)M.stop();M=null;G.active=false;$('#gl').style.visibility='hidden';$('#c2').style.display='none';$('#inset').style.display='none';$('#ro').style.display='none';$('#lbls').innerHTML='';cancelAnimationFrame(C2.raf)}
+function goHome(){stopAll();$('#hud').style.display='none';panel.style.display='none';$('#home').classList.add('on');buildHome()}
+$('#bHome').onclick=goHome;
+
+/* ================= 3D space scene (missions 1 & 3) ================= */
+const G={active:false};
+function initGL(){
+ if(G.r)return true;
+ let r;try{r=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,powerPreference:'high-performance'})}catch(e){return false}
+ G.r=r;r.setPixelRatio(Math.min(devicePixelRatio||1,1.5));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+ const S=G.scene=new THREE.Scene();
+ G.cam=new THREE.PerspectiveCamera(45,1,.1,1000);
+ G.inCam=new THREE.PerspectiveCamera(22,1,.05,500);
+ G.sideCam=new THREE.OrthographicCamera(-8,8,4,-4,.1,200);
+ const TL=new THREE.TextureLoader();const tex=(u,c)=>{const t=TL.load(u);if(c)t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t};
+ /* stars */
+ const n=1800,pos=new Float32Array(n*3),col=new Float32Array(n*3);
+ for(let i=0;i<n;i++){const u=Math.random()*2-1,th=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u),rr=300;pos[i*3]=rr*s*Math.cos(th);pos[i*3+1]=rr*u;pos[i*3+2]=rr*s*Math.sin(th);const b=.45+Math.random()*.55,w=Math.random();col[i*3]=b*(w<.15?1:.85);col[i*3+1]=b*.9;col[i*3+2]=b*(w>.8?1:.95)}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));sg.setAttribute('color',new THREE.BufferAttribute(col,3));
+ S.add(new THREE.Points(sg,new THREE.PointsMaterial({size:1.3,vertexColors:true,sizeAttenuation:false})));
+ /* sun */
+ const L=G.sun=new THREE.DirectionalLight(0xfff3e0,3.0);L.position.set(60,0,0);S.add(L);S.add(new THREE.AmbientLight(0x223355,.06));
+ const gc=document.createElement('canvas');gc.width=gc.height=256;const gx=gc.getContext('2d');const gr=gx.createRadialGradient(128,128,0,128,128,128);
+ gr.addColorStop(0,'rgba(255,255,240,1)');gr.addColorStop(.12,'rgba(255,240,190,1)');gr.addColorStop(.25,'rgba(255,190,90,.55)');gr.addColorStop(.6,'rgba(255,140,40,.12)');gr.addColorStop(1,'rgba(255,120,0,0)');gx.fillStyle=gr;gx.fillRect(0,0,256,256);
+ const sp=G.sunSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(gc),depthWrite:false,blending:THREE.AdditiveBlending}));sp.position.set(30,0,0);sp.scale.set(16,16,1);S.add(sp);
+ /* sun rays */
+ const rays=G.rays=new THREE.Group();const rm=new THREE.LineBasicMaterial({color:0xffc870,transparent:true,opacity:.35});
+ for(let k=-3;k<=3;k++){const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(22,0,k*1.6),new THREE.Vector3(9,0,k*1.6)]);rays.add(new THREE.Line(g,rm))}S.add(rays);
+ /* earth */
+ const E=G.earth=new THREE.Group();S.add(E);
+ const em=new THREE.Mesh(new THREE.SphereGeometry(1.6,64,48),new THREE.MeshStandardMaterial({map:tex('img/earth.webp',1),roughness:.75,metalness:0}));E.add(em);G.earthMesh=em;
+ const cm=new THREE.Mesh(new THREE.SphereGeometry(1.625,64,48),new THREE.MeshStandardMaterial({color:0xffffff,alphaMap:tex('img/clouds.webp'),transparent:true,depthWrite:false,roughness:1}));E.add(cm);G.clouds=cm;
+ const am=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.BackSide,uniforms:{},
+  vertexShader:'varying vec3 vN;varying vec3 vV;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-abs(dot(vN,vV)),2.2);gl_FragColor=vec4(.35,.62,1.,1.)*f*1.3;}'});
+ E.add(new THREE.Mesh(new THREE.SphereGeometry(1.78,48,32),am));
+ E.rotation.z=23.4*D2R;
+ /* moon */
+ const mo=G.moon=new THREE.Mesh(new THREE.SphereGeometry(.55,64,48),new THREE.MeshStandardMaterial({map:tex('img/moon.webp',1),bumpMap:tex('img/moon-bump.webp'),bumpScale:.025,roughness:1,metalness:0}));S.add(mo);
+ /* orbit line */
+ G.orbitGeo=new THREE.BufferGeometry();G.orbitGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(129*3),3));
+ G.orbit=new THREE.Line(G.orbitGeo,new THREE.LineDashedMaterial({color:0x8fa8ff,dashSize:.25,gapSize:.18,transparent:true,opacity:.75}));S.add(G.orbit);
+ /* ecliptic disc (mission 3) */
+ G.ecl=new THREE.Mesh(new THREE.CircleGeometry(9,96),new THREE.MeshBasicMaterial({color:0xffc070,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false}));G.ecl.rotation.x=-Math.PI/2;S.add(G.ecl);
+ G.lineSE=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-14,0,0),new THREE.Vector3(26,0,0)]),new THREE.LineBasicMaterial({color:0xffc070,transparent:true,opacity:.6}));S.add(G.lineSE);
+ /* Earth shadow cone & node line */
+ const cone=new THREE.Mesh(new THREE.ConeGeometry(1.6,14,48,1,true),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.45,depthWrite:false,side:THREE.DoubleSide}));
+ cone.rotation.z=-Math.PI/2;cone.position.set(-7,0,0);G.cone=cone;S.add(cone);
+ G.nodeLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-8,0,0),new THREE.Vector3(8,0,0)]),new THREE.LineDashedMaterial({color:0xff7ad9,dashSize:.3,gapSize:.2}));G.nodeLine.computeLineDistances();S.add(G.nodeLine);
+ /* camera control */
+ G.view={th:-.6,ph:1.05,r:17,tx:0,tz:0};
+ const el=$('#gl');let drag=null,pinch=0;
+ el.addEventListener('pointerdown',e=>{if(!G.active)return;el.setPointerCapture(e.pointerId);
+  if(G.onPick&&G.onPick(e,'down')){drag={mode:'pick'};return}drag={mode:'orbit',x:e.clientX,y:e.clientY}});
+ el.addEventListener('pointermove',e=>{if(!drag)return;if(drag.mode=='pick'){G.onPick(e,'move');return}
+  G.view.th-=(e.clientX-drag.x)*.006;G.view.ph=Math.min(1.5,Math.max(.08,G.view.ph-(e.clientY-drag.y)*.006));drag.x=e.clientX;drag.y=e.clientY});
+ const up=()=>{drag=null};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('wheel',e=>{if(!G.active)return;e.preventDefault();G.view.r=Math.min(40,Math.max(8,G.view.r*(1+Math.sign(e.deltaY)*.08)))},{passive:false});
+ addEventListener('resize',resize);resize();
+ return true}
+function resize(){const w=innerWidth,h=innerHeight;if(G.r){G.r.setSize(w,h,false);G.cam.aspect=w/h;G.cam.updateProjectionMatrix()}const c=$('#c2');const pr=Math.min(devicePixelRatio||1,2);c.width=w*pr;c.height=h*pr;C2.pr=pr;C2.w=w;C2.h=h}
+function insetRect(){const s=Math.round(Math.min(innerWidth,innerHeight)*(innerWidth<700?.3:.34));const top=innerWidth<700?56:62;const x=innerWidth<700?8:14;return {x,y:top,w:G.insetWide?Math.round(s*1.7):s,h:s}}
+function setPts(pts){const a=G.orbitGeo.attributes.position;pts.forEach((p,i)=>a.setXYZ(i,p.x,p.y,p.z));a.needsUpdate=true;G.orbitGeo.computeBoundingSphere();G.orbit.computeLineDistances()}
+function moonPos(e,beta){const R=6;return new THREE.Vector3(R*Math.cos(e*D2R)*Math.cos(beta),R*Math.sin(beta),-R*Math.sin(e*D2R)*Math.cos(beta))}
+function glLoop(){if(!G.active)return;requestAnimationFrame(glLoop);const t=performance.now()/1000;
+ if(G.tick)G.tick(t);
+ const v=G.view;G.cam.position.set(v.tx+v.r*Math.sin(v.ph)*Math.cos(v.th),v.r*Math.cos(v.ph),v.tz+v.r*Math.sin(v.ph)*Math.sin(v.th));G.cam.lookAt(v.tx,0,v.tz);
+ G.earthMesh.rotation.y+=.002;G.clouds.rotation.y+=.0026;
+ const r=G.r,w=innerWidth,h=innerHeight;r.setScissorTest(false);r.setViewport(0,0,w,h);r.clear();r.render(G.scene,G.cam);
+ if(G.insetCam){const R=insetRect();const ins=$('#inset');ins.style.display='block';ins.style.left=R.x+'px';ins.style.top=R.y+'px';ins.style.width=R.w+'px';ins.style.height=R.h+'px';
+  const cam=G.insetCam;if(cam.isPerspectiveCamera){cam.aspect=R.w/R.h;cam.updateProjectionMatrix()}
+  r.setScissorTest(true);r.setScissor(R.x,h-R.y-R.h,R.w,R.h);r.setViewport(R.x,h-R.y-R.h,R.w,R.h);r.setClearColor(0x000000,1);r.clear();
+  const hide=G.insetHide||[];hide.forEach(o=>o.visible=false);r.render(G.scene,cam);hide.forEach(o=>o.visible=true);r.setScissorTest(false)}
+ if(G.labels)G.labels()}
+function startGL(){if(!initGL()){alert('3D graphics are not available on this device. Try another browser.');return false}
+ $('#gl').style.visibility='visible';G.active=true;G.tick=null;G.onPick=null;G.labels=null;G.insetCam=null;G.insetHide=[];G.insetWide=false;resize();requestAnimationFrame(glLoop);return true}
+function proj(v){const p=v.clone().project(G.cam);return {x:(p.x+1)/2*innerWidth,y:(1-p.y)/2*innerHeight,z:p.z}}
+function setLabels(list){const box=$('#lbls');box.innerHTML='';const els=list.map(l=>{const d=document.createElement('div');d.textContent=l.t;if(l.c)d.style.color=l.c;box.appendChild(d);return d});
+ G.labels=()=>list.forEach((l,i)=>{const p=proj(typeof l.p=='function'?l.p():l.p);els[i].style.display=p.z<1?'block':'none';els[i].style.left=p.x+'px';els[i].style.top=(p.y+(l.dy||0))+'px'})}
+
+/* ================= Mission 1: Moon Phase Lab ================= */
+const M1={id:'m1',title:'Mission 1 · Moon Phase Lab',
+ start(){if(!startGL())return;const m=this;m.e=40;m.round=0;
+  G.sunSprite.position.set(30,0,0);G.rays.visible=true;G.ecl.visible=false;G.lineSE.visible=false;G.cone.visible=false;G.nodeLine.visible=false;
+  Object.assign(G.view,{th:-1.25,ph:.55,r:18,tx:0,tz:0});
+  const pts=[];for(let i=0;i<=128;i++)pts.push(moonPos(i/128*360,0));setPts(pts);
+  G.insetCam=G.inCam;G.insetHide=[G.earth];$('#insetT').textContent='Seen from Earth';
+  $('#ro').style.display='block';
+  setLabels([{t:'☀ Sunlight comes from here',p:new THREE.Vector3(12,0,-5.5),c:'#ffd98a'},{t:'Earth',p:new THREE.Vector3(0,-2.3,0)},{t:'Moon',p:()=>G.moon.position.clone().add(new THREE.Vector3(0,-1,0))}]);
+  const plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+  G.onPick=(ev,ph)=>{mv.set(ev.clientX/innerWidth*2-1,-(ev.clientY/innerHeight)*2+1);ray.setFromCamera(mv,G.cam);
+   if(ph=='down'){const hit=ray.intersectObject(G.moon).length>0;if(!hit)return false}
+   const p=new THREE.Vector3();if(ray.ray.intersectPlane(plane,p)){m.e=((Math.atan2(-p.z,p.x)*R2D)+360)%360;m.sl&&m.sl.set(m.e/360*SYN)}return true};
+  G.tick=()=>{m.place()};m.targets=shuffle(PH.map(p=>p.k)).slice(0,5);m.drag();},
+ place(){const e=this.e;G.moon.position.copy(moonPos(e,0));G.moon.rotation.y=e*D2R+Math.PI;
+  G.inCam.position.copy(G.moon.position.clone().normalize().multiplyScalar(1.7));G.inCam.up.set(0,1,0);G.inCam.lookAt(G.moon.position);
+  const p=phaseOf(e);$('#ro').innerHTML='Days after New Moon: <b>'+(e/360*SYN).toFixed(1)+'</b><br>Phase: <b>'+p.n+'</b><br>Lit part we see: <b>'+litPct(e)+'%</b><br><span style="color:#9aa6d8;font-size:12px">Drag the Moon or use the slider</span>'},
+ drag(){const m=this;setProg('Round '+(m.round+1)+' of 9');const k=m.targets[m.round];const ph=PH.find(p=>p.k==k);
+  ask('Move the Moon in its orbit so that people on Earth see a <span style="color:#ffd98a">'+ph.n+'</span>.<small>The bright half of the Moon always faces the Sun. Check the “Seen from Earth” window.</small>');
+  m.sl=slider('Day',0,SYN,.1,m.e/360*SYN,v=>v.toFixed(1),v=>{m.e=v/SYN*360});
+  btn('Check','go',()=>{const got=phaseOf(m.e);if(got.k==k){beep(true);toast('Correct!',true);
+    const why={new:'The Moon is between Earth and Sun, so its lit half faces away from us.',full:'Earth is between Sun and Moon, so we face the whole lit half.','first-quarter':'Moon is a quarter of the way round, so we see half of the lit half, on the right.','last-quarter':'Three quarters of the way round: the left half is lit.','waxing-crescent':'Just past New Moon: a thin lit sliver on the right side.','waning-crescent':'Just before New Moon: a thin sliver on the left.','waxing-gibbous':'Between half and full: more than half lit, growing.','waning-gibbous':'Just after full: more than half lit, shrinking.'}[k];
+    fb('✔ '+why,true);CTL.querySelector('.go').disabled=true;setTimeout(()=>{m.round++;m.round<5?m.drag():m.cards()},1700)}
+   else{m.mistakes++;beep(false);fb('✘ That shows a '+got.n+'. '+(Math.abs(((got.a-ph.a+540)%360)-180)>90?'Go further round the orbit.':'You are close. Nudge it a little.'),false)}})},
+ cards(){const m=this;const left=shuffle(PH).slice(0,4);let i=0;
+  const next=()=>{if(i>=4){m.finish();return}setProg('Round '+(6+i)+' of 9');const p=left[i];
+   ask('<div class="cards"><img src="img/phase-'+p.k+'.webp" alt="Moon phase" style="'+(p.k=='new'?'box-shadow:inset 0 0 0 1px #333':'')+'"></div>Which phase is this? <small>A real-looking Moon rendered with sunlight from one side.</small>');
+   const others=shuffle(PH.filter(x=>x.k!=p.k)).slice(0,3);mcq([[p.n,true,p.k=='new'?'At New Moon the lit half faces away, so the Moon is almost invisible.':'Yes. Look at how much of the disc is lit and on which side.'],...others.map(o=>[o.n,false,'Look again: which side is lit, and is it more or less than half?'])],first=>{if(!first)m.mistakes++;i++;next()})};next()},
+ finish(){endMission('m1',['The Moon shines by reflected sunlight. One half is always lit.','Phases happen because we see different amounts of that lit half as the Moon goes round the Earth.','New Moon (Amavasya): Moon near the Sun. Full Moon (Purnima): Moon opposite the Sun.','From New to Full the lit part grows (waxing). From Full to New it shrinks (waning). One cycle takes about 29.5 days.'])},
+ stop(){}};
+
+/* ================= 2D canvas helper ================= */
+const C2={raf:0};
+function start2D(draw){const c=$('#c2');c.style.display='block';$('#gl').style.visibility='hidden';resize();const x=c.getContext('2d');C2.x=x;
+ const loop=t=>{C2.raf=requestAnimationFrame(loop);x.setTransform(C2.pr,0,0,C2.pr,0,0);draw(x,C2.w,C2.h,t/1000)};C2.raf=requestAnimationFrame(loop)}
+/* draw a Moon disc with correct phase; rot = screen angle pointing to the Sun */
+const moonImg=new Image();moonImg.src='img/phase-full.webp';
+function drawMoon(x,cx,cy,r,e,rot,dayAlpha){e=((e%360)+360)%360;x.save();x.translate(cx,cy);
+ x.globalAlpha=dayAlpha;x.fillStyle='rgba(40,46,70,.55)';x.beginPath();x.arc(0,0,r,0,7);x.fill();
+ x.rotate(rot);x.beginPath();x.arc(0,0,r,-Math.PI/2,Math.PI/2,false);const c=Math.cos(e*D2R);x.ellipse(0,0,r*Math.abs(c)+.01,r,0,Math.PI/2,-Math.PI/2,c>0);x.closePath();x.clip();
+ x.rotate(-rot);if(moonImg.complete&&moonImg.naturalWidth)x.drawImage(moonImg,-r*1.66,-r*1.66,r*3.32,r*3.32);else{x.fillStyle='#e9e6dc';x.fillRect(-r,-r,2*r,2*r)}
+ x.restore();
+ const g=x.createRadialGradient(cx,cy,r*.8,cx,cy,r*2.6);g.addColorStop(0,'rgba(220,230,255,'+(.18*dayAlpha*litPct(e)/100)+')');g.addColorStop(1,'rgba(220,230,255,0)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,r*2.6,0,7);x.fill()}
+
+/* ================= Mission 2: Kite Festival Sky ================= */
+const LAT=23*D2R;
+function skyPos(H){/* object on celestial equator, hour angle H (deg) */const h=H*D2R;const alt=Math.asin(Math.cos(LAT)*Math.cos(h));const az=Math.atan2(Math.sin(h),Math.cos(h)*Math.sin(LAT))*R2D+180;return {alt:alt*R2D,az}}
+const STARS=[...Array(260)].map(()=>[Math.random(),Math.random()*.7,Math.random()*1.4+.3]);
+const ROOF=[...Array(60)].map((_,i)=>({w:.012+Math.random()*.03,h:.03+Math.random()*.09,tank:Math.random()<.25,ant:Math.random()<.2}));
+const KITES=[...Array(9)].map((_,i)=>({x:.08+i*.11+Math.random()*.04,y:.18+Math.random()*.3,c:['#ff4f6d','#ffd23f','#3ad7ff','#7cff6b','#ff9a3d','#c77dff'][i%6],p:Math.random()*6}));
+const M2={id:'m2',title:'Mission 2 · Kite Festival Sky',
+ start(){const m=this;m.T=14;m.day=10;m.step=0;$('#ro').style.display='block';start2D((x,w,h,t)=>m.draw(x,w,h,t));m.next()},
+ el(){return this.day/SYN*360+this.T/24*360/SYN},
+ sun(){return skyPos(15*(this.T-12))},moonS(){return skyPos(15*(this.T-12)-this.el())},
+ scr(o,w,h){const hy=h*.74;const x=(o.az-60)/240*w;const y=hy-o.alt/80*(hy-50);return {x,y}},
+ rise(){/* moonrise time today (search) */let best=null;for(let T=0;T<24;T+=1/60){const e=this.day/SYN*360+T/24*360/SYN;const H=15*(T-12)-e;const a=skyPos(H).alt;const e2=this.day/SYN*360+(T+1/60)/24*360/SYN;const a2=skyPos(15*(T+1/60-12)-e2).alt;if(a<=0&&a2>0){best=T;break}}return best},
+ draw(x,w,h,t){const m=this,S=m.sun(),Mo=m.moonS(),hy=h*.74;
+  const sa=S.alt,day=Math.max(0,Math.min(1,(sa+6)/16)),tw=Math.max(0,1-Math.abs(sa)/12);
+  const g=x.createLinearGradient(0,0,0,hy);
+  const top=[8+day*40,10+day*110,30+day*190],bot=[20+day*150+tw*120,25+day*190+tw*40,60+day*200-tw*30];
+  g.addColorStop(0,`rgb(${top.map(v=>v|0)})`);g.addColorStop(1,`rgb(${bot.map(v=>Math.min(255,v)|0)})`);x.fillStyle=g;x.fillRect(0,0,w,hy+2);
+  if(day<.7){x.fillStyle='#fff';STARS.forEach(s=>{x.globalAlpha=(1-day/.7)*(.4+.6*Math.abs(Math.sin(t*1.3+s[0]*40)));x.fillRect(s[0]*w,s[1]*hy,s[2],s[2])});x.globalAlpha=1}
+  /* sun */const sp=m.scr(S,w,h);if(sa>-3){const r=26;const gg=x.createRadialGradient(sp.x,sp.y,0,sp.x,sp.y,r*5);gg.addColorStop(0,'rgba(255,250,220,1)');gg.addColorStop(.18,'rgba(255,235,170,.95)');gg.addColorStop(.4,'rgba(255,190,90,.25)');gg.addColorStop(1,'rgba(255,170,60,0)');x.fillStyle=gg;x.beginPath();x.arc(sp.x,sp.y,r*5,0,7);x.fill()}
+  /* moon */const mp=m.scr(Mo,w,h);if(Mo.alt>-3){const rot=Math.atan2(sp.y-mp.y,sp.x-mp.x);drawMoon(x,mp.x,mp.y,24,m.el(),rot,day>.5?.85:1)}
+  /* paths (guide) */x.strokeStyle='rgba(255,255,255,.18)';x.setLineDash([4,6]);x.beginPath();for(let H=-90;H<=90;H+=3){const p=m.scr(skyPos(H),w,h);H==-90?x.moveTo(p.x,p.y):x.lineTo(p.x,p.y)}x.stroke();x.setLineDash([]);
+  /* kites */if(day>.5){KITES.forEach(k=>{const kx=k.x*w+Math.sin(t*.7+k.p)*12,ky=k.y*hy+Math.cos(t*.9+k.p)*8;x.save();x.translate(kx,ky);x.rotate(Math.sin(t+k.p)*.2);x.fillStyle=k.c;x.beginPath();x.moveTo(0,-14);x.lineTo(11,0);x.lineTo(0,16);x.lineTo(-11,0);x.closePath();x.fill();x.strokeStyle='rgba(0,0,0,.35)';x.beginPath();x.moveTo(0,-14);x.lineTo(0,16);x.moveTo(-11,0);x.lineTo(11,0);x.stroke();x.restore();
+   x.strokeStyle='rgba(255,255,255,.35)';x.beginPath();x.moveTo(kx,ky+16);x.quadraticCurveTo(kx+30,ky+(hy-ky)*.6,k.x*w*0.6+w*.2,hy-10);x.stroke()})}
+  /* rooftops */const gc=day>.5?'#2b2440':'#07070f';x.fillStyle=gc;let cx=0,i=0;x.beginPath();x.moveTo(0,h);while(cx<w){const r=ROOF[i++%ROOF.length];const bw=r.w*w,bh=r.h*h;x.lineTo(cx,hy-bh);x.lineTo(cx+bw,hy-bh);cx+=bw}x.lineTo(w,h);x.fill();
+  cx=0;i=0;while(cx<w){const r=ROOF[i++%ROOF.length];const bw=r.w*w,bh=r.h*h;if(r.tank){x.fillRect(cx+bw*.3,hy-bh-14,bw*.4,14)}if(r.ant){x.fillRect(cx+bw*.5,hy-bh-26,2,26)}cx+=bw}
+  x.fillStyle=day>.5?'#1c1830':'#040409';x.fillRect(0,hy,w,h-hy);
+  if(day<.6){/* windows */x.fillStyle='rgba(255,210,120,.75)';cx=0;i=0;while(cx<w){const r=ROOF[i++%ROOF.length];const bw=r.w*w,bh=r.h*h;if(i%3==0)x.fillRect(cx+bw*.35,hy-bh*.55,4,5);cx+=bw}}
+  x.fillStyle='#fff';x.font='700 15px system-ui';x.textAlign='center';[['EAST',90],['SOUTH',180],['WEST',270]].forEach(([n,a])=>x.fillText(n,(a-60)/240*w,hy+22));
+  const ph=phaseOf(m.el());if(m._rk!==m.day){m._rk=m.day;m._mr=m.rise()}const mr=m._mr;
+  $('#ro').innerHTML='Clock: <b>'+hhmm(m.T)+'</b><br>Day after Amavasya: <b>'+m.day+'</b><br>Moon: <b>'+ph.n+'</b><br>Sun rises 6:00 AM, sets 6:00 PM<br>Moonrise today: <b>'+(mr==null?'—':hhmm(mr))+'</b>'},
+ clock(){const m=this;m.cl=slider('Clock',0,24,1/12,m.T,hhmm,v=>m.T=v)},
+ dayCtl(){const m=this;btn('◀ Day','opt',()=>{m.day=Math.max(0,m.day-1)});btn('Day ▶','opt',()=>{m.day=Math.min(29,m.day+1)})},
+ next(){const m=this;m.step++;setProg('Task '+m.step+' of 5');
+  if(m.step==1){m.day=10;m.T=10;ask('Makar Sankranti in Ahmedabad! It is day 10 after Amavasya. Meera is flying kites. <b>Slide the clock</b> to a time when the Moon and the Sun are both in the sky, then press <b>Spotted!</b><small>Yes, the Moon can be up in the daytime.</small>');m.clock();
+   btn('Spotted!','go',()=>{const s=m.sun().alt,o=m.moonS().alt;if(s>4&&o>4){beep(true);fb('✔ Both are up! On this day the Moon rises around '+hhmm(m.rise())+', long before sunset, so you can see it in the daytime sky.',true);setTimeout(()=>m.next(),2400)}else{m.mistakes++;beep(false);fb(o<=4?'✘ The Moon is below the horizon now. Try later in the afternoon.':'✘ The Sun is not up. Find a daytime moment.',false)}})}
+  if(m.step==2){m.day=7;m.T=12.5;ask('Day 7. Use <b>Day ▶</b> and the clock to watch moonrise on day 7 and day 8. Moonrise is shown in the box. How does tomorrow’s moonrise compare with today’s?');m.clock();m.dayCtl();
+   mcq([['About 50 minutes later',true,'The Moon moves ahead in its orbit while Earth turns, so Earth needs about 50 extra minutes to face it again.'],['At the same time',false,'Compare the two moonrise times in the box.'],['About 50 minutes earlier',false,'Look again: the time moves forward, not back.'],['About 12 hours later',false,'The change is much smaller than that.']],f=>{if(!f)m.mistakes++;m.next()})}
+  if(m.step==3){m.day=15;m.T=18;ask('Purnima (Full Moon). The clock shows sunset, 6:00 PM. Where is the Full Moon right now?<small>Slide the clock if you want to check.</small>');m.clock();
+   mcq([['Rising in the East',true,'The Full Moon is opposite the Sun, so it rises as the Sun sets.'],['High overhead',false,'Opposite the Sun means it is just rising.'],['Setting in the West',false,'The Sun is in the West now. The Full Moon is opposite it.'],['It is not up all night',false,'A Full Moon stays up all night, from sunset to sunrise.']],f=>{if(!f)m.mistakes++;m.next()})}
+  if(m.step==4){m.day=3;m.T=18.6;ask('Day 3: a thin crescent. When and where is it best to look for it?');m.clock();
+   mcq([['Just after sunset, low in the West',true,'A young crescent is close to the Sun in the sky, so it sets soon after the Sun.'],['At midnight, overhead',false,'A young crescent has already set by then.'],['At sunrise, in the East',false,'At sunrise it is still below the horizon, very close to the Sun.'],['At noon, in the East',false,'It is too close to the Sun to see in the bright day.']],f=>{if(!f)m.mistakes++;m.next()})}
+  if(m.step==5){m.day=22;m.T=7;ask('Day 22: a Last Quarter (half) Moon. Slide the clock. When can you see it in a clear sky?');m.clock();
+   mcq([['In the morning sky, after midnight until about noon',true,'A Last Quarter Moon rises near midnight and sets near noon.'],['Only in the evening',false,'Check the box: when does it rise today?'],['All night long',false,'Only a Full Moon is up all night.'],['Never',false,'Slide the clock to the morning and look south.']],f=>{if(!f)m.mistakes++;m.finish()})}},
+ finish(){endMission('m2',['The Moon is often visible in the daytime, whenever it is above the horizon while the Sun is up.','Each day the Moon rises about 50 minutes later, because it moves ahead in its orbit while the Earth spins.','A Full Moon rises at sunset, a young crescent sets soon after the Sun, and a Last Quarter Moon is a morning Moon.'])},
+ stop(){}};
+
+/* ================= Mission 3: Eclipse Hunter ================= */
+const INC=5.14, VIS=3; /* real tilt, drawn 3x for visibility */
+const M3={id:'m3',title:'Mission 3 · Eclipse Hunter',
+ start(){if(!startGL())return;const m=this;m.t=5;m.tn=37;m.events=[];for(let k=0;k<8;k++){m.events.push({t:14.765+k*14.765,type:k%2==0?'full':'new'})}m.ei=0;m.run=false;
+  G.sunSprite.position.set(30,0,0);G.rays.visible=true;G.ecl.visible=true;G.lineSE.visible=true;G.cone.visible=true;G.nodeLine.visible=true;
+  Object.assign(G.view,{th:-1.0,ph:1.15,r:19,tx:0,tz:0});
+  G.insetCam=G.sideCam;G.insetWide=true;G.insetHide=[G.ecl];$('#insetT').textContent='Side view (tilt drawn 3× bigger)';G.sideCam.position.set(0,0,-30);G.sideCam.up.set(0,1,0);G.sideCam.lookAt(0,0,0);
+  G.sideCam.left=-9;G.sideCam.right=9;G.sideCam.top=9/1.7;G.sideCam.bottom=-9/1.7;G.sideCam.updateProjectionMatrix();
+  $('#ro').style.display='block';
+  setLabels([{t:'☀ Sun',p:new THREE.Vector3(15,1.3,0),c:'#ffd98a'},{t:'Moon',p:()=>G.moon.position.clone().add(new THREE.Vector3(0,-1,0))},{t:'Earth’s shadow',p:new THREE.Vector3(-9,1.4,0),c:'#9aa6d8'}]);
+  G.tick=()=>{if(m.run){m.t+=.08;const ev=m.events[m.ei];if(ev&&m.t>=ev.t){m.t=ev.t;m.run=false;m.askEvent()}}m.place()};
+  m.intro()},
+ state(){const e=(this.t/SYN*360)%360;const n=(0.986*(this.tn-this.t));const beta=INC*Math.sin((e-n)*D2R);return {e,n,beta}},
+ place(){const s=this.state();G.moon.position.copy(moonPos(s.e,s.beta*VIS*D2R));G.moon.rotation.y=s.e*D2R+Math.PI;
+  const pts=[];for(let i=0;i<=128;i++){const e=i/128*360;pts.push(moonPos(e,INC*VIS*Math.sin((e-s.n)*D2R)*D2R))}setPts(pts);
+  G.nodeLine.rotation.y=s.n*D2R;
+  const d=Math.floor(this.t);$('#ro').innerHTML='Day: <b>'+d+'</b><br>Moon: <b>'+phaseOf(s.e).n+'</b><br>Moon above/below the Sun–Earth line: <b>'+(s.beta>=0?'+':'')+s.beta.toFixed(1)+'°</b><br><span style="color:#ff9ae6">Pink dashes: where the tilted orbit crosses the Earth–Sun plane</span>'},
+ intro(){const m=this;setProg('Get ready');ask('The Moon’s orbit is tilted by about 5° to the plane in which the Earth goes round the Sun. Press <b>Run</b>. The sky will pause at every New Moon and Full Moon, and you decide: will there be an eclipse?<small>Drag to turn the view. Watch the side view in the corner.</small>');btn('Run ▶','go',()=>{m.run=true;ask('Time is running… the Moon is going round the Earth.');setProg('Event 1 of 8')})},
+ askEvent(){const m=this,ev=m.events[m.ei],s=m.state();setProg('Event '+(m.ei+1)+' of 8');
+  const solar=ev.type=='new'&&Math.abs(s.beta)<1.5,lunar=ev.type=='full'&&Math.abs(s.beta)<1.0;const ans=solar?'solar':lunar?'lunar':'none';
+  ask((ev.type=='new'?'New Moon':'Full Moon')+' on day '+Math.round(ev.t)+'. The Moon is '+Math.abs(s.beta).toFixed(1)+'° '+(s.beta>=0?'above':'below')+' the Sun–Earth line. What happens?<small>The Moon is 0.5° wide in our sky, so it has to be almost exactly on the line.</small>');
+  const ex={solar:'The Moon is between Sun and Earth, right on the line, so its shadow falls on Earth: a solar eclipse.',lunar:'Earth is between Sun and Moon, and the Moon is right on the line, so it passes into Earth’s shadow: a lunar eclipse.',none:'The Moon passes '+(s.beta>=0?'above':'below')+' the line, so no shadow falls: no eclipse this time.'}[ans];
+  const wrong={solar:'A solar eclipse can only happen at New Moon, with the Moon right on the line.',lunar:'A lunar eclipse can only happen at Full Moon, with the Moon right on the line.',none:'Look at the side view: is the Moon on the line?'};
+  mcq([['Solar eclipse',ans=='solar',ans=='solar'?ex:wrong.solar],['Lunar eclipse',ans=='lunar',ans=='lunar'?ex:wrong.lunar],['No eclipse',ans=='none',ans=='none'?ex:wrong.none]],f=>{if(!f)m.mistakes++;m.ei++;if(m.ei>=8){m.finish();return}
+   ask('Press Run to go to the next New or Full Moon.');btn('Run ▶','go',()=>{m.run=true;ask('Time is running…')})})},
+ finish(){endMission('m3',['A solar eclipse happens only on a New Moon day, when the Moon’s shadow falls on Earth.','A lunar eclipse happens only on a Full Moon day, when the Moon passes through Earth’s shadow.','Because the Moon’s orbit is tilted by about 5°, the Moon usually passes above or below the Sun–Earth line. That is why eclipses are rare.'])},
+ stop(){}};
+
+/* ================= Mission 4: Shadow Clock ================= */
+const PHI=22.5*D2R, DEC=-21.2*D2R, NOON=12+49/60; /* Borsad / Ahmedabad, mid-January: Sun is due south at about 12:49 PM IST */
+function sunAt(T){const H=(T-NOON)*15*D2R;const alt=Math.asin(Math.sin(PHI)*Math.sin(DEC)+Math.cos(PHI)*Math.cos(DEC)*Math.cos(H));
+ const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(PHI)-Math.tan(DEC)*Math.cos(PHI))+Math.PI;return {alt,az}}
+const M4={id:'m4',title:'Mission 4 · Shadow Clock',
+ start(){const m=this;m.T=10;m.marks=[];m.step=0;$('#ro').style.display='block';start2D((x,w,h,t)=>m.draw(x,w,h));m.next()},
+ draw(x,w,h){const m=this,s=sunAt(m.T);const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#5fa8e8');g.addColorStop(.45,'#bfe0f7');g.addColorStop(.46,'#cbb489');g.addColorStop(1,'#8e7348');x.fillStyle=g;x.fillRect(0,0,w,h);
+  /* ground board seen from above-ish */const cx=w/2,cy=h*.62,R=Math.min(w,h)*.32,sq=.55;
+  x.fillStyle='rgba(255,250,235,.92)';x.beginPath();x.ellipse(cx,cy,R*1.15,R*1.15*sq,0,0,7);x.fill();x.strokeStyle='#8a6b3c';x.lineWidth=2;x.stroke();
+  x.fillStyle='#5a4524';x.font='700 15px system-ui';x.textAlign='center';[['N',0],['E',90],['S',180],['W',270]].forEach(([n,a])=>{const r=R*1.05;x.fillText(n,cx-Math.sin(a*D2R)*r,cy+Math.cos(a*D2R)*r*sq+5)});
+  x.strokeStyle='rgba(90,69,36,.25)';x.lineWidth=1;for(let i=1;i<=3;i++){x.beginPath();x.ellipse(cx,cy,R*i/3,R*i/3*sq,0,0,7);x.stroke()}
+  /* marks */m.marks.forEach((k,i)=>{const L=Math.min(R*1.05,R*.35/Math.tan(k.alt));const a=k.az+Math.PI;x.fillStyle=k.best?'#e0302d':'#1d5fd1';x.beginPath();x.arc(cx-Math.sin(a)*L,cy+Math.cos(a)*L*sq,5,0,7);x.fill()});
+  /* shadow */if(s.alt>0){const L=Math.min(R*1.1,R*.35/Math.tan(s.alt));const a=s.az+Math.PI;const tx=cx-Math.sin(a)*L,ty=cy+Math.cos(a)*L*sq;x.strokeStyle='rgba(40,30,20,.55)';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(cx,cy);x.lineTo(tx,ty);x.stroke();x.lineWidth=1}
+  /* stick */x.fillStyle='#3b2a14';x.fillRect(cx-4,cy-R*.35*1.4,8,R*.35*1.4);x.fillStyle='#e4b04a';x.beginPath();x.arc(cx,cy-R*.35*1.4,6,0,7);x.fill();
+  /* sun in sky */const sx=cx-Math.sin(s.az)*R*1.6,sy=h*.45-Math.max(-.1,Math.sin(s.alt))*h*.38;if(s.alt>0){const gg=x.createRadialGradient(sx,sy,0,sx,sy,60);gg.addColorStop(0,'#fffbe6');gg.addColorStop(.3,'rgba(255,220,120,.8)');gg.addColorStop(1,'rgba(255,200,80,0)');x.fillStyle=gg;x.beginPath();x.arc(sx,sy,60,0,7);x.fill()}
+  const L=s.alt>0?(1/Math.tan(s.alt)):NaN;$('#ro').innerHTML='Clock (IST): <b>'+hhmm(m.T)+'</b><br>Sun’s height: <b>'+(s.alt*R2D).toFixed(1)+'°</b><br>Shadow of a 1 m stick: <b>'+(s.alt>0?L.toFixed(2)+' m':'none')+'</b><br>Date: Makar Sankranti (mid-January)'},
+ next(){const m=this;m.step++;setProg('Task '+m.step+' of 3');
+  if(m.step==1){ask('A 1 m stick stands in the school ground. Slide the clock and watch the shadow. Press <b>Mark noon</b> when the shadow is the <b>shortest</b>.<small>That moment is local noon: the Sun is highest in the sky.</small>');
+   m.cl=slider('Clock',7,17.5,1/60,m.T,hhmm,v=>m.T=v);
+   btn('Mark noon','go',()=>{const s=sunAt(m.T);m.marks.push({alt:s.alt,az:s.az});const off=Math.round((m.T-NOON)*60);
+    if(Math.abs(off)<=8){m.marks[m.marks.length-1].best=true;beep(true);fb('✔ Shortest shadow at '+hhmm(m.T)+'. In Borsad the Sun is highest at about 12:49 PM by our clocks, not 12:00, because Indian time is set for a place further east.',true);CTL.querySelector('.go').disabled=true;setTimeout(()=>m.next(),3200)}
+    else{m.mistakes++;beep(false);fb('✘ The shadow is still getting '+(off<0?'shorter. Try later.':'longer again. Try earlier.'),false)}})}
+  if(m.step==2){ask('At local noon, which way does the shadow point?');mcq([['North',true,'In India the noon Sun is in the southern sky, so the shadow points north.'],['South',false,'The shadow points away from the Sun. Where is the Sun at noon?'],['East',false,'In the morning the shadow points west, and in the afternoon east. At noon it is neither.'],['West',false,'That is the morning shadow.']],f=>{if(!f)m.mistakes++;m.next()})}
+  if(m.step==3){ask('Next day, the shortest shadow comes again at about 12:49 PM. How long is one solar day?');mcq([['About 24 hours',true,'The time from one noon to the next is the solar day. On average it is 24 hours: the mean solar day.'],['About 12 hours',false,'From noon to midnight is 12 hours. Noon to noon is longer.'],['About 23 hours',false,'Count from 12:49 PM to 12:49 PM the next day.'],['About 29.5 days',false,'That is the length of a lunar month.']],f=>{if(!f)m.mistakes++;m.finish()})}},
+ finish(){endMission('m4',['The shadow of a stick is shortest when the Sun is highest: that is local noon.','In India the noon shadow points north.','From one local noon to the next is a solar day. On average it is 24 hours, the mean solar day.'])},
+ stop(){}};
+
+/* ================= Mission 5: Calendar Forge ================= */
+const SEAS=[['Spring',0,'#8be37a'],['Summer',61,'#ffcf4d'],['Monsoon',122,'#58b8ff'],['Autumn',183,'#ff9a52'],['Winter',274,'#c6d6ff']];
+const M5={id:'m5',title:'Mission 5 · Calendar Forge',
+ start(){const m=this;m.part=0;m.view='none';$('#ro').style.display='none';start2D((x,w,h,t)=>m.draw(x,w,h,t));m.leap()},
+ draw(x,w,h,t){const g=x.createRadialGradient(w/2,h*.35,0,w/2,h*.35,Math.max(w,h));g.addColorStop(0,'#1a2152');g.addColorStop(1,'#05060f');x.fillStyle=g;x.fillRect(0,0,w,h);
+  const m=this;if(m.view=='wheel'){const cx=w/2,cy=h*.36,R=Math.min(w,h*1.2)*.24;
+   SEAS.forEach((s,i)=>{const a0=(s[1]/TROP)*2*Math.PI-Math.PI/2,a1=((i<4?SEAS[i+1][1]:TROP)/TROP)*2*Math.PI-Math.PI/2;x.strokeStyle=s[2];x.lineWidth=R*.26;x.globalAlpha=.75;x.beginPath();x.arc(cx,cy,R,a0,a1);x.stroke();x.globalAlpha=1;
+    const am=(a0+a1)/2;x.fillStyle='#0b0e22';x.font='700 '+Math.max(12,R*.1|0)+'px system-ui';x.textAlign='center';x.fillText(s[0],cx+Math.cos(am)*R,cy+Math.sin(am)*R+5)});
+   /* target window */const ta=(m.home/TROP)*2*Math.PI-Math.PI/2;x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=3;x.beginPath();x.arc(cx,cy,R*1.2,ta-15/TROP*2*Math.PI,ta+15/TROP*2*Math.PI);x.stroke();
+   m.shown+=(m.pos-m.shown)*.08;const a=(m.shown/TROP)*2*Math.PI-Math.PI/2;const px=cx+Math.cos(a)*R*1.2,py=cy+Math.sin(a)*R*1.2;
+   x.fillStyle='#ff5aa8';x.beginPath();x.arc(px,py,12+Math.sin(t*4)*2,0,7);x.fill();x.fillStyle='#fff';x.font='700 13px system-ui';x.fillText('Festival',px,py-18);
+   x.fillStyle='#dfe4ff';x.font='600 15px system-ui';x.fillText('Year '+m.year+' of 12 · Adhik Maas added: '+m.adds,cx,cy+R*1.55);
+   x.fillStyle='#9aa6d8';x.font='13px system-ui';x.fillText('White arc = the festival’s proper season window',cx,cy+R*1.55+20)}
+  if(m.view=='leap'){x.fillStyle='#ffd98a';x.font='800 '+Math.min(120,w*.16|0)+'px system-ui';x.textAlign='center';x.fillText(m.yr,w/2,h*.36);x.fillStyle='#9aa6d8';x.font='15px system-ui';x.fillText('Gregorian calendar',w/2,h*.36+30)}
+  if(m.view=='inc'){const cw=Math.min(w*.9,720),x0=(w-cw)/2,y0=h*.08;const mon=[['Chaitra',30],['Vaisakha',31],['Jyaishtha',31],['Asadha',31],['Shravana',31],['Bhadra',31],['Asvina',30],['Kartika',30],['Agrahayana',30],['Pausha',30],['Magha',30],['Phalguna',30]];
+   x.textAlign='center';x.fillStyle='#ffd98a';x.font='700 17px system-ui';x.fillText('Indian National Calendar (Saka) · a solar calendar of 365 days',w/2,y0);
+   mon.forEach((mo,i)=>{const c=i%4,r=i/4|0,bw=cw/4-8,bx=x0+c*(bw+8),by=y0+16+r*70;x.fillStyle=mo[1]==31?'rgba(255,190,90,.25)':'rgba(120,140,255,.18)';x.fillRect(bx,by,bw,60);x.fillStyle='#fff';x.font='700 15px system-ui';x.fillText(mo[0],bx+bw/2,by+26);x.fillStyle='#c6cdf0';x.font='13px system-ui';x.fillText(mo[1]+' days'+(i==0?' (31 in a leap year)':''),bx+bw/2,by+46)})}},
+ leap(){const m=this;m.view='leap';const yrs=shuffle([2024,2026,1900,2000,2100,1600,2028,2027]).slice(0,6);let i=0;
+  const go=()=>{if(i>=yrs.length){m.drift();return}setProg('Leap year judge '+(i+1)+' of 6');m.yr=yrs[i];const y=m.yr;const isL=(y%4==0&&y%100!=0)||y%400==0;
+   ask('Is <b>'+y+'</b> a leap year (29 days in February)?<small>Rule: divisible by 4 → leap. But century years (like 1900) are leap only if divisible by 400.</small>');
+   const why=y%400==0?y+' is a century year divisible by 400, so it is a leap year.':y%100==0?y+' is a century year not divisible by 400, so it is NOT a leap year.':y%4==0?y+' is divisible by 4, so it is a leap year.':y+' is not divisible by 4, so it is a common year of 365 days.';
+   mcq([['Leap year (366 days)',isL,why],['Common year (365 days)',!isL,why]],f=>{if(!f)m.mistakes++;i++;go()})};go()},
+ drift(){const m=this;m.view='wheel';m.home=20;m.pos=20;m.shown=20;m.year=0;m.adds=0;m.bad=0;
+  const step=add=>{m.year++;m.pos-=TROP-LUNY;if(add){m.pos+=SYN;m.adds++}m.pos=(m.pos+TROP)%TROP;let d=m.pos-m.home;if(d>TROP/2)d-=TROP;if(d<-TROP/2)d+=TROP;
+   if(Math.abs(d)>15){m.bad++;beep(false);toast('Festival out of its season!',false)}else beep(true);
+   if(m.year>=12){m.mistakes+=m.bad>2?2:m.bad>0?1:0;ask('12 lunar years done. You added '+m.adds+' extra months and the festival left its season '+m.bad+' time'+(m.bad==1?'':'s')+'.<small>Real luni-solar calendars add 7 extra months every 19 years.</small>');btn('Next ▶','go',()=>m.inc());return}
+   show()};
+  const show=()=>{setProg('Season keeper · year '+(m.year+1)+' of 12');let d=m.pos-m.home;if(d>TROP/2)d-=TROP;
+   ask('A lunar year has 12 months = about <b>354 days</b>, 11 days shorter than the solar year. So the festival slips earlier each year. Keep it in its season!<small>The festival is now '+Math.abs(Math.round(d))+' days '+(d<0?'early':'late')+'. Add an extra month (Adhik Maas) only when needed.</small>');
+   btn('Next year','opt',()=>step(false));btn('Next year + Adhik Maas','go',()=>step(true))};
+  show()},
+ inc(){const m=this;m.view='inc';const qs=[
+   ['In a regular year, on which Gregorian date does 1 Chaitra (New Year of the Indian National Calendar) fall?',[['22 March',true,'It begins the day after the spring equinox, on 22 March.'],['1 January',false,'That is the Gregorian New Year.'],['14 January',false,'That is around Makar Sankranti.'],['15 August',false,'That is Independence Day.']]],
+   ['In a leap year, Chaitra gets an extra day. So 1 Chaitra falls on…',[['21 March',true,'Chaitra has 31 days in a leap year, and the year starts on 21 March.'],['22 March',false,'In a leap year it starts one day earlier.'],['29 February',false,'The extra day goes to Chaitra, not to the start date.'],['1 April',false,'Look at the start date rule again.']]],
+   ['Months 2 to 6 (Vaisakha to Bhadra) have how many days each?',[['31 days',true,'Five months of 31 days and seven of 30 days make 365 days.'],['30 days',false,'Check the highlighted boxes.'],['29.5 days',false,'That is a lunar month. This is a solar calendar.'],['28 days',false,'No month here has 28 days.']]],
+   ['In an Amant luni-solar calendar, each month ends on…',[['The New Moon day (Amavasya)',true,'Amant months start after a New Moon and end on the next New Moon day.'],['The Full Moon day (Purnima)',false,'That is a Purnimant calendar.'],['The 30th of each month',false,'Lunar months follow the Moon, not a fixed count.'],['The spring equinox',false,'That marks a year, not a month.']]]];
+  let i=0;const go=()=>{if(i>=qs.length){m.finish();return}setProg('Indian National Calendar '+(i+1)+' of 4');ask(qs[i][0]);mcq(qs[i][1].map(a=>a.slice()),f=>{if(!f)m.mistakes++;i++;go()})};go()},
+ finish(){endMission('m5',['Gregorian leap years: every 4th year, except century years not divisible by 400 (1900 no, 2000 yes).','12 lunar months make about 354 days, 11 days short of the solar year, so lunar dates drift through the seasons.','Luni-solar calendars add an extra month (Adhik Maas) every 2 to 3 years to stay in step with the seasons.','The Indian National Calendar is solar: 365 days, starting on 22 March (21 March in a leap year).'])},
+ stop(){}};
+
+/* ================= home ================= */
+const MS=[[M1,'01','Moon Phase Lab','Move the Moon round the Earth and see its phase change live, as it looks from Earth.','phase-waxing-gibbous'],
+ [M2,'02','Kite Festival Sky','Meera saw the Moon in the day! Run the clock over Ahmedabad and track moonrise.','phase-first-quarter'],
+ [M3,'03','Eclipse Hunter','The Moon’s orbit is tilted. Predict which New and Full Moons give eclipses.','phase-full'],
+ [M4,'04','Shadow Clock','Use a stick’s shadow to find local noon and measure a solar day.','phase-waning-gibbous'],
+ [M5,'05','Calendar Forge','Leap years, Adhik Maas and the Indian National Calendar.','phase-waning-crescent']];
+function buildHome(){const g=$('#grid');g.innerHTML='';let all=true;MS.forEach(([m,n,t,d,ic])=>{const s=SAVE[m.id]||0;if(!s)all=false;const b=document.createElement('button');b.className='card';
+ b.innerHTML='<div class="ic" style="background-image:url(img/'+ic+'.webp)"></div><div class="n">MISSION '+n+'</div><div class="t">'+t+'</div><div class="d">'+d+'</div><div class="stars"><b>'+'★'.repeat(s)+'</b>'+'★'.repeat(3-s)+'</div>';b.onclick=()=>startMission(m);g.appendChild(b)});$('#badge').style.display=all?'block':'none'}
+buildHome();
+</script>
+</body>
+</html>

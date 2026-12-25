@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#04101f">
+<title>RAYLIGHT · Mirrors &amp; Lenses Lab · Saurabh's Eduverse · Class 8 Science</title>
+<meta name="description" content="RAYLIGHT: a Class 8 Science game on Light: Mirrors and Lenses (NCERT Curiosity Chapter 10). Real ray-tracing simulations of plane, concave and convex mirrors and lenses, laws of reflection, image formation, and uses in daily life. By Saurabh's Eduverse.">
+<link rel="icon" href="../../../app/icons/logo.webp">
+<link href="../../../assets/fonts/g/a845d6ddba.css" rel="stylesheet">
+<style>
+:root{--cyan:#5ad8ff;--amber:#ffb020;--green:#3dffa0;--red:#ff5a6e;--violet:#b98cff;--text:#eaf6ff;--muted:#93b4c9;--panel:rgba(6,18,36,.84);--line:rgba(90,216,255,.28);
+--fh:'Orbitron','Exo 2',system-ui,'Segoe UI',Roboto,Arial,sans-serif;--fb:'Exo 2',system-ui,'Segoe UI',Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#030a14;color:var(--text);font-family:var(--fb);overflow:hidden;overscroll-behavior:none}
+.layer{position:fixed;inset:0;display:none;overflow-y:auto;overflow-x:hidden}
+.layer.on{display:block}
+h1,h2,h3,.fh{font-family:var(--fh);letter-spacing:.04em}
+.muted{color:var(--muted)}.amber{color:var(--amber)}.green{color:var(--green)}.red{color:var(--red)}.cyan{color:var(--cyan)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.btn{font-family:var(--fh);font-weight:800;font-size:14px;letter-spacing:.05em;color:var(--text);background:linear-gradient(180deg,rgba(90,216,255,.18),rgba(90,216,255,.05));border:1.5px solid var(--cyan);border-radius:12px;padding:11px 18px;cursor:pointer;transition:transform .12s,box-shadow .2s,background .2s;touch-action:manipulation}
+.btn:hover{box-shadow:0 0 18px rgba(90,216,255,.45)}.btn:active{transform:scale(.95)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn.primary{background:linear-gradient(135deg,#ffd166,#ff7a18);color:#1a0d00;border-color:#ffe2a3;box-shadow:0 0 22px rgba(255,176,32,.4)}
+.btn.sm{padding:8px 12px;font-size:12px}
+.btn.ok{border-color:var(--green);background:rgba(61,255,160,.28)}
+.btn.bad{border-color:var(--red);background:rgba(255,90,110,.28)}
+/* title */
+#title{background:#02060d}
+#title .bg{position:fixed;inset:0;background:url(img/hero.webp) center/cover no-repeat;opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+#title .bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(2,6,13,.1),rgba(2,6,13,.92) 75%)}
+@keyframes drift{to{transform:scale(1.08) translateX(-2%)}}
+#title .in{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px}
+.logo{width:84px;height:84px;border-radius:20px;box-shadow:0 0 0 2px rgba(90,216,255,.5),0 0 40px rgba(90,216,255,.4);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.presents{font-family:var(--fh);font-size:12px;letter-spacing:.4em;color:var(--amber);margin:14px 0 6px}
+.logo-t{font-family:var(--fh);font-weight:900;font-size:clamp(46px,12vw,104px);line-height:1;background:linear-gradient(180deg,#fff 0%,#ffe9a8 35%,#ffb020 62%,#ff5a2e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,150,40,.45))}
+.sub-t{font-family:var(--fh);font-size:clamp(12px,3.2vw,18px);color:var(--cyan);letter-spacing:.28em;margin-top:10px}
+.chap{margin:16px auto 0;display:inline-block;padding:6px 16px;border:1px solid var(--amber);border-radius:30px;color:var(--amber);font-size:14px;background:rgba(255,176,32,.08)}
+input.name{font-family:var(--fb);font-size:17px;background:rgba(0,0,0,.5);color:var(--text);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:min(300px,86vw);text-align:center;margin:22px 0 12px}
+input.name:focus{outline:none;border-color:var(--cyan)}
+.foot{margin-top:18px;font-size:13px;color:var(--muted);max-width:560px;line-height:1.5}
+/* hub */
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:16px}
+.hud{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.hud img{width:44px;height:44px;border-radius:10px}
+.who{font-family:var(--fh);font-size:15px}
+.rank{font-family:var(--fh);font-size:11px;color:var(--amber);border:1px solid var(--amber);border-radius:20px;padding:3px 10px}
+.xpbar{flex:1;min-width:140px;height:12px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden;border:1px solid var(--line)}
+.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--cyan));transition:width .8s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#071629;cursor:pointer;transition:transform .2s,box-shadow .2s;min-height:200px;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(0,0,0,.5),0 0 0 1px var(--cyan)}
+.card .pic{height:130px;background:#0a1a30 center/cover no-repeat}
+.card .bd{padding:12px 14px;flex:1}
+.card .num{font-family:var(--fh);font-size:11px;color:var(--amber);letter-spacing:.2em}
+.card h3{font-size:16px;margin:4px 0}
+.card p{font-size:13px;color:var(--muted);line-height:1.4}
+.card .st{position:absolute;top:10px;right:12px;font-size:18px;text-shadow:0 2px 6px #000}
+/* play */
+#play{display:none;flex-direction:column;overflow:hidden}
+#play.on{display:flex}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(4,14,28,.92)}
+.bar .t{font-family:var(--fh);font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.15)}.dots i.d{background:var(--green)}.dots i.c{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.xpc{font-family:var(--fh);font-size:12px;color:var(--amber)}
+.main{flex:1;display:flex;min-height:0}
+#view{flex:1;position:relative;min-width:0;background:radial-gradient(ellipse at 50% 30%,#0c2140,#030912 75%)}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#pic{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:16px}
+#pic.on{display:flex}
+#pic img{max-width:100%;max-height:100%;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 1px var(--line)}
+#pic .mirrorword{font-family:var(--fh);font-weight:900;font-size:clamp(34px,7vw,80px);padding:30px 40px;border-radius:16px;background:linear-gradient(135deg,#cfe7f5,#7aa7c2);color:#0b2235;box-shadow:inset 0 0 40px rgba(255,255,255,.6),0 20px 60px rgba(0,0,0,.6);transform:scaleX(-1)}
+.side{width:360px;max-width:42%;display:flex;flex-direction:column;gap:10px;padding:14px;overflow-y:auto;border-left:1px solid var(--line);background:rgba(4,12,24,.75)}
+.q{font-size:17px;line-height:1.45}
+.q b{color:var(--amber)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts .btn{text-align:left;font-family:var(--fb);font-size:16px;font-weight:700;letter-spacing:0}
+.opts .mir{display:inline-block;transform:scaleX(-1)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px}
+.read{font-size:14px;line-height:1.6;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.25)}
+.read b{color:var(--cyan)}
+.fb{font-size:15px;line-height:1.45;border-radius:12px;padding:10px 12px;display:none}
+.fb.on{display:block}.fb.good{background:rgba(61,255,160,.12);border:1px solid var(--green)}.fb.bad{background:rgba(255,90,110,.12);border:1px solid var(--red)}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;margin:2px 4px 2px 0;border:1px solid var(--line)}
+@media (max-width:760px){.main{flex-direction:column}.side{width:auto;max-width:none;border-left:0;border-top:1px solid var(--line);max-height:46%}#view{min-height:52%}}
+/* results */
+#results .box{max-width:560px;margin:8vh auto;text-align:center}
+.bigstars{font-size:56px;letter-spacing:8px;margin:10px 0}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%) translateY(-20px);opacity:0;pointer-events:none;font-family:var(--fh);font-size:16px;padding:10px 20px;border-radius:30px;background:rgba(61,255,160,.18);border:1px solid var(--green);transition:.35s;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+
+<section id="title" class="layer on">
+  <div class="bg"></div>
+  <div class="in">
+    <img class="logo" src="../../../app/icons/logo.webp" alt="Saurabh's Eduverse">
+    <div class="presents">SAURABH'S EDUVERSE PRESENTS</div>
+    <div class="logo-t">RAYLIGHT</div>
+    <div class="sub-t">THE MIRRORS &amp; LENSES LAB</div>
+    <div class="chap">Class 8 Science · Chapter 10 · Light: Mirrors and Lenses</div>
+    <input class="name" id="nm" maxlength="18" placeholder="Your name, light scientist">
+    <button class="btn primary" id="go">ENTER THE LAB</button>
+    <p class="foot">Six missions with real ray simulations. Every beam you see is traced with the true laws of reflection and refraction, so what happens on screen is what happens in a real lab.</p>
+  </div>
+</section>
+
+<section id="hub" class="layer">
+  <div class="wrap">
+    <div class="hud">
+      <img src="../../../app/icons/logo.webp" alt="">
+      <div><div class="who" id="who">Scientist</div><span class="rank" id="rank">Spark</span></div>
+      <div class="xpbar"><i id="xpb"></i></div><div class="xpc" id="xpt">0 XP</div>
+    </div>
+    <h2 style="font-size:20px;margin:6px 0 4px">Choose a mission</h2>
+    <p class="muted" style="margin-bottom:14px;font-size:14px">Play in any order. Earn up to 3 stars in each.</p>
+    <div class="grid" id="grid"></div>
+    <p class="muted" style="text-align:center;margin:22px 0 8px;font-size:12px">Saurabh's Eduverse · saurbheduverse.in · Art rendered in Blender</p>
+  </div>
+</section>
+
+<section id="play" class="layer">
+  <div class="bar">
+    <button class="btn sm" id="back">◀ LAB</button>
+    <div class="t" id="mt">Mission</div>
+    <div class="dots" id="dots"></div>
+    <div class="xpc" id="mxp"></div>
+  </div>
+  <div class="main">
+    <div id="view"><canvas id="cv"></canvas><div id="pic"></div></div>
+    <div class="side">
+      <div class="q" id="q"></div>
+      <div class="read" id="rd" style="display:none"></div>
+      <div class="ctl" id="ctl"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb"></div>
+      <button class="btn primary" id="next" style="display:none">NEXT ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="layer">
+  <div class="box panel">
+    <h2 id="rt">Mission complete</h2>
+    <div class="bigstars" id="rs">★★★</div>
+    <p id="rx" class="q"></p>
+    <p id="rk" class="muted" style="margin:10px 0 18px;line-height:1.5"></p>
+    <button class="btn primary" id="rh">BACK TO THE LAB</button>
+  </div>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const W=1000,H=560,AX=280;            // stage size and principal-axis y
+const SAVE='raylight_v1';
+let S=JSON.parse(localStorage.getItem(SAVE)||'{}');S.stars=S.stars||{};S.xp=S.xp||0;
+const save=()=>localStorage.setItem(SAVE,JSON.stringify(S));
+
+/* ---------- sound ---------- */
+let AC;function beep(f=660,d=.12,t='sine',v=.06){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const good=()=>{beep(660,.1);setTimeout(()=>beep(990,.16),90)},bad=()=>beep(180,.22,'sawtooth',.04);
+
+/* ---------- 2D ray-optics engine (real reflection + Snell's law) ---------- */
+const N_GLASS=1.5;
+const V=(x,y)=>({x,y}),dot=(a,b)=>a.x*b.x+a.y*b.y,len=a=>Math.hypot(a.x,a.y),nrm=a=>{const l=len(a)||1;return V(a.x/l,a.y/l)};
+function circleTs(p,d,c,R){const ox=p.x-c.x,oy=p.y-c.y,b=ox*d.x+oy*d.y,q=ox*ox+oy*oy-R*R,D=b*b-q;if(D<0)return[];const s=Math.sqrt(D);return[-b-s,-b+s]}
+function segT(p,d,a,b){const ex=b.x-a.x,ey=b.y-a.y,den=d.x*ey-d.y*ex;if(Math.abs(den)<1e-12)return-1;const t=((a.x-p.x)*ey-(a.y-p.y)*ex)/den,u=((a.x-p.x)*d.y-(a.y-p.y)*d.x)/den;return(u<0||u>1)?-1:t}
+// A surface: {hit(p,d)->{t,n}|null, kind:'mirror'|'glass'|'stop'|'paper'|'target', front?}
+function segSurf(a,b,kind,extra){return Object.assign({kind,a,b,hit(p,d){const t=segT(p,d,a,b);if(t<1e-4)return null;const n=nrm(V(-(b.y-a.y),b.x-a.x));return{t,n}}},extra||{})}
+function arcSurf(c,R,accept,kind,outward){return{kind,hit(p,d){let best=null;for(const t of circleTs(p,d,c,R)){if(t<1e-4)continue;const q=V(p.x+t*d.x,p.y+t*d.y);if(!accept(q))continue;if(!best||t<best.t){let n=V((q.x-c.x)/R,(q.y-c.y)/R);if(outward==='in')n=V(-n.x,-n.y);best={t,n}}}return best}}}
+// plane mirror: centre, length, angle(rad) of the line; reflecting face is on the side of normal (-sin,cos) rotated by front
+function planeMirror(cx,cy,L,ang){const m={type:'plane',cx,cy,L,ang,kind:'mirror'};m.surf=()=>{const dx=Math.cos(m.ang)*m.L/2,dy=Math.sin(m.ang)*m.L/2,a=V(m.cx-dx,m.cy-dy),b=V(m.cx+dx,m.cy+dy);const nf=V(Math.sin(m.ang),-Math.cos(m.ang));return[{kind:'mirror',m,front:nf,hit(p,d){const t=segT(p,d,a,b);return t<1e-4?null:{t,n:nf}}}]};return m}
+// spherical mirror facing left, pole at (vx,AX)
+function sphMirror(vx,R,h,concave){const c=V(concave?vx-R:vx+R,AX);return{type:concave?'concave':'convex',vx,R,h,c,surf:()=>[Object.assign(arcSurf(c,R,q=>Math.abs(q.y-AX)<=h&&(concave?q.x>c.x:q.x<c.x),'mirror'),{sph:true,c,concave})]}}
+function convexLens(x0,R,t){const cA=V(x0+R-t/2,AX),cB=V(x0-R+t/2,AX),h=Math.sqrt(R*R-(R-t/2)**2);
+  return{type:'convexLens',x0,R,t,h,surf:()=>[arcSurf(cA,R,q=>q.x<=x0&&Math.hypot(q.x-cB.x,q.y-cB.y)<=R+1e-6,'glass'),arcSurf(cB,R,q=>q.x>=x0&&Math.hypot(q.x-cA.x,q.y-cA.y)<=R+1e-6,'glass')]}}
+function concaveLens(x0,R,tc,h){const cL=V(x0-tc/2-R,AX),cR=V(x0+tc/2+R,AX),xe=Math.sqrt(R*R-h*h);
+  const lx=cL.x+xe,rx=cR.x-xe;
+  return{type:'concaveLens',x0,R,tc,h,lx,rx,surf:()=>[arcSurf(cL,R,q=>q.x>cL.x&&Math.abs(q.y-AX)<=h,'glass','in'),arcSurf(cR,R,q=>q.x<cR.x&&Math.abs(q.y-AX)<=h,'glass','in'),
+    segSurf(V(lx,AX-h),V(rx,AX-h),'stop'),segSurf(V(lx,AX+h),V(rx,AX+h),'stop')]}}
+function glassPlate(x0,w,h){const a=x0-w/2,b=x0+w/2;return{type:'plate',x0,w,h,surf:()=>[
+  {kind:'glass',hit(p,d){const t=segT(p,d,V(a,AX-h),V(a,AX+h));return t<1e-4?null:{t,n:V(-1,0)}}},
+  {kind:'glass',hit(p,d){const t=segT(p,d,V(b,AX-h),V(b,AX+h));return t<1e-4?null:{t,n:V(1,0)}}},
+  segSurf(V(a,AX-h),V(b,AX-h),'stop'),segSurf(V(a,AX+h),V(b,AX+h),'stop')]}}
+function rectStops(x,y,w,h){return[segSurf(V(x,y),V(x+w,y),'stop'),segSurf(V(x+w,y),V(x+w,y+h),'stop'),segSurf(V(x+w,y+h),V(x,y+h),'stop'),segSurf(V(x,y+h),V(x,y),'stop')]}
+function targetSurf(c,r){return Object.assign(arcSurf(c,r,()=>true,'target'),{c,r})}
+// trace one ray; returns path points and what stopped it
+function trace(p,d,surfs,opt={}){const pts=[p];let bounces=0,end=null,first=null;d=nrm(d);
+  for(let k=0;k<40;k++){let best=null,bs=null;
+    for(const s of surfs){if(s.skip&&s.skip(bounces))continue;const h=s.hit(p,d);if(h&&(!best||h.t<best.t)){best=h;bs=s}}
+    if(!best){pts.push(V(p.x+d.x*3000,p.y+d.y*3000));break}
+    const q=V(p.x+d.x*best.t,p.y+d.y*best.t);pts.push(q);
+    if(bs.kind==='mirror'){
+      if(bs.front&&dot(d,bs.front)>0){end={kind:'back',p:q};break}            // silvered back: no reflection
+      const n=best.n,dn=dot(d,n);if(!first)first={p:q,d,n:dn>0?V(-n.x,-n.y):n,m:bs.m};
+      d=nrm(V(d.x-2*dn*n.x,d.y-2*dn*n.y));bounces++;
+    }else if(bs.kind==='glass'){
+      let n=best.n,cos=dot(d,n),n1=1,n2=N_GLASS;if(cos>0){n=V(-n.x,-n.y);n1=N_GLASS;n2=1}else cos=-cos;
+      const eta=n1/n2,k2=1-eta*eta*(1-cos*cos);
+      if(k2<0){const dn=dot(d,n);d=nrm(V(d.x-2*dn*n.x,d.y-2*dn*n.y))}else{const c2=Math.sqrt(k2);d=nrm(V(eta*d.x+(eta*cos-c2)*n.x,eta*d.y+(eta*cos-c2)*n.y))}
+    }else{end={kind:bs.kind,p:q,s:bs,bounces};break}
+    p=q}
+  return{pts,end,first,dir:d}}
+
+/* ---------- stage / canvas ---------- */
+const cv=$('#cv'),cx=cv.getContext('2d');let sc=1,ox=0,oy=0,dpr=1;
+function fit(){const r=$('#view').getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);cv.width=r.width*dpr;cv.height=r.height*dpr;sc=Math.min(r.width/W,r.height/H);ox=(r.width-W*sc)/2;oy=(r.height-H*sc)/2}
+addEventListener('resize',()=>{if($('#play').classList.contains('on'))fit()});
+function begin(){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.setTransform(dpr*sc,0,0,dpr*sc,dpr*ox,dpr*oy);
+  // lab bench backdrop
+  const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0a1d38');g.addColorStop(1,'#050d1a');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.strokeStyle='rgba(90,216,255,.06)';cx.lineWidth=1;cx.beginPath();for(let x=0;x<=W;x+=50){cx.moveTo(x,0);cx.lineTo(x,H)}for(let y=0;y<=H;y+=50){cx.moveTo(0,y);cx.lineTo(W,y)}cx.stroke()}
+function toStage(e){const r=cv.getBoundingClientRect();return V((e.clientX-r.left-ox)/sc,(e.clientY-r.top-oy)/sc)}
+function beamPath(pts,col,w=1){cx.save();cx.globalCompositeOperation='lighter';cx.lineJoin='round';cx.lineCap='round';
+  for(const [lw,a] of [[9*w,.10],[4*w,.28],[1.6*w,.95]]){cx.globalAlpha=a;cx.strokeStyle=a>.9?'#fff8e8':col;cx.lineWidth=lw;cx.beginPath();cx.moveTo(pts[0].x,pts[0].y);for(const p of pts.slice(1))cx.lineTo(p.x,p.y);cx.stroke()}
+  cx.restore()}
+function label(t,x,y,col='#eaf6ff',sz=15,al='center'){cx.font=`700 ${sz}px 'Exo 2',sans-serif`;cx.textAlign=al;cx.textBaseline='middle';cx.fillStyle='rgba(0,0,0,.55)';cx.fillText(t,x+1,y+1);cx.fillStyle=col;cx.fillText(t,x,y)}
+function axis(){cx.save();cx.setLineDash([10,8]);cx.strokeStyle='rgba(234,246,255,.35)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,AX);cx.lineTo(W,AX);cx.stroke();cx.restore()}
+function drawPlane(m,sel){const dx=Math.cos(m.ang)*m.L/2,dy=Math.sin(m.ang)*m.L/2,nf=V(Math.sin(m.ang),-Math.cos(m.ang));
+  cx.save();cx.lineCap='round';
+  // silvered back with hatching
+  cx.strokeStyle='#5d6b7a';cx.lineWidth=2;for(let i=-m.L/2;i<=m.L/2;i+=9){const px=m.cx+Math.cos(m.ang)*i,py=m.cy+Math.sin(m.ang)*i;cx.beginPath();cx.moveTo(px,py);cx.lineTo(px-nf.x*9+Math.cos(m.ang)*5,py-nf.y*9+Math.sin(m.ang)*5);cx.stroke()}
+  const g=cx.createLinearGradient(m.cx-dx,m.cy-dy,m.cx+dx,m.cy+dy);g.addColorStop(0,'#9fd9ff');g.addColorStop(.5,'#ffffff');g.addColorStop(1,'#7fc4f0');
+  cx.strokeStyle=g;cx.lineWidth=6;cx.beginPath();cx.moveTo(m.cx-dx,m.cy-dy);cx.lineTo(m.cx+dx,m.cy+dy);cx.stroke();
+  if(m.rot){cx.fillStyle=sel?'#ffb020':'rgba(255,176,32,.55)';cx.beginPath();cx.arc(m.cx,m.cy,sel?9:7,0,7);cx.fill();
+    cx.strokeStyle=sel?'rgba(255,176,32,.7)':'rgba(255,176,32,.25)';cx.lineWidth=2;cx.setLineDash([4,6]);cx.beginPath();cx.arc(m.cx,m.cy,m.L/2+14,0,7);cx.stroke()}
+  cx.restore()}
+function drawSph(m){const a=Math.asin(Math.min(1,m.h/m.R));cx.save();cx.lineCap='round';
+  const [s,e]=m.type==='concave'?[-a,a]:[Math.PI-a,Math.PI+a];
+  cx.strokeStyle='#5d6b7a';cx.lineWidth=12;cx.beginPath();cx.arc(m.c.x,m.c.y,m.R+(m.type==='concave'?6:-6),s,e);cx.stroke();
+  cx.strokeStyle='#dff3ff';cx.lineWidth=5;cx.shadowColor='#9fe0ff';cx.shadowBlur=10;cx.beginPath();cx.arc(m.c.x,m.c.y,m.R,s,e);cx.stroke();cx.restore()}
+function lensPath(L){cx.beginPath();
+  if(L.type==='convexLens'){const cA=V(L.x0+L.R-L.t/2,AX),cB=V(L.x0-L.R+L.t/2,AX),a=Math.asin(L.h/L.R);cx.arc(cA.x,cA.y,L.R,Math.PI-a,Math.PI+a);cx.arc(cB.x,cB.y,L.R,-a,a)}
+  else if(L.type==='concaveLens'){const cL=V(L.x0-L.tc/2-L.R,AX),cR=V(L.x0+L.tc/2+L.R,AX),a=Math.asin(L.h/L.R);cx.arc(cL.x,cL.y,L.R,a,-a,true);cx.arc(cR.x,cR.y,L.R,Math.PI+a,Math.PI-a,true)}
+  else cx.rect(L.x0-L.w/2,AX-L.h,L.w,2*L.h);cx.closePath()}
+function drawLens(L){cx.save();lensPath(L);const g=cx.createLinearGradient(L.x0-40,0,L.x0+40,0);g.addColorStop(0,'rgba(140,220,255,.18)');g.addColorStop(.5,'rgba(220,245,255,.42)');g.addColorStop(1,'rgba(140,220,255,.18)');
+  cx.fillStyle=g;cx.fill();cx.strokeStyle='rgba(200,240,255,.9)';cx.lineWidth=2;cx.stroke();cx.restore()}
+function drawTarget(t,hit,time){cx.save();const r=t.r;cx.globalCompositeOperation='lighter';
+  for(let i=3;i>0;i--){cx.fillStyle=`rgba(${hit?'61,255,160':'255,90,110'},${.08*i})`;cx.beginPath();cx.arc(t.c.x,t.c.y,r+i*6+(hit?Math.sin(time*8)*3:0),0,7);cx.fill()}
+  cx.globalCompositeOperation='source-over';cx.fillStyle=hit?'#3dffa0':'#ff5a6e';cx.beginPath();cx.arc(t.c.x,t.c.y,r,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(t.c.x,t.c.y,r*.4,0,7);cx.fill();cx.restore()}
+function drawBlocks(bl){cx.save();for(const b of bl){const g=cx.createLinearGradient(b[0],b[1],b[0]+b[2],b[1]+b[3]);g.addColorStop(0,'#2a3548');g.addColorStop(1,'#151c28');cx.fillStyle=g;cx.fillRect(...b);cx.strokeStyle='rgba(90,216,255,.25)';cx.strokeRect(...b)}cx.restore()}
+function drawLaser(l){cx.save();cx.translate(l.x,l.y);cx.rotate(l.ang);const g=cx.createLinearGradient(0,-16,0,16);g.addColorStop(0,'#ff6b5e');g.addColorStop(1,'#8f1d18');cx.fillStyle=g;
+  cx.beginPath();cx.roundRect?cx.roundRect(-56,-16,56,32,6):cx.rect(-56,-16,56,32);cx.fill();cx.fillStyle='#cfd8e2';cx.fillRect(-4,-7,10,14);
+  if(l.rot){cx.strokeStyle='rgba(255,176,32,.5)';cx.setLineDash([4,6]);cx.beginPath();cx.arc(-28,0,44,0,7);cx.stroke()}cx.restore()}
+function angleMarks(f){if(!f)return;const {p,d,n}=f,inc=V(-d.x,-d.y);
+  // n here faces the incoming ray
+  const r=V(d.x-2*dot(d,n)*n.x,d.y-2*dot(d,n)*n.y),ang=a=>Math.atan2(a.y,a.x);
+  cx.save();cx.setLineDash([6,6]);cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+n.x*95,p.y+n.y*95);cx.stroke();cx.setLineDash([]);
+  const i=Math.round(Math.acos(Math.max(-1,Math.min(1,dot(inc,n))))*180/Math.PI);
+  const an=ang(n),ai=ang(inc),ar=ang(r);
+  const arc=(a0,a1,c,rad)=>{let da=a1-a0;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;cx.strokeStyle=c;cx.lineWidth=3;cx.beginPath();cx.arc(p.x,p.y,rad,a0,a0+da,da<0);cx.stroke();return a0+da/2};
+  const mi=arc(an,ai,'#ffb020',40),mr=arc(an,ar,'#3dffa0',52);
+  label('i = '+i+'°',p.x+Math.cos(mi)*72,p.y+Math.sin(mi)*72,'#ffb020',15);label('r = '+i+'°',p.x+Math.cos(mr)*84,p.y+Math.sin(mr)*84,'#3dffa0',15);label('normal',p.x+n.x*110,p.y+n.y*110,'rgba(255,255,255,.7)',12);
+  cx.restore();return i}
+
+/* ---------- UI helpers ---------- */
+const show=id=>{document.querySelectorAll('.layer').forEach(l=>l.classList.remove('on'));$(id).classList.add('on')};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+const RANKS=[[0,'Spark'],[120,'Beam Rider'],[300,'Ray Tracer'],[520,'Lens Master'],[760,'Light Legend']];
+function hud(){const xp=S.xp;let r=RANKS[0];for(const k of RANKS)if(xp>=k[0])r=k;const nx=RANKS.find(k=>k[0]>xp);
+  $('#who').textContent=S.name||'Scientist';$('#rank').textContent=r[1];$('#xpt').textContent=xp+' XP';$('#xpb').style.width=(nx?Math.min(100,(xp-r[0])/(nx[0]-r[0])*100):100)+'%'}
+let loop=null,M=null,time=0;
+function stopLoop(){if(loop)cancelAnimationFrame(loop);loop=null}
+function runLoop(draw){stopLoop();let last=performance.now();const f=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;draw(dt);loop=requestAnimationFrame(f)};loop=requestAnimationFrame(f)}
+function setSide({q='',read=null,opts=[],ctl=[]}){$('#q').innerHTML=q;const rd=$('#rd');rd.style.display=read===null?'none':'block';if(read!==null)rd.innerHTML=read;
+  const o=$('#opts');o.innerHTML='';opts.forEach(x=>{const b=document.createElement('button');b.className='btn';b.innerHTML=x.t;b.onclick=()=>x.f(b);o.appendChild(b)});
+  const c=$('#ctl');c.innerHTML='';ctl.forEach(x=>{const b=document.createElement('button');b.className='btn sm';b.innerHTML=x.t;b.onclick=x.f;if(x.id)b.id=x.id;c.appendChild(b)});
+  $('#fb').className='fb';$('#next').style.display='none'}
+function feedback(ok,html,onNext){const f=$('#fb');f.className='fb on '+(ok?'good':'bad');f.innerHTML=html;if(onNext){const n=$('#next');n.style.display='block';n.onclick=onNext}}
+function dots(){const d=$('#dots');d.innerHTML='';for(let i=0;i<M.n;i++){const e=document.createElement('i');if(i<M.step)e.className='d';else if(i===M.step)e.className='c';d.appendChild(e)}$('#mxp').textContent='+'+M.xp+' XP'}
+function picMode(html){const p=$('#pic');if(html===null){p.classList.remove('on');cv.style.display='block';return}p.innerHTML=html;p.classList.add('on');cv.style.display='none';stopLoop()}
+
+/* ---------- missions ---------- */
+const MISSIONS=[
+ {id:'spoon',name:'Spoon Secrets',pic:'img/spoon-in.webp',d:'Concave, convex and plane mirrors, and why AMBULANCE is written backwards.',run:spoonMission},
+ {id:'laser',name:'Laser Laws',pic:'img/laser.webp',d:'Turn mirrors to steer a laser. Watch the angle of incidence and reflection live.',run:laserMission},
+ {id:'sun',name:'Sun Catcher',pic:'img/magnifier.webp',d:'Which mirrors and lenses converge light? Focus sunlight to burn the paper.',run:sunMission},
+ {id:'image',name:'Image Studio',pic:'img/candle-card.webp',d:'Slide a candle and watch real images flip, grow and shrink.',run:imageMission},
+ {id:'life',name:'Optics Around Us',pic:'img/road-mirror.webp',d:'Side-view mirrors, torches, dentists, cameras. Pick the right optics.',run:lifeMission},
+ {id:'final',name:'Curiosity Challenge',pic:'img/hero.webp',d:'The final test of everything you learned in this chapter.',run:finalMission}];
+function hub(){stopLoop();hud();const g=$('#grid');g.innerHTML='';MISSIONS.forEach((m,i)=>{const st=S.stars[m.id]||0;const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="pic" style="background-image:url(${m.pic})"></div><div class="st">${'★'.repeat(st)}<span style="opacity:.3">${'★'.repeat(3-st)}</span></div><div class="bd"><div class="num">MISSION ${i+1}</div><h3>${m.name}</h3><p>${m.d}</p></div>`;
+  c.onclick=()=>start(m);g.appendChild(c)});show('#hub')}
+function start(m){cv.onpointerdown=cv.onpointermove=cv.onpointerup=null;M={m,step:0,n:1,xp:0,miss:0};$('#mt').textContent=m.name;show('#play');picMode(null);requestAnimationFrame(()=>{fit();m.run()})}
+function award(x){M.xp+=x;dots()}
+function finish(){stopLoop();const stars=M.miss===0?3:M.miss<=2?2:1;const bonus=20;S.xp+=M.xp+bonus;S.stars[M.m.id]=Math.max(S.stars[M.m.id]||0,stars);save();
+  $('#rt').textContent=M.m.name+' complete';$('#rs').innerHTML='<span class="amber">'+'★'.repeat(stars)+'</span><span style="opacity:.25">'+'★'.repeat(3-stars)+'</span>';
+  $('#rx').innerHTML=`You earned <b class="amber">${M.xp+bonus} XP</b>${M.miss?` with ${M.miss} slip${M.miss>1?'s':''}`:' with no mistakes'}.`;$('#rk').innerHTML=M.m.recap||'';good();show('#results')}
+
+/* quiz runner used by several missions */
+function quiz(list,done){M.n=list.length;M.step=0;dots();const ask=()=>{const Q=list[M.step];
+  if(Q.img)picMode(`<img src="${Q.img}" alt="">`);else if(Q.html)picMode(Q.html);else if(Q.draw){picMode(null);fit();runLoop(()=>Q.draw())}
+  let tried=false;
+  setSide({q:Q.q,opts:Q.opts.map((t,i)=>({t,f:b=>{if($('#next').style.display==='block')return;
+    if(i===Q.a){b.classList.add('ok');good();if(!tried)award(10);document.querySelectorAll('#opts .btn').forEach(x=>x.disabled=x!==b);
+      feedback(true,'✔ '+Q.why,()=>{M.step++;dots();M.step<list.length?ask():done()})}
+    else{b.classList.add('bad');b.disabled=true;bad();if(!tried){M.miss++;tried=true}feedback(false,'Not quite. '+(Q.hint||'Look again and try another answer.'))}}}))})};ask()}
+
+/* ===== Mission 1: Spoon Secrets ===== */
+function sideView(kind){return()=>{begin();const x=520;cx.save();
+  // light source and parallel beams to the surface (no answers shown)
+  cx.strokeStyle='#dff3ff';cx.lineWidth=7;cx.shadowColor='#9fe0ff';cx.shadowBlur=14;cx.beginPath();
+  if(kind==='plane'){cx.moveTo(x,AX-150);cx.lineTo(x,AX+150)}else{const R=260,a=Math.asin(150/R);if(kind==='concave')cx.arc(x-R+30,AX,R,-a,a);else cx.arc(x+R-30,AX,R,Math.PI-a,Math.PI+a)}
+  cx.stroke();cx.shadowBlur=0;
+  cx.strokeStyle='#5d6b7a';cx.lineWidth=10;cx.beginPath();if(kind==='plane'){cx.moveTo(x+9,AX-150);cx.lineTo(x+9,AX+150)}else{const R=260,a=Math.asin(150/R);if(kind==='concave')cx.arc(x-R+30,AX,R+9,-a,a);else cx.arc(x+R-30,AX,R-9,Math.PI-a,Math.PI+a)}cx.stroke();
+  // eye on the left
+  cx.fillStyle='#fff';cx.beginPath();cx.ellipse(150,AX,40,22,0,0,7);cx.fill();cx.fillStyle='#2c6db3';cx.beginPath();cx.arc(162,AX,15,0,7);cx.fill();cx.fillStyle='#000';cx.beginPath();cx.arc(166,AX,7,0,7);cx.fill();
+  label('You look from here',150,AX+60,'#93b4c9',14);label('Shiny side faces you  →  silvered back is grey',520,520,'#93b4c9',14);cx.restore()}}
+function spoonMission(){M.m.recap='A mirror curved <b>inwards</b> (like the inside of a spoon) is <b>concave</b>. A mirror bulging <b>outwards</b> is <b>convex</b>. All mirrors show <b>lateral inversion</b>: left and right are swapped.';
+ const MO=['Plane mirror','Concave mirror','Convex mirror'];
+ quiz([
+  {img:'img/spoon-in.webp',q:'This is the <b>inner</b> (hollow) side of a shiny steel spoon. Look at the red letter F reflected in it. This side behaves like a…',opts:MO,a:1,why:'The inner side curves inwards, so it is a <b>concave mirror</b>. Notice the F looks upside down and small: a concave mirror can give an <b>inverted</b> image.'},
+  {img:'img/spoon-out.webp',q:'Now the spoon is flipped. We see its <b>outer</b> side, bulging towards us. The F looks upright and small. This side is a…',opts:MO,a:2,why:'The outer side bulges outwards, so it is a <b>convex mirror</b>. A convex mirror always gives an <b>erect, diminished</b> image.'},
+  {draw:sideView('convex'),q:'Side view of a mirror. The shiny reflecting surface faces you. What kind of mirror is it?',opts:MO,a:2,why:'The reflecting surface bulges out towards you: <b>convex</b>.'},
+  {draw:sideView('concave'),q:'Another side view. The shiny surface faces you. Which mirror is this?',opts:MO,a:1,why:'The reflecting surface is caved in, away from you: <b>concave</b>.'},
+  {draw:sideView('plane'),q:'And this one?',opts:MO,a:0,why:'A flat reflecting surface is a <b>plane mirror</b>.'},
+  {html:'<div class="mirrorword">AMBULANCE</div>',q:'A driver sees this in the rear-view mirror: the word on the ambulance behind, reflected. What is painted on the front of the ambulance?',
+   opts:['AMBULANCE','<span class="mir">AMBULANCE</span> (written mirror-wise)','ECNALUBMA'],a:1,why:'Mirrors swap left and right (<b>lateral inversion</b>). The word is painted mirror-wise so that it reads correctly in a mirror.'},
+  {html:'<div class="mirrorword" style="transform:none">TOYOTA · MOM · WOW</div>',q:'Which of these words would look <b>exactly the same</b> in a plane mirror?',opts:['TOYOTA only','MOM and WOW','None of them'],a:1,why:'M, O and W are symmetric left-to-right, so <b>MOM</b> and <b>WOW</b> look the same after lateral inversion. TOYOTA becomes ATOYOT.'},
+ ],finish)}
+
+/* ===== Mission 2: Laser Laws ===== */
+const LEVELS=[
+ {q:'Drag around the mirror (or use the buttons) to turn it. Send the laser into the target.',laser:{x:110,y:460,ang:0},mir:[[600,460,-0.3]],tgt:[600,110],blocks:[]},
+ {q:'Now you can aim the laser too. Bounce the beam off the mirror into the target.',laser:{x:110,y:130,ang:0.25,rot:true},mir:[[520,440,0.3]],tgt:[890,130],blocks:[[470,0,90,300]]},
+ {q:'Build a periscope! Use two mirrors to send the beam over the wall.',laser:{x:110,y:470,ang:0},mir:[[300,470,0.3],[300,110,0.3]],tgt:[880,110],blocks:[[460,200,70,360]]},
+ {q:'Three mirrors, one target hidden behind walls. Plan the path, then turn each mirror.',laser:{x:110,y:470,ang:0},mir:[[260,470,0.5],[260,100,0.5],[760,100,0.5]],tgt:[760,470],blocks:[[420,200,60,360],[560,300,90,260]]},
+];
+function laserMission(){M.m.recap='<b>Laws of reflection:</b> (1) angle of incidence = angle of reflection; (2) the incident ray, the normal and the reflected ray all lie in the same plane. These laws hold for plane, concave and convex mirrors.';
+ M.n=LEVELS.length+3;M.step=0;dots();let L,mirrors,sel=0,hit=false,drag=null,doneLv=false,res=null;
+ const load=()=>{const lv=LEVELS[M.step];L=Object.assign({},lv.laser);mirrors=lv.mir.map(([x,y,a])=>Object.assign(planeMirror(x,y,120,a),{rot:true}));sel=0;doneLv=false;
+   setSide({q:`<b>Level ${M.step+1}.</b> `+lv.q,read:'',ctl:[{t:'⟲ 5°',f:()=>turn(-5)},{t:'⟲ 1°',f:()=>turn(-1)},{t:'1° ⟳',f:()=>turn(1)},{t:'5° ⟳',f:()=>turn(5)},...(mirrors.length>1||L.rot?[{t:'Next part ⇄',f:()=>{sel=(sel+1)%(mirrors.length+(L.rot?1:0))}}]:[])]})};
+ const turn=deg=>{if(doneLv)return;const o=sel<mirrors.length?mirrors[sel]:L;o.ang+=deg*Math.PI/180;beep(500+deg*10,.03,'square',.02)};
+ const surfs=()=>{const lv=LEVELS[M.step];const s=[];mirrors.forEach(m=>s.push(...m.surf()));lv.blocks.forEach(b=>s.push(...rectStops(...b)));s.push(targetSurf(V(...lv.tgt),20));return s};
+ cv.onpointerdown=e=>{if(M.step>=LEVELS.length||doneLv)return;const p=toStage(e);let bi=-1,bd=1e9;
+   mirrors.forEach((m,i)=>{const d=Math.hypot(p.x-m.cx,p.y-m.cy);if(d<bd){bd=d;bi=i}});
+   if(L.rot){const d=Math.hypot(p.x-(L.x-28),p.y-L.y);if(d<bd){bd=d;bi=mirrors.length}}
+   if(bd<110){sel=bi;const o=sel<mirrors.length?mirrors[sel]:L,c=sel<mirrors.length?V(o.cx,o.cy):V(L.x,L.y);drag={c,a:Math.atan2(p.y-c.y,p.x-c.x)};cv.setPointerCapture(e.pointerId)}};
+ cv.onpointermove=e=>{if(!drag)return;const p=toStage(e),a=Math.atan2(p.y-drag.c.y,p.x-drag.c.x);let da=a-drag.a;if(da>Math.PI)da-=2*Math.PI;if(da<-Math.PI)da+=2*Math.PI;drag.a=a;const o=sel<mirrors.length?mirrors[sel]:L;o.ang+=da};
+ cv.onpointerup=cv.onpointercancel=()=>{drag=null};
+ const predict=[
+  {i:40,q:'The laser meets the mirror at an angle of incidence of <b>40°</b>. What angle will the reflected ray make with the <b>mirror surface</b>?',opts:['40°','50°','90°','80°'],a:1,why:'Angle of reflection = 40° from the <b>normal</b>. The normal is 90° from the mirror, so the reflected ray makes 90° − 40° = <b>50°</b> with the mirror.'},
+  {i:0,q:'Now the laser falls along the <b>normal</b> (angle of incidence 0°). Where does the reflected ray go?',opts:['Along the mirror surface','Straight back along the same path','At 45° to the normal'],a:1,why:'i = 0° so r = 0°. The ray goes <b>straight back</b> along its own path.'},
+  {i:25,tilt:20,q:'The mirror is tilted by 20°, and the ray hits it at 25° from the new normal. What is the angle between the incident and the reflected ray?',opts:['25°','45°','50°','70°'],a:2,why:'i = r = 25°, so the two rays are 25° + 25° = <b>50°</b> apart. Tilting the mirror does not change the law: it is measured from the normal at that point.'}];
+ const askPredict=()=>{const P=predict[M.step-LEVELS.length];const tilt=(P.tilt||0)*Math.PI/180;mirrors=[planeMirror(560,400,220,tilt)];
+   const n=V(Math.sin(tilt),-Math.cos(tilt)),ia=P.i*Math.PI/180;const inc=V(-(n.x*Math.cos(ia)-n.y*Math.sin(ia)),-(n.x*Math.sin(ia)+n.y*Math.cos(ia)));
+   L={x:560-inc.x*360,y:400-inc.y*360,ang:Math.atan2(inc.y,inc.x)};res=null;let reveal=false,tried=false;
+   setSide({q:P.q,opts:P.opts.map((t,i)=>({t,f:b=>{if(reveal)return;if(i===P.a){reveal=true;b.classList.add('ok');good();if(!tried)award(10);
+     feedback(true,'✔ '+P.why,()=>{M.step++;dots();M.step<M.n?askPredict():finish()})}else{b.classList.add('bad');b.disabled=true;bad();if(!tried){M.miss++;tried=true}feedback(false,'Not quite. Remember: angles are measured from the <b>normal</b>.')}}}))});
+   M.reveal=()=>reveal};
+ load();
+ runLoop(()=>{begin();const lv=LEVELS[M.step];
+   if(M.step<LEVELS.length){drawBlocks(lv.blocks);const s=surfs();const r=trace(V(L.x+Math.cos(L.ang)*6,L.y+Math.sin(L.ang)*6),V(Math.cos(L.ang),Math.sin(L.ang)),s);
+     beamPath(r.pts,'#ff3b30');const tg=s[s.length-1];hit=r.end&&r.end.kind==='target';drawTarget(tg,hit,time);mirrors.forEach((m,i)=>drawPlane(m,i===sel));drawLaser(Object.assign({},L,{rot:L.rot&&sel===mirrors.length}));
+     const ia=angleMarks(r.first);
+     $('#rd').innerHTML=ia===undefined?'The beam has not touched a mirror yet.':`At the first mirror: <b>angle of incidence ${ia}°</b> = <b>angle of reflection ${ia}°</b>`;
+     if(hit&&!doneLv&&!drag){doneLv=true;good();award(15);feedback(true,`✔ Target hit! Notice that at every mirror the angle of incidence equalled the angle of reflection.`,()=>{M.step++;dots();M.step<LEVELS.length?load():askPredict()})}}
+   else{mirrors.forEach(m=>drawPlane(m));drawLaser(L);const s=mirrors[0].surf();const full=trace(V(L.x,L.y),V(Math.cos(L.ang),Math.sin(L.ang)),s);
+     const pts=M.reveal&&M.reveal()?full.pts:full.pts.slice(0,2);beamPath(pts,'#ff3b30');if(M.reveal&&M.reveal())angleMarks(full.first);else{const f=full.first;if(f){cx.save();cx.setLineDash([6,6]);cx.strokeStyle='rgba(255,255,255,.7)';cx.beginPath();cx.moveTo(f.p.x,f.p.y);cx.lineTo(f.p.x+f.n.x*95,f.p.y+f.n.y*95);cx.stroke();cx.restore();label('normal',f.p.x+f.n.x*110,f.p.y+f.n.y*110,'rgba(255,255,255,.7)',12)}label('?',560,250,'#ffb020',40)}}
+ })}
+
+/* ===== Mission 3: Sun Catcher ===== */
+const TOOLS={plate:()=>glassPlate(520,40,130),cvx:()=>convexLens(520,180,56),ccv:()=>concaveLens(520,150,14,100),plane:()=>planeMirror(800,AX,260,-Math.PI/2),cmir:()=>sphMirror(800,360,120,true),xmir:()=>sphMirror(800,360,120,false)};
+const TNAME={plate:'Thin glass plate',cvx:'Convex lens',ccv:'Concave lens',plane:'Plane mirror',cmir:'Concave mirror',xmir:'Convex mirror'};
+function sunMission(){M.m.recap='A <b>concave mirror</b> and a <b>convex lens</b> converge (bring together) parallel light, so they can focus sunlight to a hot spot. A <b>convex mirror</b> and a <b>concave lens</b> diverge (spread out) light. A plane mirror and a thin glass plate keep parallel beams parallel.';
+ const tasks=[...['cvx','xmir','plate','cmir','ccv','plane'].map(k=>({k,type:'tag'})),{k:'cmir',type:'burn'},{k:'cvx',type:'burn'},{k:'ccv',type:'burn',imp:true}];
+ M.n=tasks.length;M.step=0;dots();let T,tool,paper,heat,burnt,drag=false,tried,solved;
+ const load=()=>{T=tasks[M.step];tool=TOOLS[T.k]();const isM=['plane','cmir','xmir'].includes(T.k);paper={x:isM?560:760,on:T.type==='burn'};heat=0;burnt=false;tried=false;solved=false;
+   if(T.type==='tag')setSide({q:`Six parallel beams of sunlight fall on a <b>${TNAME[T.k]}</b>. Watch where they go. What does it do to the beams?`,
+     opts:[['Converges them (brings together)','conv'],['Diverges them (spreads out)','div'],['Keeps them parallel','par']].map(([t,v])=>({t,f:b=>{if(solved)return;const ans={cvx:'conv',cmir:'conv',xmir:'div',ccv:'div',plate:'par',plane:'par'}[T.k];
+       if(v===ans){solved=true;b.classList.add('ok');good();if(!tried)award(10);feedback(true,'✔ '+{conv:'Correct. The beams meet at one point, the <b>focus</b>.',div:'Correct. The beams spread out as if they came from one point behind it.',par:'Correct. Parallel beams stay parallel.'}[ans],next)}
+       else{b.classList.add('bad');b.disabled=true;bad();if(!tried){M.miss++;tried=true}feedback(false,'Look at the beams after they leave. Do they come closer, spread apart, or stay the same distance apart?')}}}))});
+   else setSide({q:T.imp?`Can you burn the paper with a <b>concave lens</b>? Drag the paper anywhere you like. If you think it cannot be done, say so.`:`<b>Burn the paper!</b> Drag the white paper card left and right until the sunlight focuses to a tiny bright spot on it. Hold it there.`,
+     read:'',opts:T.imp?[{t:'It is impossible: a concave lens spreads light out',f:b=>{if(solved)return;solved=true;b.classList.add('ok');good();if(!tried)award(15);feedback(true,'✔ Right. A concave lens <b>diverges</b> light, so the spot only gets bigger. It can never focus sunlight.',next)}}]:[]})};
+ const next=()=>{M.step++;dots();M.step<M.n?load():finish()};
+ cv.onpointerdown=e=>{if(!paper.on||burnt)return;const p=toStage(e);if(Math.abs(p.x-paper.x)<60){drag=true;cv.setPointerCapture(e.pointerId)}};
+ cv.onpointermove=e=>{if(!drag)return;const p=toStage(e);const isM=['plane','cmir','xmir'].includes(T.k);paper.x=Math.max(isM?380:560,Math.min(isM?780:980,p.x))};
+ cv.onpointerup=cv.onpointercancel=()=>{drag=false};
+ load();
+ runLoop(dt=>{begin();axis();const isM=['plane','cmir','xmir'].includes(T.k);const s=tool.surf();let ps=null;
+   if(paper.on){ps=segSurf(V(paper.x,AX-70),V(paper.x,AX+70),'paper');if(isM)ps.skip=b=>b===0;s.push(ps)}
+   // sun
+   cx.save();const sg=cx.createRadialGradient(-30,AX,10,-30,AX,150);sg.addColorStop(0,'rgba(255,240,180,.9)');sg.addColorStop(1,'rgba(255,180,40,0)');cx.fillStyle=sg;cx.fillRect(0,AX-160,180,320);cx.restore();label('SUNLIGHT',60,AX-120,'#ffd166',13);
+   const ys=(isM?[-75,-45,-15,15,45,75]:[-60,-36,-12,12,36,60]),hits=[];
+   for(const y of ys){const r=trace(V(0,AX+y),V(1,0),s);beamPath(r.pts,'#ffb020',.9);if(r.end&&r.end.kind==='paper')hits.push(r.end.p.y)}
+   if(tool.type==='plane')drawPlane(tool);else if(tool.type==='concave'||tool.type==='convex')drawSph(tool);else drawLens(tool);
+   label(TNAME[T.k],isM?800:520,AX+165,'#93b4c9',14);
+   if(paper.on){const spread=hits.length===ys.length?Math.max(...hits)-Math.min(...hits):999;
+     cx.save();cx.fillStyle=burnt?'#2b1a10':'#f4efe3';cx.fillRect(paper.x-5,AX-70,10,140);cx.fillStyle='#8a6a48';cx.fillRect(paper.x-2,AX+70,4,120);
+     if(hits.length){const cy=hits.reduce((a,b)=>a+b,0)/hits.length,rad=Math.max(3,Math.min(60,spread/2));cx.globalCompositeOperation='lighter';const g=cx.createRadialGradient(paper.x,cy,0,paper.x,cy,rad+8);g.addColorStop(0,`rgba(255,250,220,${Math.min(1,30/rad)})`);g.addColorStop(1,'rgba(255,160,40,0)');cx.fillStyle=g;cx.beginPath();cx.arc(paper.x,cy,rad+8,0,7);cx.fill()}
+     cx.restore();
+     if(!burnt&&!T.imp){if(spread<14)heat+=dt*.55;else heat=Math.max(0,heat-dt*.4)}
+     if(heat>0&&!burnt){for(let i=0;i<Math.ceil(heat*4);i++){const a=time*2+i;cx.fillStyle=`rgba(200,200,200,${.25*heat})`;cx.beginPath();cx.arc(paper.x+Math.sin(a*3)*8,AX-80-((time*60+i*25)%90),6+i,0,7);cx.fill()}}
+     if(heat>=1&&!burnt){burnt=true;solved=true;good();award(15);feedback(true,`✔ The paper is burning! The spot was ${Math.round(Math.abs(paper.x-(isM?800:520))/10)} cm from the ${TNAME[T.k].toLowerCase()}: that is roughly its <b>focus</b>.`,next)}
+     if(burnt){cx.save();cx.globalCompositeOperation='lighter';for(let i=0;i<5;i++){cx.fillStyle=`rgba(255,${120+i*20},30,.35)`;cx.beginPath();cx.ellipse(paper.x+Math.sin(time*12+i)*3,AX-75-i*8,8-i,16-i*2,0,0,7);cx.fill()}cx.restore()}
+     $('#rd').innerHTML=hits.length<ys.length?`<b>${hits.length} of ${ys.length}</b> beams hit the paper.`:`Spot size on paper: <b>${(spread/10).toFixed(1)} cm</b> ${spread<14?'<span class="green">🔥 heating…</span>':''}<br>Heat: <b>${Math.round(Math.min(1,heat)*100)}%</b>`;
+     if(!burnt)label('⇆ drag the paper',paper.x,AX-95,'#ffb020',13)}
+ })}
+
+/* ===== Mission 4: Image Studio ===== */
+const candleImg=new Image();candleImg.src='img/candle.webp';
+const OPT={cmir:{n:'Concave mirror',f:150,mir:true},xmir:{n:'Convex mirror',f:-150,mir:true},cvx:{n:'Convex lens',f:150},ccv:{n:'Concave lens',f:-150}};
+function imageMission(){M.m.recap='<b>Concave mirror / convex lens:</b> image can be enlarged, same size or diminished, erect or inverted, depending on where the object is. <b>Convex mirror / concave lens:</b> image is always erect and diminished.';
+ const C=[
+  {k:'cmir',q:'Make an image that is <b>erect and enlarged</b>, like a shaving or make-up mirror.',ok:o=>!o.real&&o.m>1.05},
+  {k:'cmir',q:'Make an <b>inverted</b> image that is the <b>same size</b> as the candle.',ok:o=>o.real&&Math.abs(o.m+1)<.1},
+  {k:'cmir',u0:200,q:'Make an <b>inverted and diminished</b> image.',ok:o=>o.real&&o.m>-.8&&o.m<0},
+  {k:'xmir',q:'Make the image <b>bigger</b> than the candle using the convex mirror. If you think it cannot be done, say so.',imp:true},
+  {k:'cvx',q:'Use the convex lens like a <b>magnifying glass</b>: get an <b>erect, enlarged</b> image.',ok:o=>!o.real&&o.m>1.05},
+  {k:'cvx',u0:220,q:'Use the convex lens like a <b>camera</b>: a <b>real, inverted, diminished</b> image you could catch on a screen.',ok:o=>o.real&&o.m>-.8&&o.m<0},
+  {k:'ccv',q:'Get an <b>inverted</b> image with the concave lens. If you think it cannot be done, say so.',imp:true}];
+ M.n=C.length;M.step=0;dots();let ch,u=380,drag=false,solved,tried;
+ const EX=k=>OPT[k].mir?640:520;
+ const load=()=>{ch=C[M.step];solved=false;tried=false;u=ch.u0||(ch.k==='cmir'?400:340);
+   setSide({q:`<b>${OPT[ch.k].n}.</b> Drag the candle along the bench. `+ch.q,read:'',opts:[{t:'It is impossible',f:b=>{if(solved)return;if(ch.imp){solved=true;b.classList.add('ok');good();if(!tried)award(15);feedback(true,ch.k==='xmir'?'✔ Correct. A convex mirror <b>always</b> gives an erect, diminished image, wherever the object is.':'✔ Correct. A concave lens <b>always</b> gives an erect, diminished image.',next)}
+     else{b.classList.add('bad');b.disabled=true;bad();if(!tried){M.miss++;tried=true}feedback(false,'It is possible! Keep sliding the candle and watch the image. Try positions near F and 2F.')}}}]})};
+ const next=()=>{M.step++;dots();M.step<M.n?load():finish()};
+ const ex=()=>EX(ch.k),objX=()=>ex()-u;
+ cv.onpointerdown=e=>{const p=toStage(e);if(Math.abs(p.x-objX())<50&&p.y>AX-140&&p.y<AX+30){drag=true;cv.setPointerCapture(e.pointerId)}};
+ cv.onpointermove=e=>{if(!drag)return;const p=toStage(e);u=Math.max(30,Math.min(ex()-20,ex()-p.x))};
+ cv.onpointerup=cv.onpointercancel=()=>{if(drag){drag=false;check()}};
+ let cur=null;const check=()=>{if(solved||ch.imp||!cur)return;if(ch.ok(cur)){solved=true;good();award(15);feedback(true,`✔ Got it! Candle at <b>${(u/10).toFixed(1)} cm</b>. Image: ${desc(cur)}.`,next)}};
+ const desc=o=>o.inf?'formed very far away (at infinity)':`<b>${o.m<0?'inverted':'erect'}</b>, <b>${Math.abs(Math.abs(o.m)-1)<.1?'same size':Math.abs(o.m)>1?'enlarged':'diminished'}</b>, <b>${o.real?'real':'virtual'}</b>`;
+ const HO=90;
+ const sprite=(x,base,h,alpha,flip)=>{if(!candleImg.complete)return;const w=h*200/360;cx.save();cx.globalAlpha=alpha;cx.translate(x,base);if(flip)cx.scale(1,-1);cx.drawImage(candleImg,-w/2,-h,w,h);cx.restore()};
+ load();
+ runLoop(()=>{begin();axis();const o=OPT[ch.k],X=ex(),f=o.f;
+   // marks F and 2F (C)
+   const marks=o.mir?[[X-Math.abs(f)*(f>0?1:-1),'F'],[X-2*Math.abs(f)*(f>0?1:-1),f>0?'C':'C']]:[[X-Math.abs(f),'F'],[X+Math.abs(f),'F'],[X-2*Math.abs(f),'2F'],[X+2*Math.abs(f),'2F']];
+   for(const [mx,t] of marks){if(mx<0||mx>W)continue;cx.fillStyle='#ffb020';cx.beginPath();cx.arc(mx,AX,5,0,7);cx.fill();label(t,mx,AX+20,'#ffb020',14)}
+   // element
+   if(o.mir)drawSph(sphMirror(X,300,150,f>0));else drawLens(f>0?convexLens(X,220,60):concaveLens(X,150,14,120));
+   // optics: 1/v = 1/f - 1/u ; m = -v/u   (real-is-positive)
+   const inv=1/f-1/u;const inf=Math.abs(inv)<1e-5;const v=inf?1e9:1/inv,m=-v/u,real=v>0;cur={u,v,m,real,inf};
+   const ix=o.mir?X-v:X+v;const oy=AX-HO,iy=AX-HO*m;
+   // rays from flame tip: (1) parallel to axis, (2) through pole/centre
+   const tip=V(X-u,oy);const rays=[V(X,oy),V(X,AX)];
+   if(o.mir){const R=2*Math.abs(f),sag=R-Math.sqrt(R*R-HO*HO);rays[0]=V(X+(f>0?-sag:sag),oy)}
+   for(const P of rays){beamPath([tip,P],'#ffd166',.8);
+     if(inf){const d1=P===rays[0]?nrm(V(o.mir?-f:f,HO)):nrm(V(o.mir?-u:u,HO));beamPath([P,V(P.x+d1.x*1500,P.y+d1.y*1500)],'#ffd166',.8);continue}
+     const I=V(ix,iy),dir=real?nrm(V(I.x-P.x,I.y-P.y)):nrm(V(P.x-I.x,P.y-I.y));
+     beamPath([P,V(P.x+dir.x*1600,P.y+dir.y*1600)],'#ffd166',.8);
+     if(!real){cx.save();cx.setLineDash([5,7]);cx.strokeStyle='rgba(255,209,102,.6)';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(P.x,P.y);cx.lineTo(I.x,I.y);cx.stroke();cx.restore()}}
+   // object candle
+   sprite(X-u,AX,HO,1,false);if(!drag&&!solved)label('⇆ drag',X-u,AX-HO-18,'#ffb020',13);
+   // image
+   if(!inf&&ix>-200&&ix<W+200){const h=Math.min(520,HO*Math.abs(m));sprite(ix,AX,h,real?.95:.5,m<0);
+     if(real){cx.save();cx.fillStyle='rgba(234,246,255,.10)';cx.strokeStyle='rgba(234,246,255,.4)';cx.fillRect(ix-4,AX-Math.max(h,60)-10,8,2*Math.max(h,60)+20);cx.restore();label('screen',ix,AX-Math.max(h,60)-22,'#93b4c9',12)}
+     label(real?'REAL IMAGE':'VIRTUAL IMAGE',ix,m<0?AX+h+18:AX-h-18,real?'#3dffa0':'#b98cff',13)}
+   const far=!inf&&(ix<0||ix>W);
+   $('#rd').innerHTML=`Candle distance: <b>${(u/10).toFixed(1)} cm</b> · Focal length: <b>${Math.abs(f/10)} cm</b><br>`+(inf?'Image: <b>very far away (at infinity)</b>':`Image: ${desc(cur)}<br>Size: <b>×${Math.abs(m).toFixed(2)}</b> · ${(Math.abs(v)/10).toFixed(1)} cm ${real?(o.mir?'in front of the mirror':'behind the lens'):(o.mir?'behind the mirror':'on the candle side')}`+(far?' <span class="amber">(off the bench)</span>':''));
+ })}
+
+/* ===== Mission 5: Optics Around Us ===== */
+function lifeMission(){M.m.recap='<b>Convex mirrors</b>: side-view mirrors, road-bend and shop security mirrors (wide view). <b>Concave mirrors</b>: torch and headlight reflectors, dentist mirrors. <b>Convex lenses</b>: magnifying glass, reading glasses, cameras, microscopes, telescopes, and the lens in our eye.';
+ const O=['Plane mirror','Concave mirror','Convex mirror','Convex lens','Concave lens'];
+ quiz([
+  {img:'img/side-mirror.webp',q:'Car side-view mirrors show a <b>wide area</b> of traffic behind, with small upright images. Which optics is used?',opts:O,a:2,why:'A <b>convex mirror</b> gives an erect, diminished image of a wide area. That is why they warn: objects are closer than they appear.'},
+  {img:'img/torch.webp',q:'Behind the bulb of a torch sits a shiny curved reflector that sends a strong beam forward. What is it?',opts:O,a:1,why:'The torch reflector is a <b>concave mirror</b>. With the bulb near its focus, the reflected light leaves as a strong beam.'},
+  {img:'img/dentist.webp',q:'A dentist uses a small mirror held close to the teeth to see an <b>enlarged</b> image. Which mirror?',opts:O,a:1,why:'Held close (inside its focus), a <b>concave mirror</b> gives an enlarged, erect image of the tooth.'},
+  {img:'img/road-mirror.webp',q:'This round mirror stands at a sharp bend in a hill road so drivers can see traffic around the corner.',opts:O,a:2,why:'Road-safety mirrors are <b>convex</b>: they show a much wider field of view.'},
+  {img:'img/magnifier.webp',q:'The glass makes the small print look bigger and upright. What is it?',opts:O,a:3,why:'A magnifying glass is a <b>convex lens</b>. An object close to it looks erect and enlarged.'},
+  {img:'img/spectacles.webp',q:'Grandpa uses these reading glasses to see small print clearly up close. The lenses are…',opts:O,a:3,why:'Reading glasses that make print larger use <b>convex lenses</b>. (Glasses for seeing far objects clearly use concave lenses.)'},
+  {img:'img/phone-camera.webp',q:'Each circle on the back of this phone is a camera. What forms the image on the camera sensor?',opts:O,a:3,why:'Cameras use <b>convex lenses</b> to form a real, inverted, diminished image on the sensor. Our eye has a convex lens too.'},
+ ],finish)}
+
+/* ===== Mission 6: Curiosity Challenge ===== */
+function finalMission(){M.m.recap='You have finished the chapter challenge. Revisit any mission to improve your stars.';
+ quiz([
+  {q:'A ray strikes a plane mirror making <b>30°</b> with the <b>normal</b>. What angle does the reflected ray make with the <b>mirror</b>?',opts:['30°','60°','90°','120°'],a:1,why:'r = 30° from the normal, so 90° − 30° = <b>60°</b> from the mirror.'},
+  {q:'The incident ray, the normal and the reflected ray all lie…',opts:['in the same plane','in three different planes','on the mirror surface'],a:0,why:'That is the second law of reflection: all three lie <b>in the same plane</b>.'},
+  {q:'Do the laws of reflection apply to curved mirrors?',opts:['Only to plane mirrors','Only to concave mirrors','Yes, to plane, concave and convex mirrors'],a:2,why:'At every point, the normal can be drawn, and <b>i = r</b> holds for <b>all</b> mirrors.'},
+  {q:'You stand far from a concave mirror and slowly walk towards it. Your image…',opts:['is always erect','changes from inverted to erect when you come very close','is always inverted'],a:1,why:'Far away the image is inverted. Very close (inside the focus) it becomes <b>erect and enlarged</b>.'},
+  {q:'A water drop on a newspaper makes the letters under it look larger. The drop behaves like a…',opts:['concave lens','convex lens','plane mirror','convex mirror'],a:1,why:'The drop bulges in the middle, so it acts like a <b>convex lens</b>.'},
+  {q:'Which pair <b>diverges</b> parallel light?',opts:['Concave mirror and convex lens','Convex mirror and concave lens','Plane mirror and glass plate'],a:1,why:'<b>Convex mirror</b> and <b>concave lens</b> spread light out.'},
+  {q:'Which statement about a concave lens is true?',opts:['It can form an enlarged image','It always forms an erect, diminished image','It can burn paper in sunlight'],a:1,why:'A concave lens <b>always</b> gives an erect, diminished image.'},
+  {q:'Why must you never look at the Sun through a lens?',opts:['The lens may break','A convex lens focuses sunlight and can damage your eyes','The Sun looks upside down'],a:1,why:'A convex lens concentrates sunlight into a very hot spot. <b>Safety first!</b>'},
+ ],finish)}
+
+/* ---------- start ---------- */
+$('#nm').value=S.name||'';
+$('#go').onclick=()=>{S.name=($('#nm').value||'').trim().slice(0,18)||'Scientist';save();beep(880,.1);hub()};
+$('#nm').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+$('#back').onclick=()=>{stopLoop();cv.onpointerdown=cv.onpointermove=cv.onpointerup=null;hub()};
+$('#rh').onclick=hub;
+</script>
+</body>
+</html>

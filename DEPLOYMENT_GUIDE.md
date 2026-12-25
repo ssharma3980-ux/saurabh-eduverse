@@ -1,6 +1,6 @@
 # Deployment guide
 
-**Do not run this without the owner's yes.** A push to `hostinger` may go live by itself if the GitHub webhook is on.
+**Do not run this without the owner's yes.** A push to `hostinger` goes live by itself (seen on 25 December 2026).
 
 ## Before
 
@@ -8,7 +8,7 @@
 2. Run every check in TESTING_REPORT.md.
 3. Change the version name `V` in `sw.js`.
 4. In Hostinger, confirm there is a file backup from today, and download `eduverse-data` and `eduverse-eclass`.
-5. Compare tracked files on the server with `hostinger`. Hostinger's Git deploy overwrites edits made on the server.
+5. Compare tracked files on the server with `hostinger`. The Git deploy overwrites edits made on the server. This happened on 25 December 2026: a push for new games put an older home page back, and the AURA, NCERT, UPSC, World and Articles links and 17 games left the live menus. Their files are still on the server, and this branch brings the links back.
 
 ## Release
 

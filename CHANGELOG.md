@@ -14,6 +14,7 @@
 - Clearer messages when E-Class or the AI cannot answer.
 
 **Fixed**
+- Brings back the AURA, NCERT, UPSC, World and Articles links and 17 games that left the live menus on 25 December 2026.
 - Security: see SECURITY_AUDIT.md.
 - Text contrast, form labels and keyboard focus.
 - Sideways scrolling on Mega Quiz.

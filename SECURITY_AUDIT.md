@@ -4,18 +4,18 @@ Reviewed on 25 December 2026: source code, tests on a local copy, and read-only 
 
 ## Fixed on this branch
 
-| Severity | Finding | Fix | Test |
+This repository is public and the live site gets these fixes only at release, so this list names the areas and not the way each fault worked. Each fix has a test unless noted.
+
+| Severity | Area | Now | Test |
 |---|---|---|---|
-| Critical | A PIN check value was kept in the public code | Removed and refused for ever. The PIN is checked on the server only, stored as a strong hash in the private folder | results-api |
-| High | Result pages opened when no private PIN was set | They stay closed until one is set | results-api |
-| High | A link could make the X-ray mirror app load a script from any website | Outside script addresses are ignored | browser |
-| Medium | A parent could link to a child without the child's code | The code is required | eclass-api |
-| Medium | Two quick submissions counted as two quiz attempts | One attempt, enforced in the database | eclass-api |
-| Medium | Practice points could be raised without limit | At most 10 points a day | eclass-api |
-| Medium | Visitor limits could be reset by sending many requests | The limit file is locked and active limits are kept | results-api |
-| Medium | Other websites could use the AI chatbot through their visitors | Refused; pictures also have a daily limit | chatbot-api |
-| Medium | Clearing results deleted them | An archive copy is kept | results-api |
-| Low | Developer files and old backups could be opened by address | Blocked in `.htaccess` | |
+| Critical | Admin PIN | Checked on the server only and stored as a strong hash in the private folder. The old value is refused for ever | results-api |
+| High | Result pages | Closed until a private PIN is set | results-api |
+| High | X-ray mirror app | Loads scripts from this site only | browser |
+| Medium | E-Class parent, quiz and points rules | Checked fully on the server | eclass-api |
+| Medium | Visitor limits | Cannot be reset by a visitor | results-api |
+| Medium | AI chatbot | Answers this site only, with a daily picture limit | chatbot-api |
+| Medium | Clearing results | Keeps an archive | results-api |
+| Low | Developer files and old backups | Blocked in `.htaccess` | not automatic |
 
 ## Already sound
 
