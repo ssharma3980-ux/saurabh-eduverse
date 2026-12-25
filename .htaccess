@@ -47,15 +47,22 @@ RewriteRule ^(.*)$ https://%1/$1 [L,R=301]
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), payment=(), usb=()"
   Header always set Strict-Transport-Security "max-age=31536000"
+  # Safe for every page here: no plug-ins, no foreign <base>, no framing by other sites.
+  Header always set Content-Security-Policy "object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
 </IfModule>
 # Never serve version-control files, dotfiles, database/schema/key files or server notes
 RedirectMatch 404 /\.git
 <FilesMatch "(^\.|\.(sql|sqlite|sqlite3|db|key|pin|env|bak|log|jsonl|py|sh)$)">
   Require all denied
 </FilesMatch>
-<FilesMatch "^(README|CHANGELOG|PERFORMANCE)\.md$">
+<FilesMatch "^(README|CHANGELOG|PERFORMANCE|PROJECT_STATUS|ARCHITECTURE|TECHNICAL_DECISIONS|SECURITY_AUDIT|DATABASE_SCHEMA|API_DOCUMENTATION|TESTING_REPORT|DEPLOYMENT_GUIDE|ROLLBACK_GUIDE|AUDIT_REPORT|OPUS_ADVANCED_ENGINEERING_DIRECTIVE|SERVER_ONLY_FILES|CHECKPOINT)\.md$">
   Require all denied
 </FilesMatch>
+# Developer files, old staging copies and old home-page backups are not part of the site
+RedirectMatch 404 ^/(qa|tools|docs|node_modules|ai-stage|repo-stage)(/|$)
+RedirectMatch 404 ^/index\.backup-[^/]*\.html$
 
 # ---- Speed: self-hosted fonts never change (file names carry a hash), so browsers keep them for a year ----
 <IfModule mod_mime.c>

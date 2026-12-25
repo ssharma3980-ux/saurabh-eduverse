@@ -110,13 +110,13 @@ function client_ip(): string
     return $_SERVER['REMOTE_ADDR'] ?? 'unknown';
 }
 
-// Simple per-visitor limit: requests per minute, stored in the system temp folder.
-function rate_ok(string $bucket, int $limit): bool
+// Simple per-visitor limit: requests per minute (or per $seconds), stored in the system temp folder.
+function rate_ok(string $bucket, int $limit, int $seconds = 60): bool
 {
     $dir = sys_get_temp_dir() . '/sv-chatbot-rate';
     if (!is_dir($dir)) @mkdir($dir, 0700, true);
     $file = $dir . '/' . $bucket . '-' . hash('sha256', client_ip());
-    $window = intdiv(time(), 60);
+    $window = intdiv(time(), $seconds);
     $data = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
     if (!is_array($data) || ($data['w'] ?? null) !== $window) $data = ['w' => $window, 'n' => 0];
     $data['n']++;
@@ -367,6 +367,10 @@ if ($op === 'health') {
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') json_error('Use POST for this request.', 405);
 
+// Every call here costs money, so other websites may not send their visitors' browsers to it.
+$from = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
+if (!empty($_SERVER['HTTP_ORIGIN']) && strcasecmp((string) $from, (string) preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? '')) !== 0) json_error('This request came from another website.', 403);
+
 switch ($op) {
     case 'chat':
         if (!rate_ok('chat', 20)) json_error('Too many requests. Please wait a moment and try again.', 429);
@@ -434,6 +438,7 @@ switch ($op) {
 
     case 'image':
         if (!rate_ok('image', 5)) json_error('Too many requests. Please wait a moment and try again.', 429);
+        if (!rate_ok('image-day', 60, 86400)) json_error('The picture limit for this network is reached for today. Please try again tomorrow.', 429);
         $body = read_body();
         $prompt = mb_substr(trim((string) ($body['prompt'] ?? '')), 0, MAX_IMAGE_PROMPT_CHARS);
         if ($prompt === '') json_error('Please describe the image you want.');

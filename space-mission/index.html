@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Space Mission: explore the Solar System in 3D | Saurabh Eduverse</title>
+<meta name="description" content="Fly to the Sun, planets, Moon and galaxies in 3D. Compare true sizes, find your weight on other worlds and test how fast things fall.">
+<link rel="canonical" href="https://saurbheduverse.in/space-mission/">
+<meta property="og:title" content="Space Mission | Saurabh Eduverse"><meta property="og:description" content="Explore the Solar System in 3D and test gravity on every world."><meta property="og:image" content="https://saurbheduverse.in/media/share.jpg"><meta property="og:url" content="https://saurbheduverse.in/space-mission/">
+<meta name="theme-color" content="#0A1230"><link rel="icon" href="../app/icons/logo.webp">
+<style>
+@font-face{font-family:Nunito;font-weight:400 800;font-display:swap;src:url(../assets/fonts/nunito-798ec6b6.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(../assets/fonts/playfairdisplay-5aa2c980.woff2) format('woff2')}
+:root{--bg:#0A1230;--up:#121D45;--line:#2B3A70;--ink:#EEF2FF;--dim:#A9B6DC;--gold:#E8B64C;--serif:'Playfair Display','Noto Serif Devanagari',Georgia,serif}
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 Nunito,'Noto Sans Devanagari',system-ui,sans-serif}
+h1,h2,p,dl,dd{margin:0}h1,h2{font-family:var(--serif);line-height:1.15;font-weight:700}button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wait .ctl,.wait #worlds,.wait .info{visibility:hidden}
+.top{display:flex;align-items:center;gap:12px;height:64px;padding:0 clamp(16px,2.4vw,36px);border-bottom:1px solid var(--line)}
+.top a{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;text-decoration:none}.top img{width:36px;height:36px;border-radius:9px}.top .h{margin-left:auto;padding:0 12px;font-weight:700}
+.b{min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--up);font-weight:700}.b:hover{border-color:var(--dim)}.b:active{transform:translateY(1px)}.b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.b.go{background:var(--gold);border-color:var(--gold);color:#1B1403}
+.stage{position:relative;height:62svh;min-height:380px;overflow:hidden}.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-4px}.stage canvas:active{cursor:grabbing}
+.hd{position:absolute;left:0;right:0;top:0;padding:18px clamp(16px,2.4vw,36px) 34px;pointer-events:none;background:linear-gradient(rgba(10,18,48,.86) 40%,transparent)}.hd h1{font-size:clamp(1.7rem,3vw,2.7rem)}.hd p{margin-top:6px;color:var(--dim)}
+#tags{position:absolute;inset:0;pointer-events:none}.tag{position:absolute;left:0;top:0;padding:1px 7px;border:0;border-radius:6px;background:rgba(10,18,48,.66);font-weight:700;font-size:.88rem;pointer-events:auto;white-space:nowrap}
+.ctl{position:absolute;left:0;right:0;bottom:0;padding:12px clamp(16px,2.4vw,36px) 14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;background:linear-gradient(transparent,rgba(10,18,48,.86) 46%)}
+#modes{display:flex;gap:8px}#speedbox{display:flex;align-items:center;gap:10px}#speedbox input{width:130px}.z{margin-left:auto;display:flex;gap:8px}.z .b{width:46px;padding:0;font-size:1.3rem}#clock{flex-basis:100%;min-height:1.5em;color:var(--dim);font-size:.92rem}
+input[type=range]{accent-color:var(--gold);height:44px;cursor:pointer}#no3d{position:absolute;inset:auto 20px 40%;text-align:center}
+#worlds{display:flex;gap:8px;overflow-x:auto;padding:14px clamp(16px,2.4vw,36px);border-block:1px solid var(--line);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#worlds button{flex:0 0 auto;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 15px 0 9px;border:1px solid transparent;border-radius:24px;background:none;font-weight:700}#worlds button:hover{background:var(--up)}#worlds button[aria-pressed=true]{background:var(--up);border-color:var(--gold)}
+#worlds i{width:28px;height:28px;border-radius:50%;background:var(--w,#999);box-shadow:inset -7px -5px 9px rgba(4,8,24,.55)}
+.w-sun{--w:#FFC04D}.w-mercury{--w:#A59B90}.w-venus{--w:#E5BD7B}.w-earth{--w:#2F7CC9}.w-moon{--w:#C9C7C1}.w-mars{--w:#CC6B42}.w-jupiter{--w:linear-gradient(#E9D5B2 22%,#B07548 22% 36%,#F0E1C4 36% 55%,#A9683F 55% 68%,#E9D5B2 68%)}.w-saturn{--w:linear-gradient(#EBD7A3 40%,#C9A869 40% 58%,#EBD7A3 58%)}.w-uranus{--w:#A9E0E3}.w-neptune{--w:#557FDB}.w-milkyway{--w:radial-gradient(#FFE3B0 12%,#6C8FE0 40%,#24305F 72%)}.w-andromeda{--w:radial-gradient(#FFE3B0 12%,#9C8AE6 42%,#2C2A5E 72%)}
+.info{padding:24px clamp(16px,2.4vw,36px) 34px}.info h2{font-size:clamp(1.8rem,3vw,2.4rem)}#kind{color:var(--gold);font-weight:700;margin-top:2px}#fact{margin-top:12px}#visit{margin-top:12px;padding-left:14px;border-left:3px solid var(--gold);color:var(--dim)}
+dl{margin-top:18px}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--line)}dt{color:var(--dim)}dd{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+#lab h3{margin:26px 0 6px;font-size:1.15rem}.ms{display:flex;align-items:center;gap:14px}.ms label{color:var(--dim)}.ms input{flex:1;min-width:0}.ms output,#weigh{font-weight:800}#weigh{font-size:1.25rem}#weigh2,#dropout{color:var(--dim);margin-top:4px}
+.fall{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 12px}.fall>div{position:relative;height:190px;border-radius:10px;background:var(--up);padding:10px 14px;border-bottom:4px solid var(--dim)}.fall b,.fall span{position:relative;z-index:1;display:block}.fall span{font-variant-numeric:tabular-nums;color:var(--dim)}.trk{position:absolute;right:16px;top:8px;bottom:26px;width:22px;will-change:transform}.trk:before{content:"";position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--gold)}
+.more{display:grid;gap:44px;max-width:1240px;margin:0 auto;padding:44px clamp(16px,2.4vw,36px) 56px}.more h2{font-size:clamp(1.5rem,2.4vw,2rem)}.more .d{color:var(--dim);margin-top:6px}
+#era{width:100%;margin:14px 0 4px}#erat{color:var(--gold);font-weight:800;font-size:1.2rem}#erax{font-size:1.15rem;min-height:3.2em}
+#qtext{font-size:1.25rem;font-weight:700;margin-top:4px}#qopts{display:grid;gap:10px;margin:14px 0}#qopts button{min-height:52px;padding:10px 16px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--up);font-weight:700}#qopts button:not(:disabled):hover{border-color:var(--gold)}#qopts .ok{border:2px solid #5FD08C;background:#12402F}#qopts .no{border:2px solid #F08B7F;background:#4A1F2A}#qmsg{min-height:3.2em}
+footer{border-top:1px solid var(--line);padding:22px clamp(16px,2.4vw,36px) 34px;color:var(--dim);font-size:.95rem}
+@media(min-width:760px){#qopts{grid-template-columns:1fr 1fr}.more{grid-template-columns:1fr 1fr;gap:64px}}
+@media(min-width:1000px){.main{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,29vw,620px);grid-template-rows:minmax(0,1fr) auto;height:calc(100svh - 64px);min-height:600px}.stage{height:auto;min-height:0}#worlds{border-bottom:0;flex-wrap:wrap;overflow:visible}.info{grid-column:2;grid-row:1/3;overflow-y:auto;border-left:1px solid var(--line);scrollbar-color:var(--line) transparent}}
+@media(max-width:999px){.hd p{display:none}}@media(max-width:480px){#speedbox input{width:104px}.b{padding:0 13px}}
+@media(min-width:2400px){html{font-size:150%}.main{grid-template-columns:minmax(0,1fr) 900px}}@media(min-width:3400px){html{font-size:200%}.main{grid-template-columns:minmax(0,1fr) 1200px}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../"><img src="../app/icons/logo.webp" alt="" width="36" height="36">Saurabh Eduverse</a><a class="h" href="../" data-t="home">Home</a><button class="b" id="lang" type="button">हिन्दी</button></header>
+<main>
+<div class="main wait">
+ <section class="stage"><canvas id="sky" tabindex="0" aria-label="3D view. Drag or use arrow keys to turn, plus and minus to zoom."></canvas><div id="tags"></div>
+  <div class="hd"><h1 data-t="title">Space Mission</h1><p data-t="lead">Choose a world, fly to it, and test how things fall there.</p></div><p id="no3d" hidden></p>
+  <div class="ctl"><div id="modes"><button class="b" type="button" data-v="orbits" data-t="orbits">Orbits</button><button class="b" type="button" data-v="sizes" data-t="sizes">True sizes</button></div><button class="b" id="all" type="button" data-t="all">See all planets</button><button class="b" id="run" type="button">Pause</button>
+   <label id="speedbox"><input id="speed" type="range" min="0" max="5" value="2" data-l="speed"><span id="speedv"></span></label><div class="z"><button class="b" id="zout" type="button" data-l="zout">−</button><button class="b" id="zin" type="button" data-l="zin">+</button></div><p id="clock"></p></div>
+ </section>
+ <nav id="worlds" aria-label="Worlds"></nav>
+ <section class="info" aria-live="off"><h2 id="name">Earth</h2><p id="kind"></p><p id="fact"></p><p id="visit"></p><dl id="nums"></dl>
+  <div id="lab"><h3 data-t="weight">Your weight there</h3><div class="ms"><label for="mass" data-t="mass">Your mass in kg</label><input id="mass" type="range" min="10" max="120" value="40"><output id="massv" for="mass">40 kg</output></div><p id="weigh"></p><p id="weigh2"></p>
+   <h3 data-t="drop">Drop a ball from 10 m</h3><div class="fall"><div><b id="earthn"></b><span id="t1">0.00 s</span><i class="trk" id="b1"></i></div><div><b id="dropn"></b><span id="t2">0.00 s</span><i class="trk" id="b2"></i></div></div><button class="b go" id="drop" type="button" data-t="dropb">Drop both balls</button><p id="dropout"></p></div>
+ </section>
+</div>
+<div class="more">
+ <section><h2 data-t="time">Time machine</h2><p class="d" data-t="timel">Move the slider through the story of the universe.</p><input id="era" type="range" min="0" max="6" value="5" data-l="time"><p id="erat"></p><p id="erax" aria-live="polite"></p></section>
+ <section><h2 data-t="quiz">Mission check</h2><p class="d" id="qcount"></p><p id="qtext"></p><div id="qopts"></div><p id="qmsg" aria-live="polite"></p><button class="b go" id="qnext" type="button" hidden>Next question</button></section>
+</div>
+</main>
+<footer data-t="src"></footer>
+<script type="module" src="space.js?v=d9475f5e"></script>
+</body>
+</html>

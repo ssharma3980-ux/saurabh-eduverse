@@ -3,6 +3,8 @@
 // Not a page: direct web requests get 403.
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === realpath(__FILE__)) { http_response_code(403); exit; }
 
+require_once __DIR__ . '/se-lib.php';
+
 const PT_TESTS = ['iq', 'eq', 'apt', 'b5', 'career', 'grit', 'mindset', 'mem', 'oly', 'diag', 'read', 'study'];
 const PT_CLASS_TESTS = ['oly', 'diag', 'read', 'study']; // class-based school tests: age may be left out (0)
 const PT_MIN_N = 30;      // children needed in a group before its norm may move at all
@@ -11,17 +13,7 @@ const PT_MAX_W = 0.85;    // the data never replaces the built-in norm completel
 const PT_CAP_MU = 0.25;   // a mean may move by at most 0.25 of its SD per update
 const PT_CAP_SD = 0.15;   // an SD may change by at most 15% per update
 
-function pt_dir() {
-  static $d = null; if ($d !== null) return $d;
-  $d = dirname(__DIR__, 2) . '/eduverse-data';
-  if (!is_dir($d)) @mkdir($d, 0700, true);
-  if (!is_writable($d)) {
-    $d = __DIR__ . '/data';
-    if (!is_dir($d)) @mkdir($d, 0700, true);
-    if (!is_file($d . '/.htaccess')) @file_put_contents($d . '/.htaccess', "Require all denied\nDeny from all\n");
-  }
-  return $d;
-}
+function pt_dir() { return se_data_dir(); }
 function pt_secret() {
   $f = pt_dir() . '/pt-secret.key';
   if (!is_file($f)) { @file_put_contents($f, bin2hex(random_bytes(32)), LOCK_EX); @chmod($f, 0600); }

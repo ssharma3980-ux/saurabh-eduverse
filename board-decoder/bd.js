@@ -4,14 +4,14 @@
 var SUBJ=[
  {id:'science',ic:'🔬',c:'#2563eb',en:'Science',hi:'विज्ञान'},
  {id:'maths',ic:'📐',c:'#7c3aed',en:'Maths',hi:'गणित'},
- {id:'social-science',ic:'🌏',c:'#0f766e',en:'Social Science',hi:'सामाजिक विज्ञान'},
- {id:'english',ic:'📖',c:'#c2410c',en:'English',hi:'अंग्रेज़ी'},
+ {id:'social-science',ic:'🌏',c:'#0d6660',en:'Social Science',hi:'सामाजिक विज्ञान'},
+ {id:'english',ic:'📖',c:'#a83508',en:'English',hi:'अंग्रेज़ी'},
  {id:'hindi',ic:'✍️',c:'#be123c',en:'Hindi',hi:'हिंदी'}];
 var WORLDS=[
  {id:'m1',mk:'1',c:'#2563eb',en:['1-Mark World','MCQ and Assertion-Reason'],hi:['1 अंक की दुनिया','बहुविकल्पीय और अभिकथन-कारण']},
  {id:'m2',mk:'2',c:'#0891b2',en:['2-Mark World','Very short answer'],hi:['2 अंक की दुनिया','अति लघु उत्तरीय']},
  {id:'m3',mk:'3',c:'#16a34a',en:['3-Mark World','Short answer'],hi:['3 अंक की दुनिया','लघु उत्तरीय']},
- {id:'m5',mk:'5',c:'#c2410c',en:['5-Mark World','Long answer'],hi:['5 अंक की दुनिया','दीर्घ उत्तरीय']},
+ {id:'m5',mk:'5',c:'#a83508',en:['5-Mark World','Long answer'],hi:['5 अंक की दुनिया','दीर्घ उत्तरीय']},
  {id:'case4',mk:'4',c:'#7c3aed',en:['4-Mark Case-Based World','Case study and source-based'],hi:['4 अंक केस आधारित दुनिया','केस अध्ययन और स्रोत आधारित']},
  {id:'papers',mk:'80',c:'#b45309',en:['5 Model Papers','80 marks each, full board pattern'],hi:['5 मॉडल पेपर','प्रत्येक 80 अंक, पूरा बोर्ड पैटर्न']}];
 var T={
@@ -80,12 +80,11 @@ function panel(w){
  return h+'<p style="margin:8px 0 0;font-weight:700">'+Q.length+' '+esc(t('qs'))+'</p>'+Q.map(item).join('')+'</section>';
 }
 function wCount(id){var W=data&&data.worlds&&data.worlds[id];if(!W)return 0;if(!data.lazy)return W.length;return W.reduce(function(a,c){return a+c.n},0)}
-function wAll(id){var W=data&&data.worlds&&data.worlds[id];return W&&data.lazy?W.reduce(function(a,c){return a+(c.all||c.n)},0):0}
 function lazyPanel(w){
  var C=data.worlds[w.id]||[];if(!C.length)return soon()+skel();
  var c=C.filter(function(x){return x.id===curCh})[0]||C[0];curCh=c.id;
- var h='<p style="margin:8px 0 0;font-weight:700">'+wCount(w.id)+' '+esc(t('mainQ'))+' · '+wAll(w.id)+' '+esc(t('inAll'))+'</p><p style="margin:10px 0 6px;font-weight:700">'+esc(t('pickCh'))+'</p><div class="chips" role="group">'+
-  C.map(function(x){return '<button type="button" class="chip" data-ch="'+x.id+'" aria-pressed="'+(x===c)+'">'+esc(x.name)+' <small>('+(getBest(sid+'/'+w.id+'/'+x.id)?'★ '+getBest(sid+'/'+w.id+'/'+x.id)+'/':'')+x.n+')</small></button>'}).join('')+'</div>'+(C.length<13?'<p style="margin:6px 0 0;color:var(--dim)">'+esc(t('more'))+'</p>':'');
+ var h='<p style="margin:10px 0 6px;font-weight:700">'+esc(t('pickCh'))+'</p><div class="chips" role="group">'+
+  C.map(function(x){return '<button type="button" class="chip" data-ch="'+x.id+'" aria-pressed="'+(x===c)+'">'+esc(x.name)+(getBest(sid+'/'+w.id+'/'+x.id)?' <small>(★ '+getBest(sid+'/'+w.id+'/'+x.id)+'/'+x.n+')</small>':'')+'</button>'}).join('')+'</div>'+(C.length<13?'<p style="margin:6px 0 0;color:var(--dim)">'+esc(t('more'))+'</p>':'');
  var key=sid+'/'+w.id+'/'+c.id,Q=CH[key];
  if(Q)return h+'<div id="qz" class="qz">'+quiz(key,Q,c,C)+'</div>';
  if(chErr[key])return h+'<p class="soon">'+esc(t('failed'))+'</p>';
@@ -159,7 +158,7 @@ function setHash(){history.replaceState(null,'',cur?'#'+cur+(curCh&&data&&data.l
 function subj(){
  var W=WORLDS.filter(function(w){return w.id===cur})[0];
  return head()+'<main>'+sig()+'<div class="worlds" role="group">'+WORLDS.map(function(w){var n=w[L()],q=w.id==='papers'?((data&&data.papers)||[]).length:wCount(w.id);
-  return '<button class="world" type="button" style="--c:'+w.c+'" data-w="'+w.id+'" aria-pressed="'+(w===W)+'"><span class="mk">'+w.mk+'</span><b>'+esc(n[0])+'</b><small>'+esc(n[1])+'</small><small>'+(q?q+' '+esc(w.id==='papers'?t('paper'):t('qs')):esc(t('soonT')))+'</small></button>'}).join('')+'</div>'+
+  return '<button class="world" type="button" style="--c:'+w.c+'" data-w="'+w.id+'" aria-pressed="'+(w===W)+'"><span class="mk">'+w.mk+'</span><b>'+esc(n[0])+'</b><small>'+esc(n[1])+'</small>'+(q?'':'<small>'+esc(t('soonT'))+'</small>')+'</button>'}).join('')+'</div>'+
   (W?panel(W):'')+'<div class="card"><h2 style="font-size:18px">'+esc(t('others'))+'</h2><div style="display:flex;flex-wrap:wrap;gap:8px">'+SUBJ.filter(function(s){return s!==S}).map(function(s){return '<a class="pill" style="--c:'+s.c+';padding:8px 14px;font-size:14px;text-decoration:none" href="../'+s.id+'/">'+s.ic+' '+esc(s[L()])+'</a>'}).join('')+'</div></div></main>';
 }
 function draw(focus){

@@ -1,0 +1,29 @@
+# Testing report
+
+Last run on 25 December 2026 on this branch, on a local copy (PHP built-in server, Chromium). The live site was not tested by these tools.
+
+| Check | Command | Result |
+|---|---|---|
+| Server rules | `node --test qa/tests/*.test.mjs` | 26 passed, 0 failed |
+| Main journeys: home, class, chapter practice, results, language, theme | `node qa/browser/flow.mjs` | passed |
+| First choice, five homes and menus, direct links, no question counts, English, Hindi and Gujarati | `node qa/browser/who.mjs` | passed |
+| Revision, tests, results and library | `node qa/browser/learn.mjs` | passed |
+| Pages open cleanly, 390 and 1366 wide | `node qa/browser/smoke.mjs` | passed |
+| Every page and game (135 routes), 390 wide | same, with paths | passed, apart from the notes below |
+| Space Mission facts, languages and questions | `node qa/browser/space.mjs` | passed |
+| First view and early taps | `node qa/browser/early-home.mjs --check` | passed |
+| Accessibility rules, 57 views and pages, light and dark | `node qa/browser/axe.mjs` | no problems after the last fixes |
+| Class index and file stamps | `node qa/browser/class-index.mjs --check`, `node tools/stamp.mjs --check` | current |
+
+Browser checks need `BASE`, `CHROME` and Playwright; start the local server with
+`php -S 127.0.0.1:8099 qa/router.php` (set `EDUVERSE_DATA_DIR` and `ECLASS_DATA_DIR` to empty folders first).
+
+**Speed** (4 times slower processor, 1.6 Mbit/s, first visit, Brotli): home largest paint 1.6 s, was 3.7 s; layout shift 0.004; blocking time 100 ms. Space Mission 2.3 s, layout shift 0.
+
+**Notes**
+- `/aura/` shows missing files because its 3D engine is only on the server.
+- Two files in `tools/` are code samples and do not run alone.
+- Half of the games were also opened at 1366 wide; the rest only at 390.
+- Looked at by eye: home and class pages at 3840×2160, Practice at 1920×1080.
+
+**Not tested:** real phones and smart boards, Safari and Firefox, a screen reader, live AI answers, email delivery, video rooms, many users at once.

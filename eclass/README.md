@@ -14,7 +14,8 @@ Open it at `/eclass/` on the site.
 | Student: join by key, quizzes, notices, study, progress, badges, practice with hints | Works (tested in demo mode) |
 | Parent: link by child name + key, or parent code; read-only report | Works (tested in demo mode) |
 | **Live database + login + sync across devices** | **Not configured** – needs Supabase (steps below). The Supabase code and `schema.sql` are written but have **not been run against a real project yet** |
-| **AI Tutor (Gemini)** | **Not configured** – needs the Edge Function + `GEMINI_API_KEY` secret (steps below) |
+| **AI Tutor (Gemini)** | Existing E-Class tutor endpoint; requires server-side `GEMINI_API_KEY` and an active student class membership |
+| **Five public AI learning agents** | Added at `/ai-learning-lab/`; requires server-side `GEMINI_API_KEY`; public endpoint is rate-limited |
 
 **Demo mode** (when `config.js` is empty): everything is stored only in the browser, so teacher and student must use the same browser (separate tabs work and sync live). Demo logins are not secure.
 
@@ -58,3 +59,7 @@ Quizzes and practice use the question files in `data/`. At the moment that is ab
 - **Video, screen share, chat, raise hand**: embedded Jitsi Meet (open source). Default domain `meet.jit.si` is a public test server and Jitsi says it is not meant for production embedding (25 monthly users limit). For real classes set `JITSI_DOMAIN` in `eclass/config.js` to a JaaS (`8x8.vc`, needs account and JWT — **Not configured**) or self-hosted Jitsi domain.
 - **Zoom / Google Meet**: teacher can paste a meeting link which shows as an "Open link" button for students. The Zoom Meeting SDK and Google Meet API need paid/Workspace accounts and keys — **Not configured**.
 - Not included: annotation on top of PDF pages, recording, breakout rooms.
+
+
+## Five AI learning agents
+The public AI Learning Lab at `/ai-learning-lab/` offers a Personal Tutor, Science & STEM Mentor, Quiz Master, Exam Mentor and Creative Project Mentor. It supports English, Hindi and Hinglish and is linked from the main site and E-Class navigation. The browser calls `api/eclass.php?op=public_ai`; the Gemini key remains on the server in `GEMINI_API_KEY` or the protected `gemini.key` file. Public requests are limited to 25 per IP per hour. Configure the key on the Hostinger server before expecting AI replies. The endpoint reuses the existing Gemini model setting (`GEMINI_MODEL`, default `gemini-2.0-flash`).

@@ -1,0 +1,19 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [update/opus-advanced-redesign]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP files are valid
+        run: for f in api/*.php counter.php; do php -l "$f" || exit 1; done
+      - name: Script and style stamps are current
+        run: node tools/stamp.mjs --check
+      - name: Server rules and question banks
+        run: node --test qa/tests/*.test.mjs
