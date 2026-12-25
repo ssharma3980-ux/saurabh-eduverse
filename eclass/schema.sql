@@ -250,7 +250,7 @@ begin
   return m;
 end $$;
 
-create or replace function link_child(p_name text, p_key text, p_code text)
+create or replace function link_child(p_name text default null, p_key text default null, p_code text default null)
 returns members language plpgsql security definer set search_path = public as $$
 declare m members;
 begin
@@ -259,8 +259,8 @@ begin
   end if;
   select mm.* into m from members mm join classes c on c.id = mm.class_id
    where not mm.removed and c.active and (
-     (p_code is not null and p_code <> '' and upper(mm.parent_code) = upper(p_code))
-     or (c.key = p_key and lower(trim(mm.name)) = lower(trim(p_name))))
+     -- only the child's own code links a parent; the class key and the name are known to the whole class
+     p_code is not null and p_code <> '' and upper(mm.parent_code) = upper(p_code))
    limit 1;
   if not found then raise exception 'No matching child found'; end if;
   insert into parent_links(parent_id, member_id) values (auth.uid(), m.id) on conflict do nothing;

@@ -291,18 +291,7 @@ V.progress=()=>{const a=db.attempts();if(!a.length)return `<div class="card" sty
  <div class="card"><p class="eye">Areas for improvement (weakest first)</p>${weak.map(([c,p,n])=>`<div class="hb"><span>${esc(c)} <small class="dim">(${n})</small></span><div class="bar"><i style="width:${p*100}%;${p<.5?'background:var(--bad)':''}"></i></div><em>${Math.round(p*100)}%</em></div>`).join('')}</div>
  <div class="card tbl"><p class="eye">History</p><table><tr><th>Date</th><th>Quiz</th><th>Score</th><th>Time</th></tr>${a.slice(0,30).map(x=>`<tr><td>${new Date(x.at).toLocaleString()}</td><td>${esc(x.label)}</td><td><b>${x.r.filter(r=>r.ok).length}/${x.r.length}</b></td><td>${Math.floor(x.secs/60)}m ${x.secs%60}s</td></tr>`).join('')}</table></div>`};
 
-/* ============ AUTH (local dev mode) ============ */
-V.login=()=>`<div class="card" style="max-width:520px;margin:0 auto;width:100%"><div style="text-align:center"><img src="${db.brand().logoFull||LOGO_FULL}" alt="logo" style="width:150px;border-radius:22px;box-shadow:0 12px 30px rgba(10,30,80,.35);margin-bottom:10px"><h2>Welcome to ${esc(db.brand().name)}</h2><p class="dim">Log in to save your progress</p></div><br>
- <div class="notice small"><b>Local development mode.</b> This is not real sign-in. Accounts stay in this browser only. Email verification and Google sign-in are <b>not configured</b> yet (see Admin → Integrations).</div>
- <label>Name</label><input id="lName" autocomplete="name"><label>Class or exam goal</label><input id="lGoal" placeholder="e.g. Class 9 CBSE / NEET">
- <label>Preferred language</label><select id="lLang">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${store.get('lang','en')===k?'selected':''}>${v}</option>`).join('')}</select>
- <label style="display:flex;gap:8px;align-items:flex-start;font-weight:600"><input type="checkbox" id="lMinor" style="width:auto;margin-top:3px"> I am under 18, and a parent or guardian has agreed to my using this platform.</label>
- <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lAdmin" style="width:auto" onchange="pinBox.classList.toggle('hide',!this.checked)"> Log in as admin (teacher)</label>
- <div id="pinBox" class="hide"><label>Admin PIN</label><input id="lPin" type="password"></div>
- <br><button class="btn p" style="width:100%;justify-content:center" onclick="doLogin()">Continue →</button>
- <p class="small dim" style="text-align:center;margin-top:10px">We store only your name, goal and language. There are no phone numbers or addresses.</p></div>`;
-function doLogin(){const n=lName.value.trim();if(!n)return alert('Please enter your name');const adm=lAdmin.checked;if(adm&&!pinOk(lPin.value))return alert('Wrong admin PIN');
- store.set('user',{name:n,goal:lGoal.value,lang:lLang.value,minor:lMinor.checked,admin:adm});store.set('lang',lLang.value);go(adm?'admin':'home')}
+/* ============ AUTH ============ (sign-in screens are further down: SIGN UP / LOG IN) */
 function logout(){if(confirm('Log out?')){store.set('user',null);go('home')}}
 
 /* ============ ADMIN ============ */
@@ -321,13 +310,17 @@ A.questions=()=>{const qs=db.qs(),e=qs.find(q=>q.id===editId)||{cls:'',subj:'',c
  <label>Explanation</label><textarea id="eEx" rows="2">${esc(e.ex)}</textarea><label>Source / reference</label><input id="eSrc" value="${esc(e.src)}">
  <br><br><button class="btn" onclick="saveQ()">Save</button> ${editId?`<button class="btn ghost" onclick="editId=null;render()">Cancel</button>`:''}</div>
  <div class="card" style="margin-top:14px"><div class="row"><h3 style="margin:0">Question bank (${qs.length})</h3><button class="btn ghost sm" style="flex:0" onclick="exportQs()">Export JSON</button><label class="btn ghost sm" style="flex:0;margin:0;color:var(--ink)">Import JSON<input type="file" accept=".json" class="hide" onchange="importQs(this)"></label><button class="btn red sm" style="flex:0" onclick="if(confirm('Reset to the starter bank?')){db.saveQs([...SEED,...SEED2,...SEED3,...SEED4,...SEED5,...SEED6,...SEED7,...SEED8,...SEED9,...SEED10,...SEED11,...SEED12,...SEED13,...SEED14,...SEED15,...SEED16,...SEED17,...SEED18]);render()}">Reset</button></div>
- <input placeholder="Search…" oninput="filterTbl(this.value)" style="margin:10px 0"><table id="qTbl"><tr><th>Question</th><th>Class/Subject/Chapter</th><th>Status</th><th></th></tr>${qs.map(q=>`<tr><td>${q.q}</td><td>${esc(q.cls)} · ${esc(q.subj)}<br><small>${esc(q.chap)} · ${q.diff}</small></td><td><span class="tag ${q.status.startsWith('Draft')?'warn':'ok'}">${esc(q.status)}</span></td><td style="white-space:nowrap"><button class="btn sm" onclick="editId='${q.id}';render();scrollTo(0,0)">Edit</button> <button class="btn red sm" onclick="delQ('${q.id}')">✕</button></td></tr>`).join('')}</table></div>`};
+ <input placeholder="Search question, class, subject or chapter…" aria-label="Search questions" oninput="clearTimeout(window._qft);window._qft=setTimeout(()=>filterTbl(this.value),200)" style="margin:10px 0"><div id="qTblBox">${qRows(qs,'')}</div></div>`};
 function saveQ(){const o=[0,1,2,3].map(k=>document.getElementById('eO'+k).value.trim());const a=document.querySelector('input[name=eA]:checked');
  if(!eQ.value.trim()||o.some(x=>!x)||!a)return alert('Fill the question, all 4 options, and mark the correct answer.');
  const q={id:editId||'q'+Date.now(),cls:eCls.value.trim(),subj:eSubj.value.trim(),chap:eChap.value.trim(),sec:eSec.value.trim(),diff:eDiff.value,lang:eLang.value,q:eQ.value.trim(),o,a:+a.value,ex:eEx.value.trim(),status:eStat.value,src:eSrc.value.trim()};
  const qs=db.qs().filter(x=>x.id!==q.id);qs.unshift(q);db.saveQs(qs);editId=null;render()}
 function delQ(id){if(confirm('Delete this question?')){db.saveQs(db.qs().filter(q=>q.id!==id));render()}}
-function filterTbl(s){s=s.toLowerCase();[...qTbl.rows].slice(1).forEach(r=>r.style.display=r.textContent.toLowerCase().includes(s)?'':'none')}
+/* Only the first 60 matches are drawn: the bank has thousands of questions and drawing them all froze the page. */
+const Q_SHOW=60;
+function qRows(qs,s){s=s.trim().toLowerCase();const m=s?qs.filter(q=>[q.q,q.cls,q.subj,q.chap,q.status].join(' ').toLowerCase().includes(s)):qs;
+ return `<p class="small dim">${m.length>Q_SHOW?`Showing the first ${Q_SHOW} of ${m.length}. Search to narrow the list.`:m.length+' question'+(m.length===1?'':'s')}</p><table id="qTbl"><tr><th>Question</th><th>Class/Subject/Chapter</th><th>Status</th><th></th></tr>${m.slice(0,Q_SHOW).map(q=>`<tr><td>${q.q}</td><td>${esc(q.cls)} · ${esc(q.subj)}<br><small>${esc(q.chap)} · ${esc(q.diff)}</small></td><td><span class="tag ${String(q.status).startsWith('Draft')?'warn':'ok'}">${esc(q.status)}</span></td><td style="white-space:nowrap"><button class="btn sm" onclick="editId='${esc(q.id)}';render();scrollTo(0,0)">Edit</button> <button class="btn red sm" aria-label="Delete question" onclick="delQ('${esc(q.id)}')">✕</button></td></tr>`).join('')}</table>`}
+function filterTbl(s){document.getElementById('qTblBox').innerHTML=qRows(db.qs(),s)}
 function exportQs(){dl('eduverse-questions.json',JSON.stringify(db.qs(),null,1))}
 function importQs(inp){const f=inp.files[0];if(!f)return;f.text().then(tx=>{try{const arr=JSON.parse(tx);if(!Array.isArray(arr))throw 0;const ok=arr.filter(q=>q.q&&Array.isArray(q.o)&&q.o.length>=2&&Number.isInteger(q.a));
  db.saveQs([...ok.map(q=>({id:q.id||'q'+Math.random().toString(36).slice(2),status:'Draft – needs teacher review',diff:'std',lang:'en',ex:'',src:'',...q})),...db.qs()]);alert(ok.length+' questions imported');render()}catch(e){alert('Invalid JSON file')}})}
@@ -336,7 +329,7 @@ A.branding=()=>{const b=db.brand();return `<div class="card"><h3>Branding</h3><d
  <label>Primary colour</label><div class="row"><input type="color" id="bPri" value="${b.pri}" style="flex:0 0 70px;height:40px"><div class="pal">${['#2f8fe8','#0ea5e9','#7a5af8','#14b8a6','#1d4ed8','#e0a106'].map(c=>`<button style="background:${c}" onclick="bPri.value='${c}'" aria-label="${c}"></button>`).join('')}</div></div>
  <label>Header logo / favicon (square works best, PNG/JPG under 300 KB). Your Saurabh's Eduverse logo is already in use</label><input type="file" accept="image/*" id="bLogo">
  <br><br><button class="btn" onclick="saveBrand()">Save branding</button> <button class="btn ghost" onclick="store.set('brand',undefined);mem.brand=undefined;localStorage.removeItem('se_brand');delete mem.brand;render()">Restore defaults</button>
- <h3 style="margin-top:18px">Admin PIN (dev mode)</h3><input id="newPin" type="password" placeholder="New PIN"><br><br><button class="btn ghost" onclick="if(newPin.value.length>=4){store.set('pin',newPin.value);alert('PIN updated')}">Update PIN</button></div>`};
+ <h3 style="margin-top:18px">Change admin PIN</h3><label>Current PIN</label><input id="curPin" type="password" autocomplete="current-password"><label>New PIN (at least 8 characters)</label><input id="newPin" type="password" autocomplete="new-password"><label>New PIN again</label><input id="newPin2" type="password" autocomplete="new-password"><br><br><button class="btn ghost" onclick="adminSetPin()">Update PIN</button></div>`};
 function saveBrand(){const b={...db.brand(),name:bName.value,tag:bTag.value,pri:bPri.value};const f=bLogo.files[0];
  const fin=()=>{store.set('brand',b);setFav(b.logo);render()};if(f){if(f.size>300000)return alert('Logo is too large');const r=new FileReader();r.onload=()=>{b.logo=r.result;fin()};r.readAsDataURL(f)}else fin()}
 function setFav(src){let l=document.querySelector('link[rel=icon]');if(!l){l=document.createElement('link');l.rel='icon';document.head.appendChild(l)}if(src)l.href=src}
@@ -1156,8 +1149,6 @@ V.practice=()=>{let h=_prac3();if(pf.mode==='exam')return h;
  const row=`<div class="row" style="margin-bottom:4px"><div>${dd('board','Board',BOARDS,'Select board').replace('<option value="">Select board</option>','')}</div>${pf.board==='STATE'?`<div>${dd('sboard','Your state',STATE_BOARDS.map(x=>[x[0],x[0]]),'Select state')}</div>`:''}</div>${boardNote()?`<div class="notice small" style="margin:8px 0">${boardNote()}</div>`:''}`;
  return h.replace('<div class="row">\n   <div><label for="dd_cls">',row+'<div class="row">\n   <div><label for="dd_cls">')};
 /* Login: remember board */
-const _login=V.login;V.login=()=>_login().replace('<label>Preferred language</label>',`<label>Board</label><select id="lBoard">${BOARDS.map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select><label>Preferred language</label>`);
-const _doLogin=doLogin;doLogin=function(){const b=document.getElementById('lBoard');if(b){pf.board=b.value;store.set('board',b.value)}_doLogin()};
 if(store.get('board',null))pf.board=store.get('board','CBSE');
 
 /* ============ VIDEO HERO (background video: landscape on desktop, portrait on mobile) ============ */
@@ -1230,16 +1221,9 @@ const _vq=V.quiz;V.quiz=()=>{let h=_vq();if(!quiz||quiz.done||!quiz.kid)return h
  return h.replace('<div class="row" style="margin-top:14px">',fb+'<div class="row" style="margin-top:14px">')};
 
 /* admin PIN check: only a SHA-256 hash of the default PIN is in the public code */
-function sha256s(ascii){var i,j;function rr(v,a){return(v>>>a)|(v<<(32-a))}var mw=Math.pow(2,32),res='',words=[],bl=ascii.length*8,hash=[],k=[],pc=0,isC={};
- for(var c=2;pc<64;c++){if(!isC[c]){for(i=0;i<313;i+=c)isC[i]=c;hash[pc]=(Math.pow(c,.5)*mw)|0;k[pc++]=(Math.pow(c,1/3)*mw)|0}}
- hash=hash.slice(0,8);ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return '';words[i>>2]|=j<<((3-i)%4)*8}
- words[words.length]=((bl/mw)|0);words[words.length]=bl;
- for(j=0;j<words.length;){var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);for(i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
-  var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
-  var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0}for(i=0;i<8;i++)hash[i]=(hash[i]+old[i])|0}
- for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;res+=((b<16)?0:'')+b.toString(16)}return res}
-const PIN_HASH='af7b703f4db6a0aba5c8bfd78f267e9f94fa4b6f2a1c1ab8ec8ca8215769cc8d';
-function pinOk(p){const own=store.get('pin',null);if(own&&own!=='1234')return p===own;return sha256s(String(p||''))===PIN_HASH}
+/* Admin PIN: checked on the server only (api/admin-check.php). No PIN or hash is kept in this file. */
+async function adminApi(body,pin){try{const r=await fetch((window.EV_API||'')+'api/admin-check.php',{method:'POST',headers:{'Content-Type':'application/json',...(pin?{'X-Admin-PIN':pin}:{})},body:JSON.stringify(body),cache:'no-store'});const j=await r.json();return{status:r.status,...j}}catch(e){return{status:0,ok:false,error:'offline'}}}
+const PIN_MSG={locked:'Too many wrong attempts. Please wait 15 minutes and try again.',offline:'The server could not be reached. Please check your internet connection.',pin:'Wrong admin PIN.',not_allowed:'That setup code or current PIN is not correct.',not_set:'No admin PIN has been set on the server yet. Enter your one-time setup code to choose one.'};
 
 /* ============ SIGN UP / LOG IN (Google · Phone OTP · Email) ============
    Real Google, phone-OTP and email verification use Firebase Authentication once its config is pasted in Admin → Integrations
@@ -1273,15 +1257,20 @@ async function authEmail(){const email=document.getElementById('aEmail').value.t
 async function authForgot(){const email=(document.getElementById('aEmail').value||'').trim();if(!email)return setAuthMsg('Type your email above first, then tap “Forgot password?”.');
  if(fbCfg()){try{await loadFirebase();await firebase.auth().sendPasswordResetEmail(email);setAuthMsg('Password reset link sent to '+esc(email)+'.','ok')}catch(e){setAuthMsg(esc(e.message||e))}}
  else setAuthMsg('Password reset by email needs Firebase (Admin → Integrations). In local test mode, ask your teacher to reset your account.')}
-function adminLogin(){if((store.get('pinLock',0)||0)>Date.now())return render();const pin=document.getElementById('aPin').value;if(!pinOk(pin)){const n=(store.get('pinFails',0)||0)+1;store.set('pinFails',n);if(n>=5){store.set('pinLock',Date.now()+60000);store.set('pinFails',0);setTimeout(render,61000);authMsg='';return render()}return setAuthMsg('Wrong admin PIN. '+(5-n)+' attempt(s) left.')}store.set('pinFails',0);authTab='login';authMsg='';store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
+let pinSetup=false;
+async function adminLogin(){const b=document.querySelector('.amain'),pin=document.getElementById('aPin').value;if(!pin)return setAuthMsg('Please enter your admin PIN.');if(b)b.disabled=true;const r=await adminApi({action:'check'},pin);if(b)b.disabled=false;
+ if(!r.ok){if(r.error==='not_set'){pinSetup=true;authMsg='';render()}return setAuthMsg(PIN_MSG[r.error]||'Could not check the PIN. Please try again.')}
+ authTab='login';authMsg='';store.set('user',{name:'Admin',admin:true,provider:'pin'});go('admin')}
+async function adminSetPin(){const g=x=>(document.getElementById(x)||{}).value||'',n=g('newPin'),say=m=>document.getElementById('aMsg')?setAuthMsg(m):alert(m);if(n.length<8)return say('Please use at least 8 characters.');if(n!==g('newPin2'))return say('The two PINs are not the same.');
+ const r=await adminApi({action:'set',pin:n,code:g('setCode').trim()},g('curPin'));if(!r.ok)return say(PIN_MSG[r.error]||r.error||'Could not save the PIN.');
+ pinSetup=false;alert('Your admin PIN is saved.');if(document.getElementById('aMsg')){authMsg='';render()}else['curPin','newPin','newPin2'].forEach(x=>{const e=document.getElementById(x);if(e)e.value=''})}
 function setTab(t){authTab=t;authMsg='';phoneStep=0;render()}
 V.login=()=>{const b=db.brand(),cfg=!!fbCfg(),su=authTab==='signup';
- if(authTab==='admin'){const lk=Math.max(0,Math.ceil(((store.get('pinLock',0)||0)-Date.now())/1000));return `<div class="ascene"><div class="adl"></div><div class="adr"></div><span class="aorb o1"></span><span class="aorb o2"></span><span class="aorb o3"></span>
+ if(authTab==='admin'){return `<div class="ascene"><div class="adl"></div><div class="adr"></div><span class="aorb o1"></span><span class="aorb o2"></span><span class="aorb o3"></span>
  <div class="acard"><div style="text-align:center"><img src="${b.logoFull||LOGO_FULL}" alt="logo" class="alogo"><div class="abadge">🛡️ ADMIN ACCESS</div><h2 class="ahead">Admin Login</h2><div class="asub"><i></i><span>For the ${esc(b.name)} team</span><i></i></div></div>
  <div id="aMsg" role="alert">${authMsg}</div>
- <label class="alab">Admin PIN</label><div class="ainp"><svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><input id="aPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your admin PIN" onkeydown="if(event.key==='Enter')adminLogin()" ${lk?'disabled':''}><button type="button" class="aeye" aria-label="Show PIN" onclick="const i=document.getElementById('aPin');i.type=i.type==='password'?'text':'password'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
- ${lk?`<div class="notice small" style="margin-top:10px">Too many wrong attempts. Please wait ${lk} seconds.</div>`:''}
- <button class="amain" onclick="adminLogin()" ${lk?'disabled style="opacity:.6"':''}>Enter Admin Panel <span>→</span></button>
+${pinSetup?`<label class="alab">One-time setup code</label><div class="ainp"><input id="setCode" autocomplete="off"></div><label class="alab">New admin PIN (at least 8 characters)</label><div class="ainp"><input id="newPin" type="password" autocomplete="new-password"></div><label class="alab">New PIN again</label><div class="ainp"><input id="newPin2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')adminSetPin()"></div><button class="amain" onclick="adminSetPin()">Save PIN <span>→</span></button>`:` <label class="alab">Admin PIN</label><div class="ainp"><svg class="ai" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><input id="aPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your admin PIN" onkeydown="if(event.key==='Enter')adminLogin()"><button type="button" class="aeye" aria-label="Show PIN" onclick="const i=document.getElementById('aPin');i.type=i.type==='password'?'text':'password'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#475A84" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+ <button class="amain" onclick="adminLogin()">Enter Admin Panel <span>→</span></button>`}
  <ul class="aadmi"><li>📝 Add &amp; review questions, exams and notes</li><li>🎨 Change logo, name and colours</li><li>🔐 Set up Google sign-in (Firebase)</li></ul>
  <p class="anew"><a href="#" onclick="event.preventDefault();setTab('login')">← Back to student login</a></p>
  </div><div class="aped"></div></div>`}

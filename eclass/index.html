@@ -152,10 +152,10 @@ const L={
       if(m)return L.update('members',m.id,{name:a.p_name,cls:a.p_cls,section:a.p_section,last_active:nowIso()});
       return L.insert('members',{class_id:c.id,student_id:me.id,name:a.p_name,cls:a.p_cls,section:a.p_section,removed:false,joined_at:nowIso(),last_active:nowIso(),parent_code:Math.random().toString(36).slice(2,8).toUpperCase()})},
     async link_child(){if(me.role!=='parent')throw new Error('Only parents can link a child');
-      const code=(a.p_code||'').trim().toUpperCase();const nm=(a.p_name||'').trim().toLowerCase();
+      const code=(a.p_code||'').trim().toUpperCase();
       const m=L.t('members').find(x=>{if(x.removed)return false;const c=L.t('classes').find(y=>y.id===x.class_id);if(!c||!c.active)return false;
-        return (code&&x.parent_code.toUpperCase()===code)||(c.key===a.p_key&&x.name.trim().toLowerCase()===nm)});
-      if(!m)throw new Error('No matching child found. Check the name and class key, or use the parent code.');
+        return code&&x.parent_code.toUpperCase()===code});
+      if(!m)throw new Error('No child has this parent code. Please check it on your child\'s “My progress” page.');
       if(!L.t('parent_links').some(p=>p.parent_id===me.id&&p.member_id===m.id))await L.insert('parent_links',{parent_id:me.id,member_id:m.id});return m},
     async submit_quiz(){const q=L.t('quizzes').find(x=>x.id===a.p_quiz);if(!q)throw new Error('Quiz not found');
       const m=L.t('members').find(x=>x.class_id===q.class_id&&x.student_id===me.id&&!x.removed);if(!m)throw new Error('You are not in this class');
@@ -537,10 +537,10 @@ A.ask=async()=>{const t=$('#tq').value.trim();if(!t)return;const p=PR;const chat
 
 /* ================= PARENT ================= */
 VIEWS['p-home']=async()=>{const links=await DB.myLinks();const reps=[];for(const l of links){try{reps.push(await DB.rpc('parent_report',{p_member:l.member_id}))}catch(e){}}
-  return `<h2>Hello, ${esc(ME.name)}</h2><div class="card" style="max-width:480px"><h3>Link your child</h3><form onsubmit="return A.link(event)"><label>Child's name</label><input id="l_n" maxlength="60"><label>Class key (4 digits)</label><input id="l_k" inputmode="numeric" maxlength="4"><p class="muted">— or —</p><label>Parent code (from your child's “My progress”)</label><input id="l_c" maxlength="10">
+  return `<h2>Hello, ${esc(ME.name)}</h2><div class="card" style="max-width:480px"><h3>Link your child</h3><form onsubmit="return A.link(event)"><p class="muted">Ask your child to open “My progress”. Their parent code is shown at the top.</p><label>Parent code</label><input id="l_c" maxlength="10" autocomplete="off" required>
   <p id="l_m" class="err"></p><button class="btn grn" style="width:100%">Link child</button></form></div>
   ${reps.map(parentCard).join('')||'<p class="muted">No child linked yet.</p>'}`};
-A.link=async e=>{e.preventDefault();try{await DB.rpc('link_child',{p_name:$('#l_n').value,p_key:$('#l_k').value.trim(),p_code:$('#l_c').value.trim()});toast('Child linked');render()}catch(err){$('#l_m').textContent=err.message}return false};
+A.link=async e=>{e.preventDefault();try{await DB.rpc('link_child',{p_code:$('#l_c').value.trim()});toast('Child linked');render()}catch(err){$('#l_m').textContent=err.message}return false};
 function parentCard(r){const ts=topicStats(r.practice,r.attempts);const wk=weakList(ts);const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dayOf(d))}
   const mins=days.map(d=>minutesOn(r.activity,d));const mx=Math.max(1,...mins);
   return `<div class="card"><h2>🎒 ${esc(r.member.name)} <span class="muted">${esc(r.class.name)} — ${esc(r.class.subject)}</span></h2><p class="muted">Read-only view</p>

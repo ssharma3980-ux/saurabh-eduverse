@@ -1,16 +1,11 @@
 <?php
 // IndianOil Science Quiz 4.0 - random set per student, answers kept on the server, graded on submit.
+require __DIR__ . '/se-lib.php';
 header('Content-Type: application/json; charset=utf-8'); header('Cache-Control: no-store');
-$__o = $_SERVER['HTTP_ORIGIN'] ?? '';
-if (in_array($__o, ['https://ssharma3980-ux.github.io','https://saurbheduverse.in','https://www.saurbheduverse.in'], true)) {
-  header('Access-Control-Allow-Origin: ' . $__o); header('Vary: Origin');
-  header('Access-Control-Allow-Methods: POST, OPTIONS'); header('Access-Control-Allow-Headers: Content-Type'); header('Access-Control-Max-Age: 86400');
-}
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
+se_cors();
 function jerr($c, $m) { http_response_code($c); echo json_encode(['ok' => false, 'error' => $m]); exit; }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') jerr(405, 'post');
-$dir = dirname(__DIR__, 2) . '/eduverse-data';
-if (!is_dir($dir)) jerr(500, 'setup');
+$dir = se_data_dir();
 $bankF = $dir . '/io-bank.json';
 if (!is_file($bankF)) jerr(500, 'bank');
 $adir = $dir . '/io-attempts';
@@ -54,14 +49,7 @@ function ok_short($v, $acc, $no = []) {
   }
   return false;
 }
-function rate($name, $max, $win) {
-  global $dir; $f = $dir . '/rate-' . $name . '.json'; $k = substr(hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '0') . 'io'), 0, 16); $now = time();
-  $d = is_file($f) ? (json_decode((string)@file_get_contents($f), true) ?: []) : [];
-  foreach ($d as $kk => $arr) { $d[$kk] = array_values(array_filter($arr, function ($t) use ($now, $win) { return $t > $now - $win; })); if (!$d[$kk]) unset($d[$kk]); }
-  $over = count($d[$k] ?? []) >= $max; if (!$over) $d[$k][] = $now;
-  if (count($d) > 5000) $d = [];
-  @file_put_contents($f, json_encode($d), LOCK_EX); return $over;
-}
+function rate($name, $max, $win) { return se_rate($name, $max, $win, true, 'io'); }
 function notify_email($row) {
   global $dir; $to = 'ssharma3980@gmail.com';
   $cap = $dir . '/mail-count.json'; $day = gmdate('Y-m-d');
