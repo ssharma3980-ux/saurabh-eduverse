@@ -10,13 +10,13 @@ The live site runs from the `hostinger` branch. Start with [CHECKPOINT.md](CHECK
 | Security | Confirmed faults fixed and tested | Admin PIN, result endpoints, E-Class rules, AI helpers, a script-loading hole in the X-ray mirror | A new admin PIN must be set at release (DEPLOYMENT_GUIDE) |
 | Live and GitHub in step | Done | Pages and edits that existed only on the server are recorded | Large server-only folders are listed in docs/SERVER_ONLY_FILES.md |
 | Design | Done for the main app | One design layer, new header, home, menu, class pages, Practice, tests, results, library, news and subject worlds | Older separate pages keep their own style |
-| Simpler site | Done | A first choice of five visitor types decides the home page, menu, Practice and More; no question counts | Feedback from real students, parents and teachers |
+| Simpler site | Done | A first choice of five visitor types decides the home page, menu, Practice and More; drop-down menus, short words, no question counts | Feedback from real students, parents and teachers |
 | Classes 1 to 12 | Working | Class page, subject page and chapter page with practice and progress | More questions for Classes 1 to 5 |
 | Practice and tests | Working | "What to revise next", retry wrong answers, chapter results, saved test progress | Teacher review of draft questions |
 | STEM | Working | Space Mission rebuilt in 3D; 3D library served from this site | Other labs unchanged |
 | AI | Working, needs the server key | Clear messages, foreign websites refused, shared limits | No new AI features were added |
 | E-Class | Working | Safer parent links, one attempt per quiz, plain error text | Approval of teacher accounts (owner decision) |
-| Accessibility | No open problems in the automatic check of 54 views and pages | Contrast, labels, focus | A check with a real screen reader |
+| Accessibility | No open problems in the automatic check of 57 views and pages | Contrast, labels, focus | A check with a real screen reader |
 | Speed | First view about 1.6 s on simulated slow 4G (was 3.7 s) | Ready copy of the home page top | Measure again on the live server |
 
 ## Routes

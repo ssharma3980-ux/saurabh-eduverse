@@ -10,7 +10,7 @@ async function open(path,w=390,h=844){const c=await b.newContext({viewport:{widt
 const at=g=>g.evaluate(()=>({view,url:location.search,title:document.title}));
 const tests={
  async 'home to class to subject to practice, then Back all the way'(){const g=await open('/');
-  await g.click('.ds-nums button:nth-child(10)');assert.deepEqual(await at(g),{view:'cls',url:'?go=cls&c=10',title:'Class 10 | Saurabh Eduverse'});
+  await g.selectOption('.wh-bar .wh-sel:last-child select','10');assert.deepEqual(await at(g),{view:'cls',url:'?go=cls&c=10',title:'Class 10 | Saurabh Eduverse'});
   await g.click('.ds-subj .ds-t[data-s="Science"]');assert.equal((await at(g)).url,'?go=cls&c=10&s=Science');
   assert.equal(await g.locator('.ds-chs>div').count(),13);
   await g.click('.ds-chs .ds-btn');await g.waitForFunction(()=>view==='quiz');
@@ -18,7 +18,7 @@ const tests={
   await g.goBack();await g.waitForFunction(()=>view==='cls');assert.equal((await at(g)).url,'?go=cls&c=10&s=Science');
   await g.goBack();await g.waitForFunction(()=>location.search==='?go=cls&c=10');
   await g.goBack();await g.waitForFunction(()=>view==='home');
-  assert.equal(await g.locator('.ds-nums [aria-current]').innerText(),'10','the class is remembered')},
+  assert.equal(await g.evaluate(()=>store.get('cls',0)),10,'the class is remembered')},
  async 'Back closes a game and stays on the class'(){const g=await open('/?go=cls&c=10');await g.click('.ds-g');await g.waitForSelector('#gzplay');await g.goBack();await g.waitForSelector('#gzplay',{state:'detached'});assert.equal((await at(g)).view,'cls')},
  async 'every class and subject page opens with chapters that exist in the banks'(){const g=await open('/');const bad=await g.evaluate(async()=>{await loadBanks();const out=[],have=new Set(db.qs().map(q=>q.cls+'|'+q.subj+'|'+q.chap));
    for(let c=1;c<=12;c++)for(const s of Object.keys(CLASS_INDEX.classes[c])){openClass(c,s);if(!document.querySelector('.ds-chs>div'))out.push(c+s);for(const ch of Object.keys(CLASS_INDEX.classes[c][s]))if(!have.has('Class '+c+'|'+s+'|'+ch))out.push(c+s+ch)}return out});assert.deepEqual(bad,[])},

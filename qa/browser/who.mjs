@@ -14,27 +14,28 @@ const state = g => g.evaluate(() => ({ view, who: store.get('who', ''), h1: docu
 const COUNT = /\b\d[\d,]*\+?\s*(?:Qs?\b|MCQs?\b|questions?\b|प्रश्न)/g;
 const tests = {
   async 'a first visit asks who you are and shows nothing else to choose from'() {
-    const g = await open('/'), s = await state(g); assert.equal(s.menus, 0); assert.equal(await g.locator('.wh-list a').count(), 5); assert.match(s.h1, /How will you use/);
-    const box = await g.locator('.wh-list').boundingBox(); assert.ok(box.y + box.height <= 844, 'all five fit on one phone screen');
+    const g = await open('/'), s = await state(g); assert.equal(s.menus, 0); assert.equal(await g.locator('.wh-form select[name=who] option:not([disabled])').count(), 5); assert.match(s.h1, /How will you use/);
+    await g.selectOption('.wh-form [name=who]', 'school'); const box = await g.locator('.wh-form').boundingBox(); assert.ok(box.y + box.height <= 740, 'the menus and the button fit on one phone screen');
+    await g.click('.wh-form .ds-btn'); assert.equal((await state(g)).who, '', 'the class is needed');
   },
   async 'each choice gets its own home and menu'() {
-    const want = { school: /class/i, exam: /exam/i, teacher: /classroom/i, parent: /child/i, guest: /look around/i }, bars = new Set();
-    for (const [r, h] of Object.entries(want)) { const g = await open('/'); await g.click(`.wh-list a[href="?who=${r}"]`); await g.waitForFunction(x => document.body.dataset.who === x, r); const s = await state(g); assert.equal(s.view, 'home'); assert.match(s.h1, h); assert.equal(s.menus, 1); assert.equal(s.bar.length, 5); bars.add(s.bar.join()); assert.ok(await g.locator('.wh-door').count() <= 5); await g.reload(); await ready(g); assert.match((await state(g)).h1, h, 'remembered'); await g.context().close(); }
+    const want = { school: /Class 9/, exam: /SSC/, teacher: /classroom/i, parent: /Class 9/, guest: /look around/i }, bars = new Set();
+    for (const [r, h] of Object.entries(want)) { const g = await open('/'); await g.selectOption('.wh-form [name=who]', r); if (/school|parent/.test(r)) await g.selectOption('.wh-form [name=c]', '9'); if (r === 'exam') await g.selectOption('.wh-form [name=g]', 'ssc'); await g.click('.wh-form .ds-btn'); await g.waitForFunction(x => document.body.dataset.who === x, r); const s = await state(g); assert.equal(s.view, 'home'); assert.match(s.h1, h); assert.equal(s.menus, 1); assert.equal(s.bar.length, 5); bars.add(s.bar.join()); assert.ok(await g.locator('.wh-door').count() <= 5); await g.reload(); await ready(g); assert.match((await state(g)).h1, h, 'remembered'); await g.context().close(); }
     assert.equal(bars.size, 5);
   },
   async 'a school student picks a class once and practises a chapter in it'() {
-    const g = await open('/?who=school'); assert.equal((await state(g)).url, ''); await g.click('.wh-nums button:nth-child(9)'); assert.equal((await state(g)).h1, 'Class 9'); await g.click('.wh-main'); await g.waitForFunction(() => view === 'practice');
+    const g = await open('/?who=school'); assert.equal((await state(g)).url, ''); assert.equal(await g.locator('.wh-form [name=who]').inputValue(), 'school'); await g.selectOption('.wh-form [name=c]', '8'); await g.click('.wh-form .ds-btn'); assert.equal((await state(g)).h1, 'Class 8'); await g.selectOption('.wh-bar .wh-sel:last-child select', '9'); assert.equal((await state(g)).h1, 'Class 9'); await g.click('.wh-main'); await g.waitForFunction(() => view === 'practice');
     await g.click('.ds-subj [data-s="Science"]'); await g.waitForFunction(() => view === 'cls'); assert.equal((await state(g)).url, '?go=cls&c=9&s=Science'); await g.click('.ds-chs .ds-btn'); await g.waitForFunction(() => view === 'quiz' && quiz.items.every(x => (x.q || x).cls === 'Class 9' || !(x.q || x).cls));
   },
   async 'an exam student picks an exam and starts its practice and its mock'() {
-    const g = await open('/?who=exam'), goals = await g.locator('.wh-goals button').count(); assert.ok(goals >= 12);
+    const g = await open('/?who=exam&g=jee'), goals = await g.evaluate(() => [...document.querySelectorAll('.wh-bar .wh-sel:last-child option')].map(o => o.value).filter(v => v !== 'other')); assert.ok(goals.length >= 12);
     // every exam named on a goal page has questions behind it
-    for (let i = 0; i < goals; i++) { await g.locator('.wh-goals button').nth(i).click(); await g.waitForSelector('.wh-doors'); const bad = await g.evaluate(async () => { await loadBanks(); return [...document.querySelectorAll('[data-e]')].map(e => e.dataset.e).filter(e => !db.qs().some(q => q.cls === e)); }); assert.deepEqual(bad, []); await g.evaluate(() => { store.set('goalAsk', 1); render(); }); }
-    await g.evaluate(() => chooseGoal('ssc')); await g.locator('.wh-ex .ds-btn.alt').first().click(); await g.waitForFunction(() => view === 'quiz' && quiz.items.length > 0, null, { timeout: 15000 });
+    for (const k of goals) { await g.selectOption('.wh-bar .wh-sel:last-child select', k); assert.equal(await g.evaluate(() => store.get('goal', '')), k); const bad = await g.evaluate(async () => { await loadBanks(); return [...document.querySelectorAll('.wh-ex option,.wh-ex [data-e]')].map(e => e.dataset.e || e.value).filter(e => !db.qs().some(q => q.cls === e)); }); assert.deepEqual(bad, []); }
+    await g.evaluate(() => chooseGoal('ssc')); await g.selectOption('.wh-ex select', 'SSC CHSL'); assert.equal(await g.locator('.wh-ex .ds-btn').first().getAttribute('data-e'), 'SSC CHSL'); await g.locator('.wh-ex .ds-btn.alt').first().click(); await g.waitForFunction(() => view === 'quiz' && quiz.items.length > 0, null, { timeout: 15000 });
     await g.evaluate(() => { quiz = null; go('home'); }); await g.locator('.wh-ex .ds-btn:not(.alt)').first().click(); await g.waitForFunction(() => view === 'exmock');
   },
   async 'the choice can be changed from the page, the footer and the account menu'() {
-    const g = await open('/?who=teacher'); await g.click('.wh-bar .ds-link'); await g.waitForFunction(() => view === 'start'); assert.equal(await g.locator('.wh-list [aria-current]').getAttribute('href'), '?who=teacher'); await g.click('.wh-list a[href="?who=guest"]'); assert.equal((await state(g)).who, 'guest'); await g.click('.ftwho'); await g.waitForFunction(() => view === 'start');
+    const g = await open('/?who=teacher'); await g.selectOption('.wh-bar .wh-sel:last-child select', '7'); await g.waitForFunction(() => view === 'cls'); assert.equal((await state(g)).h1, 'Class 7'); await g.evaluate(() => go('home')); await g.selectOption('.wh-bar select >> nth=0', 'guest'); assert.equal((await state(g)).who, 'guest'); await g.click('.ftwho'); await g.waitForFunction(() => view === 'start'); assert.equal(await g.locator('.wh-form [name=who]').inputValue(), 'guest');
   },
   async 'links still open for someone who has not chosen, with the full menu'() {
     for (const [u, v] of [['?go=practice', 'practice'], ['?go=cls&c=7', 'cls'], ['?go=exams', 'exams'], ['?go=live', 'live'], ['?go=more', 'more']]) { const g = await open('/' + u), s = await state(g); assert.equal(s.view, v); assert.equal(s.menus, 1); assert.equal(s.who, ''); await g.context().close(); }

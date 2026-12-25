@@ -3,7 +3,8 @@
 ## Not released: advanced redesign (25 December 2026)
 
 **New**
-- A first choice: school student, competitive exam student, teacher, parent or guest. The home page, menu, Practice and More then show only what fits (docs/VISITOR_CHOICE.md).
+- A first choice: school student, competitive exam student, teacher, parent or guest. The home page, menu, Practice and More then show only what fits (docs/VISITOR_CHOICE.md). The visitor, class and exam are picked from drop-down menus.
+- Descriptions are two to four words, and More opens in sections.
 - Class pages: choose a class, then a subject, then a chapter with its own practice.
 - "What to revise next", from the student's own answers; retry wrong answers; results by chapter.
 - Space Mission in 3D: orbits, true sizes, weight and drop tests, a time machine and a short quiz, in English and Hindi.
