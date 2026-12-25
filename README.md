@@ -15,5 +15,8 @@ This is a static site (`index.html` + `media/`). Progress is saved in each visit
 
 The Game Zone reads `games/catalog.js` directly, so the game shows up on the site as soon as this is pushed.
 
+## Eduverse MyPath
+`mypath/` is the MyPath home page. Each lesson has its own folder, such as `mypath/class-7-circuits/`. Lesson text, hints and answers are in the data lists at the top of its script. The home page card is `assets/app/mypath-home.js`.
+
 ## Search and sharing
 `sitemap.xml` lists the home page and every game. To get the site on Google, add it in Google Search Console and submit `sitemap.xml`. Links shared on WhatsApp and other apps show `media/share.jpg`.
