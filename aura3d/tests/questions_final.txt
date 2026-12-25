@@ -1,0 +1,93 @@
+# Written after the matcher was finished. The first run got 86 of 91 right. Some of the five misses then led to new sample
+# questions, so this file is now a check that nothing gets worse, not a fresh score. Same form as questions.txt.
+heart | tell me the working of human heart please
+heart | which chamber sends blood to the whole body
+heart | mera dil dhadakta kyun hai
+heart | दिल के चार भाग कौन से हैं
+heart | what is aorta
+heart | explain pulmonary artery and vein
+lungs | explain human respiratory system with diagram
+lungs | saans andar jaati hai to kya hota hai
+lungs | कूपिका में ऑक्सीजन का क्या होता है
+digestion | what does saliva do to food
+digestion | khana pachne ka process batao
+digestion | पित्त रस कहाँ बनता है
+brain | tell me about cerebrum
+brain | मेडुला क्या करता है
+neuron | what is an axon
+neuron | reflex action ka example do
+kidney | nephron ka diagram dikhao
+kidney | how is waste removed from blood
+kidney | मूत्र बनने की प्रक्रिया
+skeleton | what is a ball and socket joint
+skeleton | insaan ke sharir mein kitni haddiyan hain
+muscle | how do biceps and triceps work together
+muscle | actin and myosin explain
+eye | what is the job of the iris
+eye | door ki cheez saaf nahi dikhti kaun sa dosh hai
+ear | what is cochlea
+ear | हमें आवाज़ कैसे सुनाई देती है कान से
+blood | what do platelets do
+blood | haemoglobin kya hai
+body | explain human body
+cell | explain cell
+cell | what is golgi apparatus
+cell | cell membrane ka kaam batao
+cell | कोशिका का चित्र दिखाओ
+plantcell | plant cell vs animal cell
+plantcell | what is chlorophyll in chloroplast
+mitosis | explain metaphase
+mitosis | cell division ke stages batao
+meiosis | what are homologous chromosomes
+tissue | explain tissues
+tissue | what is connective tissue
+tissue | muscular tissue ke prakar
+planttissue | what is meristematic tissue
+planttissue | paudhon mein paani jadon se patton tak kaise pahunchta hai
+male | explain male reproductive organs
+male | what does a sperm look like
+female | explain the female reproductive organs
+female | what is a uterus
+female | मासिक चक्र कितने दिन का होता है
+fertilisation | explain sexual reproduction in human beings
+fertilisation | sexual process samjhao diagram ke saath
+fertilisation | what is a zygote
+embryo | what is umbilical cord
+embryo | pregnancy ke time baby ka growth
+flower | what is pollination
+flower | explain the parts of a flower
+flower | परागण कैसे होता है
+motion | explain me what is motion
+motion | types of motion with animation
+motion | what is oscillatory motion
+motion | गति क्या होती है उदाहरण सहित
+speed | define displacement
+speed | tvaran kise kehte hain
+circular | what is uniform circular motion
+freefall | why does a stone fall faster than a feather
+newton | what is newton second law
+none | explain the water cycle
+none | how do i find the lcm of two numbers
+none | tell me about akbar
+none | what is the constitution
+generator | bijli kaise banti hai
+atom | explain the structure of an atom
+reaction | what is a chemical equation
+none | solar system dikhao
+newton | how does a rocket fly
+none | what is global warming
+none | give me ten mcq on history
+gravitation | पृथ्वी सूर्य के चारों ओर क्यों घूमती है
+none | समीकरण हल करो 3x + 5 = 20
+none | what is the past tense of go
+none | mera naam rahul hai
+none | how to make a paper boat
+none | explain profit and loss
+sound | what is sound made of
+none | why do we have day and night
+generator | what is a transformer
+gravitation | who discovered gravity
+none | what is a virus
+magnet | explain magnetic field lines
+buoyancy | what is the density of water
+none | aaj kaun sa din hai

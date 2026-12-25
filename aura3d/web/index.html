@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>AURA 3D lessons</title>
+<link rel="stylesheet" href="engine.css">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0,#12306b 0,#0a1a45 45%,#060f2b 100%) fixed;color:#eaf2ff;font:400 16px/1.5 system-ui,"Noto Sans","Noto Sans Devanagari",sans-serif}
+.app{height:100dvh;max-width:980px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.view{flex:1;min-height:0;overflow:auto}
+.home{padding:0 18px 24px}
+.home .pic{height:42vh;min-height:230px;margin:0 -18px}
+h1{margin:0 0 6px;font-size:clamp(24px,6.4vw,34px);line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.home p{margin:0 0 20px;color:#b7c9e8;max-width:52ch}
+.home h2{margin:20px 0 6px;font-size:15px;font-weight:600;color:#7fe3ea}
+.set{display:flex;flex-wrap:wrap;gap:8px}
+.set button{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:rgba(120,160,230,.17);color:inherit;font:inherit;font-size:15px;cursor:pointer}
+.set button:hover{background:rgba(120,160,230,.28)}
+form{display:flex;gap:8px;padding:8px 12px 12px}
+input{flex:1;min-width:0;height:50px;padding:0 16px;border:1px solid #3d5c98;border-radius:14px;background:#0a1739;color:#fff;font:inherit}
+input::placeholder{color:#a3b7da}
+form button{height:50px;padding:0 20px;border:0;border-radius:14px;background:#7fe3ea;color:#06203a;font:inherit;font-weight:650;cursor:pointer}
+:focus-visible{outline:2px solid #7fe3ea;outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:8px 12px 0}
+header>button{min-height:44px;padding:0 10px;border:0;background:none;color:#cfe0fb;font:inherit;cursor:pointer}
+header>button{white-space:nowrap}
+select{margin-left:auto;min-height:44px;padding:0 10px;border:1px solid #3d5c98;border-radius:12px;background:#0a1739;color:#fff;font:inherit;font-size:15px}
+.none{padding:24px 18px;max-width:56ch}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><button id="all" type="button" hidden>All lessons</button><button id="voice" type="button" aria-pressed="true">Voice on</button><select id="lang" aria-label="Language"><option value="auto">Auto language</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="hing">Hinglish</option></select></header>
+  <main class="view" id="view"></main>
+  <form id="ask"><input id="q" autocomplete="off" aria-label="Your question" placeholder="Ask: what is the heart?"><button>Ask</button></form>
+</div>
+<script src="engine.js"></script>
+<script src="scenes-body.js"></script>
+<script src="scenes-life.js"></script>
+<script src="scenes-force.js"></script>
+<script src="scenes-light.js"></script>
+<script src="scenes-chem.js"></script>
+<script src="brain.js"></script>
+<script src="player.js"></script>
+<script>
+const A = AuraBrain, $ = id => document.getElementById(id), view = $('view'), synth = window.speechSynthesis;
+let lang = 'auto', voice = !!synth, kept = null;
+const SETS = [['Human body', 'body heart lungs digestion brain neuron kidney skeleton muscle eye ear blood'], ['Cells and tissues', 'cell plantcell mitosis meiosis tissue planttissue'], ['Reproduction', 'fertilisation embryo male female flower'], ['Motion and forces', 'motion speed circular freefall projectile force newton friction gravitation pressure buoyancy energy machines pendulum'], ['Sound, light and heat', 'sound echo reflection mirror refraction lens prism heat'], ['Electricity, magnets and the atom', 'circuit ohm magnet electromagnet motor generator atom'], ['Matter and mixtures', 'states molecule separation solution mole gaslaw'], ['Reactions, acids and metals', 'reaction reactiontype rate flame electrolysis acid ph salttest metals rust extraction'], ['Atoms and bonds', 'periodic orbital ionic covalent shapes'], ['Carbon', 'carbon hydrocarbon ethanol soap']];
+const hush = () => { kept = null; synth && synth.cancel(); };
+const speak = (text, done, l) => {
+  hush(); if (!voice) return done();
+  const u = kept = new SpeechSynthesisUtterance(text), want = l === 'en' ? 'en' : 'hi', all = synth.getVoices();
+  u.lang = l === 'hi' ? 'hi-IN' : 'en-IN'; u.voice = all.find(v => v.lang.replace('_', '-') === u.lang) || all.find(v => v.lang.startsWith(l === 'hi' ? 'hi' : 'en')) || null; u.rate = .95;
+  u.onend = u.onerror = () => { if (kept === u) { kept = null; done(); } };
+  if (!all.length || (want === 'hi' && l === 'hi' && !u.voice)) { kept = null; return done(); }
+  synth.speak(u);
+};
+function home() {
+  A.close(); hush(); $('all').hidden = true;
+  const d = document.createElement('div'); d.className = 'home'; d.innerHTML = '<div class="pic"></div><h1>Ask, and see it in 3D</h1><p>Type a question in English, Hindi or Hinglish. AURA opens the matching 3D diagram and explains it step by step.</p>';
+  for (const [name, ids] of SETS) { const h = document.createElement('h2'), s = document.createElement('div'); h.textContent = name; s.className = 'set'; for (const id of ids.split(' ')) { const b = document.createElement('button'); b.type = 'button'; b.textContent = A.lesson(id).title[lang === 'hi' ? 1 : 0]; b.onclick = () => show({ topic: id, kind: 'lesson', step: 0 }, lang === 'auto' ? 'en' : lang); s.append(b); } d.append(h, s); }
+  view.replaceChildren(d); A.mount(d.firstChild, 'heart', { step: 0, label: A.label('heart', lang) }).catch(() => d.firstChild.remove());
+}
+function show(m, l) { $('all').hidden = false; A.open(view, m.kind === 'ask' ? { ...m, kind: 'step' } : m, { lang: l, speak, hush }); }
+function ask(text) {
+  if (A.command(text)) return;
+  const m = A.match(text), l = lang === 'auto' ? A.language(text) : lang;
+  if (m.topic) return show(m, l);
+  A.close(); hush(); $('all').hidden = false; const p = document.createElement('p'); p.className = 'none'; p.textContent = 'There is no stored 3D lesson for this question. In the AURA app the AI teacher answers it.'; view.replaceChildren(p);
+}
+$('ask').onsubmit = e => { e.preventDefault(); const t = $('q').value.trim(); if (t) { ask(t); $('q').value = ''; $('q').blur(); } };
+$('all').onclick = home;
+$('voice').onclick = () => { voice = !voice; if (!voice) hush(); $('voice').textContent = voice ? 'Voice on' : 'Voice off'; $('voice').setAttribute('aria-pressed', voice); };
+$('lang').onchange = () => { lang = $('lang').value; const P = A.playing(); if (P) show({ topic: P.topic, kind: 'lesson', step: P.i }, lang === 'auto' ? 'en' : lang); else home(); };
+if (!synth) $('voice').hidden = true;
+A.load().then(() => { const q = new URLSearchParams(location.search).get('q'); q ? ask(q) : home(); }, () => { view.innerHTML = '<p class="none">The lessons did not load. Check the connection and open the page again.</p>'; });
+</script>
+</body>
+</html>

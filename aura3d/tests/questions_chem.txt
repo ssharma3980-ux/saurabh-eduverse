@@ -1,0 +1,140 @@
+# Chemistry questions written before the chemistry lessons were trained. The first score is in the README.
+molecule | what is the difference between an atom and a molecule
+molecule | how is a compound different from a mixture
+molecule | what is an element give examples
+molecule | tatva aur yaugik mein antar batao
+molecule | पानी का सूत्र क्या है
+molecule | is air a mixture or a compound
+states | what are the three states of matter
+states | what is evaporation
+states | why does water boil
+states | barf pighalti kyun hai
+states | why do naphthalene balls get smaller with time
+states | ठोस द्रव और गैस में क्या अंतर है
+states | why do wet clothes dry faster on a windy day
+separation | how do we separate salt from sea water
+separation | how can we separate the colours in black ink
+separation | how does a filter paper work
+separation | chai patti ko kaise alag karte hain
+separation | आसवन विधि समझाइए
+separation | namak aur paani ko alag kaise karein
+solution | why does sugar dissolve in water
+solution | what is a saturated solution
+solution | what is the tyndall effect
+solution | is milk a colloid
+solution | संतृप्त विलयन क्या होता है
+reaction | what is a chemical equation
+reaction | how do we balance a chemical equation
+reaction | what happens when magnesium burns in air
+reaction | what is the law of conservation of mass
+reaction | how do we know a chemical reaction has happened
+reaction | रासायनिक अभिक्रिया क्या है
+reactiontype | what is a decomposition reaction
+reactiontype | iron nail in copper sulphate solution
+reactiontype | difference between displacement and double displacement
+reactiontype | what is a redox reaction
+reactiontype | संयोजन अभिक्रिया का उदाहरण दीजिए
+electrolysis | how can we split water into hydrogen and oxygen
+electrolysis | what are cathode and anode
+electrolysis | how is copper purified by electricity
+electrolysis | vidyut apghatan kya hai
+acid | difference between acid and base
+acid | why does lemon juice turn blue litmus red
+acid | what happens when an acid reacts with a metal
+acid | what is a neutralisation reaction
+acid | अम्ल और क्षार में अंतर बताइए
+acid | acid ko paani mein kyun daalte hain
+ph | what is the ph scale
+ph | what is the ph of pure water
+ph | how is titration done
+ph | strong acid and weak acid mein kya antar hai
+ph | what is ph of our stomach
+ionic | how does sodium chloride form
+ionic | what is an ionic bond
+ionic | why does salt water conduct electricity
+ionic | आयनिक बंध कैसे बनता है
+covalent | what is a covalent bond
+covalent | how do two hydrogen atoms share electrons
+covalent | triple bond in nitrogen
+covalent | सहसंयोजक आबंध क्या है
+metals | why are metals good conductors of electricity
+metals | what is the reactivity series
+metals | why is sodium kept in kerosene
+metals | dhatu aur adhatu mein antar
+metals | malleability and ductility
+rust | why does iron rust
+rust | how can we stop rusting
+rust | loha mein jung kyun lagta hai
+rust | what is galvanisation
+extraction | how is iron extracted from its ore
+extraction | what happens in a blast furnace
+extraction | अयस्क से धातु कैसे निकालते हैं
+carbon | why is diamond so hard
+carbon | difference between diamond and graphite
+carbon | what are allotropes of carbon
+carbon | pencil ka graphite bijli kyun chalata hai
+hydrocarbon | what are saturated and unsaturated hydrocarbons
+hydrocarbon | difference between alkane alkene and alkyne
+hydrocarbon | what are isomers
+hydrocarbon | how is plastic made from ethene
+ethanol | what is vinegar made of
+ethanol | how does ethanoic acid react with baking soda
+ethanol | how is an ester made
+ethanol | what is a functional group
+soap | how does soap clean clothes
+soap | what is a micelle
+soap | why does soap not lather in hard water
+soap | sabun kaise kaam karta hai
+periodic | explain the periodic table groups
+periodic | who made the first periodic table
+periodic | why does atomic size increase down a group
+periodic | आवर्त सारणी में कितने समूह होते हैं
+gaslaw | what is boyle's law
+gaslaw | why does a balloon expand when heated
+gaslaw | charles law kya hai
+rate | how does a catalyst work
+rate | why does powder react faster than a lump
+rate | what affects the rate of a reaction
+flame | what are the zones of a candle flame
+flame | why is a gas stove flame blue
+flame | what is combustion
+flame | aag jalne ke liye kya chahiye
+salttest | which metal gives a green flame
+salttest | how to test for hydrogen gas
+salttest | flame test of calcium
+salttest | how do we identify chloride ions
+mole | what is a mole in chemistry
+mole | what is avogadro number
+mole | mass of one mole of water
+shapes | what is the shape of a methane molecule
+shapes | why is water molecule bent
+shapes | vsepr theory kya hai
+orbital | what is an orbital
+orbital | shape of p orbital
+orbital | sp3 hybridisation of carbon
+none | what is chemistry love
+none | gas cylinder ka price
+none | how to remove a mole from face
+none | base camp of mount everest
+none | acid attack news
+none | how to book a gas cylinder
+none | solution of this maths problem
+none | he gave a strange reaction
+none | reaction video on youtube
+none | heavy metal music
+ethanol | side effects of drinking alcohol
+none | dining table price
+none | multiplication table of 7
+none | bond paper size
+none | government bonds
+none | what is radioactivity
+none | periodic test syllabus
+none | salt and pepper hair
+none | soap opera
+none | carbon copy of a letter
+none | silver medal winner
+none | who discovered penicillin
+none | how to lose weight with lemon water
+none | iron my clothes
+none | rate of interest
+none | state capitals of india

@@ -1,0 +1,101 @@
+# A third unseen set, written after the misses of the first two were fixed. The honest score for new chemistry questions.
+molecule | difference between element and compound
+molecule | what is the formula of carbon dioxide
+molecule | चीनी एक यौगिक है या मिश्रण
+molecule | molecule aur atom mein kya fark hai
+states | dew kaise banti hai subah ghaas par
+states | what happens to the particles when ice melts
+states | पानी भाप में कैसे बदलता है
+states | why is the outside of a cold glass wet
+separation | how to separate sand from water
+separation | petrol crude oil se kaise nikalta hai
+separation | how to separate oil and water
+separation | रेत और नमक को कैसे अलग करें
+solution | what is the difference between solute and solvent
+solution | zyada namak daalne par ghulna band kyun ho jaata hai
+solution | is fog a colloid
+mole | how to convert grams to moles
+mole | number of atoms in 24 g of carbon
+mole | 1 mole kitna hota hai
+gaslaw | relation between pressure and volume of gas
+gaslaw | why does a bubble grow as it rises in water
+gaslaw | गैस को दबाने पर क्या होता है
+rate | what do enzymes and catalysts do
+rate | why do reactions go faster when heated
+rate | utprerak kya hota hai
+flame | how to put out burning oil in a pan
+flame | why does a candle need oxygen
+flame | आग कैसे बुझाते हैं
+reaction | is rusting a physical or chemical change
+reaction | balance H2 + O2 = H2O
+reaction | reactants and products kya hote hain
+reaction | what is a precipitate
+reactiontype | exothermic reaction ka example
+reactiontype | what is decomposition of calcium carbonate
+reactiontype | why does copper sulphate lose its blue colour
+reactiontype | द्विविस्थापन अभिक्रिया क्या है
+electrolysis | positive ions kis electrode par jaate hain
+electrolysis | why are taps coated with chromium
+electrolysis | electrolyte kya hota hai
+acid | why does an ant bite hurt
+acid | what gas is made when acid reacts with marble
+acid | is soap an acid or a base
+acid | खट्टी चीज़ों में क्या होता है
+ph | ph paper kaise use karte hain
+ph | how acidic is lemon juice
+ph | मिट्टी का pH क्यों जाँचते हैं
+salttest | potassium flame colour
+salttest | sulphate ion kaise pehchane
+salttest | how to check if a gas is oxygen
+metals | which metal is liquid at room temperature
+metals | why do metals shine
+metals | चाँदी से तार बन सकता है क्या
+metals | which metals do not react with water
+rust | why do ships rust quickly
+rust | stainless steel ke bartan mein jung kyun nahi lagta
+rust | zinc coating on iron
+extraction | bauxite se kaun si metal milti hai
+extraction | coke ka kaam blast furnace mein
+extraction | what is roasting of ore
+ionic | why does sodium become positive
+ionic | crystal structure of salt
+ionic | nacl mein kaun sa bond hai
+covalent | why is nitrogen gas so stable
+covalent | how many electrons are shared in oxygen molecule
+covalent | पानी के अणु में कौन सा बंध है
+shapes | why is the angle in water 104.5
+shapes | shape of co2 molecule
+shapes | ammonia pyramid shape
+orbital | difference between orbit and orbital
+orbital | how many electrons fit in one orbital
+orbital | d orbital kaisa dikhta hai
+periodic | why are elements arranged by atomic number
+periodic | group 17 elements ka naam
+periodic | आवर्त सारणी के जनक कौन हैं
+carbon | catenation kya hota hai
+carbon | what is graphene made of
+carbon | कोयला और हीरा दोनों कार्बन हैं क्या
+hydrocarbon | what is the formula of butane
+hydrocarbon | saturated aur unsaturated mein antar
+hydrocarbon | monomer and polymer difference
+ethanol | alcohol ka functional group
+ethanol | why do esters smell nice
+ethanol | सिरका क्या है
+soap | why does soap have two ends
+soap | bartan ki chiknai kaise hat-ti hai
+soap | कठोर जल में साबुन झाग क्यों नहीं देता
+none | reaction of people to the budget
+none | elements of a good essay
+none | how to get rid of acidity at night
+none | gas ka bill kaise bharein
+none | plastic chair price
+none | jungle mein sher
+none | iron deficiency ke lakshan
+none | mole hill meaning
+none | table of 17 sunao
+none | bond film ka hero
+none | what is the solution of x + 5 = 9
+none | gold medal kisne jeeta
+none | state of emergency in india
+none | how to clean silver jewellery at home
+none | shape of my face

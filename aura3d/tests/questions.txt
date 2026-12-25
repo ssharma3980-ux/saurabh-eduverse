@@ -1,0 +1,217 @@
+# Questions the matcher has never been trained on. "topic | question"; "none" means AURA's other tools should answer.
+heart | can you explain me what is the heart the functioning of heart
+heart | how blood goes from heart to lungs and comes back
+heart | dil ke andar kitne chamber hote hain
+heart | what happens when ventricles contract
+heart | हृदय रक्त को कैसे पंप करता है
+heart | herat diagram dikhao
+heart | why do valves close in the heart
+lungs | what happens to the lungs when we inhale
+lungs | oxygen blood mein kaise jaati hai lungs se
+lungs | फेफड़ों में गैसों का आदान प्रदान कैसे होता है
+lungs | why does chest expand while breathing
+digestion | where does digestion of protein begin
+digestion | roti pet mein jaakar kya hoti hai
+digestion | role of small intestine in absorbing food
+digestion | छोटी आँत में क्या होता है
+brain | which part of brain helps in thinking
+brain | dimag ke kitne hisse hote hain
+brain | मस्तिष्क का कौन सा भाग सोचता है
+neuron | how does message travel through nerves
+neuron | draw a neuron and label it
+neuron | तंत्रिका कोशिका का चित्र बनाइए
+kidney | how do our kidneys filter blood
+kidney | kidney fail ho jaye to kya hota hai
+kidney | वृक्क रक्त को कैसे छानता है
+skeleton | name the joints in our body
+skeleton | which bones protect the lungs and heart
+skeleton | हड्डियों के जोड़ कितने प्रकार के हैं
+muscle | what happens to biceps when we bend our arm
+muscle | मांसपेशी सिकुड़ती कैसे है
+eye | how is image formed on the retina
+eye | aankh mein image ulti kyon banti hai
+eye | आँख का लेंस क्या करता है
+ear | how does sound reach the brain from ear
+ear | kaan ka parda kya karta hai
+blood | which blood cells fight with germs
+blood | chot lagne par khoon kaise rukta hai
+blood | रक्त में ऑक्सीजन कौन ले जाता है
+body | show organs of human body in 3d
+body | mere sharir ke andar ke organs dikhao
+cell | what is related to the cell
+cell | what does nucleus do in a cell
+cell | cell ka powerhouse kaun hai
+cell | कोशिका में केंद्रक का क्या काम है
+cell | explain mitocondria
+plantcell | why do plant cells have a wall
+plantcell | chloroplast ka kaam kya hota hai
+plantcell | पौधे की कोशिका में रसधानी क्यों बड़ी होती है
+mitosis | what happens in anaphase
+mitosis | one cell becomes two cells how
+mitosis | कोशिका दो भागों में कैसे बँटती है
+meiosis | how many cells are formed in meiosis
+meiosis | crossing over kya hota hai
+tissue | which tissue covers our body
+tissue | how many types of animal tissues are there
+tissue | हमारे शरीर में कितने प्रकार के ऊतक होते हैं
+planttissue | which tissue carries water in a plant
+planttissue | xylem and phloem ka difference
+planttissue | पत्तियों से भोजन पौधे में कौन ले जाता है फ्लोएम
+male | where are sperms produced
+male | sperm ki tail ka kya kaam hai
+male | वृषण का क्या काम है
+female | what is ovulation in females
+female | girls ko periods kyu aate hain
+female | गर्भाशय क्या होता है
+fertilisation | what is sexcual process
+fertilisation | what is sexcual process explain with the diagram
+fertilisation | sperm egg se milta hai to kya hota hai
+fertilisation | reproduction in humans explain
+fertilisation | मनुष्य में जनन कैसे होता है
+fertilisation | how is zygote formed
+embryo | how does baby get food inside mother
+embryo | baby maa ke pet mein kaise rehta hai
+embryo | गर्भ में बच्चा कैसे बढ़ता है
+flower | how do bees help flowers
+flower | flower ke male part ko kya kehte hain
+flower | फूल से फल कैसे बनता है
+motion | what is the motion
+motion | motion ke types with example
+motion | pendulum ki motion ko kya bolte hain
+motion | पंखे की गति कौन सी है घूर्णन गति
+speed | what is the difference between velocity and speed
+speed | car ki speed badhti hai to use kya kehte hain acceleration
+speed | विस्थापन और दूरी समझाओ
+circular | which force keeps a ball moving in a circle
+circular | centripetal force samjhaiye
+freefall | do heavy and light things fall at the same time
+freefall | feather and ball dropped in vacuum
+freefall | मुक्त पतन में वस्तु कैसे गिरती है
+none | what is photosynthesis in plants
+newton | explain newton third law with example
+none | what is the solar system made of
+none | draw the structure of dna
+none | what is a food web
+circuit | how does a battery work
+acid | difference between acid and base
+periodic | explain the periodic table groups
+none | how to solve quadratic equations by factorisation
+none | find the area of a circle with radius 7
+reflection | what is the speed of light in glass
+none | a car travels 60 km in 2 hours find its speed
+none | who was the first prime minister of india
+none | why did the french revolution happen
+none | what is democracy and why do we need it
+none | भारत की राजधानी क्या है
+ohm | ओम का नियम क्या है
+none | triangle ke prakar
+none | write a letter to the principal
+none | correct this sentence he go to school
+none | aura tum kaun ho
+none | mujhe maths se dar lagta hai
+none | kal mera exam hai help karo
+circuit | what is an electric cell
+projectile | what is projectile motion
+newton | explain laws of motion
+none | what is a noun
+magnet | how do magnets attract iron
+none | what causes earthquakes
+none | how does rain form
+none | explain ecosystem with example
+states | what is evaporation
+prism | why is the sky blue
+atom | what is an atom made of
+none | open the quiz
+none | sing me a song
+none | what is the time now
+none | how to make tissue paper flowers
+none | what is a cell phone tower
+none | how many states are there in india
+none | what is budding in yeast
+none | संविधान क्या है
+molecule | पानी का सूत्र क्या है
+none | simple interest formula batao
+refraction | what is refraction of light
+none | which vitamin is found in lemon
+none | aaj ka mausam kaisa hai
+force | what happens when two people push a box from opposite sides
+force | bal lagane se cheez ka shape kaise badalta hai
+force | बल से वस्तु की दिशा कैसे बदलती है
+newton | why do passengers fall forward when brakes are applied
+newton | rocket upar kaise jaata hai action reaction se
+newton | न्यूटन का तीसरा नियम उदाहरण सहित
+friction | why do we slip on a wet floor
+friction | tyre par dhaariyan kyon hoti hain
+friction | पहिए घर्षण कैसे कम करते हैं
+gravitation | why does the moon not fall on the earth
+gravitation | chand par mera weight kitna hoga
+gravitation | पृथ्वी वस्तुओं को अपनी ओर क्यों खींचती है
+pressure | why are the walls of a dam thicker at the bottom
+pressure | hydraulic brake kaise kaam karta hai
+pressure | पानी की गहराई बढ़ने पर दाब क्यों बढ़ता है
+buoyancy | why does wood float on water
+buoyancy | loha paani mein kyon doob jaata hai
+buoyancy | जहाज़ पानी पर कैसे तैरता है
+energy | what energy does a moving car have
+energy | jhoole mein urja kaise badalti hai
+energy | ऊर्जा का रूपांतरण समझाओ
+machines | how does a seesaw work
+machines | kuen se paani nikalne wali pulley
+machines | कैंची किस प्रकार का उत्तोलक है
+projectile | at what angle does a ball go the farthest
+projectile | cannon ball ka raasta kaisa hota hai
+pendulum | does a heavier bob swing slower
+pendulum | ghadi ka pendulum kaise jhoolta hai
+pendulum | लोलक की लंबाई बढ़ाने पर क्या होता है
+sound | why is a womans voice shriller than a mans
+sound | guitar ki string se awaaz kaise nikalti hai
+sound | निर्वात में घंटी की आवाज़ क्यों नहीं आती
+echo | why do we hear our voice again in the mountains
+echo | bats andhere mein kaise udte hain
+echo | समुद्र की गहराई कैसे नापते हैं
+reflection | why do we see our face in a mirror
+reflection | submarine mein periscope kaise kaam karta hai
+reflection | दर्पण में बायाँ दायाँ उल्टा क्यों दिखता है
+mirror | which mirror is used in car headlights
+mirror | dentist kaunsa mirror use karta hai
+mirror | अवतल दर्पण से बना प्रतिबिंब
+refraction | why does a coin in water look raised
+refraction | paani mein pencil tedhi kyon dikhti hai
+refraction | हीरा क्यों चमकता है पूर्ण आंतरिक परावर्तन
+lens | how can a lens burn paper
+lens | chashme mein kaunsa lens hota hai
+lens | उत्तल लेंस से प्रतिबिंब कैसे बनता है
+prism | why does white light split into seven colours
+prism | baarish ke baad indradhanush kyon dikhta hai
+circuit | why does the bulb not glow when the switch is off
+circuit | ghar mein wiring series mein hoti hai ya parallel mein
+circuit | बल्ब कैसे जलता है समझाओ
+ohm | why does a thin wire have more resistance
+ohm | heater ki coil laal kyon ho jaati hai
+ohm | वोल्टता बढ़ाने पर धारा क्यों बढ़ती है
+magnet | why does a compass always point north
+magnet | do north pole ek doosre ko kyon dhakelte hain
+electromagnet | how does a crane lift scrap iron with electricity
+electromagnet | keel par taar lapetkar chumbak kaise banayein
+motor | what makes the coil of a motor turn
+motor | pankhe ki motor kaise ghoomti hai
+motor | विद्युत मोटर में दिक्परिवर्तक का काम
+generator | how does moving a magnet near a coil make current
+generator | dynamo se cycle ki light kaise jalti hai
+generator | ट्रांसफार्मर वोल्टेज कैसे बढ़ाता है
+heat | why does the handle of a steel spoon get hot
+heat | paani ubalte time upar neeche kyon ghoomta hai
+heat | सूर्य की ऊष्मा पृथ्वी तक कैसे पहुँचती है
+atom | what did rutherford find with gold foil
+atom | electron nucleus ke chaaron or kaise ghoomta hai
+none | peer pressure se kaise bachein
+none | my phone battery drains fast
+none | what is the power of 2 raised to 5
+none | who won the match yesterday
+none | mausam ka haal batao
+none | current affairs batao aaj ke
+none | how to focus on my studies
+none | what is a semiconductor
+none | electricity bill kaise bharein
+none | indian air force mein kaise jaayein
+none | parallel lines ka theorem samjhao
