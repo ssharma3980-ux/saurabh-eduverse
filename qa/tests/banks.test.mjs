@@ -41,3 +41,30 @@ test('questions have text, options, a valid answer and no repeated id with a dif
   assert.deepEqual(bad.slice(0, 20), [], bad.length + ' bad of ' + all.length);
   assert.ok(all.length > 10000, 'only ' + all.length + ' questions');
 });
+
+// ---- answers: things a script can recompute, so a wrong key cannot slip in unnoticed ----
+const everyQ = [...inBanks].flatMap(n => { try { const a = vm.runInContext(n, ctx); return Array.isArray(a) ? a : []; } catch { return []; } }).filter(q => q && Array.isArray(q.o));
+const plain = x => String(x ?? '').replace(/<[^>]+>/g, '').replace(/[−–]/g, '-').replace(/\s+/g, ' ').trim();
+const asNum = x => { const m = plain(x).replace(/,(?=\d)/g, '').match(/^\(?(-?\d+(?:\.\d+)?)(?:\/(\d+))?\)?$/); return m ? +m[1] / (m[2] ? +m[2] : 1) : null; };
+test('simple sums have the right answer marked', () => {
+  const wrong = []; let checked = 0;
+  for (const q of everyQ) {
+    if (/<su[pb]/.test(q.q) || /[⁰¹²³⁴-⁹]/.test(q.q)) continue;
+    const m = plain(q.q).replace(/,(?=\d)/g, '').match(/^(?:what is |find |evaluate |the value of |calculate |add: ?|subtract: ?)?\(?(-?\d+(?:\.\d+)?(?:\/\d+)?)\)? ?([+×x*÷-]) ?\(?(-?\d+(?:\.\d+)?(?:\/\d+)?)\)? ?(?:is|=)?[ :?.=_]*$/i);
+    if (!m) continue;
+    const [a, b, k] = [asNum(m[1]), asNum(m[3]), asNum(q.o[q.a])];
+    if (a === null || b === null || k === null) continue;
+    const v = { '+': a + b, '-': a - b, '×': a * b, x: a * b, '*': a * b, '÷': a / b }[m[2]];
+    checked++;
+    if (Math.abs(v - k) > 1e-6 * Math.max(1, Math.abs(v))) wrong.push(`${q.id}: ${plain(q.q)} marked ${plain(q.o[q.a])}`);
+  }
+  assert.ok(checked > 200, 'sums checked: ' + checked);
+  assert.deepEqual(wrong, []);
+});
+test('no question offers the marked answer twice', () => {
+  assert.deepEqual(everyQ.filter(q => !q.nvt && !/<img|<svg/.test(q.o.join('')) && q.o.filter(x => String(x).trim() === String(q.o[q.a]).trim()).length > 1).map(q => q.id), []);
+});
+test('questions that ask which tool, pair or kind are not answered with bare numbers', () => {
+  const words = /which (instrument|tool)|co-?prime|angle of \d+° is an?:|bar represents the/i;
+  assert.deepEqual(everyQ.filter(q => words.test(plain(q.q)) && q.o.every(o => /^\d+$/.test(plain(o)))).map(q => q.id), []);
+});
