@@ -1,6 +1,6 @@
 /* Saurabh Eduverse: the first choice, and a site that fits it.
    A new visitor says who they are once: school student, competitive exam student, teacher, parent or guest.
-   The home page then opens with what fits. Every section of the site stays in view below it, in the menu and on the More page.
+   The home page, the menu and the More page then show only what fits. A guest sees everything, and anyone can switch to Guest.
    Saved on the device: se_who (school, exam, teacher, parent, guest), se_goal (exam goal), se_cls (class), se_sg (exam a school student prepares for).
    Links: ?go=start shows the choice; ?who=teacher, ?who=school&c=8 or ?who=exam&g=ssc makes it.
    This tidies what is shown. It is not a login and protects nothing. Specification: docs/VISITOR_CHOICE.md. */
@@ -71,7 +71,18 @@ const blank=on=>`<option value=""${on?' selected':''} disabled>${G('Choose','च
 const second=w=>asksClass(w)?w==='school'?menu(G('Class or exam','कक्षा या परीक्षा','ધોરણ અથવા પરીક્ષા'),'name="c" required',blank(!mine()&&!also())+classes(also()?0:mine())+both(also()),1):menu(G('My child is in','मेरा बच्चा है','મારું બાળક છે'),'name="c" required',blank(!mine())+classes(mine()),1):w==='exam'?menu(G('Exam','परीक्षा','પરીક્ષા'),'name="g" required',blank(!goal())+goals(goal()),1):'';
 const bar=()=>{const w=who(),c=mine();return `<div class="wh-bar">${crest(I[w])}${menu(L('I am a','मैं हूँ'),'onchange="chooseWho(this.value)"',kinds(w,SHORT))}${w==='school'&&(c||also())?menu(L('Class or exam','कक्षा या परीक्षा'),'onchange="pickSchool(this.value)"',(c?'':blank(0))+classes(also()?0:c)+both(also())):asksClass(w)&&c?menu(klass(),'onchange="pickClass(this.value)"',classes(c)):w==='exam'&&goal()?menu(L('Exam','परीक्षा'),'onchange="chooseGoal(this.value)"',goals(goal())):w==='teacher'?menu(L('Open a class','कक्षा खोलें'),'onchange="openClass(this.value)"',`<option value="" selected disabled>${klass()}</option>`+classes(0)):''}</div>`};
 const today=()=>window.LEARN?LEARN.today():'';
-const page=(top,rest='')=>`<div class="ds wh">${top}${rest}<section class="wh-all"><h2>${L('Everything on Saurabh Eduverse','सौरभ एडुवर्स पर सब कुछ')}</h2>${HOME.every()}${homeFounder()}${pwaCard()}</div>`;
+/* what each visitor sees: names from the list in home.js. A guest has no list and sees everything */
+const c0=()=>mine()||0,on=(a,b,k)=>c0()>=a&&c0()<=b?k:'';
+const SEE={
+ school:()=>also()?SEE.exam()+' '+on(1,12,'games mypath live'):['mypath aura',on(6,9,'ncert'),'english',on(6,12,'physics library'),on(9,12,'biology'),on(1,8,'bmaths bsci'),'practice test progress achieve',on(9,12,'exams'),on(11,12,'tseries examlib'),on(10,10,'decoder preboard maths10'),on(8,8,'shapes'),'tests live daily eduverse games lab space',on(9,12,'aptitude')].join(' '),
+ exam:()=>{const g=goal(),sci=/^(jee|neet)$/.test(g);return ['exams practice test',/^(jee|neet|cuet|ca)$/.test(g)?'tseries':'',sci||g==='cuet'?'examlib':'',/^(jee|neet|def)$/.test(g)?'physics':'',g==='neet'?'biology':'',/^(upsc|psc)$/.test(g)?'upsc upscp':'',sci?'':'news','english aura library progress daily live eduverse'].join(' ')},
+ teacher:()=>'test live eclass worksheets preboard tests ncert library english physics biology lab world games aura news articles',
+ parent:()=>['mypath practice tests progress english aura',on(6,9,'ncert'),on(1,8,'bmaths bsci'),on(10,10,'decoder preboard'),on(11,12,'physics biology'),'games lab articles'].join(' ')};
+const GR=()=>[[L('Learn','सीखें'),'mypath ncert aura library english physics biology bmaths bsci news articles'],[L('Practise and test','अभ्यास और टेस्ट'),'practice test exams tseries decoder preboard examlib upsc upscp shapes maths10 tests progress achieve'],[L('Quizzes and games','क्विज़ और गेम'),'live daily eduverse games lab space world aptitude'],[L('For your classroom','आपकी कक्षा के लिए'),'eclass worksheets']];
+const only=()=>{const s=new Set(SEE[who()]().split(' ').filter(Boolean)),c=HOME.kit.cat();return HOME.folds(GR().map(([n,i])=>[n,i.split(' ').filter(k=>s.has(k)&&c[k]).map(k=>c[k]).join('')]).filter(g=>g[1]))};
+const full=()=>!SEE[who()];
+const asGuest=()=>`<p class="ds-note">${L('This page shows what suits you.','यह पेज वही दिखाता है जो आपके लिए है।')} <button class="ds-link" type="button" onclick="chooseWho('guest')">${L('See the whole site as a guest','अतिथि बनकर पूरी साइट देखें')}</button></p>`;
+const page=(top,rest='')=>`<div class="ds wh">${top}${rest}<section class="wh-all"><h2>${full()?L('Everything on Saurabh Eduverse','सौरभ एडुवर्स पर सब कुछ'):L('More for you','आपके लिए और')}</h2>${full()?HOME.every()+homeFounder():only()+asGuest()+'</section>'}${pwaCard()}</div>`;
 const doors=a=>`<div class="wh-doors">${a.join('')}</div>`;
 /* one door that suits the class: solutions, papers or fundamentals */
 const D={
@@ -104,16 +115,16 @@ const byClass=c=>c<=5?D.maths():c<=9?D.ncert():c===10?D.decoder():D.physics();
 /* ---------- the choice ---------- */
 const pick=()=>{const w=draft||who();return `<section class="wh-start" aria-labelledby="whoT"><picture><source media="(max-width:899px)" srcset="home/hero-lab-m.webp"><img src="home/hero-lab.webp" alt="${L('A globe, an open book, a microscope and a flask on a study desk','पढ़ाई की मेज़ पर ग्लोब, खुली किताब, माइक्रोस्कोप और फ़्लास्क')}" width="918" height="534" fetchpriority="high"></picture><div>
  <h1 id="whoT">${G('How will you use Saurabh Eduverse?','आप सौरभ एडुवर्स का उपयोग कैसे करेंगे?','તમે સૌરભ એડુવર્સનો ઉપયોગ કેવી રીતે કરશો?')}</h1>
- <p class="lead">${G('Choose one. Everything stays open to you.','एक चुनें। सब कुछ खुला रहेगा।','એક પસંદ કરો. બધું ખુલ્લું રહેશે.')}</p>
+ <p class="lead">${G('You will see only what suits you.','आपको वही दिखेगा जो आपके काम का है।','તમને ફક્ત તમારા કામનું દેખાશે.')}</p>
  <form class="wh-form" action="./" method="get" aria-labelledby="whoT" onsubmit="return startWith(this)">${menu(G('I am a','मैं हूँ','હું છું'),'name="who" required onchange="whoPick(this.value)"',blank(!w)+kinds(w),1)}<div class="wh-2">${second(w)}</div><button class="ds-btn" type="submit">${G('Start','शुरू करें','શરૂ કરો')}</button></form>
  <p class="ds-by"><span>${G('Free for Classes 1 to 12 and exams. <b>By Saurabh Sir</b>, PGT Physics.','कक्षा 1 से 12 और परीक्षाओं के लिए मुफ़्त। <b>सौरभ सर</b>, पीजीटी फ़िज़िक्स।','ધોરણ 1 થી 12 અને પરીક્ષાઓ માટે મફત. <b>સૌરભ સર</b>, PGT ફિઝિક્સ.')}</span></p>
- <button class="ds-link" type="button" onclick="go('all');scrollTo(0,0)">${G('See everything on the site','साइट पर सब कुछ देखें','સાઇટ પર બધું જુઓ')}</button></div></section>`};
+ <button class="ds-link" type="button" onclick="chooseWho('guest')">${G('Just looking? Enter as a guest','बस देखना है? अतिथि बनकर आएँ','ફક્ત જોવું છે? મહેમાન તરીકે આવો')}</button></div></section>`};
 
 /* ---------- one home page for each choice: a heading, one main door and four more ---------- */
 const HOMES={
  school(){if(also())return HOMES.exam();const c=mine();if(!c)return V.start();
   return page(bar(),`<section class="ds-top"><h1>${L('Class','कक्षा')} ${c}</h1>${today()}
-  ${doors([main("go('practice')",IC.book,L('Practise a chapter','अध्याय का अभ्यास करें'),L('Every answer explained','हर उत्तर की व्याख्या')),D.test(),D.live(),D.games(),byClass(c),D.exams(),D.eduverse(),D.aura(),D.english()])}</section>`)},
+  ${doors([main("go('practice')",IC.book,L('Practise a chapter','अध्याय का अभ्यास करें'),L('Every answer explained','हर उत्तर की व्याख्या')),D.test(),D.live(),D.games(),byClass(c),...(c>=9?[D.exams()]:[]),D.eduverse(),D.aura(),D.english()])}</section>`)},
  exam(){const g=goal();if(!g)return V.start();
   const x=GOALS[g],e=x.ex.includes(store.get('ex',''))?store.get('ex',''):x.ex[0],btn=(m,cls,t)=>`<button class="ds-btn${cls}" type="button" data-e="${esc(e)}" onclick="whoExam(this,${m})">${t}</button>`;
   return page(bar(),`<section class="ds-top"><h1>${gName(g)}</h1>${today()}
@@ -128,17 +139,20 @@ const HOMES={
  guest(){return page(bar(),`<section class="ds-top"><h1>${L('Have a look around','एक नज़र डालें')}</h1>
   ${doors([main('href:world/',IC.cube,L('Walk through a 3D science museum','3D विज्ञान संग्रहालय में घूमें'),L('Models and experiments','मॉडल और प्रयोग'),'world/card-m.webp'),D.sample(),D.games(),D.lab(),D.aura()])}</section>`)}};
 
-/* ---------- menu: the same full menu for everybody; an exam student gets Exams on the phone bar ---------- */
+/* ---------- menu: what fits the visitor; the full menu for a guest ---------- */
 const TOP=['home','practice','test','exams','live','games','ncert','aura','english','eduverse','more'],LOW=['home','practice','live','games','more'];
+const hasN=()=>c0()>=6&&c0()<=9;
+const TOPS={school:()=>also()?['home','exams','practice','test','live','games','aura','more']:['home','practice','test',...(c0()>=9?['exams']:[]),'live','games',...(hasN()?['ncert']:[]),'aura','english','more'],exam:()=>['home','exams','practice','test','live','aura','english','more'],teacher:()=>['home','test','live','practice','ncert','games','aura','more'],parent:()=>['home','practice','progress','games',...(hasN()?['ncert']:[]),'english','aura','more']};
+const LOWS={school:()=>also()?['home','exams','live','games','more']:LOW,exam:()=>['home','exams','test','live','more'],teacher:()=>['home','test','live','practice','more'],parent:()=>['home','practice','progress','games','more']};
 const icoN=i=>i.replace('<svg ','<svg width="24" height="24" ');
-UXN.games=UXN.games||icoN(IC.play);UXN.progress=UXN.progress||icoN(IC.chart);UXN.exams=UXN.exams||icoN(IC.paper);
+UXN.games=UXN.games||icoN(IC.play);UXN.progress=UXN.progress||icoN(IC.chart);UXN.exams=UXN.exams||icoN(IC.paper);UXN.test=UXN.test||icoN(IC.paper);
 Object.assign(T.en,{games:'Games',ncert:'NCERT'});Object.assign(T.hi,{games:'गेम',ncert:'NCERT'});if(T.gu)Object.assign(T.gu,{games:'ગેમ',ncert:'NCERT'});
-function dress(){NAV.splice(0,NAV.length,...TOP.map(k=>[k,UXN[k]||'']));HOME.bar.splice(0,HOME.bar.length,...LOW.map(k=>k==='practice'&&who()==='exam'?'exams':k));document.body.dataset.who=who()}
+function dress(){NAV.splice(0,NAV.length,...(TOPS[who()]||(()=>TOP))().map(k=>[k,UXN[k]||'']));HOME.bar.splice(0,HOME.bar.length,...(LOWS[who()]||(()=>LOW))());document.body.dataset.who=who()}
 const _r=render;render=function(){dress();return _r.apply(this,arguments)};
 
-/* ---------- More: every section, for everybody ---------- */
-V.all=all;HOME.title.all=()=>L('Every section','सभी भाग');HOME.title.start=()=>L('Choose how you use the site','साइट का उपयोग चुनें');
-V.more=()=>`<div class="ds">${who()?bar():''}<section><h1>${t('more')}</h1>${HOME.every()}
+/* ---------- More: every section for a guest, what fits for the others ---------- */
+V.all=()=>full()?all():V.more();HOME.title.all=()=>L('Every section','सभी भाग');HOME.title.start=()=>L('Choose how you use the site','साइट का उपयोग चुनें');
+V.more=()=>`<div class="ds">${who()?bar():''}<section><h1>${t('more')}</h1>${full()?HOME.every():only()+asGuest()+'</section>'}
  <section class="wh-end">${who()?'':`<button class="ds-link" type="button" onclick="go('start')">${L('Choose how you use the site','साइट का उपयोग चुनें')}</button>`}<a class="ds-link" href="about.html">${L('About Saurabh Sir','सौरभ सर के बारे में')}</a><a class="ds-link" href="contact.html">${L('Contact','संपर्क')}</a></section></div>`;
 V.start=()=>`<div class="ds">${pick()}</div>`;
 HOME.hero=pick;V.home=()=>HOMES[who()]?HOMES[who()]():V.start();
