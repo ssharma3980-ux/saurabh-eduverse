@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Choose a chapter · Eduverse MyPath</title>
-<meta name="description" content="Eduverse MyPath for Classes 1 to 8. Choose your class, subject and chapter, practise questions that adjust to you, correct mistakes and track your syllabus.">
+<meta name="description" content="Eduverse MyPath for Classes 1 to 12. Choose your class, subject and chapter, practise questions that adjust to you, correct mistakes and track your syllabus.">
 <link rel="icon" href="../../app/icons/icon-96.png"><link rel="canonical" href="https://saurbheduverse.in/mypath/learn/">
 <meta name="theme-color" content="#0a1a2c"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700&display=swap">
@@ -28,7 +28,7 @@ details{margin-top:34px}summary{cursor:pointer;font-weight:600;min-height:44px;d
 </style></head><body>
 <header><a class="brand" href="../">Eduverse MyPath</a><button id="lang" lang="hi">हिन्दी</button></header>
 <nav id="crumb" aria-label="Path"></nav><main id="main"><p>Loading your chapters…</p></main>
-<script src="connect.js"></script>
+<script src="../topic/list.js"></script>
 <script>{
 const KEY='eduverse-mypath-v1',$=i=>document.getElementById(i),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let L=get('se_lang','en')==='hi'?1:0,S=get(KEY,null),I=null,R=null,bank={};if(!S||!S.ch)S={ch:{},exam:{}};
@@ -63,14 +63,13 @@ function subject(c,i){const s=I[c][i],p=plan(c,i),n=s.c.filter(x=>x[4]).length,d
  $('exam').onchange=e=>{if(e.target.value)S.exam[c+'|'+s.s]=e.target.value;else delete S.exam[c+'|'+s.s];put(KEY,S);subject(c,i)};
  $('copy').onclick=()=>{const T=`Eduverse MyPath, ${sn(s.s)}, ${t('Class','कक्षा')} ${c}, ${new Date().toLocaleDateString('en-IN')}\n`+(s.c.map((x,j)=>p.a[j]?`${x[0]}: ${t(...ST[p.a[j]])} (${S.ch[id(c,i,j)].log.slice(-10).filter(q=>q[1]).length}/${Math.min(10,S.ch[id(c,i,j)].log.length)} ${t('right without help','बिना मदद सही')})`:0).filter(Boolean).join('\n')||t('No chapters practised yet.','अभी कोई अध्याय नहीं किया।'));
   navigator.clipboard.writeText(T).then(()=>$('cp').textContent=t('Copied. Paste it in WhatsApp or a message.','कॉपी हो गया। WhatsApp या संदेश में पेस्ट करो।'),()=>$('cp').textContent=t('Copying is blocked here. Show this page instead.','यहाँ कॉपी नहीं हो सकता। यह पेज दिखाओ।'))}}
-function chapter(c,i,j){const s=I[c][i],x=s.c[j],me=id(c,i,j),r=S.ch[me]||{log:[],cause:[]},st=state(me),k=CONNECT[c+'|'+x[0]];
+function chapter(c,i,j){const s=I[c][i],x=s.c[j],me=id(c,i,j),r=S.ch[me]||{log:[],cause:[]},st=state(me),tl=TOPIC_LESSONS[`${c}|${s.s}|${x[0]}`];
  const deep=+c===7&&/^Electricity: Circuits/.test(x[0]);
  crumb([[`#c${c}-${i}`,sn(s.s)]]);
  S.last=[`c${c}-${i}-${j}`,x[0]];put(KEY,S);
  view(`<h1>${esc(x[0])}</h1>${st?`<p class="am"><strong>${t(...ST[st])}</strong></p>`:''}
  <p style="margin:26px 0">${x[1]?`<button class="go huge" id="start">${t('Start practice','अभ्यास शुरू करो')}</button>`:t('Questions for this chapter are coming soon.','इस अध्याय के प्रश्न जल्द आएँगे।')}</p>
- <div class="row alt">${deep?`<a href="../class-7-circuits/">${t('Circuit lesson','परिपथ का पाठ')}</a>`:''}${x[2].map(g=>`<a href="../../games/${g[1]}/">${t('Play: ','खेलो: ')}${esc(g[0])}</a>`).join('')}${x[3]?`<a href="../../ncert/${x[3]}">${t('Notes and answers','नोट्स और उत्तर')}</a>`:''}<a href="../../chatbot/">${t('Ask AI Tutor','AI ट्यूटर से पूछो')}</a></div>
- ${k?`<details class="gps"><summary>${t('See it in other subjects','दूसरे विषयों में देखो')}</summary>${k.items.map(v=>`<section class="con"><h3>${t(...v[0])}</h3><div><p>${t(...v[1])}</p><p class="soft"><strong>${t('Try:','करो:')}</strong> ${t(...v[2])}</p></div></section>`).join('')}</details>`:''}`);
+ <div class="row alt">${tl?`<a href="../topic/#${tl}">${t('Learn this chapter','यह अध्याय सीखो')}</a>`:''}${deep?`<a href="../class-7-circuits/">${t('Circuit lesson','परिपथ का पाठ')}</a>`:''}${x[2].map(g=>`<a href="../../games/${g[1]}/">${t('Play: ','खेलो: ')}${esc(g[0])}</a>`).join('')}${x[3]?`<a href="../../ncert/${x[3]}">${t('Notes and answers','नोट्स और उत्तर')}</a>`:''}<a href="../../chatbot/">${t('Ask AI Tutor','AI ट्यूटर से पूछो')}</a></div>`);
  if($('start'))$('start').onclick=()=>{$('start').textContent=t('Loading…','खुल रहा है…');load(c,i).then(b=>begin(c,i,j,b[j])).catch(()=>$('start').textContent=t('Could not load. Check the internet and tap again.','नहीं खुला। इंटरनेट देखकर फिर दबाओ।'))}}
 // ---- adaptive practice
 function begin(c,i,j,Q){const r=rec(id(c,i,j));R={c,i,j,Q,r,id:id(c,i,j),n:0,size:Math.min(c<3?5:8,Q.length),used:new Set(),redo:[],phase:0,alone:0,fixed:0};nextQ()}

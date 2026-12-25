@@ -1,10 +1,10 @@
 """Builds mypath/learn/data/ from the site's own question bank and games list (no separate question database).
-Input: a JSON dump {q, ch, g} of db.qs(), chapFor() and EDU_GAMES for Classes 1-8. Usage: python3 tools/mypath_build.py bank.json"""
+Input: a JSON dump {q, ch, g} of db.qs(), chapFor() and EDU_GAMES for Classes 1-12. Usage: python3 tools/mypath_build.py bank.json"""
 import json,re,sys,os,glob,collections,difflib
 D=json.load(open(sys.argv[1],encoding='utf8'));O='mypath/learn/data/'
 for f in glob.glob(O+'*.json'):os.remove(f)
 n=lambda s:re.sub(r'[^a-z0-9\u0900-\u097f]+',' ',re.sub(r'\(.*?\)','',s.lower().replace('&','and'))).strip()
-N=json.load(open('tools/mypath_ncert.json',encoding='utf8')) # chapter list and links of the site's NCERT section, Classes 6-8
+N=json.load(open('tools/mypath_ncert.json',encoding='utf8')) # chapter list and links of the site's NCERT section, Classes 6-9
 LV={'easy':0,'std':1,'adv':2};idx={};skip=0
 MATH={'times-mela','riyas-money-market','utsav-pattern-mela-3d','birbal-crow-count','golus-give-take-bazaar'}
 for c,subs in D['ch'].items():
@@ -39,9 +39,10 @@ for c,subs in D['ch'].items():
             slug=g['path'].split('/')[-1];t=n(g.get('topicText') or '')
             subj='Science' if k>=6 else 'Mathematics' if (k==2 and slug!='animal-kingdom-safari-3d') or slug in MATH else 'EVS'
             if 'quest' in slug and not g.get('ch') and 'quiz' in t or slug=='kaushal-bodh-world':subj='*'
-            if subj!='*' and not s.startswith(subj):continue
+            if k<9 and subj!='*' and not s.startswith(subj):continue
             L=list(by);hit=next((j for j,x in enumerate(L) if len(n(x))>5 and (n(x) in t or t and t in n(x))),None)
-            if hit is None and g.get('ch') and (k>=6 or k==3 and subj=='EVS') and g['ch']<=len(chs):hit=g['ch']-1
+            if hit is None and k>8:continue
+            if hit is None and g.get('ch') and (6<=k<9 or k==3 and subj=='EVS') and g['ch']<=len(chs):hit=g['ch']-1
             games.setdefault(-1 if hit is None else hit,[]).append([g['title'],g['path']])
         idx[k].append({'s':s.split(' (')[0],'c':[[x.replace(' (topic)',''),len(v),games.get(j,[]),url.get(x,''),0 if url and x not in url else 1] for j,(x,v) in enumerate(by.items())],'g':games.get(-1,[])})
         json.dump(list(by.values()),open(f'{O}c{k}-{i}.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
