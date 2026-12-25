@@ -268,7 +268,7 @@ window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v&&v
 async function render(){if(ST.v!=='s-practice'&&!$('#ov'))stopStudy();stopQuizTimer();const app=$('#app');
   $('#who').textContent=ME?`${ME.name} (${ME.role})`:'';$('#out').hidden=!ME;
   $('#mode').innerHTML=MODE!=='demo'?'<div class="live">● Connected to the shared Saurabh Eduverse database — accounts, class keys and results work on every device.</div>':
-   '<div class="ribbon"><b>Demo mode — shared database not reachable.</b> Data stays only in this browser, so a teacher and students on different devices cannot see each other. Live sync across devices, the AI Tutor and other devices need Supabase set up (see <code>eclass/README.md</code>). Demo logins are not secure; do not use real passwords.</div>';
+   '<div class="ribbon"><b>E-Class can’t reach the school database right now.</b> Anything you do stays on this device only, and your real class will not appear. Check your internet and reload the page. Please don’t type your real password here until this message is gone.</div>';
   try{const V=VIEWS[ME?ST.v:'login']||VIEWS.home;app.innerHTML=await V();if(POST[ST.v])POST[ST.v]()}catch(e){app.innerHTML=`<div class="card err">Something went wrong: ${esc(e.message||e)}</div><button class="btn" onclick="A.home()">Back</button>`}}
 A.home=()=>go(ME?(ME.role==='teacher'?'t-home':ME.role==='student'?'s-home':'p-home'):'login');
 const back=(to,label)=>`<button class="back" onclick="go('${to}')">← ${label||'Back'}</button>`;
