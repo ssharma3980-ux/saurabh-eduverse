@@ -1336,7 +1336,7 @@ function sendFeedback(){const t=document.getElementById('fbText').value.trim(),n
  const list=store.get('feedback',[]);list.unshift({at:Date.now(),stars:fbStars,text:t,name:n||'Anonymous',role:r,user:(db.user()||{}).name||''});store.set('feedback',list.slice(0,500));
  document.getElementById('fbForm').innerHTML=`<div class="kidfb ok" style="margin:0"><div class="kidemo">🙏</div><div><b>Thank you${n?', '+esc(n.split(' ')[0]):''}!</b><p class="small" style="margin-top:4px">Your feedback means a lot to me. I read every message and use it to make Saurabh Eduverse better. — Saurabh Sir</p></div></div>`;fbStars=0}
 const _homeF=V.home;V.home=()=>_homeF()+`<section class="founder reveal" aria-labelledby="fmTitle">
- <div class="fphoto"><div class="fblob"></div><div class="fdots"></div><div class="fframe"><img src="media/founder.jpg" alt="Saurabh Sharma, Founder of Saurabh Eduverse" loading="lazy"><div class="ftag"><b>Saurabh Sharma</b><span>Founder · PGT Physics</span></div></div></div>
+ <div class="fphoto"><div class="fblob"></div><div class="fdots"></div><div class="fframe"><img src="media/founder-2.jpg" alt="Saurabh Sharma, Founder of Saurabh Eduverse" loading="lazy"><div class="ftag"><b>Saurabh Sharma</b><span>Founder · PGT Physics</span></div></div></div>
  <div class="fmsg"><p class="eye">A message from the founder</p><h2 id="fmTitle">“Every child deserves a fair chance to practise, make mistakes, and grow.”</h2>
   <div class="fbody">${FOUNDER_MSG}</div>
   <div class="fsign"><span class="sig">Saurabh Sharma</span><small>Founder, ${esc(db.brand().name)} · PGT Physics</small></div>

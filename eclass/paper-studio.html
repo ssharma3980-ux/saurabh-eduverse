@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question Paper Studio — Saurabh Eduverse</title>
+<style>
+:root{--navy:#0f2a4a;--b:#1d4ed8;--sky:#3b82f6;--pu:#7c3aed;--te:#0d9488;--ye:#f59e0b;--rd:#dc2626;--gr:#16a34a;--bg:#f3f6fb;--card:#ffffff;--mut:#5b6b82;--bd:#dde4ee;--gold:#d9a21b;--royal:#0b3a9a;--royal2:#0a2f7d}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans','Noto Sans Devanagari',system-ui,sans-serif;background:linear-gradient(180deg,#eaf3ff 0,#f6faff 260px,var(--bg) 100%);color:#16253c}
+header.top{background:linear-gradient(100deg,#0e2a66 0,var(--royal) 55%,#123f9e 100%);color:#fff;padding:18px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:0 0 0 2px #e3b53f55,0 8px 20px rgba(11,58,154,.25);position:relative;overflow:hidden}
+header.top:before{content:"";position:absolute;right:-30px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(217,162,27,.35),transparent 65%)}
+header.top .ico{font-size:30px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+header.top a{color:#dce8ff;text-decoration:none;font-size:14px;background:rgba(255,255,255,.12);padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25)}
+header.top a:hover{background:rgba(255,255,255,.22)}
+header.top h1{font:700 21px/1.2 Georgia,'Noto Serif',serif;margin:0;flex:1;letter-spacing:.2px}
+header.top small{display:block;font:italic 13px Georgia,serif;color:#dce8ff;font-weight:400;margin-top:2px}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{border:1px solid var(--bd);background:#fff;padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--navy)}
+.tabs button.on{background:linear-gradient(180deg,var(--b),var(--royal2));color:#fff;border-color:var(--royal2);box-shadow:0 2px 8px rgba(11,58,154,.3)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(16,40,80,.07)}
+details.sec{background:var(--card);border:1px solid #e6e9f2;border-top:3px solid var(--gold);border-radius:16px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px rgba(16,40,80,.06)}
+details.sec>summary{cursor:pointer;padding:15px 16px;font-weight:700;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px;font-size:15.5px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .15s}
+details.sec[open]>summary::after{transform:rotate(180deg)}
+details.sec>summary .n{width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,var(--b),var(--royal2));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:0 0 0 3px #e3b53f33}
+details.sec[open]>summary{border-bottom:1px solid var(--bd);background:linear-gradient(180deg,#f8fbff,#fff)}
+.secbody{padding:16px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font-size:14px;font-family:inherit;background:#fff}
+textarea{min-height:60px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:140px}
+.btn{background:linear-gradient(180deg,var(--b),var(--royal2));color:#fff;border:none;border-radius:10px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(11,58,154,.25);transition:transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn.te{background:linear-gradient(180deg,#14b8a6,var(--te))} .btn.pu{background:linear-gradient(180deg,#9f67f0,var(--pu))} .btn.gr{background:linear-gradient(180deg,#22c55e,var(--gr))} .btn.rd{background:linear-gradient(180deg,#ef4444,var(--rd))} .btn.ye{background:linear-gradient(180deg,#fbbf24,var(--ye));color:#1a1300}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--bd);box-shadow:none}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#eef3fb;border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:12px;margin:3px}
+.pill button{border:none;background:none;color:var(--rd);cursor:pointer;font-weight:700}
+.chaps{display:flex;flex-wrap:wrap;gap:8px}
+.chaps label{display:flex;align-items:center;gap:6px;background:#f7faff;border:1px solid var(--bd);border-radius:8px;padding:6px 10px;font-size:13px;width:auto;margin:0}
+.sumbar{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#fff,#f7faff);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:14px;box-shadow:0 4px 14px rgba(16,40,80,.1)}
+.sumbar b{color:var(--navy)}
+.ok{color:var(--gr);font-weight:700}.warn{color:var(--rd);font-weight:700}
+.secrow{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px;background:#fafcff}
+.qitem{border:1px solid var(--bd);border-radius:10px;padding:9px 11px;margin-bottom:7px;font-size:13.5px;background:#fff;cursor:pointer;transition:border-color .1s,background .1s}
+.qitem:hover{border-color:var(--sky)}
+.qitem.sel{border-color:var(--gr);background:#f1fbf4;box-shadow:0 0 0 1px var(--gr) inset}
+.browse summary{cursor:pointer;color:var(--b);font-weight:700;margin:4px 0 8px;list-style:none}
+.browse summary::-webkit-details-marker{display:none}
+.browse summary:before{content:"📚 ";}
+.muted{color:var(--mut);font-size:12.5px}
+.a4{background:#fff;border:1px solid #ccc;max-width:720px;margin:0 auto;padding:30px 34px;font-size:13.5px;line-height:1.55}
+.a4 h2{text-align:center;margin:0 0 2px;font-size:18px}
+.a4 .sub{text-align:center;color:#444;font-size:12.5px;margin-bottom:10px}
+.a4 table.meta{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:12.5px}
+.a4 table.meta td{padding:2px 4px}
+.a4 ol.instr{margin:6px 0 14px;padding-left:20px}
+.a4 .secname{font-weight:700;margin:14px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}
+.a4 .qn{margin:0 0 10px;display:flex;gap:6px}
+.a4 .qn .num{min-width:22px}
+.a4 .mk{float:right;font-weight:600}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#16253c;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;z-index:50;display:none}
+table.list{width:100%;border-collapse:collapse;font-size:13px}
+table.list th,table.list td{border-bottom:1px solid var(--bd);padding:8px 6px;text-align:left}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:#eef3fb;color:var(--navy)}
+.badge.final{background:#e6f7ec;color:var(--gr)}
+@media print{header.top,.tabs,.noprint{display:none!important}.wrap{max-width:none;padding:0}.a4{border:none;box-shadow:none;margin:0;max-width:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="ico">📄</span>
+  <h1>Question Paper Studio<small>Build a balanced, board-standard exam paper in minutes</small></h1>
+  <a href="index.html#t-home">← Back to Teacher Zone</a>
+</header>
+<div class="wrap" id="app">Loading…</div>
+<div class="toast" id="toast"></div>
+
+<script src="chapters.js"></script>
+<script src="config.js"></script>
+<script>
+/* ===== shared helpers (same conventions as eclass/index.html) ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast._h);toast._h=setTimeout(()=>t.style.display='none',2600)}
+
+const CFG=window.ECLASS_CONFIG||{};
+const API=(CFG.API_URL||'../api/eclass.php');
+const HX={tok:null,
+  async call(op,body){let r;try{r=await fetch(API+'?op='+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({tok:HX.tok||localStorage.getItem('ec_tok')||''},body||{}))})}catch(e){throw new Error('No internet connection. Please try again.')}
+    let j;try{j=await r.json()}catch(e){throw new Error('Server error. Please try again.')}
+    if(!r.ok||j.error){if(r.status===401){localStorage.removeItem('ec_tok')}throw new Error(j.error||'Server error')}return j.data},
+  async ping(){try{const r=await fetch(API+'?op=ping',{cache:'no-store'});const j=await r.json();return !!(j.data&&j.data.ok)}catch(e){return false}},
+  async session(){if(!localStorage.getItem('ec_tok'))return null;try{return (await HX.call('session')).user}catch(e){return null}},
+  list:(t,m)=>HX.call('list',{t,m:m||{}}),insert:(t,row)=>HX.call('insert',{t,row}),update:(t,id,patch)=>HX.call('update',{t,id,patch}),remove:(t,id)=>HX.call('remove',{t,id})
+};
+/* local-only fallback store, used only if the shared server cannot be reached */
+const LKEY='ec_papers_demo';
+const L={
+  all(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}},
+  save(all){localStorage.setItem(LKEY,JSON.stringify(all))},
+  async list(){return this.all()},
+  async insert(row){const a=this.all();row.id=uid();row.created_at=new Date().toISOString();a.push(row);this.save(a);return row},
+  async update(id,patch){const a=this.all();const i=a.findIndex(x=>x.id===id);if(i<0)throw new Error('Not found');a[i]=Object.assign(a[i],patch,{updated_at:new Date().toISOString()});this.save(a);return a[i]},
+  async remove(id){this.save(this.all().filter(x=>x.id!==id))}
+};
+let MODE='demo',ME=null;
+
+/* ===== question bank (reused exactly as in eclass/index.html) ===== */
+const BANK_FILES=['bank1','bank2','bank3','bank4','bank5','bank6','bank7','bank8','bank9','bank10','bank11','bank12','kaushal-vikas','class9-maths-gm','class9-social-science'];
+const SEED_NAMES=['SEED19','SEED20','SEED21','SEED22','SEED23','SEED24','SEED25','SEED26','SEED28','SEED29','SEED30','SEED31','SEED_KV9','SEED_GM9','SEED_SS9'];
+const PENDING=/^(s29_|s30_|s31_|gm9_|ss9_)/;
+let QS=null;
+async function loadQs(){if(QS)return QS;
+  await Promise.all(BANK_FILES.map(f=>new Promise(r=>{const s=document.createElement('script');s.src='../data/'+f+'.js?v=ps1';s.onload=s.onerror=r;document.head.appendChild(s)})));
+  const out=[],seen=new Set();
+  SEED_NAMES.forEach(n=>{let a=[];try{a=(0,eval)('typeof '+n+'!=="undefined"?'+n+':[]')}catch(e){}
+    a.forEach(q=>{if(!q||!q.id||seen.has(q.id)||!/^Class (6|7|8|9|10|11|12)$/.test(q.cls||'')||!Array.isArray(q.o)||q.o.length<2)return;
+      if(/^Draft/.test(q.status||'')&&PENDING.test(q.id))return;seen.add(q.id);out.push(q)})});
+  QS=out;return QS}
+const LEVELS={Low:['easy'],Standard:['easy','std'],High:['std','adv']};
+function poolFor(cls,subj,chaps,level,qs){const cn=chaps.map(norm);
+  let p=qs.filter(q=>q.cls===cls&&q.subj===subj&&cn.some(c=>{const x=norm(q.chap);return x&&c&&(x===c||x.includes(c)||c.includes(x))}));
+  const lv=LEVELS[level]||LEVELS.Standard;const f=p.filter(q=>lv.includes(q.diff));return f.length>=5?f:p}
+const qChapCount=(cls,subj,chap,qs)=>poolFor(cls,subj,[chap],'Standard',qs).length;
+
+/* ===== app state ===== */
+const ST={tab:'new',papers:[],loaded:false,
+  school:{name:'Hanifa School',address:'Borsad, Anand, Gujarat',affiliation:'CBSE Affiliated, English Medium',logo:'',align:'center'},
+  exam:{name:'Unit Test',type:'Unit Test',session:'2026-27',date:'',cls:'Class 10',section:'',subject:'Science',duration:'90',reading:'15',maxMarks:40,language:'English',setLabel:'A'},
+  level:'Standard',
+  chapters:[],
+  instructions:['All questions are compulsory unless stated otherwise.','Marks for each question are indicated against it.','Read each question carefully before answering.'],
+  blueprint:[],
+  bank:[], // loaded question pool for current class/subject
+  questions:{}, // sectionId -> [question objects]
+  paperId:null,status:'draft'};
+
+const TEMPLATES={
+  20:[{name:'Section A (1 mark)',marksEach:1,count:8,compulsory:8,choice:0},
+      {name:'Section B (2 marks)',marksEach:2,count:4,compulsory:3,choice:1},
+      {name:'Section C (3 marks)',marksEach:3,count:2,compulsory:1,choice:1}],
+  40:[{name:'Section A (1 mark)',marksEach:1,count:10,compulsory:10,choice:0},
+      {name:'Section B (2 marks)',marksEach:2,count:6,compulsory:4,choice:2},
+      {name:'Section C (3 marks)',marksEach:3,count:4,compulsory:2,choice:2},
+      {name:'Section D (5 marks)',marksEach:5,count:2,compulsory:1,choice:1}],
+  80:[{name:'Section A (1 mark, MCQ)',marksEach:1,count:16,compulsory:16,choice:0},
+      {name:'Section B (2 marks)',marksEach:2,count:10,compulsory:6,choice:4},
+      {name:'Section C (3 marks)',marksEach:3,count:8,compulsory:5,choice:3},
+      {name:'Section D (4 marks, case study)',marksEach:4,count:3,compulsory:2,choice:1},
+      {name:'Section E (5 marks)',marksEach:5,count:4,compulsory:2,choice:2}]
+};
+const PRESET_INSTR=['All questions are compulsory unless stated otherwise.','This paper has {N} sections.','Marks for each question are indicated against it.','Internal choice has been provided in some questions.','Write answers neatly in the space provided in the answer sheet.','Read each question carefully before answering.','Diagrams should be drawn wherever necessary.','There is no negative marking.'];
+
+function blueprintTotals(){let marks=0,qn=0;ST.blueprint.forEach(s=>{marks+=s.marksEach*s.count;qn+=s.count+ (s.choice||0)});
+  const picked=ST.blueprint.reduce((n,s)=>n+((ST.questions[s.id]||[]).length),0);
+  return {marks,qn,picked}}
+
+/* ===== render ===== */
+function go(tab){ST.tab=tab;render()}
+async function render(){
+  const app=$('#app');
+  if(!ME){app.innerHTML='<div class="card"><h3>Please sign in first</h3><p class="muted">Open the Teacher Zone, log in as a teacher, then come back to this page from the dashboard tile.</p><p><a class="btn" href="index.html#login" style="text-decoration:none">Go to Teacher Zone login</a></p></div>';return}
+  const tabs=`<div class="tabs noprint">
+    <button class="${ST.tab==='new'?'on':''}" onclick="go('new')">📝 New Paper</button>
+    <button class="${ST.tab==='saved'?'on':''}" onclick="go('saved')">📂 My Saved Papers</button>
+  </div>`;
+  if(ST.tab==='saved'){app.innerHTML=tabs+renderSaved();return}
+  app.innerHTML=tabs+renderNew();
+  wireChapterInputs();
+}
+
+function renderSaved(){
+  if(!ST.papers.length)return '<div class="card">No saved papers yet. Create one from the "New Paper" tab.</div>';
+  const rows=ST.papers.slice().sort((a,b)=>(b.updated_at||b.created_at).localeCompare(a.updated_at||a.created_at)).map(p=>`
+    <tr><td>${esc(p.title)}</td><td>${esc(p.exam&&p.exam.cls||'')} · ${esc(p.exam&&p.exam.subject||'')}</td>
+    <td><span class="badge ${p.status==='final'?'final':''}">${esc(p.status)}</span></td>
+    <td>${esc((p.updated_at||p.created_at||'').slice(0,10))}</td>
+    <td><button class="btn ghost" onclick="openPaper('${p.id}')">Open</button>
+        <button class="btn rd ghost" onclick="deletePaper('${p.id}')">Delete</button></td></tr>`).join('');
+  return `<div class="card"><table class="list"><thead><tr><th>Title</th><th>Class / Subject</th><th>Status</th><th>Updated</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderNew(){
+  const tot=blueprintTotals();
+  const match=tot.marks===Number(ST.exam.maxMarks);
+  const sumbar=`<div class="sumbar">
+    <div>Target marks: <b>${esc(ST.exam.maxMarks)}</b></div>
+    <div>Blueprint marks: <b class="${match?'ok':'warn'}">${tot.marks}</b></div>
+    <div>Questions in blueprint: <b>${tot.qn}</b></div>
+    <div>Questions picked: <b>${tot.picked}</b></div>
+    <div class="${match?'ok':'warn'}">${match?'✅ Marks match target':'⚠️ Marks do not match target yet'}</div>
+  </div>`;
+
+  const classOpts=Object.keys(EC_CHAP||{}).map(c=>`<option ${ST.exam.cls===c?'selected':''}>${c}</option>`).join('');
+  const subjOpts=Object.keys((EC_CHAP[ST.exam.cls]||{})).map(s=>`<option ${ST.exam.subject===s?'selected':''}>${s}</option>`).join('');
+  const chapList=(EC_CHAP[ST.exam.cls]&&EC_CHAP[ST.exam.cls][ST.exam.subject])||[];
+  const chapsHtml=chapList.map(c=>{
+    const n=qChapCount(ST.exam.cls,ST.exam.subject,c,ST.bank);
+    const checked=ST.chapters.includes(c)?'checked':'';
+    return `<label><input type="checkbox" value="${esc(c)}" ${checked} onchange="toggleChap(this)"> ${esc(c)} <span class="muted">(${n} Qs)</span></label>`;
+  }).join('') || '<span class="muted">Loading chapters…</span>';
+
+  const instrHtml=ST.instructions.map((t,i)=>`<div class="pill">${i+1}. ${esc(t)} <button onclick="rmInstr(${i})">✕</button></div>`).join('');
+  const presetHtml=PRESET_INSTR.map(t=>`<button type="button" class="btn ghost" style="margin:3px" onclick="addInstr(${JSON.stringify(t)})">+ ${esc(t)}</button>`).join('');
+
+  const blueprintHtml=ST.blueprint.map((s,i)=>`
+    <div class="secrow">
+      <div class="row">
+        <div><label>Section name</label><input type="text" value="${esc(s.name)}" onchange="editSec(${i},'name',this.value)"></div>
+        <div><label>Marks each</label><input type="number" min="1" value="${s.marksEach}" onchange="editSec(${i},'marksEach',+this.value)"></div>
+        <div><label>Questions to answer</label><input type="number" min="0" value="${s.compulsory}" onchange="editSec(${i},'compulsory',+this.value)"></div>
+        <div><label>Extra choice (OR) questions</label><input type="number" min="0" value="${s.choice||0}" onchange="editSec(${i},'choice',+this.value)"></div>
+      </div>
+      <div class="muted">Total offered in this section: ${(s.compulsory||0)+(s.choice||0)} · Section marks: ${s.marksEach*(s.compulsory||0)}
+        <button class="btn rd ghost" style="float:right" onclick="rmSec(${i})">Remove section</button></div>
+    </div>`).join('') || '<p class="muted">No sections yet. Use a template below or add one.</p>';
+
+  const buildHtml=ST.blueprint.map(s=>renderSectionBuilder(s)).join('');
+
+  return `
+  ${sumbar}
+  <details class="sec" open><summary><span class="n">1</span> 🏫 School &amp; Exam Details</summary><div class="secbody">
+    <div class="row">
+      <div><label>School name</label><input type="text" value="${esc(ST.school.name)}" onchange="ST.school.name=this.value"></div>
+      <div><label>Affiliation / board line</label><input type="text" value="${esc(ST.school.affiliation)}" onchange="ST.school.affiliation=this.value"></div>
+    </div>
+    <label>Address</label><input type="text" value="${esc(ST.school.address)}" onchange="ST.school.address=this.value">
+    <label>School logo (optional, small image)</label><input type="file" accept="image/*" onchange="pickLogo(this)">
+    <div class="row" style="margin-top:6px">
+      <div><label>Exam type</label><select onchange="ST.exam.type=this.value">${['Unit Test','Periodic Test','Half-Yearly','Pre-Board','Final / Annual','Class Test','Worksheet','Custom'].map(o=>`<option ${ST.exam.type===o?'selected':''}>${o}</option>`).join('')}</select></div>
+      <div><label>Academic session</label><input type="text" value="${esc(ST.exam.session)}" onchange="ST.exam.session=this.value"></div>
+      <div><label>Date</label><input type="date" value="${esc(ST.exam.date)}" onchange="ST.exam.date=this.value"></div>
+      <div><label>Set</label><select onchange="ST.exam.setLabel=this.value">${['A','B','C','D'].map(o=>`<option ${ST.exam.setLabel===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    </div>
+    <div class="row">
+      <div><label>Duration (minutes)</label><input type="number" value="${esc(ST.exam.duration)}" onchange="ST.exam.duration=this.value"></div>
+      <div><label>Reading time (minutes)</label><input type="number" value="${esc(ST.exam.reading)}" onchange="ST.exam.reading=this.value"></div>
+      <div><label>Maximum marks (target)</label><input type="number" value="${esc(ST.exam.maxMarks)}" onchange="ST.exam.maxMarks=+this.value;render()"></div>
+      <div><label>Language</label><select onchange="ST.exam.language=this.value">${['English','Hindi'].map(o=>`<option ${ST.exam.language===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    </div>
+  </div></details>
+
+  <details class="sec" open><summary><span class="n">2</span> 📘 Class, Subject &amp; Chapters</summary><div class="secbody">
+    <div class="row">
+      <div><label>Class</label><select onchange="changeClass(this.value)">${classOpts}</select></div>
+      <div><label>Subject</label><select onchange="changeSubject(this.value)">${subjOpts}</select></div>
+      <div><label>Difficulty level</label><select onchange="ST.level=this.value">${['Low','Standard','High'].map(o=>`<option ${ST.level===o?'selected':''}>${o}</option>`).join('')}</select></div>
+    </div>
+    <label>Chapters to include (question counts shown are from the live question bank)</label>
+    <div class="chaps" id="chapbox">${chapsHtml}</div>
+  </div></details>
+
+  <details class="sec"><summary><span class="n">3</span> 📋 General Instructions</summary><div class="secbody">
+    <div>${instrHtml||'<span class="muted">None yet</span>'}</div>
+    <label style="margin-top:10px">Add a custom instruction</label>
+    <div class="row"><input id="instrNew" type="text" placeholder="Type an instruction and press Add"><button class="btn ghost" style="flex:0" onclick="addInstrFromBox()">Add</button></div>
+    <label style="margin-top:10px">Or pick a common one</label>
+    <div>${presetHtml}</div>
+  </div></details>
+
+  <details class="sec" open><summary><span class="n">4</span> 🧭 Examination Blueprint (the balanced-paper builder)</summary><div class="secbody">
+    <p class="muted">This is the most important step — it decides how marks are spread across knowledge, understanding, application and analysis. Start from a template, then adjust freely.</p>
+    <div class="row noprint">
+      <button class="btn te" onclick="applyTemplate(20)">Use 20-mark template</button>
+      <button class="btn pu" onclick="applyTemplate(40)">Use 40-mark template</button>
+      <button class="btn" onclick="applyTemplate(80)">Use 80-mark template</button>
+      <button class="btn ghost" onclick="addSec()">+ Add custom section</button>
+    </div>
+    <div style="margin-top:10px">${blueprintHtml}</div>
+  </div></details>
+
+  <details class="sec"><summary><span class="n">5</span> ✍️ Build Each Section's Questions</summary><div class="secbody">${buildHtml||'<p class="muted">Add blueprint sections first (step 4).</p>'}</div></details>
+
+  <details class="sec"><summary><span class="n">6</span> 👁️ Live Preview</summary><div class="secbody">${renderA4Preview()}</div></details>
+
+  <details class="sec"><summary><span class="n">7</span> ✅ Quality Check</summary><div class="secbody">${renderQualityCheck()}</div></details>
+
+  <div class="card noprint">
+    <div class="row">
+      <button class="btn ghost" onclick="savePaper('draft')">💾 Save Draft</button>
+      <button class="btn gr" onclick="savePaper('final')">✅ Save as Final</button>
+      <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+      <button class="btn pu" onclick="downloadWord()">📄 Download Editable Word (.doc)</button>
+      <button class="btn ye" onclick="downloadAnswerKey()">🔑 Download Answer Key &amp; Marking Scheme</button>
+    </div>
+    <p class="muted">PDF uses your browser's print dialog (choose "Save as PDF") — this always works with no extra setup. The Word file opens directly in Microsoft Word / Google Docs as fully editable text.</p>
+  </div>
+  `;
+}
+
+function renderSectionBuilder(sec){
+  const picked=ST.questions[sec.id]||[];
+  const need=(sec.compulsory||0)+(sec.choice||0);
+  const isObjective=sec.marksEach===1;
+  const pool=poolFor(ST.exam.cls,ST.exam.subject,ST.chapters.length?ST.chapters:(EC_CHAP[ST.exam.cls]&&EC_CHAP[ST.exam.cls][ST.exam.subject]||[]),ST.level,ST.bank);
+  const pickedIds=new Set(picked.map(q=>q.id).filter(Boolean));
+  const browseList=pool.slice(0,60).map(q=>`
+    <div class="qitem ${pickedIds.has(q.id)?'sel':''}" onclick="togglePick('${sec.id}','${q.id}')">
+      <b>${esc(q.chap)}</b> · <span class="muted">${esc(q.diff)}</span> — ${esc(q.q)}
+      ${isObjective?`<div class="muted">${(q.o||[]).map((o,i)=>String.fromCharCode(97+i)+') '+esc(o)).join('  ')}</div>`:''}
+    </div>`).join('') || '<p class="muted">No questions found in the bank for these chapters yet. Try different chapters, or write a custom question below.</p>';
+
+  // every picked question (bank-derived or hand-written) is shown as an editable row, so a teacher
+  // can tweak wording, marks, chapter, add an OR alternative, or write marking notes either way
+  const rows=picked.map((q,i)=>`
+    <div class="qitem" style="cursor:default" onclick="event.stopPropagation()">
+      <div class="row"><textarea onchange="editCustom('${sec.id}',${i},'q',this.value)" placeholder="Question text">${esc(q.q)}</textarea></div>
+      <div class="row">
+        <div><label>Marks</label><input type="number" value="${q.marks||sec.marksEach}" onchange="editCustom('${sec.id}',${i},'marks',+this.value)"></div>
+        <div><label>Chapter</label><input type="text" value="${esc(q.chap||'')}" onchange="editCustom('${sec.id}',${i},'chap',this.value)"></div>
+      </div>
+      ${isObjective&&q.o?`<p class="muted">${q.o.map((o,oi)=>String.fromCharCode(97+oi)+') '+esc(o)).join('  ')}${typeof q.a==='number'?' · correct: '+String.fromCharCode(97+q.a):''}</p>`:`
+      <label><input type="checkbox" ${q.hasOr?'checked':''} onchange="toggleOr('${sec.id}',${i},this.checked)"> Add an internal-choice (OR) alternative question</label>
+      ${q.hasOr?`<textarea placeholder="Alternative (OR) question text" onchange="editCustom('${sec.id}',${i},'orText',this.value)">${esc(q.orText||'')}</textarea>`:''}
+      <label>Expected answer / marking notes (for the answer key, kept separate from the student paper)</label>
+      <textarea onchange="editCustom('${sec.id}',${i},'ans',this.value)" placeholder="Model answer or marking points">${esc(q.ans||'')}</textarea>`}
+      <button class="btn rd ghost" onclick="rmCustom('${sec.id}',${i})">Remove question</button>
+    </div>`).join('');
+
+  return `<div class="secrow"><b>${esc(sec.name)}</b> — need ${need} question(s), added ${picked.length}
+    <div class="row noprint" style="margin:8px 0">
+      <button class="btn te" onclick="autoFill('${sec.id}')">✨ Auto-fill ${need} balanced questions</button>
+      <button class="btn ghost" onclick="clearSec('${sec.id}')">Clear selection</button>
+      <button class="btn ghost" onclick="addCustom('${sec.id}')">+ Write a custom question</button>
+    </div>
+    <details class="browse"><summary>Browse &amp; pick questions from the bank yourself (${pool.length} available)</summary>
+      <div style="max-height:260px;overflow:auto">${browseList}</div>
+    </details>
+    <div style="margin-top:10px">${rows}</div>
+  </div>`;
+}
+
+function renderA4Preview(){
+  const al=ST.school.align;
+  const head=`<div style="text-align:${al}">
+    ${ST.school.logo?`<img src="${ST.school.logo}" style="max-height:60px"><br>`:''}
+    <h2>${esc(ST.school.name)}</h2>
+    <div class="sub">${esc(ST.school.address)}${ST.school.affiliation?' · '+esc(ST.school.affiliation):''}</div>
+  </div>`;
+  const meta=`<table class="meta"><tr>
+    <td><b>Exam:</b> ${esc(ST.exam.type)} (${esc(ST.exam.session)})</td>
+    <td><b>Class:</b> ${esc(ST.exam.cls)} ${esc(ST.exam.section)}</td>
+    <td><b>Set:</b> ${esc(ST.exam.setLabel)}</td></tr>
+    <tr><td><b>Subject:</b> ${esc(ST.exam.subject)}</td>
+    <td><b>Time:</b> ${esc(ST.exam.duration)} min${ST.exam.reading?(' + '+esc(ST.exam.reading)+' min reading'):''}</td>
+    <td><b>Max Marks:</b> ${esc(ST.exam.maxMarks)}</td></tr></table>`;
+  const instr=`<b>General Instructions:</b><ol class="instr">${ST.instructions.map(i=>`<li>${esc(i)}</li>`).join('')}</ol>`;
+  let n=1;
+  const secs=ST.blueprint.map(s=>{
+    const qs=ST.questions[s.id]||[];
+    const body=qs.map(q=>{
+      const mk=q.marks||s.marksEach;
+      const opts=q.o?`<div>${q.o.map((o,i)=>String.fromCharCode(97+i)+') '+esc(o)).join('&nbsp;&nbsp;')}</div>`:'';
+      const or=q.hasOr&&q.orText?`<div style="margin:4px 0 0 22px"><i>OR</i><br>${esc(q.orText)}</div>`:'';
+      return `<div class="qn"><span class="num">${n++}.</span><div style="flex:1">${esc(q.q)}<span class="mk">[${mk}]</span>${opts}${or}</div></div>`;
+    }).join('') || '<p class="muted">(no questions added yet)</p>';
+    return `<div class="secname">${esc(s.name)}</div>${body}`;
+  }).join('');
+  return `<div class="a4">${head}${meta}${instr}${secs}</div>`;
+}
+
+function renderQualityCheck(){
+  const tot=blueprintTotals();
+  const match=tot.marks===Number(ST.exam.maxMarks);
+  const ids=[];ST.blueprint.forEach(s=>(ST.questions[s.id]||[]).forEach(q=>ids.push(q.id||q.q)));
+  const dups=ids.length-new Set(ids).size;
+  const missing=ST.blueprint.filter(s=>(ST.questions[s.id]||[]).length<(s.compulsory||0));
+  const items=[
+    [match,`Blueprint marks (${tot.marks}) ${match?'match':'do not match'} the target maximum marks (${ST.exam.maxMarks})`],
+    [dups===0,dups===0?'No duplicate questions detected':`${dups} duplicate question(s) detected`],
+    [missing.length===0,missing.length===0?'Every section has enough questions selected':`${missing.length} section(s) still need more questions: ${missing.map(s=>s.name).join(', ')}`],
+    [ST.chapters.length>0,ST.chapters.length>0?`${ST.chapters.length} chapter(s) selected for coverage`:'No chapters selected yet']
+  ];
+  return '<ul style="margin:0;padding-left:20px">'+items.map(([ok,t])=>`<li class="${ok?'ok':'warn'}">${ok?'✅':'⚠️'} ${esc(t)}</li>`).join('')+'</ul>'
+    + (match&&missing.length===0?'<p class="ok" style="margin-top:8px">Ready to save as final.</p>':'<p class="muted" style="margin-top:8px">Fix the warnings above before marking this paper as final.</p>');
+}
+
+/* ===== actions ===== */
+function changeClass(v){ST.exam.cls=v;ST.exam.subject=Object.keys(EC_CHAP[v]||{})[0]||'';ST.chapters=[];refreshBank()}
+function changeSubject(v){ST.exam.subject=v;ST.chapters=[];refreshBank()}
+async function refreshBank(){ST.bank=await loadQs();render()}
+function toggleChap(el){const v=el.value;if(el.checked){if(!ST.chapters.includes(v))ST.chapters.push(v)}else{ST.chapters=ST.chapters.filter(c=>c!==v)}}
+function wireChapterInputs(){/* checkboxes already carry their own onchange */}
+
+function addInstr(t){if(!ST.instructions.includes(t))ST.instructions.push(t);render()}
+function addInstrFromBox(){const v=$('#instrNew').value.trim();if(v){ST.instructions.push(v)}render()}
+function rmInstr(i){ST.instructions.splice(i,1);render()}
+
+function applyTemplate(n){ST.blueprint=TEMPLATES[n].map(s=>Object.assign({id:uid()},s));ST.questions={};ST.exam.maxMarks=n;render()}
+function addSec(){ST.blueprint.push({id:uid(),name:'New Section',marksEach:2,count:2,compulsory:2,choice:0});render()}
+function rmSec(i){const id=ST.blueprint[i].id;delete ST.questions[id];ST.blueprint.splice(i,1);render()}
+function editSec(i,k,v){ST.blueprint[i][k]=v;if(k==='compulsory'||k==='choice')ST.blueprint[i].count=(ST.blueprint[i].compulsory||0);render()}
+
+// turns a question-bank entry into what a section actually stores: the full MCQ (with options) for a
+// 1-mark objective section, or a subjective-style question (stem + marking notes, no options shown on
+// the student paper) for a 2+ mark section, so a teacher can reuse any bank question anywhere.
+function deriveQ(q,sec){
+  if(sec.marksEach===1)return Object.assign({},q,{marks:1});
+  let ans='';
+  if(q.o&&typeof q.a==='number')ans='Expected answer: '+q.o[q.a]+(q.ex?(' — '+q.ex):'');
+  else if(q.ex)ans=q.ex;
+  return {id:q.id,q:q.q,chap:q.chap,marks:sec.marksEach,hasOr:false,orText:'',ans};
+}
+function togglePick(secId,qId){const sec=ST.blueprint.find(s=>s.id===secId);const arr=ST.questions[secId]=ST.questions[secId]||[];
+  const i=arr.findIndex(q=>q.id===qId);
+  if(i>=0){arr.splice(i,1)}else{const q=ST.bank.find(x=>x.id===qId);const need=(sec.compulsory||0)+(sec.choice||0);if(arr.length>=need){toast('This section already has enough questions — remove one first.');return}arr.push(deriveQ(q,sec))}
+  render()}
+function autoFill(secId){const sec=ST.blueprint.find(s=>s.id===secId);
+  const chaps=ST.chapters.length?ST.chapters:(EC_CHAP[ST.exam.cls]&&EC_CHAP[ST.exam.cls][ST.exam.subject]||[]);
+  const need=(sec.compulsory||0)+(sec.choice||0);
+  // balance across chapters: round-robin pick so every selected chapter contributes before any repeats
+  const byChap=chaps.map(c=>shuffle(poolFor(ST.exam.cls,ST.exam.subject,[c],ST.level,ST.bank)));
+  const picked=[];let round=0;
+  while(picked.length<need && byChap.some(a=>a.length>round)){
+    byChap.forEach(a=>{if(picked.length<need && a[round])picked.push(a[round])});
+    round++;
+  }
+  ST.questions[secId]=picked.slice(0,need).map(q=>deriveQ(q,sec));
+  if(picked.length<need)toast('Only '+picked.length+' question(s) were available in the bank for these chapters — add more chapters or write custom questions.');
+  render()}
+function clearSec(secId){ST.questions[secId]=[];render()}
+
+function addCustom(secId){const sec=ST.blueprint.find(s=>s.id===secId);const arr=ST.questions[secId]=ST.questions[secId]||[];
+  arr.push({id:uid(),q:'',marks:sec.marksEach,chap:'',hasOr:false,orText:'',ans:''});render()}
+function editCustom(secId,i,k,v){ST.questions[secId][i][k]=v}
+function toggleOr(secId,i,v){ST.questions[secId][i].hasOr=v;render()}
+function rmCustom(secId,i){ST.questions[secId].splice(i,1);render()}
+
+function pickLogo(input){const f=input.files[0];if(!f)return;if(f.size>250000){toast('Please use a smaller logo image (under 250 KB).');return}
+  const r=new FileReader();r.onload=()=>{ST.school.logo=r.result;render()};r.readAsDataURL(f)}
+
+/* ===== persistence ===== */
+function paperPayload(){return {title:(ST.school.name+' — '+ST.exam.subject+' '+ST.exam.type+' ('+ST.exam.cls+')'),status:ST.status,
+  school:ST.school,exam:ST.exam,instructions:ST.instructions,blueprint:ST.blueprint,questions:ST.questions,
+  marksTotal:blueprintTotals().marks,questionsTotal:blueprintTotals().qn}}
+async function savePaper(status){
+  ST.status=status;
+  if(status==='final'){const tot=blueprintTotals();if(tot.marks!==Number(ST.exam.maxMarks)){toast('Cannot mark as final: blueprint marks ('+tot.marks+') do not match the target ('+ST.exam.maxMarks+').');ST.status='draft';return}}
+  const payload=paperPayload();
+  try{
+    const store=MODE==='server'?HX:L;
+    if(ST.paperId){await store.update(ST.paperId,payload)}
+    else{const row=await store.insert(payload);ST.paperId=row.id}
+    toast(status==='final'?'Saved as final paper.':'Draft saved.');
+    await loadPapers();
+  }catch(e){toast('Could not save: '+e.message)}
+}
+async function loadPapers(){try{const store=MODE==='server'?HX:L;ST.papers=await store.list('papers',{});}catch(e){ST.papers=[]}}
+function openPaper(id){const p=ST.papers.find(x=>x.id===id);if(!p)return;
+  ST.paperId=p.id;ST.school=p.school;ST.exam=p.exam;ST.instructions=p.instructions||[];ST.blueprint=p.blueprint||[];ST.questions=p.questions||{};ST.status=p.status||'draft';
+  ST.chapters=[];ST.tab='new';refreshBank()}
+async function deletePaper(id){if(!confirm('Delete this paper? This cannot be undone.'))return;
+  try{const store=MODE==='server'?HX:L;await store.remove(id);toast('Deleted.');await loadPapers();render()}catch(e){toast('Could not delete: '+e.message)}}
+
+/* ===== export ===== */
+function downloadWord(){
+  const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+    '<head><meta charset="utf-8"><title>'+esc(ST.exam.subject)+' Paper</title></head><body>'+renderA4Preview()+'</body></html>';
+  const blob=new Blob(['﻿',html],{type:'application/msword'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(ST.exam.subject+'-'+ST.exam.cls+'-paper.doc').replace(/\s+/g,'-');a.click();
+}
+function downloadAnswerKey(){
+  let n=1;const rows=[];
+  ST.blueprint.forEach(s=>{(ST.questions[s.id]||[]).forEach(q=>{
+    let ans='';
+    if(q.o && typeof q.a==='number'){ans='Correct option: '+String.fromCharCode(97+q.a)+') '+esc(q.o[q.a])+(q.ex?('<br><i>'+esc(q.ex)+'</i>'):'')}
+    else ans=esc(q.ans||'(no marking notes entered)');
+    rows.push(`<div class="qn"><span class="num">${n++}.</span><div style="flex:1">${esc(q.q)}<span class="mk">[${q.marks||s.marksEach}]</span><br>${ans}</div></div>`);
+  })});
+  const html='<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Answer Key</title></head><body>'+
+    '<h2 style="text-align:center">'+esc(ST.school.name)+' — Answer Key &amp; Marking Scheme</h2>'+
+    '<p style="text-align:center">'+esc(ST.exam.subject)+' · '+esc(ST.exam.cls)+' · '+esc(ST.exam.type)+' (Set '+esc(ST.exam.setLabel)+')</p>'+
+    rows.join('')+'</body></html>';
+  const blob=new Blob(['﻿',html],{type:'application/msword'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(ST.exam.subject+'-answer-key.doc').replace(/\s+/g,'-');a.click();
+}
+
+/* ===== boot ===== */
+(async function boot(){
+  const ok=await HX.ping();
+  if(ok){ME=await HX.session();if(ME)MODE='server'}
+  if(!ME){ // fall back to a locally-remembered demo teacher, so the page still works if the shared server is briefly unreachable
+    try{ME=JSON.parse(localStorage.getItem('ec_demo_me')||'null')}catch(e){}
+    if(ME)MODE='demo';
+  }
+  if(ME && ME.role && ME.role!=='teacher'){ME=null}
+  await Promise.all([refreshBank(),loadPapers()]);
+  render();
+})();
+</script>
+</body>
+</html>

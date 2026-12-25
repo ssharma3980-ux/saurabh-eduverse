@@ -50,7 +50,28 @@ window.lqLoad=async function(){const el=document.getElementById('lqBox');const p
 window.lqCsv=function(){const r=window._lqRows||[];const k=['quiz','name','cls','sec','score','total','wrong','skipped','used','tabs','at'];const c=[k.join(',')].concat(r.map(x=>k.map(f=>'"'+String(x[f]??'').replace(/"/g,'""')+'"').join(','))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/csv'}));a.download='live-quiz-results.csv';a.click()};
 {const _lq=V.admin;V.admin=function(){const h=_lq.apply(this,arguments);const u=db.user();if(!u||!u.admin)return h;return h.replace(/^(<h2>[^<]*<\/h2>)/,'$1<div class="card" style="margin:12px 0;padding:16px"><h3>🏆 Live Competition Quiz Results</h3><div id="lqBox"><button class="btn sm" onclick="lqLoad()">Show results</button></div></div>')}}
 
-window.addEventListener('load',function(){setTimeout(function(){(window.requestIdleCallback||setTimeout)(function(){window.loadBanks&&loadBanks()})},2500)});
+/* Speed tune 2026-12-16, re-applied 2026-12-22: question banks (about 12 MB) load one file at a time while the phone is idle,
+   instead of all 25 at once 2.5 s after opening. Skipped on Data Saver / 2G / 3G; a click on Practice,
+   Exams etc. still loads everything at once (go() calls loadBanks). Undo: restore line 53 from perf/backup-2026-12-22/app-extras.js. */
+(function(){var B=window.BANKS||[],P={};
+ function one(u){return P[u]||(P[u]=new Promise(function(r){var s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.appendChild(s)}))}
+ function done(){window._qsc=null;window.banksReady=true;try{mergeSeeds()}catch(e){}try{if(typeof view!=="undefined"&&view!=="home")render();else if(typeof homeRefresh==="function")homeRefresh()}catch(e){}}
+ window.loadBanks=function(){return window._bp||(window._bp=Promise.all(B.map(one)).then(done))};
+ var idle=window.requestIdleCallback||function(f){return setTimeout(f,300)};
+ /* wait until the visitor stops scrolling/touching, so loading never stutters the scroll */
+ var last=0;['scroll','touchmove','wheel','pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){last=Date.now()},{passive:true,capture:true})});
+ function still(f){var w=Date.now()-last;if(w>900)idle(f,{timeout:2000});else setTimeout(function(){still(f)},950-w)}
+ function bg(){var c=navigator.connection;if(c&&(c.saveData||/2g|3g/.test(c.effectiveType||'')))return;var i=0;
+  (function next(){if(window._bp)return;if(i>=B.length){still(function(){if(!window._bp)window.loadBanks()});return}var u=B[i++];
+   still(function(){if(window._bp)return;one(u).then(function(){setTimeout(next,120)})})})()}
+ window.addEventListener('load',function(){setTimeout(bg,3000)});
+ /* hero video: pause while scrolled out of view or tab hidden (saves battery, smoother scroll); resumes on return */
+ if('IntersectionObserver' in window){var seen=null,io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+   if(!e.isIntersecting){if(!v.paused){v.dataset.auto='1';v.pause()}}else if(v.dataset.auto){delete v.dataset.auto;var p=v.play();if(p&&p.catch)p.catch(function(){})}})});
+  setInterval(function(){var v=document.getElementById('heroVid');if(v&&v!==seen){if(seen)io.unobserve(seen);seen=v;io.observe(v)}},1500);
+  document.addEventListener('visibilitychange',function(){var v=document.getElementById('heroVid');if(!v)return;
+   if(document.hidden){if(!v.paused){v.dataset.auto='1';v.pause()}}else if(v.dataset.auto){var r=v.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){delete v.dataset.auto;var p=v.play();if(p&&p.catch)p.catch(function(){})}}})}
+})();
 
 
 /* ===== Current Affairs (News) ===== */

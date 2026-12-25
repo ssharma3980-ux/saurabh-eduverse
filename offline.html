@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Offline · Saurabh Eduverse</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1f5c">
+<link rel="icon" href="/app/icons/icon-96.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#eaf3ff;line-height:1.5;
+background:radial-gradient(ellipse at 20% 0%,#123a7a 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,#1b2a66 0%,transparent 50%),#0b1324}
+main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:56px;height:56px;border-radius:14px;box-shadow:0 0 22px rgba(47,143,232,.45)}
+.top b{font-size:20px}
+h1{font-size:clamp(24px,5vw,32px);margin:22px 0 6px}
+.lead{color:#b9cbea;margin:0 0 18px}
+.st{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;background:#5a2330;color:#ffd0d6}
+.st.on{background:#14432c;color:#b8f5cf}
+.card{background:rgba(16,34,72,.86);border:1px solid rgba(47,143,232,.35);border-radius:18px;padding:16px 18px;margin:14px 0}
+.card h2{font-size:18px;margin:0 0 8px}
+ul{margin:0;padding-left:20px}li{margin:3px 0}
+.ok li::marker{content:"✅  "}.no li::marker{content:"🌐  "}
+a{color:#ffd36b}
+.btn{display:inline-block;background:#2f8fe8;color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+.btn.gold{background:#c9962b;color:#1a1300}
+.btn:disabled{opacity:.6;cursor:default}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.links a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 12px;text-decoration:none;color:#eaf3ff;font-weight:600;font-size:14px}
+.small{font-size:13px;color:#9fb3d6}
+#bar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:8px;display:none}#bar i{display:block;height:100%;width:0;background:#c9962b;transition:width .2s}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><img src="/app/icons/icon-192.png" alt=""><b>Saurabh Eduverse</b></div>
+<h1>No internet? Keep learning.</h1>
+<p class="lead">This page could not load because there is no internet right now. Everything you have opened before is saved on this device and still works. <span id="net" class="st">Offline</span></p>
+
+<div class="card"><h2>Open a saved page</h2>
+<div class="links" id="saved"><a href="/">🏠 Home</a></div>
+<p class="small" id="space"></p></div>
+
+<div class="card"><h2>Works without internet</h2>
+<ul class="ok">
+<li>Home page and practice questions you have opened before</li>
+<li>CBSE Class 10 pre-board papers and marking schemes (save them below)</li>
+<li>Worksheets you have opened before</li>
+<li>Games you have played or saved with the <b>⬇ Save</b> button in Game Zone</li>
+<li>The 3D lab, after you press <b>Save for offline</b> inside the lab</li>
+<li>Your XP, streaks and badges (kept on this device)</li>
+</ul></div>
+
+<div class="card"><h2>Needs internet</h2>
+<ul class="no">
+<li>Live Quiz and E-Class (classes, notices, results from the teacher)</li>
+<li>Sending results or scores to the server</li>
+<li>Library PDFs and videos you have not opened before</li>
+<li>YouTube videos and outside links</li>
+</ul></div>
+
+<div class="card"><h2>Get ready for no-internet days</h2>
+<p class="small" style="margin-top:0">When you are online, press this once. It saves the main pages and all 15 pre-board papers (about 2 MB) on this device.</p>
+<button class="btn gold" id="prep">⬇ Save for offline</button>
+<div id="bar"><i></i></div><p class="small" id="prepmsg"></p></div>
+
+<p><a class="btn" href="" id="retry">↻ Try again</a> <a class="btn" href="/">🏠 Home</a></p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function net(){var on=navigator.onLine;$('net').textContent=on?'Online now':'Offline';$('net').className='st'+(on?' on':'')}
+addEventListener('online',net);addEventListener('offline',net);net();
+var NAMES={'/':'🏠 Home','/preboard/':'📝 Pre-Board Papers','/worksheets/':'📄 Worksheets','/games/':'🎮 Game Zone','/practice/basic-maths/':'➗ Basic Maths','/practice/basic-science/':'🔬 Basic Science','/english/':'🔤 English Academy','/exam-library/':'📚 Exam Library','/lab/':'🧪 3D Lab','/sports-quiz/':'🏏 Sports Quiz','/competition/mega-quiz.html':'🏆 Mega Quiz'};
+if('caches' in window){caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.open(k).then(function(c){return c.keys()})}))}).then(function(all){
+  var seen={};all.forEach(function(list){list.forEach(function(r){var u=new URL(r.url);if(u.origin!==location.origin)return;var p=u.pathname.replace(/index\.html$/,'');if(NAMES[p]&&p!=='/')seen[p]=1})});
+  Object.keys(NAMES).forEach(function(p){if(seen[p]){var a=document.createElement('a');a.href=p;a.textContent=NAMES[p];$('saved').appendChild(a)}})}).catch(function(){})}
+if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){if(e.usage)$('space').textContent='Space used on this device: '+(e.usage/1048576).toFixed(1)+' MB'}).catch(function(){});
+var FILES=['/','/index.html','/preboard/','/preboard/logo-160.jpg','/preboard/logo-wm.jpg','/preboard/data/india-map.js?v=1','/worksheets/','/worksheets/data/cbse10-index.js?v=3','/worksheets/data/exam-index.js?v=1','/games/','/games/catalog.js','/games/i18n.js','/practice/basic-maths/','/practice/basic-science/','/english/','/exam-library/'];
+['science','maths','sst'].forEach(function(s){for(var i=1;i<=5;i++)FILES.push('/preboard/data/'+s+'-'+i+'.js?v=2')});
+$('prep').onclick=function(){var b=this;
+  if(!navigator.onLine){$('prepmsg').textContent='You are offline now. Press this again when you have internet.';return}
+  if(!('serviceWorker' in navigator)){$('prepmsg').textContent='This browser cannot save pages for offline use.';return}
+  b.disabled=true;$('bar').style.display='block';$('prepmsg').textContent='Saving…';
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+  navigator.serviceWorker.register('/sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(reg){
+    navigator.serviceWorker.addEventListener('message',function on(ev){var d=ev.data;if(!d||d.type!=='saveProgress')return;
+      $('bar').firstChild.style.width=Math.round(d.done/d.total*100)+'%';
+      if(d.done===d.total){navigator.serviceWorker.removeEventListener('message',on);b.disabled=false;
+        $('prepmsg').textContent=d.failed?'Saved, but '+d.failed+' file(s) could not be downloaded. Try again later.':'✅ Saved. These pages now open without internet.';
+        try{localStorage.setItem('eduOfflineReady',String(Date.now()))}catch(e){}}});
+    reg.active.postMessage({type:'saveAll',files:FILES})}).catch(function(){b.disabled=false;$('prepmsg').textContent='Could not save right now. Please try again.'})};
+})();
+</script>
+</body>
+</html>
