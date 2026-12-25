@@ -1500,7 +1500,7 @@ Tutor:`,{cache:false,onText:({text})=>{b.textContent=text;box.scrollTop=box.scro
 V.langhub=()=>{llInitCaps();const s=llS();let body;
  if(!s.def||LL.v==='setup1')body=llSetup(1);else if(!s.tgt||LL.v==='setup2')body=llSetup(2);else if(LL.v==='run'&&!LL.run)body=LLV.home(s);else body=(LLV[LL.v]||LLV.home)(s);
  const D=LLL(s.def||'en');if(s.def)llFont(s.def);
- return `<section class="wrap ll" dir="${D[5]&&s.def?'rtl':'ltr'}" lang="${s.def||'en'}" style="${s.def?ffam(s.def):''}"><div class="llhead"><h1>🗣️ ${esc(lt('hub'))}</h1><p class="dim">${esc(lt('hubS'))}</p></div>${body}</section>`};
+ return `<section class="wrap ll" dir="${D[5]&&s.def?'rtl':'ltr'}" lang="${s.def||'en'}" style="${s.def?ffam(s.def):''}"><div class="llhead"><h1>${esc(lt('hub'))}</h1><p class="dim">${esc(lt('hubS'))}</p></div>${body}</section>`};
 const _llR=render;render=function(){_llR.apply(this,arguments);if(view==='langhub')llTraceInit()};
 NAV.splice(4,0,['langhub','🗣️']);
 Object.assign(T.en,{langhub:'Languages'});if(T.hi)T.hi.langhub='भाषाएँ';if(T.gu)T.gu.langhub='ભાષાઓ';
@@ -1600,7 +1600,7 @@ const _llHub=V.langhub;V.langhub=()=>{const h=_llHub();const s=llS();
  const glyphs=['अ','A','ક','ع','あ','한','中','ß','ਕ','த','Ж','ñ','অ','ಕ'];
  const fl=glyphs.map((g,i)=>`<i style="left:${(i*7.3+3)%96}%;top:${(i*37)%80+5}%;animation-delay:${(i%7)*.6}s;font-size:${1+(i%4)*.35}rem">${g}</i>`).join('');
  const hello=LLHELLO.map((w,i)=>`<span style="animation-delay:${i*2}s">${w}</span>`).join('');
- const banner=`<div class="llbanner"><div class="llfloat" aria-hidden="true">${fl}</div><div class="llbtxt"><h1>🗣️ ${esc(lt('hub'))}</h1><p>${esc(lt('hubS'))}</p></div><div class="llmwrap">${LLMASCOT}<div class="llhello" aria-hidden="true">${hello}</div></div>
+ const banner=`<div class="llbanner"><div class="llfloat" aria-hidden="true">${fl}</div><div class="llbtxt"><h1>${esc(lt('hub'))}</h1><p>${esc(lt('hubS'))}</p></div><div class="llmwrap">${LLMASCOT}<div class="llhello" aria-hidden="true">${hello}</div></div>
  <svg class="llwave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22 C150 40 300 0 450 18 S750 40 900 16 1100 6 1200 20 V40 H0z" fill="var(--bg)"/></svg></div>`;
  return h.replace(/<div class="llhead">[\s\S]*?<\/div>/,banner)};
 
@@ -1961,13 +1961,13 @@ function gDayPanel(){const g=gS(),d=g.days[gDay()]||{xp:0,q:0,c:0,best:0,subj:[]
  <button class="gpbtn l" onclick="go('live')"><span>🎮</span><b>Live Quiz</b><small>Play with your class</small></button></div></div></div></section>`}
 
 /* ---------- achievements page ---------- */
-V.achieve=()=>{const g=gS();const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=gDay(d);days.push([d.toLocaleDateString('en-IN',{weekday:'narrow'}),(g.days[k]||{}).xp||0,i===0])}
- const mx=Math.max(g.goal,...days.map(x=>x[1]));
- return `<div class="sechead"><div><p class="eye">Achievements</p><h2>🏆 Your trophy room</h2><p>XP, streaks and badges are saved on this device${db.user()?' for '+esc(db.user().name):''}.</p></div></div>
- <div class="g4 gstats"><div class="card stat" style="--c:#F59E0B"><b>⭐ ${g.xp}</b><small>Total XP</small></div><div class="card stat" style="--c:#EF4444"><b>🔥 ${g.st.n}</b><small>Current streak (best ${g.st.best})</small></div><div class="card stat" style="--c:#0EA5E9"><b>🧊 ${g.st.fz}</b><small>Streak freezes (earn 1 every 7 days, max 2)</small></div><div class="card stat" style="--c:#7A5AF8"><b>✍️ ${g.tot.q}</b><small>Questions answered</small></div></div>
- <div class="card"><h3>🎚️ Daily goal</h3><p class="dim small">How much XP do you want to earn each day?</p><div class="chips" style="margin-top:10px">${[[20,'🙂 Casual'],[50,'😊 Regular'],[100,'😎 Serious'],[150,'🚀 Intense']].map(([n,l])=>`<button class="chip${g.goal===n?' on':''}" onclick="gSetGoal(${n})">${l} · ${n} XP</button>`).join('')}</div>
- <h3 style="margin-top:18px">📅 Last 14 days</h3><div class="gbars">${days.map(([l,v,today])=>`<div class="gbarc${today?' t':''}" title="${v} XP"><i style="height:${Math.max(3,100*v/mx)}%;${v>=g.goal?'':'opacity:.55'}"></i><small>${l}</small></div>`).join('')}<span class="ggoal" style="bottom:calc(22px + ${Math.round(138*g.goal/mx)}px)">goal</span></div></div>
- <div class="card"><h3>🏅 Badges · ${Object.keys(g.badges).length}/${GB.length}</h3><div class="gbadges">${GB.map((b,i)=>{const got=g.badges[b[0]];return `<div class="gbadge${got?' got':''}" style="--h:${(i*37)%360}"><span>${got?b[1]:'🔒'}</span><b>${esc(b[2])}</b><small>${esc(b[3])}</small>${got?`<em>${got}</em>`:''}</div>`}).join('')}</div></div>`};
+V.achieve=()=>{const g=gS(),H=uxHi(),L=(e,h)=>H?h:e;const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push([d.toLocaleDateString(H?'hi-IN':'en-IN',{weekday:'narrow'}),(g.days[gDay(d)]||{}).xp||0,i===0,d.toLocaleDateString(H?'hi-IN':'en-IN',{day:'numeric',month:'short'})])}
+ const mx=Math.max(g.goal,...days.map(x=>x[1])),got=Object.keys(g.badges).length;
+ return `<div class="ds"><section><h1>${L('Your achievements','आपकी उपलब्धियाँ')}</h1><p class="lead">${L('XP, streaks and badges are saved on this device','XP, लगातार दिन और बैज इसी डिवाइस पर सहेजे जाते हैं')}${db.user()?L(' for ',' · ')+esc(db.user().name):''}${H?'।':'.'}</p></section>
+ <section class="ds-form"><div><h2>${L('Last 14 days','पिछले 14 दिन')}</h2><div class="gbars">${days.map(([l,v,today,dt])=>`<div class="gbarc${today?' t':''}" title="${dt}: ${v} XP"><i style="height:${Math.max(3,100*v/mx)}%;${v>=g.goal?'':'opacity:.55'}"></i><small>${l}</small></div>`).join('')}<span class="ggoal" style="bottom:calc(22px + ${Math.round(138*g.goal/mx)}px)">${L('goal','लक्ष्य')}</span></div>
+ <div class="ds-fld"><b id="gGoal">${L('Daily goal','रोज़ का लक्ष्य')}</b><div class="ds-chips" role="group" aria-labelledby="gGoal">${[[20,L('Light','हल्का')],[50,L('Regular','नियमित')],[100,L('Serious','गंभीर')],[150,L('Intense','कठिन')]].map(([n,l])=>`<button aria-pressed="${g.goal===n}" onclick="gSetGoal(${n})">${l}, ${n} XP</button>`).join('')}</div></div></div>
+ <div class="ds-sum"><h2>${L(`${g.st.n} day streak`,`लगातार ${g.st.n} दिन`)}</h2><p>${L('Meet your goal every day to keep it going. A streak freeze covers one missed day, and you earn one every 7 days.','इसे बनाए रखने के लिए रोज़ लक्ष्य पूरा करें। स्ट्रीक फ़्रीज़ एक छूटे दिन को बचाता है और हर 7 दिन में एक मिलता है।')}</p><dl><div><dt>${L('Best streak','सबसे लंबा सिलसिला')}</dt><dd>${g.st.best}</dd></div><div><dt>${L('Streak freezes','स्ट्रीक फ़्रीज़')}</dt><dd>${g.st.fz} / 2</dd></div><div><dt>${L('Total XP','कुल XP')}</dt><dd>${g.xp}</dd></div><div><dt>${L('Questions answered','हल किए प्रश्न')}</dt><dd>${g.tot.q}</dd></div></dl><button class="ds-btn gold" onclick="go('practice')">${L('Practise now','अभी अभ्यास करें')}</button></div></section>
+ <section><div class="ds-head"><h2>${L('Badges','बैज')}</h2><span class="ds-note">${got} / ${GB.length}</span></div><div class="ds-grid">${GB.map(b=>{const d=g.badges[b[0]];return `<div class="ds-t gb${d?' got':''}"><span class="ds-ic">${d?b[1]:''}</span><span><b>${esc(b[2])}</b><small>${esc(b[3])}</small>${d?`<small>${L('Earned','मिला')} ${d}</small>`:''}</span></div>`}).join('')}</div></section></div>`};
 
 /* ---------- 3. LIVE QUIZ ---------- */
 let LQ={v:'home',set:{cls:'',subj:'',n:10,T:20,mode:'room'}};let LQR=null,_lqP=null;

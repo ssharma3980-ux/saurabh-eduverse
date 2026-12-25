@@ -223,3 +223,33 @@ nav.main button.on{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 va
 .ds-sum .ds-btn{width:100%}
 .exm{align-items:start}.exm .xpal{max-height:min(46vh,420px);overflow:auto;padding:4px}@media(min-width:861px){.exm>.card:last-child{position:sticky;top:84px}}
 .exm button{font-family:var(--b)!important;min-height:44px}.exm .xp{min-height:40px}.exm .qq{font-size:1.2rem;line-height:1.55}
+/* physics and biology worlds, NIOS, achievements */
+.pw-path b{display:block}.pw-path small{display:block}
+.pw-dom{font-size:1.15rem;margin-bottom:12px}
+.pw-ch{min-height:104px;align-items:flex-start;text-align:left}
+.pw-ch small{display:block;color:var(--dim);margin-top:3px}
+.pw-notes{margin-top:18px;border-top:1px solid var(--line)}
+.pw-notes article{display:grid;gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.pw-notes h3{font-size:1.12rem;line-height:1.3}
+.pw-notes p{max-width:68ch}.pw-notes p+p{margin-top:8px}
+.pw-f{display:grid;gap:8px;align-content:start}
+.pw-f code{font:700 1.05rem var(--b);color:var(--ink);background:var(--gold-soft);border-radius:var(--r1);padding:8px 12px;overflow-wrap:anywhere}
+@media(min-width:960px){.pw-notes article{grid-template-columns:minmax(180px,.7fr) minmax(0,1.6fr) minmax(200px,1fr)}}
+.nio-ic{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.gb:hover{border-color:var(--line)}.gb:not(.got){background:transparent}.gb:not(.got) .ds-ic{border:1.5px dashed var(--line);background:none}
+.gb.got{border-color:var(--gold)}
+/* current affairs */
+.nw-bar{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between;margin-top:20px}
+.nw-pick{min-width:min(100%,220px)}
+.nw-l{margin-top:14px;border-top:1px solid var(--line)}
+.nw-l article{display:grid;gap:10px 32px;padding:24px 0;border-bottom:1px solid var(--line)}
+.nw-l h2{font-size:clamp(1.25rem,1.7vw,1.55rem);line-height:1.25}
+.nw-m b{display:block;color:var(--act)}.nw-m span{color:var(--dim);font-size:.95rem}
+.nw-l p{max-width:70ch;margin-top:8px}.nw-l ul{margin:10px 0 0;padding-left:20px;max-width:68ch}.nw-l li{margin-top:4px}
+.nw-ex{padding:10px 14px;border-radius:var(--r1);background:var(--gold-soft)}
+@media(min-width:960px){.nw-l article{grid-template-columns:200px minmax(0,1fr)}}
+/* language hub: the same navy, paper and gold as the rest of the site */
+.ll.ll .llbanner{background:#13245A;border-radius:var(--r3);box-shadow:none}.ll.ll .llbanner h1{font-family:var(--serif);color:#fff}
+.ll.ll .llfloat i{animation:none;opacity:.12}
+.ll.ll .card{border-radius:var(--r3);box-shadow:none;border:1px solid var(--line)}
+.ll.ll .llhero{background:var(--sf);border:1px solid var(--line)}

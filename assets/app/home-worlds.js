@@ -197,13 +197,14 @@ NAV.splice(2,0,['eduverse',UXN.eduverse]);Object.assign(T.en,{eduverse:'Eduverse
 {const _goE=go;go=function(v){if(v==='eduverse'){location.href='personality/aptitude/';return}return _goE(v)}}
 Object.assign(T.en,{more:'More',live:'Quiz'});if(T.hi)Object.assign(T.hi,{more:'और',live:'क्विज़'});if(T.gu)Object.assign(T.gu,{more:'વધુ',live:'ક્વિઝ'});
 
-window.COMPETE=[{t:'Saurabh Eduverse Mega Quiz',d:'MIQ Practice Challenge',u:'competition/mega-quiz.html',e:'🏆'},{t:'IndianOil Science Quiz 4.0',d:'30-question live practice · 25 min',u:'indianoil-quiz/index.html',e:'🛢️'},{t:'IndianOil Science Quiz · Mock Test 1',d:'30 marks · picture, AV and match rounds',u:'indianoil-quiz/index.html?test=1',e:'🖼️'},{t:'IndianOil Science Quiz · Mock Test 2',d:'30 marks · picture, AV and match rounds',u:'indianoil-quiz/index.html?test=2',e:'🔬'},{t:'IndianOil Science Quiz · Mock Test 3',d:'30 marks · picture, AV and match rounds',u:'indianoil-quiz/index.html?test=3',e:'🚀'},{t:'IndianOil Science Quiz 4.0 · Sample Practice Set',d:'200-question bank · 30 random each time · practice + test',u:'indianoil-quiz/index.html?test=4',e:'🧪'}];
-V.compete=()=>`<div class="ux-ex" style="margin-top:0"><h2 class="ux-h2"><span>Competition <em>Quiz Live</em></span></h2><div class="cq">${COMPETE.map(q=>`<a class="cqc" href="${q.u}"><span>${q.e}</span><b>${q.t}</b><small>${q.d}</small><i>● LIVE</i></a>`).join('')}</div></div>`;
+window.COMPETE=[{t:'Saurabh Eduverse Mega Quiz',d:'MIQ Practice Challenge',u:'competition/mega-quiz.html'},{t:'IndianOil Science Quiz 4.0',d:'30-question live practice · 25 min',u:'indianoil-quiz/index.html'},{t:'IndianOil Science Quiz · Mock Test 1',d:'30 marks · picture, AV and match rounds',u:'indianoil-quiz/index.html?test=1'},{t:'IndianOil Science Quiz · Mock Test 2',d:'30 marks · picture, AV and match rounds',u:'indianoil-quiz/index.html?test=2'},{t:'IndianOil Science Quiz · Mock Test 3',d:'30 marks · picture, AV and match rounds',u:'indianoil-quiz/index.html?test=3'},{t:'IndianOil Science Quiz 4.0 · Sample Practice Set',d:'200-question bank · 30 random each time · practice + test',u:'indianoil-quiz/index.html?test=4'}];
+V.compete=()=>{const H=uxHi(),L=(e,h)=>H?h:e;return `<div class="ds"><section><h1>${L('Quiz competitions','क्विज़ प्रतियोगिताएँ')}</h1><p class="lead">${L('Timed rounds in the style of the big school quizzes. Play alone, or put one on the smart board for the whole class.','बड़ी स्कूल क्विज़ों जैसे समयबद्ध राउंड। अकेले खेलें या पूरी कक्षा के लिए स्मार्ट बोर्ड पर चलाएँ।')}</p></section>
+ <section><div class="ds-list">${COMPETE.map(q=>`<div class="ds-row"><div><b>${esc(q.t)}</b><small>${esc(q.d)}</small></div><div class="ds-acts"><a class="ds-btn sm" href="${q.u}">${L('Play','खेलें')}</a></div></div>`).join('')}</div></section></div>`};
 /* ================= PHYSICS WORLD (More → Physics World) ================= */
 const PW_VER='pw4';
 const PW_SUBS={phy:{dir:'data/physics-world/',art:'pw-art.js',view:'physics',name:'Physics',title:'Physics World',emo:'🌌',atom:'⚛️',
  L:{1:['Basic','Class 6–8','🌱'],2:['Standard','Class 9–10','📘'],3:['Advanced','Class 11–12','🚀'],4:['Achiever','JEE Main','🏆'],5:['NEET PYQ-style','Asked-before concepts, fresh questions','📜'],6:['NEET Expert','2027-trend, deep concepts and numericals','🎯']},
- hero:'Every physics concept from your first ruler to JEE — start with the basics and climb step by step. Short concept notes, key formulas and practice at four levels.',
+ hero:'Every physics concept from your first ruler to JEE — start with the basics and climb step by step. Short concept notes, key formulas and practice at six levels.',
  foot:'Levels: 🌱 Basic (Class 6–8) · 📘 Standard (Class 9–10) · 🚀 Advanced (Class 11–12) · 🏆 Achiever (JEE Main). All questions are original Saurabh Eduverse practice questions written to the NCERT and JEE Main syllabus; numerical answers are calculated, not copied. Checked by Saurabh Sir.'},
  bio:{dir:'data/biology-world/',art:'bw-art.js',view:'biology',name:'Biology',title:'Biology World',emo:'🧬',atom:'🧬',
  L:{1:['NEET Basic','NCERT line-by-line','🌱'],2:['NEET Standard','Concept & application','📘'],3:['NEET Achiever','PYQ-level: statements, A–R, match','🏆'],4:['NEET PYQ-style','Asked-before concepts, fresh questions','📜'],5:['NEET Expert','2027-trend: statements, A–R, match lists','🎯']},
@@ -215,7 +216,8 @@ function pwUse(x){if(pwSub!==x){pwSub=x;PWL=PW_SUBS[x].L;pwS.dom='';pwS.lvl=0}wi
 /* hand-written Hindi/Gujarati labels and concept text for Physics & Biology World, applied to the rendered page */
 const PW_VIEWS=/^(physics|biology|physicsCh|pwq|pwres)$/,pwUiP={};let pwTrBusy=0;
 function pwUiLoad(L,f){const u=f||('data/pw-ui-'+L+'.js');return pwUiP[u]||(pwUiP[u]=pwJS(u+'?v='+PW_VER).then(()=>pwTrDom()).catch(()=>{}))}
-function pwTrOne(D,s){let v=D[s];if(v!=null)return v;const nums=s.match(/-?\d+(?:\.\d+)?/g);if(nums){v=D[s.replace(/-?\d+(?:\.\d+)?/g,'#')];if(v!=null){let k=0;return v.replace(/#(\d)?/g,(m,d)=>d?nums[+d-1]:nums[k++])}}
+const pwBare=k=>k.replace(/[\p{Extended_Pictographic}\uFE0F▶→←]/gu,'').replace(/\s+/g,' ').trim();
+function pwTrOne(D,s){let v=D[s];if(v!=null)return v;if(!D.__b){const b={};for(const k in D)if(typeof D[k]==='string'){const x=pwBare(k);if(x!==k&&!(x in b))b[x]=pwBare(D[k])}Object.defineProperty(D,'__b',{value:b,configurable:true})}if(D.__b[s]!=null)return D.__b[s];const nums=s.match(/-?\d+(?:\.\d+)?/g);if(nums){v=D[s.replace(/-?\d+(?:\.\d+)?/g,'#')];if(v!=null){let k=0;return v.replace(/#(\d)?/g,(m,d)=>d?nums[+d-1]:nums[k++])}}
  if(s.includes(' › ')){const p=s.split(' › ').map(x=>pwTrOne(D,x));if(p.every(x=>x!=null))return p.join(' › ')}
  const m=s.match(/^([^:]{2,30}:)\s+(.+)$/);if(m&&D[m[1]]!=null)return D[m[1]]+' '+(pwTrOne(D,m[2])??m[2]);
  const e=s.match(/^([^A-Za-z0-9"'(\[\]|.,–-]+\s*)(.+)$/);if(e){const r=pwTrOne(D,e[2]);if(r!=null)return e[1]+r}
@@ -264,67 +266,30 @@ function pwOpen(id){pwS.ch=id;const c=PW_MAP.chapters.find(x=>x.id===id);const l
 function pwSet(k,v){pwS[k]=v;render()}
 const pwDots=c=>LV().map(l=>`<i class="pw-dot l${l}${c.n[l]?'':' off'}" title="${PWL[l][0]}: ${c.n[l]} questions"></i>`).join('');
 V.physics=()=>{pwUse('phy');pwTrInit();return pwHub()};V.biology=()=>{pwUse('bio');pwTrInit();return pwHub()};
-function pwHub(){const X=PWS();if(pwNeed())return `<div class="card pw-load">Loading ${X.title}… ${X.emo}</div>`;
+const PW_X={hi:{'Six levels':'छह स्तर','Five levels':'पाँच स्तर','Chapters':'अध्याय','Pick a chapter':'अध्याय चुनें','Start':'शुरू करें','Timed':'समय के साथ','Untimed':'बिना समय सीमा','All sections':'सभी खंड','Mixed challenge':'मिश्रित चुनौती','Timer':'टाइमर','72 seconds for each question':'हर प्रश्न के लिए 72 सेकंड'},gu:{'Six levels':'છ સ્તર','Five levels':'પાંચ સ્તર','Chapters':'પ્રકરણો','Pick a chapter':'પ્રકરણ પસંદ કરો','Start':'શરૂ કરો','Timed':'સમય સાથે','Untimed':'સમય મર્યાદા વગર','All sections':'બધા વિભાગો','Mixed challenge':'મિશ્ર પડકાર','Timer':'ટાઈમર','72 seconds for each question':'દરેક પ્રશ્ન માટે 72 સેકન્ડ'}};
+const pwT=x=>(PW_X[store.get('lang','en')]||{})[x]||x;
+const pwPress=(on,js,label)=>`<button type="button" aria-pressed="${!!on}" onclick="${js}">${label}</button>`;
+const pwCount=()=>`<div class="ds-fld"><b id="pwN">Number of questions</b><div class="ds-chips" role="group" aria-labelledby="pwN">${[10,20,30,50].map(n=>pwPress(pwS.n===n,`pwSet('n',${n})`,n)).join('')}</div></div>
+ <div class="ds-fld"><b id="pwC">${pwT('Timer')}</b><div class="ds-chips" role="group" aria-labelledby="pwC">${pwPress(!pwS.timed,"pwSet('timed',false)",pwT('Untimed'))}${pwPress(pwS.timed,"pwSet('timed',true)",pwT('Timed'))}</div>${pwS.timed?`<p class="ds-note">${pwT('72 seconds for each question')}</p>`:''}</div>`;
+function pwHub(){const X=PWS();if(pwNeed())return `<div class="ds"><p class="ds-note" role="status">Loading ${X.title}…</p></div>`;
  const M=PW_MAP,f=pwS.dom;const doms=M.domains.filter(d=>!f||d.id===f);
- return `<div class="pw">
- <button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go('more')">← All sections</button>
- <section class="pw-hero ${pwSub}"><div><p class="eye">New · ${X.title}</p><h1>${X.title} ${X.emo}</h1><p>${X.hero}</p>
- <div class="pw-stats"><span><b>${M.chapters.length}</b> chapters</span><span><b>${M.total.toLocaleString('en-IN')}</b> practice questions</span><span><b>${LV().length}</b> levels</span></div></div>
- <div class="pw-orb" aria-hidden="true"><span>${X.atom}</span><i></i><i></i><i></i></div></section>
- <h2 class="pw-h2">Your learning path</h2>
- <div class="pw-path">${LV().map(l=>{const n=M.chapters.reduce((s,c)=>s+c.n[l],0);return `<div class="pw-lv l${l}"><span class="pw-lvi">${PWL[l][2]}</span><b>${l}. ${PWL[l][0]}</b><small>${PWL[l][1]} · ${n.toLocaleString('en-IN')} Q</small><button class="btn sm" onclick="pwMixed(${l})">Mixed challenge ▶</button></div>`}).join('<span class="pw-arr" aria-hidden="true">→</span>')}</div>
- <div class="pw-opts"><span class="dim small">Questions per practice:</span>${[10,20,30,50].map(n=>`<button class="chip${pwS.n===n?' on':''}" onclick="pwSet('n',${n})">${n}</button>`).join('')}<button class="chip${pwS.timed?' on':''}" onclick="pwSet('timed',${!pwS.timed})">⏱ ${pwS.timed?'Timed':'Untimed'}</button></div>
- <div class="pw-filter"><button class="chip${!f?' on':''}" onclick="pwSet('dom','')">All topics</button>${M.domains.map(d=>`<button class="chip${f===d.id?' on':''}" onclick="pwSet('dom','${d.id}')">${d.icon} ${esc(d.name)}</button>`).join('')}</div>
- ${doms.map(d=>`<h2 class="pw-h2">${d.icon} ${esc(d.name)}</h2><div class="pw-grid">${M.chapters.filter(c=>c.dom===d.id).map(c=>`<button class="pw-card" onclick="pwOpen('${c.id}')"><span class="pw-ci">${c.icon}</span><b>${esc(c.title)}</b><small>${esc(c.cls)}</small><span class="pw-dots">${pwDots(c)}</span><em>${pwTot(c)} questions</em></button>`).join('')}</div>`).join('')}
- <p class="small dim" style="margin-top:18px">${X.foot}</p></div>`}
-V.physicsCh=()=>{if(pwNeed())return '<div class="card pw-load">Loading… 🌌</div>';
+ return `<div class="ds pw"><section><button class="ds-link" onclick="go('more')">${pwT('All sections')}</button><h1>${X.title}</h1><p class="lead">${X.hero}</p></section>
+ <section><div class="ds-head"><h2>Your learning path</h2></div>
+ <div class="ds-form"><div><div class="ds-chs pw-path">${LV().map(l=>{const n=M.chapters.reduce((s,c)=>s+c.n[l],0);return `<div><div><b>${l}. ${PWL[l][0]}</b><small class="ds-note">${PWL[l][1]}</small></div><em>${n.toLocaleString('en-IN')}</em><button class="ds-btn sm alt" onclick="pwMixed(${l})">${pwT('Mixed challenge')}</button></div>`}).join('')}</div></div>
+ <div>${pwCount()}<p class="ds-note"><span>${M.chapters.length} chapters</span>, <span>${M.total.toLocaleString('en-IN')} practice questions</span></p></div></div></section>
+ <section><div class="ds-head"><h2>${pwT('Pick a chapter')}</h2></div><div class="ds-chips" role="group" aria-label="${pwT('Chapters')}">${pwPress(!f,"pwSet('dom','')",'All topics')}${M.domains.map(d=>pwPress(f===d.id,`pwSet('dom','${d.id}')`,esc(d.name))).join('')}</div></section>
+ <section>${doms.map(d=>`<div class="ds-sec"><h3 class="pw-dom">${esc(d.name)}</h3><div class="ds-grid">${M.chapters.filter(c=>c.dom===d.id).map(c=>`<button class="ds-t pw-ch" onclick="pwOpen('${c.id}')"><span><b>${esc(c.title)}</b><small>${esc(c.cls)}</small><small>${pwTot(c)} questions</small></span></button>`).join('')}</div></div>`).join('')}</section>
+ <p class="ds-note">${X.foot.replace(/[\p{Extended_Pictographic}\uFE0F] ?/gu,'')}</p></div>`}
+V.physicsCh=()=>{if(pwNeed())return '<div class="ds"><p class="ds-note" role="status">Loading…</p></div>';
  const c=PW_MAP.chapters.find(x=>x.id===pwS.ch);if(!c)return pwHub();pwTrInit();if(pwTrOk(c.id)){const L=store.get('lang','en');pwUiLoad(L,PWS().dir+L+'/n-'+c.id+'.js')}
- const ls=LV().filter(l=>c.notes[l]);const tab=c.notes[pwS.tab]?pwS.tab:ls[0];const qls=LV().filter(l=>c.n[l]);
- return `<div class="pw">
- <button class="btn ghost sm" style="flex:0;margin-bottom:12px" onclick="go(PWS().view)">← ${PWS().title}</button>
- <section class="pw-chead"><span class="pw-ci big">${c.icon}</span><div><p class="eye">${esc(c.cls)}</p><h1>${esc(c.title)}</h1><span class="pw-dots">${pwDots(c)}</span> <span class="small dim">${pwTot(c)} practice questions</span>${pwTrNote(c.id)}</div></section>
- <h2 class="pw-h2">📖 Learn the concepts</h2>
- <div class="pw-tabs">${ls.map(l=>`<button class="pw-tab l${l}${l===tab?' on':''}" onclick="pwSet('tab',${l})">${PWL[l][2]} ${PWL[l][0]}<small>${PWL[l][1]}</small></button>`).join('')}</div>
- <div class="pw-notes">${c.notes[tab].map(([t,b,fs,dg,deep,tip])=>`<article class="pw-note l${tab}"><h3>${t}</h3>${b?`<p>${b}</p>`:''}${deep?`<p class="pw-deep">💡 ${deep}</p>`:''}${fs.length?`<div class="pw-f">${fs.map(x=>x.length>48?`<p class="pw-fl">• ${x}</p>`:`<code>${x}</code>`).join('')}</div>`:''}</article>`).join('')}</div>
- ${ls.length>1&&ls.indexOf(tab)<ls.length-1?`<button class="btn ghost sm" style="margin-top:10px" onclick="pwSet('tab',${ls[ls.indexOf(tab)+1]})">Next level: ${PWL[ls[ls.indexOf(tab)+1]][0]} →</button>`:''}
- <h2 class="pw-h2">✍️ Practise</h2>
- <div class="card pw-prac">
-  <p class="small dim">Level</p><div class="pw-opts"><button class="chip${!pwS.lvl?' on':''}" onclick="pwSet('lvl',0)">All levels (${pwTot(c)})</button>${qls.map(l=>`<button class="chip${pwS.lvl===l?' on':''}" onclick="pwSet('lvl',${l})">${PWL[l][2]} ${PWL[l][0]} (${c.n[l]})</button>`).join('')}</div>
-  <p class="small dim">Number of questions</p><div class="pw-opts">${[10,20,30,50].map(n=>`<button class="chip${pwS.n===n?' on':''}" onclick="pwSet('n',${n})">${n}</button>`).join('')}<button class="chip${pwS.timed?' on':''}" onclick="pwSet('timed',${!pwS.timed})">⏱ ${pwS.timed?'Timed (72 s per question)':'Untimed'}</button></div>
-  <button class="btn p" style="margin-top:12px" onclick="pwStart()">Start practice ▶</button>
- </div></div>`};
-{const st=document.createElement('style');st.textContent=`
-.pw h1{font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15}.pw-load{text-align:center;padding:40px}
-.pw-hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:24px;border-radius:26px;color:#fff;background:radial-gradient(circle at 85% 20%,rgba(255,216,107,.35),transparent 40%),linear-gradient(135deg,#1E3A8A,#4F46E5 55%,#0EA5E9);box-shadow:0 18px 40px rgba(30,58,138,.3)}
-.pw-hero .eye{color:#FFE7A3}.pw-hero p{color:rgba(255,255,255,.92);max-width:640px;margin-top:6px}
-.pw-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pw-stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:.9rem}
-.pw-orb{position:relative;width:120px;height:120px;display:grid;place-items:center;font-size:3rem}
-.pw-orb i{position:absolute;inset:0;border:2px solid rgba(255,255,255,.55);border-radius:50%;transform:rotateX(70deg) rotateZ(0deg);animation:pwspin 6s linear infinite}
-.pw-orb i:nth-child(3){animation-duration:8s;transform:rotateX(70deg) rotateY(60deg)}.pw-orb i:nth-child(4){animation-duration:10s;transform:rotateX(70deg) rotateY(-60deg)}
-@keyframes pwspin{to{rotate:360deg}}@media (prefers-reduced-motion:reduce){.pw-orb i{animation:none}}
-@media (max-width:620px){.pw-hero{grid-template-columns:1fr}.pw-orb{display:none}}
-.pw-h2{font-size:1.2rem;margin:22px 0 10px}
-.pw-path{display:flex;gap:8px;align-items:stretch;overflow-x:auto;padding-bottom:4px}.pw-arr{align-self:center;color:var(--dim);font-size:1.3rem}
-.pw-lv{flex:1 0 150px;display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:18px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh);border-top:5px solid var(--pwc)}
-.pw-lv small{color:var(--dim)}.pw-lv .btn{margin-top:auto}.pw-lvi{font-size:1.6rem}
-.l1{--pwc:#22C55E}.l2{--pwc:#0EA5E9}.l3{--pwc:#8B5CF6}.l4{--pwc:#F59E0B}.l5{--pwc:#DB2777}.l6{--pwc:#0D9488}
-.pw-opts,.pw-filter{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
-.pw .chip{border:1px solid var(--line);background:var(--sf);border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer;color:inherit}
-.pw .chip.on{background:#1E3A8A;color:#fff;border-color:#1E3A8A}
-.pw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
-.pw-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(170deg,var(--sf),rgba(14,165,233,.06));box-shadow:var(--sh);cursor:pointer;color:inherit;font:inherit;transition:transform .15s}
-.pw-card:hover{transform:translateY(-3px)}.pw-card small{color:var(--dim)}.pw-card em{font-style:normal;font-size:.85rem;color:#4F46E5;margin-top:auto}
-.pw-ci{font-size:1.8rem}.pw-ci.big{font-size:3rem}
-.pw-dots{display:inline-flex;gap:4px}.pw-dot{width:10px;height:10px;border-radius:50%;background:var(--pwc)}.pw-dot.off{opacity:.18}
-.pw-chead{display:flex;gap:14px;align-items:center;padding:18px;border-radius:22px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh)}
-.pw-tabs{display:flex;gap:8px;flex-wrap:wrap}
-.pw-tab{display:flex;flex-direction:column;align-items:flex-start;padding:8px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sf);cursor:pointer;font:inherit;color:inherit;border-bottom:4px solid transparent}
-.pw-tab small{color:var(--dim);font-size:.75rem}.pw-tab.on{border-bottom-color:var(--pwc);box-shadow:var(--sh);font-weight:700}
-.pw-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:12px}
-.pw-note{padding:16px;border-radius:18px;background:var(--sf);border:1px solid var(--line);border-left:5px solid var(--pwc);box-shadow:var(--sh)}
-.pw-note h3{font-size:1.05rem;margin-bottom:6px}.pw-note p{line-height:1.55}
-.pw-f{display:flex;flex-direction:column;gap:6px;margin-top:10px}.pw-f code{font-family:inherit;background:rgba(79,70,229,.08);border:1px dashed rgba(79,70,229,.35);border-radius:10px;padding:6px 10px;font-weight:600}
-.pw-prac .small{margin-top:6px}.pw-fl{margin:0;line-height:1.5;font-size:.93rem}.pw-hero.bio{background:radial-gradient(circle at 85% 20%,rgba(253,230,138,.35),transparent 40%),linear-gradient(135deg,#065F46,#0E7490 55%,#7C3AED)}.pw-deep{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(251,191,36,.12);font-size:.93rem;line-height:1.5}`;document.head.appendChild(st)}
+ const ls=LV().filter(l=>c.notes[l]);const tab=c.notes[pwS.tab]?pwS.tab:ls[0];const qls=LV().filter(l=>c.n[l]),nx=ls[ls.indexOf(tab)+1];
+ return `<div class="ds pw"><section><button class="ds-link" onclick="go(PWS().view)">${PWS().title}</button><h1>${esc(c.title)}</h1><p class="lead"><span>${esc(c.cls)}</span>, <span>${pwTot(c)} practice questions</span></p>${pwTrNote(c.id)}</section>
+ <section><div class="ds-head"><h2>Learn the concepts</h2></div><div class="ds-chips" role="group" aria-label="Level">${ls.map(l=>pwPress(l===tab,`pwSet('tab',${l})`,`<span>${PWL[l][0]}</span>`)).join('')}</div>
+ <div class="pw-notes">${c.notes[tab].map(([t,b,fs,dg,deep,tip])=>`<article><h3>${t}</h3><div>${b?`<p>${b}</p>`:''}${deep?`<p class="ds-note">${deep}</p>`:''}</div>${fs.length?`<div class="pw-f">${fs.map(x=>x.length>48?`<p>${x}</p>`:`<code>${x}</code>`).join('')}</div>`:''}</article>`).join('')}</div>
+ ${nx?`<button class="ds-link" onclick="pwSet('tab',${nx})">Next level: ${PWL[nx][0]}</button>`:''}</section>
+ <section class="ds-form"><div><h2>Practise</h2><div class="ds-fld"><b id="pwL">Level</b><div class="ds-chips" role="group" aria-labelledby="pwL">${pwPress(!pwS.lvl,"pwSet('lvl',0)",`All levels (${pwTot(c)})`)}${qls.map(l=>pwPress(pwS.lvl===l,`pwSet('lvl',${l})`,`<span>${PWL[l][0]}</span>&nbsp;(${c.n[l]})`)).join('')}</div></div>${pwCount()}</div>
+ <div class="ds-sum"><h2>${esc(c.title)}</h2><p>${pwS.lvl?PWL[pwS.lvl][0]:`All levels (${pwTot(c)})`}</p><button class="ds-btn gold" onclick="pwStart()">Start practice</button></div></section></div>`};
+{const st=document.createElement('style');st.textContent=`.l1{--pwc:#22C55E}.l2{--pwc:#0EA5E9}.l3{--pwc:#8B5CF6}.l4{--pwc:#F59E0B}.l5{--pwc:#DB2777}.l6{--pwc:#0D9488}`;document.head.appendChild(st)}
 /* ===== Physics World · learn-mode player (answer analysis + performance dashboard) ===== */
 let pwZ=null;
 function pwArt(){const x=pwSub;window.PW_ARTL=window.PW_ARTL||{};if(PW_ARTL[x])return Promise.resolve();return pwJS(PW_SUBS[x].dir+PW_SUBS[x].art+'?v='+PW_VER).then(()=>{PW_ARTL[x]=1}).catch(()=>{})}
@@ -654,18 +619,16 @@ const KB_DRIVE={"6": "1QZTgkaEEu3NShmttPvxQHBa-wI9rM2MP", "7": "1AOATvkGdV3yygkN
 
 /* ===== Kaushal Bodh menu: choose class → notes PDF + project practice ===== */
 let KBSEL=store.get('kbCls',6);
-V.kaushal=()=>{const c=KBSEL,chs=(CHAP['Class '+c]||{})[KB]||[];const col={6:'#2563EB',7:'#7C3AED',8:'#DB2777'}[c];
- return `<section class="kbh"><div><p class="eye" style="color:#F4D58D">Skill Education · NCERT</p><h2>🛠️ Kaushal Bodh</h2><p>Choose your class to read the Q&amp;A notes and practise every project.</p></div></section>
- <div class="kbtabs">${[6,7,8].map(n=>`<button class="${n===c?'on':''}" onclick="KBSEL=${n};store.set('kbCls',${n});render()"><b>Class ${n}</b><small>${qCount(q=>q.cls==='Class '+n&&q.subj===KB)} questions</small></button>`).join('')}</div>
- <div class="card kbpdf" style="--c:${col}"><div style="font-size:2.6rem">📘</div><div style="flex:1"><h3 style="margin:0">Class ${c} — Question &amp; Answer Notes (PDF)</h3><p class="dim small" style="margin:4px 0 0">NCERT book questions with model answers · short &amp; long answers · MCQs with answer key</p></div>
- <a class="btn" href="library/kaushal-bodh-class-${c}-qa.pdf" target="_blank" rel="noopener">📄 Open</a><a class="btn ghost" href="library/kaushal-bodh-class-${c}-qa.pdf" download>⬇ Download</a><a class="btn" href="library/kaushal-bodh-class-${c}-guide.pdf" target="_blank" rel="noopener">📘 Complete Guide</a><a class="btn ghost" href="https://drive.google.com/uc?export=download&id=${KB_DRIVE[c]}" target="_blank" rel="noopener">☁️ Drive</a></div>
- <h3 style="margin:18px 0 10px">Practise project-wise</h3><div class="grid">${chs.map((ch,i)=>{const n=qCount(q=>q.cls==='Class '+c&&q.subj===KB&&q.chap===ch);return `<div class="card tile" style="--c:${['#16A34A','#0EA5A4','#EA580C','#7C3AED','#DB2777','#2563EB','#CA8A04'][i%7]}"><div class="ico">${['🌱','🦋','⚙️','💻','🏛️','🥗','🎪'][i%7]}</div><h3>${esc(ch.replace(/^Project \d+: /,''))}</h3><p class="dim small">${esc(ch.match(/^Project \d+/)?ch.match(/^Project \d+/)[0]:'Event')} · ${n} questions</p><button class="btn sm" style="align-self:flex-start" ${n?'':'disabled'} onclick="pf={...pf,mode:'school',board:'CBSE',cls:'Class ${c}',subj:KB,chap:${esc(JSON.stringify(ch))},diff:'',qt:'',num:${Math.max(5,Math.min(n,10))}};startQuiz()">▶ Practise</button></div>`}).join('')}</div>
- <p class="dim small" style="margin-top:14px">Project list follows the NCERT Kaushal Bodh Activity Books (2026-27). Questions and answers are original practice material by Saurabh Eduverse.</p>`};
+V.kaushal=()=>{const c=KBSEL,chs=(CHAP['Class '+c]||{})[KB]||[],H=uxHi(),L=(e,h)=>H?h:e;
+ const row=ch=>{const n=qCount(q=>q.cls==='Class '+c&&q.subj===KB&&q.chap===ch),m=ch.match(/^Project (\d+): (.*)/);return `<div><div><b>${esc(m?m[2]:ch)}</b><small class="ds-note">${m?L('Project ','परियोजना ')+m[1]:L('Event','कार्यक्रम')}</small></div><em>${n} ${L('questions','प्रश्न')}</em><button class="ds-btn sm alt" ${n?'':'disabled'} onclick="pf={...pf,mode:'school',board:'CBSE',cls:'Class ${c}',subj:KB,chap:${esc(JSON.stringify(ch))},diff:'',qt:'',num:${Math.max(5,Math.min(n,10))}};startQuiz()">${L('Practise','अभ्यास')}</button></div>`};
+ return `<div class="ds"><section><h1>${L('Kaushal Bodh','कौशल बोध')}</h1><p class="lead">${L('Skill education projects from the NCERT activity books, with notes, solutions and practice for each one.','NCERT गतिविधि पुस्तकों की कौशल शिक्षा परियोजनाएँ, हर एक के नोट्स, हल और अभ्यास के साथ।')}</p>
+ <div class="ds-chips" role="group" aria-label="${L('Class','कक्षा')}" style="margin-top:18px">${[6,7,8].map(n=>`<button aria-pressed="${n===c}" onclick="KBSEL=${n};store.set('kbCls',${n});render()">${L('Class','कक्षा')} ${n}</button>`).join('')}</div></section>
+ <section class="ds-form"><div><h2>${L('Projects','परियोजनाएँ')}</h2><div class="ds-chs">${chs.map(row).join('')}</div></div>
+ <div class="ds-sum"><h2>${L(`Class ${c} books`,`कक्षा ${c} की पुस्तकें`)}</h2><p>${L('Model answers, MCQs with an answer key, and a complete guide with NCERT solutions.','आदर्श उत्तर, उत्तर कुंजी सहित MCQ और NCERT हल वाली पूरी गाइड।')}</p>
+ <a class="ds-btn gold" href="library/kaushal-bodh-class-${c}-guide.pdf" target="_blank" rel="noopener">${L('Open the complete guide','पूरी गाइड खोलें')}</a><a class="ds-link" href="library/kaushal-bodh-class-${c}-qa.pdf" target="_blank" rel="noopener">${L('Question and answer notes','प्रश्नोत्तर नोट्स')}</a><a class="ds-link" href="library/kaushal-bodh-class-${c}-qa.pdf" download>${L('Download the notes','नोट्स डाउनलोड करें')}</a><a class="ds-link" href="https://drive.google.com/uc?export=download&id=${KB_DRIVE[c]}" target="_blank" rel="noopener">${L('Get them from Google Drive','Google Drive से लें')}</a></div></section>
+ <p class="ds-note">${L('The project list follows the NCERT Kaushal Bodh Activity Books (2026-27). Questions and answers are original practice material by Saurabh Eduverse.','परियोजना सूची NCERT कौशल बोध गतिविधि पुस्तकों (2026-27) के अनुसार है। प्रश्न और उत्तर Saurabh Eduverse की मूल अभ्यास सामग्री हैं।')}</p></div>`};
 /* Kaushal Bodh lives in More (not the top menu) */
 Object.assign(T.en,{kaushal:'Kaushal Bodh'});if(T.hi)T.hi.kaushal='कौशल बोध';if(T.gu)T.gu.kaushal='કૌશલ બોધ';
-document.head.insertAdjacentHTML('beforeend',`<style>.kbh{border-radius:26px;padding:28px 26px;margin:6px 0 16px;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#1E3A8A,#0B1F4D 60%,#060F2B);border-bottom:3px solid #D4AF37}.kbh h2{color:#fff;font:700 clamp(1.8rem,4vw,2.6rem) Georgia,serif;margin:4px 0}.kbh p{opacity:.9;margin:0}
-.kbtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.kbtabs button{border:2px solid var(--line);background:var(--sf);border-radius:18px;padding:14px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}.kbtabs button b{font:700 1.25rem Georgia,serif}.kbtabs button small{color:var(--dim)}.kbtabs button.on{background:linear-gradient(135deg,#1E3A8A,#0B1F4D);color:#fff;border-color:#D4AF37}.kbtabs button.on small{color:#F4D58D}
-.kbpdf{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-left:6px solid var(--c)!important}</style>`);
 
 /* ===== Religion: read aloud (original text + explanation) ===== */
 function fxLang(t){if(/[਀-੿]/.test(t))return'pa-IN';if(/[؀-ۿ]/.test(t))return'ar-SA';if(/[ऀ-ॿ]/.test(t))return'hi-IN';return'en-IN'}
