@@ -27,6 +27,7 @@ BUCKETS = 4096
 NONE = "none"
 WEIGHT = {"w": 1.0, "b": 0.7, "c": 0.45}
 SURE, SURE_BLIND = 0.12, 0.45        # least probability for a lesson, with and without one of its own terms in the question
+ASKING = frozenset("state difference different antar fark law laws niyam अंतर फ़र्क नियम लिखिए".split())      # words a stored question may have more than the student's
 CLOSE = 0.60                 # least likeness to a stored question to give its stored answer
 
 ENDINGS = ("ियों", "ियाँ", "ाओं", "ों", "ें", "े", "ा", "ी", "s")
@@ -123,7 +124,7 @@ class Brain:
         self.classes, self.idf, self.weights, self.bias, self.lessons = classes, idf, weights, bias, lessons
         self._names = {k: [words(n) for n in v["names"]] for k, v in lessons.items()}
         self._terms = {k: [words(n) for n in v["names"] + v["also"]] for k, v in lessons.items()}
-        self._stored = {k: [(self.vector(q), j) for j, a in enumerate(v["answers"]) for q in a["ask"]] + [(self.vector(q), -1) for q in v["ask"]] for k, v in lessons.items()}
+        self._stored = {k: [(self.vector(q), j, [w for w in words(q) if w not in STOP and w not in ASKING]) for j, a in enumerate(v["answers"]) for q in a["ask"]] + [(self.vector(q), -1, []) for q in v["ask"]] for k, v in lessons.items()}
         self._exact = self._exactly()          # a question that is written in a lesson word for word always opens that lesson
         self._heads = {k: [[[w for w in words(n) if w not in STOP] for n in [*s["name"], *s.get("names", [])]] for s in v["steps"]] for k, v in lessons.items()}
         self._steps = {k: [Counter(words(" ".join(s["name"] * 2 + s["say"] + s["parts"] + s.get("more", [])))) for s in v["steps"]] for k, v in lessons.items()}
@@ -176,8 +177,10 @@ class Brain:
         whole = any(name == [w for w in all_words if w in name] for name in self._names[topic])
         only_name = all(any(near(w, n) for n in named) for w in ws)
         v = self.vector(text)
-        like, answer = max(((sum(x * q.get(i, 0.0) for i, x in v.items()), j) for q, j in self._stored[topic]), default=(0.0, -1), key=lambda t: t[0])
-        if like >= CLOSE and answer >= 0:
+        like, answer, about = max(((sum(x * q.get(i, 0.0) for i, x in v.items()), j, h) for q, j, h in self._stored[topic]), default=(0.0, -1, []), key=lambda t: t[0])
+        # "what is force" only names the lesson, so it must not get the answer to "what is the unit of force"
+        narrower = only_name and not all(any(near(w, h) for w in all_words) for h in about)
+        if like >= CLOSE and answer >= 0 and not narrower:
             return Match(topic, p, "answer", lesson["answers"][answer]["step"], answer)
         for i, heads in enumerate(self._heads[topic]):                # the question is the name of one step, like "fertilisation"
             if i and any(len(h) == len(ws) and all(near(a, b) for a, b in zip(h, ws)) for h in heads):

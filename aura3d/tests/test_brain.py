@@ -60,6 +60,14 @@ def test_naming_a_lesson_plays_all_of_it():
         assert (m.topic, m.kind, m.step) == (t, "lesson", 0), q
 
 
+def test_a_general_question_does_not_get_a_narrow_answer():
+    for q, t in {"sabun kaise kaam karta hai": "soap", "rust kya hai": "rust", "what is force": "force", "what is pressure": "pressure", "acid kaise kaam karta hai": "acid", "गति क्या है": "motion"}.items():
+        m = tutor().brain.ask(q)
+        assert (m.topic, m.kind) == (t, "lesson"), q
+    m = tutor().brain.ask("what is distillation")
+    assert (m.topic, m.kind, m.step) == ("separation", "step", 2)
+
+
 def test_naming_a_step_opens_that_step():
     for q, want in {"what is acceleration": ("speed", 2), "what is fertilisation": ("fertilisation", 1), "metaphase kya hai": ("mitosis", 1), "त्वरण क्या है": ("speed", 2), "what is mitochondria": ("cell", 2), "what is redox reaction": ("reactiontype", 4), "tyndall effect kya hai": ("solution", 2), "what is a micelle": ("soap", 1), "isomers": ("hydrocarbon", 2), "what is a triple bond": ("covalent", 1), "फुलरीन क्या है": ("carbon", 3)}.items():
         m = tutor().brain.ask(q)

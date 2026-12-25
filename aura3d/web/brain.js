@@ -4,7 +4,7 @@
 'use strict';
 const A = window.AuraBrain = window.AuraBrain || {};
 if (!A.base) A.base = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '';
-const WEIGHT = { w: 1, b: .7, c: .45 }, SURE = .12, BLIND = .45, CLOSE = .6, enc = new TextEncoder();
+const WEIGHT = { w: 1, b: .7, c: .45 }, SURE = .12, BLIND = .45, CLOSE = .6, ASKING = new Set('state difference different antar fark law laws niyam अंतर फ़र्क नियम लिखिए'.split(' ').map(w => w.normalize('NFC'))), enc = new TextEncoder();
 let B = null, loading = null;
 
 const words = t => (t.toLowerCase().normalize('NFC').replace(/['’]s/g, ' ').replace(/[\u200c\u200d]/g, '').match(/[\p{L}\p{M}\p{N}]+/gu) || []);
@@ -57,9 +57,11 @@ function match(text) {
 function inside(topic, L, p, text, every, ws) {
   const named = [...new Set(L.nameWords.flat())], isName = w => named.includes(w);
   const whole = L.nameWords.some(n => { const h = every.filter(w => n.includes(w)); return h.length === n.length && h.every((w, i) => w === n[i]); }), only = ws.every(w => named.some(n => near(w, n)));
-  const v = vector(text); let like = 0, answer = -1, first = true;
-  for (const [q, j] of L.stored) { let s = 0; for (const [i, x] of v) s += x * (q.get(i) || 0); if (first || s > like) { like = s; answer = j; first = false; } }
-  if (like >= CLOSE && answer >= 0) return { topic, p, kind: 'answer', step: L.answers[answer].step, answer };
+  const v = vector(text); let like = 0, answer = -1, first = true, about = [];
+  for (const [q, j, h] of L.stored) { let s = 0; for (const [i, x] of v) s += x * (q.get(i) || 0); if (first || s > like) { like = s; answer = j; about = h; first = false; } }
+  /* "what is force" only names the lesson, so it must not get the answer to "what is the unit of force" */
+  const narrower = only && !about.every(h => every.some(w => near(w, h)));
+  if (like >= CLOSE && answer >= 0 && !narrower) return { topic, p, kind: 'answer', step: L.answers[answer].step, answer };
   for (let i = 1; i < L.heads.length; i++) if (L.heads[i].some(h => h.length === ws.length && h.every((x, j) => near(x, ws[j])))) return { topic, p, kind: 'step', step: i, answer: -1 };
   if (like >= .8 || (only && whole)) return { topic, p, kind: 'lesson', step: 0, answer: -1 };
   const use = ws.filter(w => !isName(w) || ws.length === 1), got = L.words.map(m => use.reduce((s, w) => s + Math.min(4, m.reduce((a, [x, n]) => a + (near(w, x) ? n : 0), 0)) * B.idf[bucket('w:' + w)], 0));
@@ -74,7 +76,7 @@ function use(data) {
   for (const L of Object.values(B.lessons)) {
     L.nameWords = L.names.map(words); L.alsoWords = [...new Set(L.also.flatMap(words))]; L.terms = [...L.names, ...L.also].map(words);
     L.heads = L.steps.map(s => [...s.name, ...(s.names || [])].map(n => words(n).filter(w => !B.stop.has(w))));
-    L.stored = [...L.answers.flatMap((a, j) => a.ask.map(q => [vector(q), j])), ...L.ask.map(q => [vector(q), -1])];
+    L.stored = [...L.answers.flatMap((a, j) => a.ask.map(q => [vector(q), j, words(q).filter(w => !B.stop.has(w) && !ASKING.has(w))])), ...L.ask.map(q => [vector(q), -1, []])];
     L.words = L.steps.map(s => { const n = new Map(); for (const w of words([...s.name, ...s.name, ...s.say, ...s.parts, ...(s.more || [])].join(' '))) n.set(w, (n.get(w) || 0) + 1); return [...n]; });
   }
   for (const [id, L] of Object.entries(B.lessons)) for (const q of [...L.names, ...L.ask, ...L.answers.flatMap(a => a.ask), ...L.steps.flatMap(s => s.more || [])]) { const w = words(q).join(' '); if (!B.exact.has(w)) B.exact.set(w, id); }
