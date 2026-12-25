@@ -1,6 +1,6 @@
 # Project status
 
-The redesign went live on 26 December 2026, India time (commit `2fb4f5e` on `hostinger`), after the owner said yes. Work continues on `update/opus-advanced-redesign`.
+The redesign went live on 26 December 2026, India time (commit `2fb4f5e` on `hostinger`), after the owner said yes. The second release puts every earlier section back in view for every visitor: the owner wants the theme to change, never the content. Work continues on `update/opus-advanced-redesign`.
 The live site runs from the `hostinger` branch. Start with [CHECKPOINT.md](CHECKPOINT.md) to continue the work.
 
 ## Areas

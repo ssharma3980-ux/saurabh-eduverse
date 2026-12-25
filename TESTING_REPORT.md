@@ -1,12 +1,12 @@
 # Testing report
 
-Last run on 25 December 2026 on this branch, on a local copy (PHP built-in server, Chromium). The live site was not tested by these tools.
+Last run on 26 December 2026 (India time) on this branch, on a local copy (PHP built-in server, Chromium). The live site was not tested by these tools.
 
 | Check | Command | Result |
 |---|---|---|
 | Server rules | `node --test qa/tests/*.test.mjs` | 26 passed, 0 failed |
 | Main journeys: home, class, chapter practice, results, language, theme | `node qa/browser/flow.mjs` | passed |
-| First choice, five homes and menus, direct links, no question counts, English, Hindi and Gujarati | `node qa/browser/who.mjs` | passed |
+| First choice, five homes, the full menu, every earlier section in view, JEE/NEET/CA under both kinds of student, direct links, no question counts, English, Hindi and Gujarati | `node qa/browser/who.mjs` | passed |
 | Revision, tests, results and library | `node qa/browser/learn.mjs` | passed |
 | Pages open cleanly, 390 and 1366 wide | `node qa/browser/smoke.mjs` | passed |
 | Every page and game (135 routes), 390 wide | same, with paths | passed, apart from the notes below |
