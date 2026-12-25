@@ -6,7 +6,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8099', out = process.argv[2] 
 const PAGES = process.argv.length > 3 ? process.argv.slice(3) : JSON.parse(fs.readFileSync(new URL('./pages.json', import.meta.url)));
 const SIZES = (process.env.SIZES || '390x844,768x1024,1366x768').split(',').map(s => s.split('x').map(Number));
 // Files that exist only on the live server (see docs/SERVER_ONLY_FILES.md)
-const SERVER_ONLY = /\/(aura|articles|world|aerotech|sports-quiz)\/|data\/(gk4|gu\/)|media\/founder-2|home\/(aura|ncert)\.webp/;
+const SERVER_ONLY = /\/(aura|articles|world|aerotech|sports-quiz)\/|\/ncert\/(img|fonts|photos|class-)|\/games\/[^?]*\/thumbnail\.webp|data\/(gk4|gu\/)|media\/founder-2|home\/(aura|ncert)\.webp/;
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 let bad = 0;
 const jobs = PAGES.flatMap(p => SIZES.map(s => [p, s]));
