@@ -17,3 +17,6 @@ The Game Zone reads `games/catalog.js` directly, so the game shows up on the sit
 
 ## Search and sharing
 `sitemap.xml` lists the home page and every game. To get the site on Google, add it in Google Search Console and submit `sitemap.xml`. Links shared on WhatsApp and other apps show `media/share.jpg`.
+
+## For developers
+Start with [PROJECT_STATUS.md](PROJECT_STATUS.md) and [CHECKPOINT.md](CHECKPOINT.md). Design and structure: [ARCHITECTURE.md](ARCHITECTURE.md). Checks: [TESTING_REPORT.md](TESTING_REPORT.md). Release and undo: [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md), [ROLLBACK_GUIDE.md](ROLLBACK_GUIDE.md).

@@ -565,7 +565,7 @@ let lab = null, cleanups = [], curIdx = -1;
 const onLeave = f => cleanups.push(f);
 const head = (tag, title, sub) => el('div', { class: 'lhead' }, el('span', { class: 'ltag' }, tag), el('h2', {}, title), sub ? el('p', { class: 'sub' }, sub) : null);
 const card = (...k) => el('div', { class: 'card' }, ...k);
-const pill = (t, c) => el('span', { class: 'pill', style: c ? `background:${c}22;color:${c}` : '' }, t);
+const pill = (t, c) => el('span', { class: 'pill', style: c ? `background:${c}44;color:var(--ink)` : '' }, t);
 function newLab(style) { lab = new Lab(); if (style) lab.style = style; return lab; }
 async function showView(L, k) {
   L.hideAll(); const pre = { top: { az: .5, el: .95 }, front: { az: .62, el: .3 }, side: { az: .95, el: .3 } }[k];

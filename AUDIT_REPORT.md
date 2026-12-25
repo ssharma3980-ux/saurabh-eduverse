@@ -1,5 +1,7 @@
 # Saurabh Eduverse — Repository Audit
 
+> Replaced by [SECURITY_AUDIT.md](SECURITY_AUDIT.md), which says what has been fixed. Kept as the original record.
+
 **Date:** 20 December 2026  
 **Repository:** `ssharma3980-ux/saurabh-eduverse`  
 **Branch reviewed:** `main`  
