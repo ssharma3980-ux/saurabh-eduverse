@@ -212,29 +212,7 @@ function homeSubjTiles(qs){const all=[...homeTally(qs).sets.values()];const cn=c
 function homeNums(qs){const T=homeTally(qs);const g=(window.EDU_GAMES||[]).length;const m=typeof MOCKS!=='undefined'?MOCKS.length:0;const f=n=>n.toLocaleString('en-IN');
  return `<div><b>${f(qs.length)}${window.banksReady?'':'+'}</b><small>practice questions</small></div><div><b>${f(T.sets.size)}</b><small>subject sets</small></div><div><b>${g}</b><small>learning games</small></div><div><b>${m}</b><small>board mock tests</small></div>`}
 function homeRefresh(){const n=document.getElementById('hNums');if(n)n.innerHTML=homeNums(db.qs());if(typeof view!=='undefined'&&view!=='home')return;const qs=db.qs(); /* speed: draw the two big home lists in separate short steps so taps are never kept waiting */setTimeout(function(){if(view!=='home')return;const a=document.getElementById('hCls');if(a)a.innerHTML=homeClsChips(qs);setTimeout(function(){if(view!=='home')return;const b=document.getElementById('hSubjWrap');if(b)b.innerHTML=homeSubjTiles(qs)},0)},0)}
-V.home=()=>{const qs=db.qs(),b=db.brand(),u=db.user();const sets=uniq(qs.map(q=>q.cls+'|'+q.subj));
- const clsCount=c=>qs.filter(q=>q.cls==='Class '+c).length;
- return `<section class="hero">
-  <div class="orb" style="width:260px;height:260px;right:-80px;bottom:-90px;background:rgba(255,255,255,.08)"></div><div class="orb" style="width:120px;height:120px;left:-40px;top:-40px;background:rgba(255,216,107,.18)"></div>
-  <div style="position:relative"><p class="eye">${u?t('hello')+', '+esc(u.name.split(' ')[0])+' 👋':esc(b.name)}</p>
-  <h1>${t('heroA')}<br>${t('heroB')}<br><em>${t('heroC')}</em></h1><p class="lead">${t('heroP')}</p>
-  <div class="row"><button class="btn" onclick="go('practice')">✍️ ${t('start')}</button><button class="btn ghost" onclick="go('exams')">🎯 ${t('mock')}</button></div>
-  <div class="hstats"><div><b>${qs.length}</b><small>questions</small></div><div><b>${sets.length}</b><small>subject sets</small></div><div><b>${db.lib().length}</b><small>chapter PDFs</small></div><div><b>${MOCKS.length}</b><small>board mocks</small></div></div></div>
-  <img class="illus hlogo" src="${db.brand().logoFull||LOGO_FULL}" alt="${esc(b.name)} logo"></section>
-
- <section class="reveal"><div class="sechead"><div><p class="eye">How it works</p><h2>Four steps to better scores</h2></div></div><br>
-  <div class="steps"><div><b>Choose</b><p>Class, subject, chapter and level</p></div><div><b>Practise</b><p>Timed or untimed, any number of questions</p></div><div><b>Analyse</b><p>Chapter-wise score and every explanation</p></div><div><b>Improve</b><p>Retry mistakes and track weak areas</p></div></div></section>
-
- <section class="reveal"><div class="sechead"><div><p class="eye">School</p><h2>Pick your class</h2><p>Free chapter-wise practice from Class 1 to Class 12, with an explanation for every answer.</p></div></div><div class="hnums" id="hNums">${homeNums(qs)}</div>
-  <div class="chips" id="hCls">${homeClsChips(qs)}</div></section>
-
- <section class="reveal"><div class="sechead"><div><p class="eye">Available now</p><h2>Start with a subject</h2><p>School subjects first, then exam papers. Tap any card to practise chapter-wise.</p></div></div><br>
-  <div id="hSubjWrap">${homeSubjTiles(qs)}</div></section>
-
- <section class="reveal card" style="background:linear-gradient(135deg,var(--t2),var(--t1))">
-  <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="font-size:3rem">🏆</div><div style="flex:1;min-width:220px"><p class="eye" style="color:var(--pur)">Board exam mocks</p><h3 style="font-size:1.35rem">CBSE objective sections, in the sample paper pattern</h3><p class="dim small">Timed, with the same mix of MCQs and Assertion–Reason questions as Section A of the official sample papers.</p></div></div>
-  <div class="mockrow">${MOCKS.map(m=>{const n=Object.values(m.plan).reduce((a,b)=>a+b,0);return `<button class="btn ghost sm" onclick="startMock('${m.id}')"><b>${esc(m.name.replace('CBSE ','').replace(' – Objective section',''))}</b><small>${n} Q · ${m.mins} min</small></button>`}).join('')}</div></section>
- ${offPapersHTML()}`};
+V.home=()=>''; /* the home page is built in assets/app/home.js */
 
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 function pool(){return db.qs().filter(q=>(!pf.cls||q.cls===pf.cls)&&(!pf.subj||q.subj===pf.subj)&&(!pf.chap||q.chap===pf.chap)&&(!pf.diff||q.diff===pf.diff))}
@@ -481,8 +459,6 @@ V.exams=()=>{const cats=Object.entries(XCAT);const sel=xf.cat?[[xf.cat,XCAT[xf.c
   if(!c.exams.some(hit))return '';return `<section><h3 style="margin-bottom:6px">${c.ico} ${esc(k)}</h3><p class="dim small" style="margin-bottom:12px">${esc(c.body)}${c.note?' · '+esc(c.note):''}</p><div class="grid">${c.exams.filter(hit).map(e=>card(e,c.col,c.url)).join('')}</div></section>`}).join('')}`};
 
 /* home: exam category tiles use the catalog */
-const _home=V.home;V.home=()=>_home().replace(/<div class="g4">\$?[\s\S]*?<\/section>$/,'')+`<section class="reveal"><div class="sechead"><div><p class="eye">Beyond school</p><h2>Exam preparation</h2><p>SSC, Railways, UPSC, your State PSC, banking, defence, teaching and more.</p></div><button class="btn ghost sm" onclick="go('exams')">See all exams →</button></div><br>
- <div class="grid">${Object.entries(XCAT).map(([k,v])=>`<div class="card tile" style="--c:${v.col}" onclick="pf={...pf,mode:'exam',cat:'${esc(k)}',state:'',exam:'',subj:'',chap:''};go('practice')"><div class="ico">${v.ico}</div><h3>${esc(k)}</h3><p class="dim small">${k==='State PSC'?STATES.length+' states':v.exams.length+' exams'}</p></div>`).join('')}</div></section>`;
 
 /* ============ EXAM SYLLABUS OUTLINES (sections → topics) ============
    Topic lists only. No marks, question counts or timings are claimed.
@@ -1151,35 +1127,6 @@ V.practice=()=>{let h=_prac3();if(pf.mode==='exam')return h;
 /* Login: remember board */
 if(store.get('board',null))pf.board=store.get('board','CBSE');
 
-/* ============ VIDEO HERO (background video: landscape on desktop, portrait on mobile) ============ */
-const _homeV=V.home;
-V.home=()=>{const h=_homeV();const i=h.indexOf('<section class="hero">');const j=h.indexOf('</section>',i)+10;if(i<0)return h;
- const old=h.slice(i,j);const m=old.match(/<div style="position:relative">([\s\S]*?)<\/div>\s*<img class="illus hlogo"/);const inner=m?m[1]:'';
- return h.slice(0,i)+`<section class="vhero" aria-label="Welcome">
-  <video id="heroVid" class="vbg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-  <div class="vshade"></div>
-  <div class="vin">${inner}</div>
-  <div class="vctl"><button class="vbtn vsnd pulse" id="vSound" onclick="heroSound()" aria-label="Unmute video">🔇 Tap for sound</button><button class="vbtn" id="vPlay" onclick="heroToggle()" aria-label="Pause video">Pause</button></div>
- </section>`+h.slice(j)};
-function heroSrc(){const tall=matchMedia('(max-width: 820px) and (orientation: portrait)').matches;return tall?['media/hero_tall.mp4','media/poster_tall.jpg']:['media/hero_wide.mp4','media/poster_wide.jpg']}
-function setupHero(){const v=document.getElementById('heroVid');if(!v)return;const [src,poster]=heroSrc();
- v.poster=poster;
- const conn=navigator.connection;if(conn&&conn.saveData){soundLabel();return}
- const start=()=>{
-  if(!v.isConnected)return; /* speed: the home page swapped this video out; do not download it */
-  if(v.dataset.src!==src){v.dataset.src=src;v.src=src}
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{const b=document.getElementById('vPlay');if(b)b.textContent='Play'}soundLabel()};
- /* Video is ~3 MB: start it only after the page has finished loading, so text and images appear first */
- if(document.readyState==='complete')setTimeout(start,300);else addEventListener('load',()=>setTimeout(start,300),{once:true})}
-function heroSound(){const v=document.getElementById('heroVid');if(!v)return;v.muted=!v.muted;store.set('heroSound',!v.muted);if(!v.muted){v.volume=.8;v.play().catch(()=>{})}soundLabel()}
-function soundLabel(){const v=document.getElementById('heroVid'),b=document.getElementById('vSound');if(!v||!b)return;
- b.textContent=v.muted?'🔇 Tap for sound':'🔊 Mute';b.setAttribute('aria-label',v.muted?'Unmute video':'Mute video');b.classList.toggle('pulse',v.muted);b.classList.toggle('on',!v.muted)}
-/* If the visitor turned sound on before, unmute on their first tap anywhere (browsers need a tap before playing sound) */
-addEventListener('pointerdown',function once(){if(store.get('heroSound',false)){const v=document.getElementById('heroVid');if(v&&v.muted){v.muted=false;v.volume=.8;v.play().catch(()=>{});soundLabel()}}removeEventListener('pointerdown',once)},{passive:true});
-function heroToggle(){const v=document.getElementById('heroVid');if(!v)return;const b=document.getElementById('vPlay');if(v.paused){v.play().catch(()=>{});b.textContent='Pause'}else{v.pause();b.textContent='Play'}}
-const _renderV=render;render=function(){_renderV();setupHero()};
-let _vr;addEventListener('resize',()=>{clearTimeout(_vr);_vr=setTimeout(setupHero,300)});
 
 /* ============ PICTURE & ANIMATED QUESTIONS (Class 1–5) ============ */
 const VQ=s=>`<div class="vq">${s}</div>`;
@@ -1621,7 +1568,6 @@ NAV.splice(4,0,['langhub','🗣️']);
 Object.assign(T.en,{langhub:'Languages'});if(T.hi)T.hi.langhub='भाषाएँ';if(T.gu)T.gu.langhub='ભાષાઓ';
 llInitCaps();
 /* home promo */
-const _homeLL=V.home;V.home=()=>{const h=_homeLL();const i=h.indexOf('</section>');const promo=`<section class="reveal"><div class="card llpromo" onclick="go('langhub')" role="button" tabindex="0"><div><p class="eye">New · Language Learning Hub</p><h2>Learn any language in <em>your</em> language 🗣️</h2><p class="dim">Hindi, Gujarati, Urdu, Tamil… English, French, Japanese and more. Reading, writing, listening and speaking with an AI tutor.</p></div><div class="llfl"><span>अ</span><span>A</span><span>ગ</span><span>ع</span><span>あ</span><span>한</span></div></div></section>`;return i<0?h+promo:h.slice(0,i+10)+promo+h.slice(i+10)};
 /* admin: optional AI endpoint for self-hosting */
 if(typeof A!=='undefined'&&A.integrations){const _aiLL=A.integrations;A.integrations=()=>_aiLL()+`<div class="card" style="margin-top:14px"><h3>🗣️ Language Hub AI</h3>
 <p>Status: <b>${LLC.sample?'✅ Connected (Claude, in this private preview)':store.get('aiEndpoint','')?'⚙️ Custom endpoint set':'❌ Not configured'}</b></p>
@@ -2094,7 +2040,6 @@ function gDayPanel(){const g=gS(),d=g.days[gDay()]||{xp:0,q:0,c:0,best:0,subj:[]
  <div class="gquests"><h3>🎯 Today's quests</h3>${qs.map(q=>{const v=Math.min(q.n,q.v(d)),done=d.claimed.includes(q.id);return `<div class="gqrow${done?' done':''}"><span class="gqi">${done?'✅':q.ic}</span><div><b>${q.t}</b><div class="gqbar"><i style="width:${100*v/q.n}%"></i></div></div><em>${done?'+20':v+'/'+q.n}</em></div>`}).join('')}</div>
  <div class="gplay"><button class="gpbtn d" onclick="startDaily()"><span>🗓️</span><b>Daily Quiz</b><small>${d.daily?`Done today · ${d.dailyPct}%`:'10 questions · new every day'}</small></button>
  <button class="gpbtn l" onclick="go('live')"><span>🎮</span><b>Live Quiz</b><small>Play with your class</small></button></div></div></div></section>`}
-const _gHome=V.home;V.home=()=>{const h=_gHome();const i=h.indexOf('</section>');return i<0?gDayPanel()+h:h.slice(0,i+10)+gDayPanel()+h.slice(i+10)};
 
 /* ---------- achievements page ---------- */
 V.achieve=()=>{const g=gS();const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=gDay(d);days.push([d.toLocaleDateString('en-IN',{weekday:'narrow'}),(g.days[k]||{}).xp||0,i===0])}
@@ -2396,7 +2341,6 @@ function pwaCard(){if(PWA.standalone||store.get('pwaHide',0))return '';if(!PWA.e
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA.ev=e;pwaBtn();if(view==='home')render()});
 window.addEventListener('appinstalled',()=>{PWA.ev=null;PWA.standalone=true;pwaBtn()});
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-{const _h=V.home;V.home=function(){return pwaCard()+_h.apply(this,arguments)}}
 {const p=new URLSearchParams(location.search).get('go');if(p&&V[p])setTimeout(()=>go(p),0)}
 setTimeout(pwaBtn,0);
 document.head.insertAdjacentHTML('beforeend',`<style>

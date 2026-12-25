@@ -317,7 +317,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&TX.ask&&view==='test')txAsk(
 UXN.test='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 10l1.2 1.2L12 9M8.5 16l1.2 1.2L12 15M14 10.5h2.5M14 16.5h2.5"/></svg>';
 {const k=NAV.findIndex(n=>n[0]==='practice');if(!NAV.some(n=>n[0]==='test'))NAV.splice(k+1,0,['test',UXN.test])}
 Object.assign(T.en,{test:'Test'});if(T.hi)T.hi.test='टेस्ट';if(T.gu)T.gu.test='ટેસ્ટ';
-{const _m=V.more;V.more=function(){const h=_m.apply(this,arguments),i=h.indexOf(`<button class="ux-tile w" onclick="go('exams')"`);const x=`<button class="ux-tile w" onclick="go('test')"><span class="ux-emo" aria-hidden="true">📝</span><b>${L('Test','टेस्ट')}</b></button>`+(h.includes("go('eduverse')")?'':`<button class="ux-tile w" onclick="go('eduverse')"><span class="ux-emo" aria-hidden="true">🎯</span><b>Eduverse Test</b></button>`);return i<0?h:h.slice(0,i)+x+h.slice(i)}}
 const _r=render;render=function(){const ae=document.activeElement,keep=view==='test'&&ae&&app$()&&app$().contains(ae)?ae.getAttribute('onclick'):null;if(window.Topic3D)Topic3D.stop();if(window.TopicSim)TopicSim.stop();const x=_r.apply(this,arguments);
  document.body.classList.toggle('tx-on',view==='test');document.body.classList.toggle('tx-run',view==='test'&&!!TX.run);
  /* phone bar: 8 buttons are too tight, so Eduverse Test moves to More there */

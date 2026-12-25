@@ -6,8 +6,6 @@
  T.en.aura='AURA';if(T.hi)T.hi.aura='AURA';if(T.gu)T.gu.aura='AURA';
  UXT.unshift(['aura','AURA AI Teacher','AURA एआई शिक्षक','aura']);
  var g=go;go=function(v){if(v==='aura'){location.href='aura/';return}return g.apply(this,arguments)};
- /* the older "AI Tutor" tile under More opened the same page; Eduverse Test takes its place */
- var m=V.more;V.more=function(){return m.apply(this,arguments).replace(/<a class="ux-tile w" href="chatbot\/"[\s\S]*?<\/a>/,'<a class="ux-tile w" href="personality/aptitude/" style="text-decoration:none;color:inherit"><span class="ux-emo" aria-hidden="true">🎯</span><b>'+(T[typeof lang==='string'&&T[lang]?lang:'en'].eduverse||'Eduverse Test')+'</b></a>')};
  /* phones: the bottom bar holds eight buttons, so Eduverse Test stays under More there */
  var s=document.createElement('style');s.textContent='#bnav button[onclick="go(\'eduverse\')"]{display:none}';document.head.appendChild(s);
  function fit(){var b=document.getElementById('bnav');if(b)b.style.gridTemplateColumns='repeat('+[].filter.call(b.children,function(x){return !/eduverse/.test(x.getAttribute('onclick')||'')}).length+',minmax(0,1fr))'}
