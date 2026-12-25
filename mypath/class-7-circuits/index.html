@@ -19,7 +19,7 @@ button.go{background:var(--cy);border-color:var(--cy);color:#04202a;font-weight:
 button[aria-pressed=true]{border-color:var(--am);background:#33290f}
 .soft{color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body data-help="lesson">
 <style>
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:#0a1a2c}
 .brand{font-size:17px;color:var(--ink);text-decoration:none;padding:10px 0}.lang{display:flex;gap:6px}.lang button{padding:6px 12px}
@@ -27,7 +27,6 @@ nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:1
 nav button{border:0;border-top:5px solid var(--line);border-radius:0;background:none;padding:6px 0;font-size:clamp(13px,1.1vw,18px);color:var(--soft)}
 nav button.past{border-color:var(--cy)}nav button[aria-current]{border-color:var(--am);color:var(--ink);font-weight:700}
 @media(max-width:560px){nav button:not([aria-current]) span{display:none}nav{grid-template-columns:repeat(6,auto)}nav button{min-width:26px}}
-.do{max-width:none;margin:14px max(5vw,16px) 0;padding:10px 16px;border-radius:12px;background:#12304c}.do b{color:var(--am)}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,48px);padding:clamp(18px,3vw,40px) max(5vw,16px) 60px;max-width:1500px;margin:auto;align-items:start}
 main.one{grid-template-columns:minmax(0,1fr);max-width:980px}
 @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
@@ -43,17 +42,10 @@ ol{padding-inline-start:1.3em}ol li{margin:.5em 0}
 </style>
 <header><a class="brand" href="../">Eduverse MyPath</a><div class="lang" role="group" aria-label="Language"><button id="en" data-a="lang" data-v="0">English</button><button id="hi" data-a="lang" data-v="1" lang="hi">हिन्दी</button></div></header>
 <nav id="nav" aria-label="Lesson steps"></nav>
-<p class="do" id="do"></p>
 <main id="main"></main>
 <script>{
 // ---------- Content: every text is [English, Hindi]. In options, the FIRST one is correct; rot changes the order shown. ----------
 const STEPS=[['Start','शुरुआत'],['Choose','चुनें'],['Practise','अभ्यास'],['Correct','सुधार'],['Apply','प्रयोग'],['Result','परिणाम']];
-const DO=[['Turn the switch on and off. Answer the three questions, then say how you feel about the topic.','स्विच चालू और बंद करो। तीन प्रश्नों के उत्तर दो, फिर बताओ कि विषय कैसा लगता है।'],
-['Tap one way to learn. Try the other one too if you want.','सीखने का एक तरीका चुनो। चाहो तो दूसरा भी आज़माओ।'],
-['Try first. If you are stuck, tap “Give me a hint”. Tap “Show me how” for the full explanation.','पहले कोशिश करो। अटको तो “संकेत दो” दबाओ। पूरी व्याख्या के लिए “पूरा समझाओ” दबाओ।'],
-['Read what happened the first time, then answer the new question on your own.','पढ़ो कि पहली बार क्या हुआ, फिर नया प्रश्न खुद हल करो।'],
-['Pick one real problem and solve it with what you learned.','एक असली समस्या चुनो और जो सीखा उससे हल करो।'],
-['Read your result, choose one small goal and show this page to your teacher or parent.','अपना परिणाम पढ़ो, एक छोटा लक्ष्य चुनो और यह पेज शिक्षक या माता-पिता को दिखाओ।']];
 const SKILL={
  path:['A complete path for current','धारा के लिए पूरा रास्ता'],
  dir:['Which way round cells and LEDs go','सेल और LED की सही दिशा'],
@@ -185,7 +177,6 @@ const V=[
 // ---------- Draw and act ----------
 function draw(top){document.documentElement.lang=L?'hi':'en';$('en').setAttribute('aria-pressed',!L);$('hi').setAttribute('aria-pressed',!!L);
  $('nav').innerHTML=STEPS.map((s,i)=>`<button data-a="go" data-v="${i}" class="${i<S.step?'past':''}" ${i===S.step?'aria-current="step"':''} ${i>S.max?'disabled':''} aria-label="${i+1}. ${T(s)}">${i+1} <span>${T(s)}</span></button>`).join('');
- $('do').innerHTML=`<b>${T(['What to do:','क्या करना है:'])}</b> ${T(DO[S.step])}`;
  const m=$('main');m.innerHTML=V[S.step]();m.className=m.children.length<2?'one':'';save();
  if(top){scrollTo(0,0);m.querySelector('h1').focus({preventScroll:true})}}
 const A={
@@ -202,4 +193,4 @@ function seen(){if(S.step!==1)return;const r=S.rig,c=conducts(r.mat),back=r.led&
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;const top=A[a](v);draw(top);
  if(!top){const n=document.querySelector(`button[data-a="${a}"][data-v="${v}"]`);if(n&&!n.disabled)n.focus({preventScroll:true})}});
 draw();
-}</script></body></html>
+}</script><script src="../help.js"></script></body></html>
