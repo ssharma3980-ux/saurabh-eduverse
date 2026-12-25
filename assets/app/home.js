@@ -74,7 +74,7 @@ function subjectPage(){const c=S.c,s=S.s,m=marks(),all=chapters(c,s),main=all.fi
  <div class="ds-acts" style="margin:0"><button class="ds-btn" type="button" data-s="${esc(s)}" data-k="" onclick="practiseChapter(this)">${L('Mix all chapters','सभी अध्याय मिलाकर')}</button><button class="ds-btn alt" type="button" onclick="testSubject()">${L('Make a test','टेस्ट बनाएँ')}</button></div></div></section>
  <section class="ds-two">${grps.map(g=>`<div class="ds-sec">${g?`<h2>${esc(uxHi()&&{History:'इतिहास',Geography:'भूगोल','Political Science':'राजनीति विज्ञान',Economics:'अर्थशास्त्र'}[g]||sub(g))}</h2>`:grps.length>1?`<h2>${L('Other chapters','अन्य अध्याय')}</h2>`:''}${box(main.filter(e=>e.grp===g))}</div>`).join('')}
  ${old.length?`<div class="ds-sec"><h2>${L('Topics from the earlier book','पुरानी किताब के विषय')}</h2>${box(old)}</div>`:''}</section></div>`}
-window.testSubject=()=>{const s=S.s,c=S.c;go('test');if(window.tbSet&&!(window.TX&&TX.run)){tbSet('tab','school');tbSet('cls','Class '+c);tbSet('subj',s)}};
+window.testSubject=()=>{const s=S.s,c=S.c;go('test');if(window.tbSet){tbSet('tab','school');tbSet('cls','Class '+c);tbSet('subj',s)}};
 window.GZ_GAMES_ALL=()=>typeof GZ_GAMES!=='undefined'?GZ_GAMES:[];
 V.cls=()=>{if(!S.c)S.c=mine()||10;if(S.s&&!(IDX.classes[S.c]||{})[S.s])S.s='';return S.s?subjectPage():classPage()};
 
@@ -87,6 +87,7 @@ const HOME=window.HOME={
   <div class="ds-acts"><button class="ds-btn" type="button" onclick="${c?`openClass(${c})`:"go('practice')"}">${c?L('Open Class '+c,'कक्षा '+c+' खोलें'):L('Start practice','अभ्यास शुरू करें')}</button><button class="ds-btn alt" type="button" onclick="go('exams')">${L('Take a mock test','मॉक टेस्ट दें')}</button></div>
   <p class="ds-by"><img src="${typeof LOGO_ICON!=='undefined'?LOGO_ICON:'app/icons/logo-icon.jpg'}" alt="" width="40" height="40"><span>${L(`<b>Made by Saurabh Sir</b>, PGT Physics and CBSE teacher. <span id="hCount">${num(IDX.total)}</span> questions so far.`,`<b>सौरभ सर द्वारा</b>, पीजीटी फ़िज़िक्स, सीबीएसई शिक्षक। अब तक <span id="hCount">${num(IDX.total)}</span> प्रश्न।`)}</span></p></div>
   <picture><source media="(max-width:899px)" srcset="home/hero-lab-m.webp"><img src="home/hero-lab.webp" alt="${L('A globe, an open book, a microscope and a flask on a study desk','पढ़ाई की मेज़ पर ग्लोब, खुली किताब, माइक्रोस्कोप और फ़्लास्क')}" width="918" height="534" fetchpriority="high"></picture></section>`},
+ today(){return window.LEARN?LEARN.today():''},
  day(){try{return db.attempts().length||gS().tot.q?gDayPanel().replace(' 🔥</h2>','</h2>').replace(/🏆 (Badges [^<]*?) →/,'$1'):''}catch(e){return ''}},
  places(){const p=[['aura',L('AI teacher that talks with you','आपसे बात करने वाला एआई शिक्षक')],['practice',L('Any chapter, answers explained','कोई भी अध्याय, उत्तर की व्याख्या')],['ncert',L('Classes 6 to 9, every question','कक्षा 6 से 9, हर प्रश्न')],['exams',L('Boards, JEE, NEET, SSC and more','बोर्ड, JEE, NEET, SSC और भी')],['live',L('Play a quiz with your class','पूरी कक्षा के साथ क्विज़')],['games',L(GZ_GAMES_ALL().length+' learning games',GZ_GAMES_ALL().length+' लर्निंग गेम')],['english',L('Grammar, words and speaking','व्याकरण, शब्द और बोलना')],['langhub',L('Learn a new language in yours','अपनी भाषा में नई भाषा')],['news',L('What happened, in simple words','देश-दुनिया, आसान शब्दों में')],['kaushal',L('Skill education, Classes 6 to 9','कौशल शिक्षा, कक्षा 6 से 9')],['faith',L('Texts and stories of every faith','हर धर्म के ग्रंथ और कथाएँ')],['progress',L('See what to revise next','आगे क्या दोहराना है')]];
   return `<section aria-labelledby="plT"><div class="ds-head"><h2 id="plT">${L('What would you like to do?','आप क्या करना चाहेंगे?')}</h2><button class="ds-link" type="button" onclick="go('more')">${L('See everything','सब कुछ देखें')}</button></div><div class="ds-grid ds-tiles">${p.map(([id,note])=>{const u=UXT.find(x=>x[0]===id);return u?tile(`go('${id}')`,'home/'+u[3]+'.webp',uxHi()?u[2]:u[1],note):''}).join('')}</div></section>`},
@@ -101,14 +102,16 @@ const HOME=window.HOME={
  founder(){return homeFounder()}
 };
 window.openExamCat=el=>{pf={...pf,mode:'exam',cat:el.dataset.k,state:'',exam:'',subj:'',chap:''};go('practice')};
-const ORDER=['hero','day','places','band','exams','papers','founder'];
+const ORDER=['hero','today','day','places','band','exams','papers','founder'];
 V.home=()=>{return `<div class="ds">${pwaCard()}${ORDER.map(k=>{try{return HOME[k]()}catch(e){console.error('home part',k,e);return ''}}).join('')}</div>`};
 {const o=homeRefresh;homeRefresh=function(){o.apply(this,arguments);const n=document.getElementById('hCount');if(n)n.textContent=num(db.qs().length)}}
 
 /* ---------- practice page: choose a class, or build a set ---------- */
 const books=()=>[['practice/basic-maths/','π',L('Basic Mathematics','बेसिक गणित'),L('Classes 1 to 8, with figures','कक्षा 1 से 8, चित्रों के साथ')],['practice/basic-science/',IC.flask,L('Basic Science','बेसिक विज्ञान'),L('Classes 1 to 8, fundamentals','कक्षा 1 से 8, मूल बातें')],['practice/3d-shapes/',IC.cube,L('Visualising 3D shapes','3D आकृतियाँ देखना'),L('Class 8 Maths, every question solved','कक्षा 8 गणित, हर प्रश्न हल')],['practice/class10-maths-book/','π',L('Maths practice book','गणित अभ्यास पुस्तक'),L('Class 10, 275 questions with working','कक्षा 10, हल सहित 275 प्रश्न')]];
-const _prac=V.practice;V.practice=function(){const h=_prac.apply(this,arguments).replace(/<section class="pv-hero">[\s\S]*?<\/section>/,'').replace(/>\p{Extended_Pictographic}\uFE0F?\s+/gu,'>').replace(/ ·<\/b>/g,'</b>'),ex=pf.mode==='exam';
- return `<div class="ds ds-prac"><section><h1>${t('practice')}</h1><p class="lead">${L('Answer one question at a time and read the explanation straight after.','एक-एक प्रश्न हल करें और तुरंत व्याख्या पढ़ें।')}</p>${ex?'':`<div class="ds-pick"><p id="pickP">${L('Go to your class to practise by chapter','अध्याय के अनुसार अभ्यास के लिए अपनी कक्षा चुनें')}</p><div class="ds-cls" role="group" aria-labelledby="pickP">${picker('',mine())}</div></div>`}</section>
+const PRHI={'Board':'बोर्ड','Class':'कक्षा','Class / Exam':'कक्षा / परीक्षा','Subject':'विषय','Chapter':'अध्याय','Question type':'प्रश्न का प्रकार','All types':'सभी प्रकार','Board / exam pattern':'बोर्ड / परीक्षा पैटर्न','Assertion–Reason':'अभिकथन और कारण','Case / source-based':'केस / स्रोत आधारित','Select class (1–12)':'कक्षा चुनें (1 से 12)','Select a class first':'पहले कक्षा चुनें','All subjects':'सभी विषय','All chapters':'सभी अध्याय','Exam category':'परीक्षा का वर्ग','Exam':'परीक्षा','State':'राज्य'};
+const prHi=h=>uxHi()?h.replace(/>([A-Z][^<>]{2,24})</g,(m,x)=>PRHI[x.trim()]?`>${PRHI[x.trim()]}<`:m):h;
+const _prac=V.practice;V.practice=function(){const h=prHi(_prac.apply(this,arguments)).replace(/<section class="pv-hero">[\s\S]*?<\/section>/,'').replace(/>\p{Extended_Pictographic}\uFE0F?\s+/gu,'>').replace(/ ·<\/b>/g,'</b>'),ex=pf.mode==='exam';
+ return `<div class="ds ds-prac"><section><h1>${t('practice')}</h1><p class="lead">${L('Answer one question at a time and read the explanation straight after.','एक-एक प्रश्न हल करें और तुरंत व्याख्या पढ़ें।')}</p>${ex||!window.LEARN?'':LEARN.today()}${ex?'':`<div class="ds-pick"><p id="pickP">${L('Go to your class to practise by chapter','अध्याय के अनुसार अभ्यास के लिए अपनी कक्षा चुनें')}</p><div class="ds-cls" role="group" aria-labelledby="pickP">${picker('',mine())}</div></div>`}</section>
  <section><h2>${L('Make your own set','अपना सेट बनाएँ')}</h2><div class="ds-old">${h}</div></section>
  ${ex?'':`<section><h2>${L('Practice books','अभ्यास पुस्तकें')}</h2><div class="ds-grid" style="margin-top:18px">${books().map(b=>tile('href:'+b[0],b[1],b[2],b[3])).join('')}</div></section>`}</div>`};
 
@@ -126,13 +129,13 @@ const BAR=['home','practice','test','live','more'];
 Object.assign(T.en,{live:'Live quiz'});if(T.hi)T.hi.live='लाइव क्विज़';
 UXN.aura=UXN.aura||'';
 NAV.splice(0,NAV.length,...['home','practice','test','exams','live','games','aura','english','more'].map(k=>[k,UXN[k]||'']));
-function menu(){document.body.dataset.view=view;const u=db.user(),cur={cls:'home',quiz:'practice',result:'practice'}[view]||view;
+function menu(){document.body.dataset.view=view;const u=db.user();let cur={cls:'home',quiz:'practice',result:'practice'}[view]||view;if(view==='quiz'&&quiz&&!quiz.pp&&/^(Test|टेस्ट) ·/.test(quiz.label))cur='test';
  bnav.innerHTML=BAR.map(k=>`<button type="button" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''} onclick="go('${k}')"><span>${UXN[k]}</span>${k==='live'?L('Quiz','क्विज़'):t(k)}</button>`).join('');
  bnav.style.gridTemplateColumns='repeat('+BAR.length+',minmax(0,1fr))';
  nav.querySelectorAll('button').forEach(b=>{const on=b.getAttribute('onclick')===`go('${cur}')`;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');if(/'admin'/.test(b.getAttribute('onclick')))b.remove()});
  if(u)userBtn.innerHTML=`<details class="ds-acc"><summary class="iconbtn">${esc(u.name.split(' ')[0])}</summary><div><button type="button" onclick="go('progress')">${t('progress')}</button>${u.admin?`<button type="button" onclick="go('admin')">${t('admin')}</button>`:''}<button type="button" onclick="logout()">${t('logout')}</button></div></details>`;
  themeBtn.setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark')}
-const TITLE={home:'',cls:()=>L('Class ','कक्षा ')+S.c+(S.s?' '+sub(S.s):'')};
+const TITLE={home:'',quiz:()=>quiz?(quiz.done?L('Result: ','परिणाम: '):'')+quiz.label:t('practice'),cls:()=>L('Class ','कक्षा ')+S.c+(S.s?' '+sub(S.s):'')};
 const _r=render;render=function(){const x=_r.apply(this,arguments);menu();
  const n=view==='home'?'':TITLE[view]?TITLE[view]():T.en[view]?t(view):'';document.title=(n?n+' | ':'')+db.brand().name;
  const f=document.querySelector('.ds .fbody');if(f&&!f.nextElementSibling?.matches('.ds-link'))f.insertAdjacentHTML('afterend',`<button class="ds-link" type="button" aria-expanded="false" onclick="const o=this.previousElementSibling.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'${L('Show less','कम दिखाएँ')}':'${L('Read the full message','पूरा संदेश पढ़ें')}'">${L('Read the full message','पूरा संदेश पढ़ें')}</button>`);

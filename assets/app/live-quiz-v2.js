@@ -1,7 +1,7 @@
 /* Saurabh Eduverse app code, moved out of index.html for speed (cached, parsed off the main thread). Edit here; index.html loads it at the same place. */
 /* ===== Live Quiz v2: new design + English Academy source + "Upload any file" source ===== */
 (function(){
-const I='home/lq/';
+const I='home/lq/',LH=(e,h)=>uxHi()?h:e;
 LQ.set=LQ.set||{};
 /* ---------- English Academy ---------- */
 let EA_LOAD=null;
@@ -94,12 +94,12 @@ function head(t){const mute=store.get('lqMute',false);return `<div class="lq2top
 function home(){return `<div class="lq2">
  <div class="lq2hero"><img src="${I}hero.webp" alt="Live Quiz — Turn any chapter into an exciting class game. Learn together. Play smarter."></div>
  <div class="lq2cards">
-  <div class="lq2card"><img src="${I}easel.webp" alt=""><div><h3>Host a game</h3><p>Create a quiz for your class</p><button class="lq2btn" onclick="LQ.v='setup';render()">Host now <span>›</span></button></div></div>
-  <div class="lq2card"><img src="${I}phone.webp" alt=""><div><h3>Join a game</h3><p>Enter your game PIN</p><button class="lq2btn" onclick="LQ.v='join';render()">Join now <span>›</span></button></div></div>
-  <div class="lq2card gold"><img src="${I}globe.webp" alt=""><div><h3>GK Challenge</h3><p>Test your general knowledge</p><button class="lq2btn" onclick="LQ.v='gk';render()">Start challenge <span>›</span></button></div></div>
+  <div class="lq2card"><img src="${I}easel.webp" alt=""><div><h3>${LH('Host a game','गेम चलाएँ')}</h3><p>${LH('Create a quiz for your class','अपनी कक्षा के लिए क्विज़ बनाएँ')}</p><button class="lq2btn" onclick="LQ.v='setup';render()">${LH('Host now','शुरू करें')} <span>›</span></button></div></div>
+  <div class="lq2card"><img src="${I}phone.webp" alt=""><div><h3>${LH('Join a game','गेम में जुड़ें')}</h3><p>${LH('Enter your game PIN','गेम का PIN डालें')}</p><button class="lq2btn" onclick="LQ.v='join';render()">${LH('Join now','जुड़ें')} <span>›</span></button></div></div>
+  <div class="lq2card gold"><img src="${I}globe.webp" alt=""><div><h3>${LH('GK Challenge','GK चुनौती')}</h3><p>${LH('Test your general knowledge','अपना सामान्य ज्ञान परखें')}</p><button class="lq2btn" onclick="LQ.v='gk';render()">${LH('Start challenge','चुनौती शुरू करें')} <span>›</span></button></div></div>
  </div>
- <div class="lq2how"><b class="lq2howt"><span>⚙️</span>How it works</b><div class="lq2steps"><span><i>1</i>🖥️ Create a game</span><em>›</em><span><i>2</i>🔗 Share the PIN</span><em>›</em><span><i>3</i>🎮 Play and learn</span></div></div>
- <p class="dim small" style="text-align:center;margin-top:10px">${!LQ.ready?'⏳ Checking live connection…':LQR?'🟢 Phone mode (join with PIN) is available.':'🟡 Phone mode needs a live room server (Not configured). Team mode on one screen works everywhere.'} · Fast correct answers earn up to 1,000 points, with streak bonuses.</p></div>`}
+ <div class="lq2how"><b class="lq2howt"><span>⚙️</span>${LH('How it works','कैसे खेलें')}</b><div class="lq2steps"><span><i>1</i>🖥️ ${LH('Create a game','गेम बनाएँ')}</span><em>›</em><span><i>2</i>🔗 ${LH('Share the PIN','PIN बताएँ')}</span><em>›</em><span><i>3</i>🎮 ${LH('Play and learn','खेलें और सीखें')}</span></div></div>
+ <p class="dim small" style="text-align:center;margin-top:10px">${!LQ.ready?'⏳ '+LH('Checking the live connection','लाइव कनेक्शन जाँच रहे हैं'):LQR?'🟢 '+LH('Phone mode (join with PIN) is available.','फ़ोन मोड (PIN से जुड़ना) चालू है।'):'🟡 '+LH('Joining by phone is not available now. Team mode on one screen works.','अभी फ़ोन से जुड़ना उपलब्ध नहीं है। एक स्क्रीन पर टीम मोड चलता है।')} ${LH('Fast correct answers earn up to 1,000 points, with streak bonuses.','जल्दी और सही उत्तर पर 1,000 तक अंक, लगातार सही पर बोनस।')}</p></div>`}
 const SRC=[['school','books.webp','School & exam syllabus','Pick class, subject'],['gk','globe2.webp','General Knowledge','Pick topics: easy – hard'],['eng','🇬🇧','English Academy','Grammar, vocabulary & level test'],['file','📤','Upload a file','PDF, Word, PPT, Excel, photo, text']];
 const LVI={'':'target.webp',easy:'sprout.webp',std:'bars.webp',adv:'crown.webp'};
 function setup(){const s=LQ.set;if(!s.src)s.src='school';if(s.src==='eng')eaLoad();const {cls,sub,pool}=lqSrc();const gsel=s.gk||[];const esel=s.eng||[];
