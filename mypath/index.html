@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Eduverse MyPath: learn to lead your own learning</title>
+<link rel="modulepreload" href="cine/stage.js"><link rel="modulepreload" href="cine/vendor/three.module.min.js"><link rel="modulepreload" href="cine/vendor/RoomEnvironment.js">
+<link rel="preload" as="image" href="cine/earth.webp">
 <meta name="description" content="Eduverse MyPath helps school students plan, practise, correct and prove their own learning, with help when they need it. English and Hindi. By Saurabh Eduverse.">
 <link rel="icon" href="../app/icons/icon-96.png"><link rel="apple-touch-icon" href="../app/icons/icon-180.png">
 <meta name="theme-color" content="#07080a"><link rel="canonical" href="https://saurbheduverse.in/mypath/">
@@ -28,7 +30,7 @@ footer{padding-block:24px;border-top:1px solid var(--line);color:var(--soft)}
 </style><link rel="stylesheet" href="theme.css">
 <script>try{if(!sessionStorage.getItem('mp_open')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('opening')}catch(e){}</script>
 </head><body class="home">
-<canvas id="gl" aria-hidden="true"></canvas><div id="intro" hidden><p data-hi="सौरभ एडुवर्स प्रस्तुत करता है">Saurabh Eduverse presents</p><button id="skip" data-hi="छोड़ें">Skip intro</button></div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="intro" hidden></div>
 <header class="w"><a class="brand" href="../">Saurabh Eduverse</a><button id="lang" lang="hi">हिन्दी</button></header>
 <main>
 <div class="hero w"><div><h1>Eduverse MyPath</h1><p class="tag" data-hi="अपने तरीके से सीखो। अपनी क्षमता पहचानो। अपना भविष्य बनाओ।">Learn Your Way. Discover Your Potential. Create Your Future.</p><form id="pick"><label for="c" data-hi="कक्षा">Class</label><select id="c"></select><label for="s" data-hi="विषय">Subject</label><select id="s"></select><label for="k" data-hi="अध्याय">Chapter</label><select id="k"></select><button class="go" id="enter" data-hi="शुरू करो">Enter</button></form></div>
@@ -50,8 +52,8 @@ const draw=()=>{document.documentElement.lang=hi?'hi':'en';N.forEach(n=>n.textCo
 b.onclick=()=>{hi=!hi;try{localStorage.setItem('se_lang',JSON.stringify(hi?'hi':'en'))}catch(e){}draw()};draw();
 }</script><script src="help.js"></script>
 <script type="module">
-const H=document.documentElement,I=document.getElementById('intro'),done=()=>{H.classList.remove('opening');H.classList.add('opened');setTimeout(()=>I.hidden=true,900);try{sessionStorage.setItem('mp_open','1')}catch(e){}};
-const film=H.classList.contains('opening');if(film){I.hidden=false;document.getElementById('skip').onclick=done}
-try{const {stage}=await import('./cine/stage.js'),S=stage(document.getElementById('gl'));S.scene('earth');const fit=()=>S.shift(innerWidth>innerHeight?-.21:0);fit();addEventListener('resize',fit);if(film)S.open()}catch(e){H.classList.add('flat')}
-H.classList.add('ready');if(film)setTimeout(done,6400);
+// the menu never waits for the picture: if 3D is not ready in 1.2 seconds, the page opens over a still photo
+const H=document.documentElement,I=document.getElementById('intro'),show=()=>{H.classList.remove('opening');H.classList.add('opened');setTimeout(()=>I.hidden=true,500);try{sessionStorage.setItem('mp_open','1')}catch(e){}};
+let film=H.classList.contains('opening');const late=setTimeout(()=>{film=false;show()},1200);if(film){I.hidden=false;I.onclick=()=>{film=false;show()}}
+try{const {stage}=await import('./cine/stage.js'),S=stage(document.getElementById('gl'));S.scene('earth');const fit=()=>S.shift(innerWidth>innerHeight?-.21:0,innerWidth>innerHeight?0:-.27);fit();addEventListener('resize',fit);await S.ready();clearTimeout(late);if(film){S.open();setTimeout(show,1250)}else show();requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.add('ready')))}catch(e){clearTimeout(late);show();H.classList.add('flat')}
 </script></body></html>

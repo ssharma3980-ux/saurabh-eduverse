@@ -19,16 +19,14 @@ html body #helpbox{background:#17191d;border:1px solid #ffffff26;border-radius:1
 html body footer{border:0;background:none;color:var(--soft)}html body footer a{color:var(--soft)}html body input[type=range]{accent-color:#ffb867}
 body:not(.home):not([data-help=topic]):not([data-help=lesson]){background:linear-gradient(#07080ab8,#07080af2 70%),#07080a url(cine/earth.webp) center/cover fixed}
 /* front page */
-.home #gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity 1.6s}.ready .home #gl{opacity:1}
+.home #gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .35s}.ready .home #gl{opacity:1}
 html body.home{background:#020409 url(cine/earth.webp) center/cover fixed}.opening body.home{background-image:none!important}
 html body.home main{background:none;padding:0;max-width:none;min-height:calc(100vh - 140px)}
 html body.home .hero{background:none;display:block;padding-block:clamp(10px,9vh,110px) 40px}html body.home h1{font-size:clamp(42px,6.4vw,92px);letter-spacing:-.03em}html body.home .tag{font-size:clamp(16px,1.5vw,22px);color:#d9d7d1;margin:12px 0 0}
 html body.home form{max-width:430px;margin-top:clamp(20px,4vh,44px);gap:4px}html body.home label{font-weight:400;color:#c9c7c1;margin-top:8px;font-size:16px}html body.home select{background:#0a0c10b8;border-color:#ffffff40;min-height:54px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}html body.home select option{background:#15171b;color:#fff}html body.home #enter{font-size:1.2em;min-height:56px;margin-top:20px;border-radius:10px}
-.home header,.home main,.home footer{transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}.opening .home header,.opening .home main,.opening .home footer{opacity:0;transform:translateY(18px);pointer-events:none}
-#intro{position:fixed;inset:0;z-index:9;transition:opacity .8s;background:linear-gradient(#000 11%,#0000 11.2% 88.8%,#000 89%)}#intro[hidden]{display:none}.opened #intro{opacity:0;pointer-events:none}#intro p{position:absolute;inset:auto 0 46%;text-align:center;max-width:none;margin:0;font-size:clamp(20px,2.4vw,34px);animation:pres 4.6s both}#skip{position:absolute;right:20px;bottom:calc(5.5vh - 22px)}
-@keyframes pres{0%{opacity:0;letter-spacing:.02em}25%,70%{opacity:1}100%{opacity:0;letter-spacing:.09em}}
+.home header,.home main,.home footer{transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.opening .home header,.opening .home main,.opening .home footer{opacity:0;transform:translateY(18px);pointer-events:none}
+#intro{position:fixed;inset:0;z-index:9;transition:opacity .45s;background:linear-gradient(#000 11%,#0000 11.2% 88.8%,#000 89%)}#intro[hidden]{display:none}.opened #intro{opacity:0;pointer-events:none}
 /* topic film stage */
-@media(max-width:900px){.home #gl{top:auto;height:58%;-webkit-mask:linear-gradient(#0000,#000 40%);mask:linear-gradient(#0000,#000 40%)}html body.home{background-image:none}}
 #stage{position:relative;height:46vh;margin-top:-68px;overflow:hidden}#stage #gl{position:absolute;inset:0;width:100%;height:100%;display:block}#stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#07080a00,#07080a);pointer-events:none}
 #read{position:absolute;left:0;right:0;bottom:16px;margin:0;max-width:none;text-align:center;font-size:clamp(28px,4vw,54px);font-weight:600;z-index:2;font-variant-numeric:tabular-nums;text-shadow:0 2px 24px #000;white-space:pre}
 [data-view=quiz] #stage{height:26vh}html [data-help=topic] main{padding-top:20px}
@@ -47,3 +45,4 @@ html [data-help=topic] main{position:relative;z-index:2;width:min(500px,40vw);ma
 @media(max-width:900px){body:not([data-view=film]) #stage{margin-top:0}}
 #read:not(:empty){left:50%;right:auto;transform:translateX(-50%);padding:4px 22px;border-radius:12px;background:#07080ac9;text-shadow:none;font-size:clamp(24px,3vw,42px)}@media(min-width:901px){body:not([data-view=film]) #read:not(:empty){left:27vw}[data-view=film] #read:not(:empty){right:auto}}
 #wait{position:absolute;inset:auto 0 48%;text-align:center;max-width:none;margin:0;color:#b9b8b4;z-index:1}.lit #wait,.flat #wait{display:none}html body main h2{margin:28px 0 8px;font-size:1.2em;color:#ffb867}[hidden]{display:none!important}
+html body.home select{background:#0a0c10e0}html body.home select:disabled{opacity:1;color:#85878c}html body.home #enter:disabled{opacity:1;background:#5d5e61;color:#d6d6d6}
