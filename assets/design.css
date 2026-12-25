@@ -2,7 +2,7 @@
    Colours and type come from the tokens below. New pages should use these tokens and the .ds- pieces, not new colours.
    Written 2026-12-25. Loaded after the older styles in index.html. */
 :root{--navy:#13245A;--gold:#E3A72F;--gold-soft:#FFF5DC;--act:#1F6FC4;--act-h:#185A9F;--serif:"Playfair Display","Tiro Devanagari Hindi",Georgia,serif;--r1:10px;--r2:16px;--r3:24px;--gap:clamp(40px,5vw,72px)}
-[data-theme=dark]{--navy:#E6EEFF;--gold-soft:#2E2613;--act:#2F7FD6;--act-h:#4A93E4}
+[data-theme=dark]{--navy:#E6EEFF;--gold-soft:#2E2613;--act:#2A73C5;--act-h:#4A93E4}
 /* 4K boards that report their full width: enlarge the reading pages. Game and live quiz pages size themselves. */
 @media(min-width:2200px){header,footer,body:not([data-view=games]):not([data-view=live]):not([data-view=compete]) #app{zoom:1.35}}
 @media(min-width:2200px){:root header{padding-inline:calc(72px/1.35)}}
@@ -253,3 +253,6 @@ nav.main button.on{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 va
 .ll.ll .llfloat i{animation:none;opacity:.12}
 .ll.ll .card{border-radius:var(--r3);box-shadow:none;border:1px solid var(--line)}
 .ll.ll .llhero{background:var(--sf);border:1px solid var(--line)}
+/* Links inside notes: the light brand blue is too pale for small text */
+.ds-note a{color:var(--act)}[data-theme=dark] .ds-note a{color:#8FC1FF}
+[data-theme=dark] .nw-m b{color:#8FC1FF}

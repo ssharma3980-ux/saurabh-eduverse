@@ -270,7 +270,7 @@ html[lang=hi] .tabs button,html[lang=hi] h3{letter-spacing:0;text-transform:none
     </section>
     <section>
       <h3>Curriculum tracker</h3>
-      <div class="scroll"><table id="tracker"></table></div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="tracker"></table></div>
       <p class="note">Chapter mapping comes from the NCERT chapter names in your master instruction. Nothing is marked Curriculum Verified until each experiment is checked against the current session's CBSE syllabus and NCERT lab manual.</p>
     </section></div>
   </main>
@@ -313,7 +313,7 @@ html[lang=hi] .tabs button,html[lang=hi] h3{letter-spacing:0;text-transform:none
             <button class="btn" id="bDemo">▶ Watch demo</button>
           </div>
           <div class="msg" id="msg" role="status"></div>
-          <div class="scroll"><table id="obs"></table></div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Table"><table id="obs"></table></div>
           <canvas class="plot" id="plot" aria-label="Graph of recorded readings"></canvas>
           <div class="result" id="result"></div>
         </div>

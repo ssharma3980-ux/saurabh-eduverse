@@ -398,14 +398,14 @@ V.practice=()=>{const qs=db.qs();const chip=(k,v,lab)=>`<button class="chip ${pf
   sel=`<div class="row">
    <div>${dd('cls','Class',Array.from({length:12},(_,i)=>{const c='Class '+(i+1);const k=qCount(q=>q.cls===c);return[c,c+(k?'  · '+k+' Q':'')]}),'Select class (1–12)')}</div>
    ${n>=11?`<div>${dd('stream','Stream',Object.keys(STREAMS),'All streams')}</div>`:''}
-   <div>${pf.cls?dd('subj','Subject',subOpts,'All subjects'):'<label>Subject</label><select disabled><option>Select a class first</option></select>'}</div>
-   <div>${pf.cls?dd('chap','Chapter',chs,chs.length?'All chapters':'No chapters added yet'):'<label>Chapter</label><select disabled><option>—</option></select>'}</div></div>${pf.cls==='Class 10'&&pf.subj==='Science'?`<div class="fld" style="margin-top:10px"><b>Section (as in CBSE paper)</b><div class="chips">${chip('sec','','All Science')}${chip('sec','Biology','🧬 Biology')}${chip('sec','Chemistry','🧪 Chemistry')}${chip('sec','Physics','⚛️ Physics')}</div></div>`:''}`;
+   <div>${pf.cls?dd('subj','Subject',subOpts,'All subjects'):'<label>Subject</label><select disabled aria-label="Subject"><option>Select a class first</option></select>'}</div>
+   <div>${pf.cls?dd('chap','Chapter',chs,chs.length?'All chapters':'No chapters added yet'):'<label>Chapter</label><select disabled aria-label="Chapter"><option>—</option></select>'}</div></div>${pf.cls==='Class 10'&&pf.subj==='Science'?`<div class="fld" style="margin-top:10px"><b>Section (as in CBSE paper)</b><div class="chips">${chip('sec','','All Science')}${chip('sec','Biology','🧬 Biology')}${chip('sec','Chemistry','🧪 Chemistry')}${chip('sec','Physics','⚛️ Physics')}</div></div>`:''}`;
  }else{
   const cats=Object.entries(XCAT).map(([k,v])=>[k,v.ico+' '+k]);const ex=examsFor(pf.cat,pf.state);
   const st=stateOf(pf.state);const subs=uniq(qs.filter(q=>q.cls===pf.exam).map(q=>q.subj));
   sel=`<div class="row"><div>${dd('cat','Exam category',cats,'Select category')}</div>
    ${pf.cat==='State PSC'?`<div>${dd('state','Your state',STATES.map(s=>[s.state,s.state+' · '+s.short]),'Select state')}</div>`:''}
-   <div>${ex.length?dd('exam','Exam',ex.map(e=>[e,e+(qCount(q=>q.cls===e)?'  · '+qCount(q=>q.cls===e)+' Q':'')]),'Select exam'):`<label>Exam</label><select disabled><option>${pf.cat==='State PSC'?'Select your state first':'Select a category first'}</option></select>`}</div>
+   <div>${ex.length?dd('exam','Exam',ex.map(e=>[e,e+(qCount(q=>q.cls===e)?'  · '+qCount(q=>q.cls===e)+' Q':'')]),'Select exam'):`<label>Exam</label><select disabled aria-label="Exam"><option>${pf.cat==='State PSC'?'Select your state first':'Select a category first'}</option></select>`}</div>
    ${pf.exam&&subs.length?`<div>${dd('subj','Section / subject',subs,'All sections')}</div>`:''}</div>`;
   const c=XCAT[pf.cat];
   if(st)info=`<div class="notice t small" style="margin-top:12px">🗺️ <b>${esc(st.name)}</b> (${esc(st.short)}) · <a href="${st.url}" target="_blank" rel="noopener">${st.url.replace('https://','')} ↗</a><br>The website link is not yet verified, so check it before use. Many states also have a separate subordinate services board for Class 3 posts.</div>`;
@@ -504,7 +504,7 @@ V.practice=()=>{let h=_prac();if(pf.mode!=='exam'||!pf.exam)return h;const s=syl
  const secs=Object.keys(s);const tops=pf.subj&&s[pf.subj]?s[pf.subj]:[];
  const cnt=(sec,top)=>qCount(q=>q.cls===pf.exam&&q.subj===sec&&(!top||q.chap===top));
  const sel=`<div class="row" style="margin-top:4px"><div>${dd('subj','Section / subject',secs.map(x=>[x,x+(cnt(x)?'  · '+cnt(x)+' Q':'')]),'All sections')}</div>
-  <div>${pf.subj?dd('chap','Topic',tops.map(x=>[x,x+(cnt(pf.subj,x)?'  · '+cnt(pf.subj,x)+' Q':'')]),'All topics'):'<label>Topic</label><select disabled><option>Select a section first</option></select>'}</div></div>
+  <div>${pf.subj?dd('chap','Topic',tops.map(x=>[x,x+(cnt(pf.subj,x)?'  · '+cnt(pf.subj,x)+' Q':'')]),'All topics'):'<label>Topic</label><select disabled aria-label="Topic"><option>Select a section first</option></select>'}</div></div>
   <p class="small dim" style="margin-top:6px">📋 Syllabus outline: verify it against the latest official notification.</p>`;
  return h.replace(/<div>\s*<label for="dd_subj">Section \/ subject<\/label>[\s\S]*?<\/select><\/div>/,'').replace('<br>\n  <div class="fld"><b>',sel+'<br>\n  <div class="fld"><b>')};
 
@@ -2112,7 +2112,7 @@ lqRoom();
 .gstats .stat b{font-size:1.5rem}
 .gbars{position:relative;display:flex;align-items:flex-end;gap:6px;height:160px;margin-top:10px;padding-bottom:22px}.gbarc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
 .gbarc i{display:block;width:100%;max-width:34px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#FB923C,#EC4899);transition:height .6s}.gbarc small{position:absolute;bottom:-20px;color:var(--dim);font-weight:700}.gbarc.t small{color:var(--pri)}
-.ggoal{position:absolute;left:0;right:0;border-top:2px dashed #F59E0B;font-size:.7rem;color:#B45309;text-align:end;font-weight:800}
+.ggoal{position:absolute;left:0;right:0;border-top:2px dashed #F59E0B;font-size:.7rem;color:var(--ink);text-align:end;font-weight:800}
 .gbadges{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}@media(min-width:640px){.gbadges{grid-template-columns:repeat(4,1fr)}}
 .gbadge{position:relative;text-align:center;border-radius:20px;padding:16px 10px;background:var(--sf2);border:2px dashed var(--line);display:flex;flex-direction:column;align-items:center;gap:4px}
 .gbadge span{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:var(--line);filter:grayscale(1);opacity:.6}.gbadge small{color:var(--dim);font-size:.78rem}.gbadge em{font-style:normal;font-size:.7rem;color:var(--dim)}

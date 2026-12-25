@@ -4,14 +4,14 @@
 var SUBJ=[
  {id:'science',ic:'🔬',c:'#2563eb',en:'Science',hi:'विज्ञान'},
  {id:'maths',ic:'📐',c:'#7c3aed',en:'Maths',hi:'गणित'},
- {id:'social-science',ic:'🌏',c:'#0f766e',en:'Social Science',hi:'सामाजिक विज्ञान'},
- {id:'english',ic:'📖',c:'#c2410c',en:'English',hi:'अंग्रेज़ी'},
+ {id:'social-science',ic:'🌏',c:'#0d6660',en:'Social Science',hi:'सामाजिक विज्ञान'},
+ {id:'english',ic:'📖',c:'#a83508',en:'English',hi:'अंग्रेज़ी'},
  {id:'hindi',ic:'✍️',c:'#be123c',en:'Hindi',hi:'हिंदी'}];
 var WORLDS=[
  {id:'m1',mk:'1',c:'#2563eb',en:['1-Mark World','MCQ and Assertion-Reason'],hi:['1 अंक की दुनिया','बहुविकल्पीय और अभिकथन-कारण']},
  {id:'m2',mk:'2',c:'#0891b2',en:['2-Mark World','Very short answer'],hi:['2 अंक की दुनिया','अति लघु उत्तरीय']},
  {id:'m3',mk:'3',c:'#16a34a',en:['3-Mark World','Short answer'],hi:['3 अंक की दुनिया','लघु उत्तरीय']},
- {id:'m5',mk:'5',c:'#c2410c',en:['5-Mark World','Long answer'],hi:['5 अंक की दुनिया','दीर्घ उत्तरीय']},
+ {id:'m5',mk:'5',c:'#a83508',en:['5-Mark World','Long answer'],hi:['5 अंक की दुनिया','दीर्घ उत्तरीय']},
  {id:'case4',mk:'4',c:'#7c3aed',en:['4-Mark Case-Based World','Case study and source-based'],hi:['4 अंक केस आधारित दुनिया','केस अध्ययन और स्रोत आधारित']},
  {id:'papers',mk:'80',c:'#b45309',en:['5 Model Papers','80 marks each, full board pattern'],hi:['5 मॉडल पेपर','प्रत्येक 80 अंक, पूरा बोर्ड पैटर्न']}];
 var T={

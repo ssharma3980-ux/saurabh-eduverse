@@ -4,7 +4,7 @@
    Original text (public domain scriptures) + our own simple explanations.
    Admin will add the full texts later from PDFs. */
 const FAITH=[
-{id:'hindu',name:{en:'Hinduism (Sanatan Dharma)',hi:'हिंदू धर्म (सनातन धर्म)'},color:'#E07A1F',tint:'#FFF1E3',sym:'ॐ',
+{id:'hindu',name:{en:'Hinduism (Sanatan Dharma)',hi:'हिंदू धर्म (सनातन धर्म)'},color:'#B85C10',tint:'#FFF1E3',sym:'ॐ',
  books:[
  {id:'gita',data:'gita',name:{en:'Bhagavad Gita',hi:'श्रीमद्भगवद्गीता'},info:{en:'18 chapters · 700 shlokas · Sanskrit',hi:'18 अध्याय · 700 श्लोक · संस्कृत'},script:'sa',
   items:[
@@ -52,7 +52,7 @@ const FAITH=[
   {ref:'Matthew 5:9',orig:'Blessed are the peacemakers: for they shall be called the children of God.',
    hi:'धन्य हैं वे जो शांति लाते हैं, क्योंकि वे परमेश्वर की संतान कहलाएँगे।',
    en:'Happy are those who work for peace; they will be called children of God.'}]}]},
-{id:'sikh',name:{en:'Sikhism',hi:'सिख धर्म'},color:'#C9971C',tint:'#FFF8E1',sym:'☬',
+{id:'sikh',name:{en:'Sikhism',hi:'सिख धर्म'},color:'#96690A',tint:'#FFF8E1',sym:'☬',
  books:[
  {id:'ggs',data:'sggs',name:{en:'Sri Guru Granth Sahib Ji',hi:'श्री गुरु ग्रंथ साहिब जी'},info:{en:'1430 Angs · Gurmukhi + Devanagari',hi:'1430 अंग · गुरमुखी + देवनागरी'},script:'pa',
   items:[
@@ -137,7 +137,7 @@ function fReader(R,B,h,L,hero,seg){const d=fBook(B.data);
 .fx-seg{display:inline-flex;margin:8px auto 4px;border-radius:999px;background:#fff;border:1px solid #eadfc8;padding:3px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .fx-panel>.fx-seg{display:flex;width:max-content}
 .fx-seg button{border:0;background:none;font:inherit;font-weight:600;padding:9px 22px;min-height:42px;border-radius:999px;cursor:pointer;color:var(--ink)}
-.fx-seg button.on{background:#1E78D6;color:#fff;box-shadow:0 2px 6px rgba(30,120,214,.35)}
+.fx-seg button.on{background:#1C6EC4;color:#fff;box-shadow:0 2px 6px rgba(30,120,214,.35)}
 .fx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 14px 4px}
 .fx-card{position:relative;display:block;padding:0;border:0;border-radius:18px;overflow:hidden;aspect-ratio:4/5;cursor:pointer;background:var(--fc);box-shadow:0 4px 12px rgba(0,0,0,.18);transition:transform .2s}
 .fx-card:hover{transform:translateY(-3px)}
@@ -172,7 +172,7 @@ function fReader(R,B,h,L,hero,seg){const d=fBook(B.data);
 .fx-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 4px}
 .fx-nav span{color:#6b6252;font-size:.9rem}
 .fx-prev,.fx-next{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;font-weight:600;cursor:pointer}
-.fx-prev{background:#fff;border:1.5px solid #e4d8c0;color:var(--ink)}.fx-next{background:#1E78D6;border:0;color:#fff;box-shadow:0 2px 8px rgba(30,120,214,.35)}
+.fx-prev{background:#fff;border:1.5px solid #e4d8c0;color:var(--ink)}.fx-next{background:#1C6EC4;border:0;color:#fff;box-shadow:0 2px 8px rgba(30,120,214,.35)}
 .fx-prev:disabled,.fx-next:disabled{opacity:.45;cursor:default}
 .fx-sel{width:100%;margin:6px 0 12px;padding:10px 12px;border-radius:12px;border:1px solid #e4d8c0;background:#fff;font:inherit;color:#13245A;min-height:44px}.fx-sel.sm{width:auto;max-width:55%;margin:0;padding:6px 10px;min-height:40px}
 .fx-admin{margin:14px 0 4px;padding:14px;border:1px dashed #d9c9a8;border-radius:14px;text-align:left}.fx-admin p{margin:4px 0 8px;font-size:.85rem;color:#6b6252}

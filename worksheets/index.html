@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../app/icons/icon-180.png">
 <meta name="theme-color" content="#0b1a3a">
 <style>
-:root{--bg:#f4f7fd;--card:#fff;--ink:#14203a;--dim:#5b6684;--line:#dde3f0;--acc:#2f6fe8;--ok:#1f9d55;--warn:#c27c0e;--ans:#eef7f1;--ansl:#1f9d55}
+:root{--bg:#f4f7fd;--card:#fff;--ink:#14203a;--dim:#5b6684;--line:#dde3f0;--acc:#1f57c0;--ok:#147038;--warn:#c27c0e;--ans:#eef7f1;--ansl:#147038}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#121b2e;--ink:#e8eefc;--dim:#9fb0d0;--line:#24314d;--acc:#6aa5ff;--ok:#43d17f;--warn:#f0b24a;--ans:#10261b;--ansl:#43d17f}}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 a{color:var(--acc)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -21,7 +21,7 @@ h1{font-size:clamp(24px,4.5vw,36px);margin:14px 0 6px}header p{margin:0;opacity:
 main{max-width:1000px;margin:0 auto;padding:16px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
 .tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
-.tab[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tab[aria-current]{background:var(--acc);border-color:var(--acc);color:#fff}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
 .card h2{margin:0 0 6px;font-size:22px}.card h3{margin:0 0 6px;font-size:18px}
 .small{font-size:13px;color:var(--dim)}
@@ -90,7 +90,7 @@ const IDX=window.WS_CBSE10||{chapters:[]};
 const SRC='';
 let cache={},state={ans:false};
 function loadData(key){return new Promise((ok,no)=>{if(window.WS_DATA&&window.WS_DATA[key])return ok(window.WS_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v=81'+(window.WS_EXAM&&WS_EXAM.updated||1);s.onload=()=>ok((window.WS_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
-function tabs(cur){const T=[['cbse10','CBSE Class 10'],['jee','JEE Main'],['neet','NEET UG']];TB.innerHTML=T.map(([k,t])=>`<a class="tab" role="tab" href="#${k}" aria-selected="${k===cur}">${t}</a>`).join('')}
+function tabs(cur){const T=[['cbse10','CBSE Class 10'],['jee','JEE Main'],['neet','NEET UG']];TB.innerHTML=T.map(([k,t])=>`<a class="tab" href="#${k}" ${k===cur?'aria-current="page"':''}>${t}</a>`).join('')}
 function home(){tabs('cbse10');const by={Science:[],Mathematics:[]};IDX.chapters.forEach(c=>(by[c.subject]=by[c.subject]||[]).push(c));
  const nq=IDX.chapters.reduce((a,c)=>a+c.nq,0);
  V.innerHTML=`<div class="card" style="border:2px solid var(--acc)"><h2>New: full pre-board papers for Board Exam 2027</h2><p class="small">5 full-syllabus 80-mark papers each in Science, Mathematics and Social Science, in the 2026-27 board pattern, with complete marking schemes.</p><a class="btn" href="../preboard/">Open the pre-board papers</a></div><div class="card"><h2>CBSE Class 10 board: chapter worksheets and pre-board papers</h2>

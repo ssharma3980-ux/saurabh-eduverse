@@ -14,6 +14,7 @@
 *{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.55 Nunito,'Noto Sans Devanagari',system-ui,sans-serif}
 h1,h2,p,dl,dd{margin:0}h1,h2{font-family:var(--serif);line-height:1.15;font-weight:700}button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wait .ctl,.wait #worlds,.wait .info{visibility:hidden}
 .top{display:flex;align-items:center;gap:12px;height:64px;padding:0 clamp(16px,2.4vw,36px);border-bottom:1px solid var(--line)}
 .top a{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:800;text-decoration:none}.top img{width:36px;height:36px;border-radius:9px}.top .h{margin-left:auto;padding:0 12px;font-weight:700}
 .b{min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--up);font-weight:700}.b:hover{border-color:var(--dim)}.b:active{transform:translateY(1px)}.b[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.b.go{background:var(--gold);border-color:var(--gold);color:#1B1403}
@@ -44,7 +45,7 @@ footer{border-top:1px solid var(--line);padding:22px clamp(16px,2.4vw,36px) 34px
 <body>
 <header class="top"><a href="../"><img src="../app/icons/logo.webp" alt="" width="36" height="36">Saurabh Eduverse</a><a class="h" href="../" data-t="home">Home</a><button class="b" id="lang" type="button">हिन्दी</button></header>
 <main>
-<div class="main">
+<div class="main wait">
  <section class="stage"><canvas id="sky" tabindex="0" aria-label="3D view. Drag or use arrow keys to turn, plus and minus to zoom."></canvas><div id="tags"></div>
   <div class="hd"><h1 data-t="title">Space Mission</h1><p data-t="lead">Choose a world, fly to it, and test how things fall there.</p></div><p id="no3d" hidden></p>
   <div class="ctl"><div id="modes"><button class="b" type="button" data-v="orbits" data-t="orbits">Orbits</button><button class="b" type="button" data-v="sizes" data-t="sizes">True sizes</button></div><button class="b" id="all" type="button" data-t="all">See all planets</button><button class="b" id="run" type="button">Pause</button>
@@ -62,6 +63,6 @@ footer{border-top:1px solid var(--line);padding:22px clamp(16px,2.4vw,36px) 34px
 </div>
 </main>
 <footer data-t="src"></footer>
-<script type="module" src="space.js?v=a026e588"></script>
+<script type="module" src="space.js?v=d9475f5e"></script>
 </body>
 </html>

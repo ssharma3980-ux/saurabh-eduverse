@@ -54,9 +54,12 @@ const PAINT = {
   Neptune: (x, y, z) => mix(hex(0x2f59bd), hex(0x7fa9ec), fbm(x * 2, y * 9, z * 2) * 1.5 - .35)
 };
 function crater(x, y, z, f) { let v = fbm(x * 3, y * 3, z * 3, 4) * .8; for (const k of [f, f * 2.3]) { const n = noise(x * k + 7, y * k, z * k); if (n > .74) v -= (n - .74) * 1.8; else if (n > .68) v += .16; } return v + .12; }
-function surface(name) {
-  const w = 512, h = 256, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h), D = im.data, land = name === 'Earth' && landMask(w, h);
+// Drawn a few rows at a time, so taps are answered while a surface is still being painted
+const pause = () => new Promise(r => setTimeout(r));
+async function surface(name) {
+  const w = 512, h = 256, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), im = g.createImageData(w, h), D = im.data, land = name === 'Earth' && landMask(w, h); let t0 = performance.now();
   for (let j = 0, i = 0; j < h; j++) {
+    if (performance.now() - t0 > 12) { await pause(); t0 = performance.now(); }
     const th = j / h * Math.PI, y = Math.cos(th), r = Math.sin(th);
     for (let u = 0; u < w; u++, i += 4) {
       const lon = u / w * 2 * Math.PI, x = r * Math.cos(lon), z = r * Math.sin(lon); let p;
@@ -94,7 +97,7 @@ function build() {
   trueX.Moon = trueX.Earth;
   // Surfaces are drawn one at a time so the page stays quick to touch
   const q = ['Earth', 'Sun', 'Jupiter', 'Saturn', 'Mars', 'Venus', 'Mercury', 'Neptune', 'Uranus', 'Moon'];
-  (function step() { const n = q.shift(); if (!n) return; mesh[n].material.map = surface(n); mesh[n].material.color.set(0xffffff); mesh[n].material.needsUpdate = true; setTimeout(step, 40); })();
+  (async () => { for (const n of q) { mesh[n].material.map = await surface(n); mesh[n].material.color.set(0xffffff); mesh[n].material.needsUpdate = true; } })();
 }
 function saturnRing() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 1; const g = c.getContext('2d');
@@ -252,7 +255,7 @@ canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel
 canvas.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); zoom(1 + e.deltaY * .01); } }, { passive: false });
 canvas.addEventListener('keydown', e => { const k = { ArrowLeft: [-.2, 0], ArrowRight: [.2, 0], ArrowUp: [0, .15], ArrowDown: [0, -.15] }[e.key]; if (k) { e.preventDefault(); view.tyaw += k[0]; view.tpitch = Math.max(-.2, Math.min(1.5, view.tpitch + k[1])); } else if (e.key === '+' || e.key === '=') zoom(.8); else if (e.key === '-') zoom(1.25); });
 const want = decodeURIComponent(location.hash.slice(1)).replace('-', ' '); if (BODIES[want]) { S.body = want; S.near = true; }
-quizNew(); words(); sp();
+quizNew(); words(); sp(); $('.main').classList.remove('wait');
 try { build(); place(); size(); aim(true); new ResizeObserver(size).observe(stage); new IntersectionObserver(x => seen = x[0].isIntersecting).observe(stage); requestAnimationFrame(frame); stage.classList.add('on'); }
 catch (e) { R = null; $('#no3d').hidden = false; $('.ctl').hidden = true; $('#no3d').textContent = T('3D is not available on this device. The facts and experiments below still work.', 'इस उपकरण पर 3D उपलब्ध नहीं है। नीचे के तथ्य और प्रयोग फिर भी चलेंगे।'); }
 window.SPACE = { S, pick, view };
