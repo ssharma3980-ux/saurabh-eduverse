@@ -46,3 +46,4 @@ html [data-help=topic] main{position:relative;z-index:2;width:min(500px,40vw);ma
 @media(max-height:560px){#stage{height:60vh}}
 @media(max-width:900px){body:not([data-view=film]) #stage{margin-top:0}}
 #read:not(:empty){left:50%;right:auto;transform:translateX(-50%);padding:4px 22px;border-radius:12px;background:#07080ac9;text-shadow:none;font-size:clamp(24px,3vw,42px)}@media(min-width:901px){body:not([data-view=film]) #read:not(:empty){left:27vw}[data-view=film] #read:not(:empty){right:auto}}
+#wait{position:absolute;inset:auto 0 48%;text-align:center;max-width:none;margin:0;color:#b9b8b4;z-index:1}.lit #wait,.flat #wait{display:none}html body main h2{margin:28px 0 8px;font-size:1.2em;color:#ffb867}[hidden]{display:none!important}
