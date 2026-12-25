@@ -3,7 +3,7 @@
 import { chromium } from 'playwright'; import { readFileSync } from 'node:fs';
 const src = readFileSync(process.env.AXE, 'utf8'), BASE = process.env.BASE || 'http://127.0.0.1:8099';
 const views = ['home', 'practice', 'exams', 'progress', 'library', 'games', 'more', 'login', 'tseries', 'news', 'physics', 'biology', 'nios', 'langhub', 'compete', 'test', 'live', 'english', 'achieve', 'words', 'faith', 'kaushal', 'tutor'].map(v => ['/', `go('${v}')`]).concat([['/', 'openClass(8)'], ['/', "go('all')"], ['/?who=school', ''], ['/?who=school&c=8', ''], ['/?who=school&c=8', "go('more')"], ['/?who=school&c=8', "go('practice')"], ['/?who=exam', ''], ['/?who=exam', "chooseGoal('ssc')"], ['/?who=teacher', ''], ['/?who=parent&c=4', ''], ['/?who=guest', ''], ['/', "openClass(10,'Science')"]]);
-const pages = ['space-mission', 'ai-learning-lab', 'eclass', 'upsc', 'board-decoder/science', 'worksheets', 'chatbot', 'practice/basic-maths', 'practice/basic-science', 'practice/3d-shapes', 'personality', 'preboard', 'articles', 'exam-library', 'privacy', 'terms', 'lab', 'tests'].map(p => [`/${p}/`]);
+const pages = ['space-mission', 'ai-learning-lab', 'eclass', 'upsc', 'board-decoder/science', 'worksheets', 'chatbot', 'practice/basic-maths', 'practice/basic-science', 'practice/3d-shapes', 'personality', 'preboard', 'articles', 'exam-library', 'privacy', 'terms', 'lab', 'tests', 'mypath', 'mypath/class-7-circuits'].map(p => [`/${p}/`]);
 const jobs = ['light', 'dark'].flatMap(t => [...views, ...pages].map(x => [t, ...x])); let bad = 0;
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
 await Promise.all([1, 2, 3, 4, 5].map(async () => {
