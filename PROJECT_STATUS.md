@@ -1,13 +1,13 @@
 # Project status
 
-Branch `update/opus-advanced-redesign`, 25 December 2026. Nothing here is live until the owner approves a release.
+The redesign went live on 26 December 2026, India time (commit `2fb4f5e` on `hostinger`), after the owner said yes. The second release puts every earlier section back in view for every visitor: the owner wants the theme to change, never the content. Work continues on `update/opus-advanced-redesign`.
 The live site runs from the `hostinger` branch. Start with [CHECKPOINT.md](CHECKPOINT.md) to continue the work.
 
 ## Areas
 
 | Area | State | What changed on this branch | What is left |
 |---|---|---|---|
-| Security | Confirmed faults fixed and tested | Admin PIN, result endpoints, E-Class rules, AI helpers, a script-loading hole in the X-ray mirror | A new admin PIN must be set at release (DEPLOYMENT_GUIDE) |
+| Security | Confirmed faults fixed and tested | Admin PIN, result endpoints, E-Class rules, AI helpers, a script-loading hole in the X-ray mirror | The owner still has to set a new admin PIN (DEPLOYMENT_GUIDE) |
 | Live and GitHub in step | Done | Pages and edits that existed only on the server are recorded | Large server-only folders are listed in docs/SERVER_ONLY_FILES.md |
 | Design | Done for the main app | One design layer, new header, home, menu, class pages, Practice, tests, results, library, news and subject worlds | Older separate pages keep their own style |
 | Simpler site | Done | A first choice of five visitor types decides the home page, menu, Practice and More; drop-down menus, short words, no question counts | Feedback from real students, parents and teachers |

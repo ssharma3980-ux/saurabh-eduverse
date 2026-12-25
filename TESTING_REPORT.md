@@ -1,12 +1,12 @@
 # Testing report
 
-Last run on 25 December 2026 on this branch, on a local copy (PHP built-in server, Chromium). The live site was not tested by these tools.
+Last run on 26 December 2026 (India time) on this branch, on a local copy (PHP built-in server, Chromium). The live site was not tested by these tools.
 
 | Check | Command | Result |
 |---|---|---|
 | Server rules | `node --test qa/tests/*.test.mjs` | 26 passed, 0 failed |
 | Main journeys: home, class, chapter practice, results, language, theme | `node qa/browser/flow.mjs` | passed |
-| First choice, five homes and menus, direct links, no question counts, English, Hindi and Gujarati | `node qa/browser/who.mjs` | passed |
+| First choice, five homes, the full menu, every earlier section in view, JEE/NEET/CA under both kinds of student, direct links, no question counts, English, Hindi and Gujarati | `node qa/browser/who.mjs` | passed |
 | Revision, tests, results and library | `node qa/browser/learn.mjs` | passed |
 | Pages open cleanly, 390 and 1366 wide | `node qa/browser/smoke.mjs` | passed |
 | Every page and game (135 routes), 390 wide | same, with paths | passed, apart from the notes below |
@@ -27,3 +27,7 @@ Browser checks need `BASE`, `CHROME` and Playwright; start the local server with
 - Looked at by eye: home and class pages at 3840×2160, Practice at 1920×1080.
 
 **Not tested:** real phones and smart boards, Safari and Firefox, a screen reader, live AI answers, email delivery, video rooms, many users at once.
+
+## Live check after the release (26 December 2026, India time)
+Opened in a cloud browser at desktop and narrow width: first choice, Class 9 home and Practice, SSC home and one practice question with its explanation, Games, AURA, MyPath, NCERT Solutions, E-Class and Space Mission. All loaded. That browser has no 3D support, so Space Mission showed its text version; the 3D view was tested only before release. The internal docs address returns "not found". The server error log had no new entries.
+Not tried live: logins, AI answers, email, real phones, smart boards, Safari and Firefox.

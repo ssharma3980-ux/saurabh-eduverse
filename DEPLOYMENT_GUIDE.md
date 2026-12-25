@@ -1,6 +1,6 @@
 # Deployment guide
 
-**Do not run this without the owner's yes.** A push to `hostinger` goes live by itself (seen on 25 December 2026).
+**Do not run this without the owner's yes.** A push to `hostinger` may go live by itself (seen once on 25 December 2026), but the release that day needed Deploy pressed in Hostinger, so always check.
 
 ## Before
 
