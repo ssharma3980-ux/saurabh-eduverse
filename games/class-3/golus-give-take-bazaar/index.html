@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1c7f8c">
+<title>Golu's Give and Take Bazaar 3D · Class 3 Maths Chapter 12 · Saurabh Eduverse</title>
+<meta name="description" content="A free 3D maths game for Class 3, NCERT Maths Mela Chapter 12, Give and Take: add and subtract 3-digit numbers, hop on the number line, pay with rupees, estimate, compare and play with number cards.">
+<link rel="icon" href="../../../app/icons/logo.webp">
+<link rel="preload" href="bazaar.bin" as="fetch" crossorigin>
+<link rel="stylesheet" href="../../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="cover"></div>
+<section id="home">
+ <header>
+  <img src="../../../app/icons/logo.webp" alt="Saurabh Eduverse" width="64" height="64">
+  <div><div class="brand" id="brand"></div><h1 id="h1"></h1><p id="sub"></p></div>
+ </header>
+ <div id="grid"></div>
+ <div id="badge"></div>
+</section>
+<div id="hud"><button id="bHome"></button><b id="mt"></b><i id="dots"></i><button id="bSay" aria-label="Read aloud">🔊</button></div>
+<section id="panel"><div id="q"></div><div id="ctl"></div><div id="fb" role="status"></div></section>
+<div id="modal"><div id="box"></div></div>
+<script src="../../vendor/three-r128/three.min.js"></script>
+<script src="world.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>
