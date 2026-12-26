@@ -8,7 +8,7 @@ F,O=sys.argv[2:]
 def frame(p): q=f'{F}/g/{os.path.basename(p)}'; os.path.exists(q) or grade(p,.004,int(p[-7:-4])).save(q)
 def still(a): s,d,flip,w=a; i=grade(f'{F}/s/{s}.png',.003); i=i.transpose(Image.FLIP_LEFT_RIGHT) if flip else i; i.resize((w,round(w*i.height/i.width)),Image.LANCZOS).save(f'{O}/{d}.webp',quality=82,method=6)
 with Pool(3) as p:
-    p.map(still,[('wide_000','start',0,1920),('tall_000','start-m',0,1080)]+[(r,r,1,1280) for r in('school','exam','teacher','parent','guest')]); p.map(frame,sorted(glob.glob(F+'/wide_*.png')+glob.glob(F+'/tall_*.png')))
+    p.map(still,[('wide_000','start',0,1920),('tall_000','start-m',0,1080)]+[(r,r,r!='parent',1280) for r in('school','exam','teacher','parent','guest')]); p.map(frame,sorted(glob.glob(F+'/wide_*.png')+glob.glob(F+'/tall_*.png')))
 P
 for v in "wide film" "tall film-m"; do set -- $v
 ffmpeg -v error -y -framerate 24 -i "$F/g/$1_%03d.png" -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -an "$O/$2.mp4" &
