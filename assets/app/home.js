@@ -128,7 +128,7 @@ Object.assign(T.en,{live:'Live quiz'});if(T.hi)T.hi.live='लाइव क्व
 UXN.aura=UXN.aura||'';
 NAV.splice(0,NAV.length,...['home','practice','test','exams','live','games','ncert','aura','english','more'].map(k=>[k,UXN[k]||'']));
 HOME.bar=BAR;
-function menu(){document.body.dataset.view=view==='home'&&HOME.who&&!HOME.who()?'start':view;const u=db.user();let cur={cls:'practice',quiz:'practice',result:'practice',exmock:'exams',tseries:'exams',all:'more',start:''}[view]??view;if(view==='quiz'&&quiz&&!quiz.pp&&/^(Test|टेस्ट) ·/.test(quiz.label))cur='test';
+function menu(){document.body.dataset.view=view==='home'&&HOME.asks&&HOME.asks()?'start':view;const u=db.user();let cur={cls:'practice',quiz:'practice',result:'practice',exmock:'exams',tseries:'exams',all:'more',start:''}[view]??view;if(view==='quiz'&&quiz&&!quiz.pp&&/^(Test|टेस्ट) ·/.test(quiz.label))cur='test';
  bnav.innerHTML=BAR.map(k=>`<button type="button" class="${cur===k?'on':''}"${cur===k?' aria-current="page"':''} onclick="go('${k}')"><span>${UXN[k]}</span>${k==='live'?L('Quiz','क्विज़'):t(k)}</button>`).join('');
  bnav.style.gridTemplateColumns='repeat('+BAR.length+',minmax(0,1fr))';
  nav.querySelectorAll('button').forEach(b=>{const on=b.getAttribute('onclick')===`go('${cur}')`;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');if(/'admin'/.test(b.getAttribute('onclick')))b.remove()});

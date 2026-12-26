@@ -7,13 +7,13 @@ const gl = await chromium.launch({ executablePath, args: ['--no-sandbox', '--aut
 const errors = [], film = /school\/film/;
 async function open(b, o = {}) {
   const c = await b.newContext({ viewport: { width: o.w || 390, height: o.h || 720 }, serviceWorkers: 'block', reducedMotion: o.calm ? 'reduce' : 'no-preference' });
-  await c.addInitScript(o => { for (const [k, v] of Object.entries(o.keep || {})) localStorage['se_' + k] = JSON.stringify(v); }, o);
+  await c.addInitScript(o => { if (o.in) sessionStorage.se_in = Date.now(); for (const [k, v] of Object.entries(o.keep || {})) localStorage['se_' + k] = JSON.stringify(v); }, o);
   const g = await c.newPage(), got = []; g.on('pageerror', e => errors.push(e.message)); g.on('request', r => got.push(r.url())); g.got = got;
   if (o.slow) await g.route(film, async r => { await new Promise(x => setTimeout(x, 9000)); r.continue().catch(() => {}); });
   if (o.none) await g.route(film, r => r.abort());
   await g.goto(BASE + (o.path || '/'), { waitUntil: 'load' }); await g.waitForFunction(() => window.HOME && HOME.who && !window.__seHold); return g;
 }
-const enter = async (g, r, sub) => { await g.selectOption('.wh-form [name=who]', r); if (sub) await g.selectOption('.wh-2 select', sub); await g.click('.wh-form .ds-btn'); };
+const enter = async (g, r, sub) => { await g.selectOption('.wh-form [name=who]', r); if (sub) await g.selectOption('.wh-2 select', sub); const b = g.locator('.wh-form .ds-btn'); if (await b.count()) await b.click(); }; // after a real click the last answer opens it by itself
 const done = g => g.waitForFunction(() => !document.querySelector('#s3d') && !document.querySelector('[inert]') && !document.documentElement.classList.contains('s3d-film'), null, { timeout: 25000 });
 const live = g => g.waitForSelector('#s3d.on', { timeout: 40000 }), home = (g, r) => g.evaluate(r => view === 'home' && document.body.dataset.who === r, r);
 const waved = g => g.waitForFunction(() => { const v = document.querySelector('#s3d video'); return v && v.paused && v.currentTime >= 1.5; }, null, { timeout: 20000 });
@@ -34,10 +34,12 @@ const tests = {
   async 'a slow film does not hold the visitor'() { const g = await open(gl, { slow: 1 }); await g.waitForSelector('#s3d', { state: 'attached' }); const t = Date.now(); await enter(g, 'teacher'); await done(g); assert.ok(Date.now() - t < 6000); assert.ok(await home(g, 'teacher')); },
   async 'a film that cannot load opens the page'() { const g = await open(gl, { none: 1 }); await g.waitForTimeout(2500); await enter(g, 'parent', '7'); await done(g); assert.ok(await home(g, 'parent')); },
   async 'reduced motion: no film, and it is not fetched'() { const g = await open(gl, { calm: 1 }); await g.waitForTimeout(2500); await enter(g, 'teacher'); assert.ok(await home(g, 'teacher')); assert.equal(await g.locator('#s3d').count(), 0); assert.ok(!g.got.some(u => film.test(u))); },
-  async 'a visitor who has chosen before goes straight home'() { const g = await open(gl, { keep: { who: 'teacher' } }); await g.waitForTimeout(2000); assert.ok(await home(g, 'teacher')); assert.ok(!g.got.some(u => film.test(u))); },
+  async 'a returning visitor is asked again with the answer filled in, and the film plays'() { const g = await open(gl, { keep: { who: 'parent', cls: 7 } }); await waved(g); assert.equal(await g.locator('.wh-form [name=who]').inputValue(), 'parent'); await g.click('.wh-form .ds-btn'); await g.waitForSelector('#s3d.film.on'); await g.waitForSelector('#s3d p.in'); assert.equal(await g.locator('#s3d p').textContent(), 'Class 7'); await done(g); assert.ok(await home(g, 'parent')); },
+  async 'during a visit the home page opens with no film, and another choice in its menu plays it'() { const g = await open(gl, { keep: { who: 'parent', cls: 7 }, in: 1 }); await g.waitForTimeout(2000); assert.ok(await home(g, 'parent')); assert.equal(await g.locator('.wh-start').count(), 0); assert.ok(!g.got.some(u => film.test(u)));
+    for (const [r, t] of [['teacher', 'Teacher'], ['guest', 'Welcome']]) { await g.selectOption('.wh-bar select >> nth=0', r); await g.waitForSelector('#s3d.film.on'); assert.ok(await home(g, r)); await g.waitForSelector('#s3d p.in'); assert.equal(await g.locator('#s3d p').textContent(), t); await done(g); } await g.click('.wh-main'); },
   async 'dark is the first look, and the light look is kept once chosen'() { const g = await open(gl, { calm: 1 }), th = () => g.evaluate(() => document.documentElement.dataset.theme); assert.equal(await th(), 'dark'); await g.click('#themeBtn'); assert.equal(await th(), 'light'); await g.reload({ waitUntil: 'load' }); assert.equal(await th(), 'light'); },
   async 'on phones the name, language and buttons stand clear of each other'() {
-    for (const lang of ['en', 'hi', 'gu']) for (const keep of [{ lang }, { lang, who: 'guest' }]) { const g = await open(gl, { calm: 1, keep });
+    for (const lang of ['en', 'hi', 'gu']) for (const keep of [{ lang }, { lang, who: 'guest' }]) { const g = await open(gl, { calm: 1, keep, in: 1 });
       for (const w of [320, 360, 390, 412]) { await g.setViewportSize({ width: w, height: 740 }); const r = await g.evaluate(() => { const q = s => document.querySelector(s).getBoundingClientRect(), n = document.createRange(); n.selectNodeContents(document.querySelector('.top .brand')); const b = [n.getBoundingClientRect(), q('#langSel'), q('#themeBtn'), q('#userBtn')].filter(x => x.width); return { gap: Math.min(...b.slice(1).map((x, i) => x.left - b[i].right)), end: b.at(-1).right, cut: document.documentElement.scrollWidth - innerWidth }; }); assert.ok(r.gap >= 3 && r.end <= w && r.cut <= 0, `${lang} ${w} ${JSON.stringify(r)}`); } await g.context().close(); }
   }
 };
