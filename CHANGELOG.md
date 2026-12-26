@@ -1,5 +1,14 @@
 # Changelog
 
+## 26 December 2026: school classes no longer show UPSC, NDA and other job exams
+
+The owner picked Class 10 and the Exams page listed UPSC and NDA.
+
+- Cause: an exam chosen on an earlier visit stayed on the device and was still used after the visitor changed to a school class.
+- The saved exam now counts only for an exam student, or a school student who picked JEE, NEET or CA Foundation. Exams, Practice, Test, Live quiz and full-length tests all follow this.
+- Class 11 and 12 without a stream now see the entrance exams for those classes, not every exam.
+- New browser test: Classes 1 to 12, student and parent, with an old exam still saved.
+
 ## 26 December 2026: pages that match the class, stream or exam
 
 The owner chose JEE and still saw other exams, Class 10 tools and biology.

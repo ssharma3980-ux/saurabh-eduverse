@@ -34,7 +34,9 @@ const GOALS={
 /* a school student can prepare for these too: they stand after Class 12 in the class menu (saved as se_sg) */
 const BOTH=['jee','neet','ca'];
 const also=()=>{const g=store.get('sg','');return who()==='school'&&BOTH.includes(g)?g:''};
-const goal=()=>{const g=also()||store.get('goal','');return Object.hasOwn(GOALS,g)?g:''};
+/* the exam counts only while the visitor is an exam student, or a school student who picked JEE, NEET or CA; an exam chosen on an earlier visit must not follow a Class 10 student */
+const saved=()=>{const g=store.get('goal','');return Object.hasOwn(GOALS,g)?g:''};
+const goal=()=>also()||(who()==='exam'?saved():'');
 const gName=g=>GOALS[g].n[uxHi()?1:0];
 /* Classes 11 and 12 are about a stream too */
 const stream=()=>HOME.stream(),senior=()=>mine()>10&&!also();
@@ -93,7 +95,7 @@ const classes=c=>Array.from({length:12},(_,i)=>opt(i+1,klass()+' '+(i+1),c===i+1
 const both=g=>BOTH.map(k=>opt(k,gName(k),k===g)).join('');
 const goals=g=>Object.keys(GOALS).map(k=>opt(k,gName(k),k===g)).join('')+opt('other',G('Another exam','दूसरी परीक्षा','બીજી પરીક્ષા'));
 const blank=on=>`<option value=""${on?' selected':''} disabled>${G('Choose','चुनें','પસંદ કરો')}</option>`;
-const second=w=>asksClass(w)?w==='school'?menu(G('Class or exam','कक्षा या परीक्षा','ધોરણ અથવા પરીક્ષા'),'name="c" required onchange="classPick(this)"',blank(!mine()&&!also())+classes(also()?0:mine())+both(also()),1):menu(G('My child is in','मेरा बच्चा है','મારું બાળક છે'),'name="c" required onchange="classPick(this)"',blank(!mine())+classes(mine()),1):w==='exam'?menu(G('Exam','परीक्षा','પરીક્ષા'),'name="g" required onchange="lastPick(this.form)"',blank(!goal())+goals(goal()),1):'';
+const second=w=>asksClass(w)?w==='school'?menu(G('Class or exam','कक्षा या परीक्षा','ધોરણ અથવા પરીક્ષા'),'name="c" required onchange="classPick(this)"',blank(!mine()&&!also())+classes(also()?0:mine())+both(also()),1):menu(G('My child is in','मेरा बच्चा है','મારું બાળક છે'),'name="c" required onchange="classPick(this)"',blank(!mine())+classes(mine()),1):w==='exam'?menu(G('Exam','परीक्षा','પરીક્ષા'),'name="g" required onchange="lastPick(this.form)"',blank(!saved())+goals(saved()),1):'';
 const needs3=w=>asksClass(w)&&mine()>10&&!(w==='school'&&also());
 const third=s=>{const t=/^pc/.test(s)?'sci':s;return menu(G('Stream','संकाय','પ્રવાહ'),'name="t" required onchange="streamPick(this)"',blank(!t)+opt('sci',G('Science','विज्ञान','વિજ્ઞાન'),t==='sci')+['com','arts'].map(k=>opt(k,sName(k),t===k)).join(''),1)+`<div class="wh-4">${t==='sci'?fourth(s):''}</div>`};
 const fourth=s=>menu(G('Science group','विज्ञान समूह','વિજ્ઞાન જૂથ'),'name="st" required onchange="lastPick(this.form)"',blank(!s)+opt('pcm',G('PCM with Maths (JEE)','PCM, गणित के साथ (JEE)','PCM, ગણિત સાથે (JEE)'),s==='pcm')+opt('pcb',G('PCB with Biology (NEET)','PCB, जीव विज्ञान के साथ (NEET)','PCB, બાયોલોજી સાથે (NEET)'),s==='pcb'),1);
@@ -200,7 +202,7 @@ V.start=()=>`<div class="ds">${pick()}</div>`;
 HOME.hero=pick;V.home=()=>inside&&HOMES[who()]?HOMES[who()]():V.start();
 HOME.who=who;HOME.goal=goal;HOME.goals=GOALS;HOME.asGuest=asGuest;HOME.label=()=>goal()&&(who()==='exam'||also())?gName(goal()):cName();
 /* what waits inside: the last picture of the opening film names it (opening.js) */
-HOME.ahead=w=>{const g=w==='school'?also():w==='exam'?goal():'',P=()=>[IC.book,L('Practice','अभ्यास')],M=()=>[IC.paper,L('Mock tests','मॉक टेस्ट')],A=()=>[IC.people,L('AI teacher','एआई शिक्षक')],Q=()=>[UXN.live,L('Live quiz','लाइव क्विज़')],Y=()=>[IC.play,L('Games','गेम')],s=a=>a.map(n=>[HOME.kit.icon(n),HOME.kit.sub(n)]);
+HOME.ahead=w=>{const g=w==='school'?also():w==='exam'?saved():'',P=()=>[IC.book,L('Practice','अभ्यास')],M=()=>[IC.paper,L('Mock tests','मॉक टेस्ट')],A=()=>[IC.people,L('AI teacher','एआई शिक्षक')],Q=()=>[UXN.live,L('Live quiz','लाइव क्विज़')],Y=()=>[IC.play,L('Games','गेम')],s=a=>a.map(n=>[HOME.kit.icon(n),HOME.kit.sub(n)]);
  if(w==='exam'||g){const x=GOALS[g]||{};return x.subj?[...s(x.subj.map(n=>n.replace(/^.*: /,'')).slice(0,g==='ca'?4:3)),...(g==='ca'?[]:[M()])]:[P(),M(),[IC.globe,L('Current affairs','करंट अफ़ेयर्स')],A()]}
  if(w==='school'&&mine()>10&&stream())return [...s(HOME.streams[stream()].s.slice(0,3)),M()];
  return ({school:[P(),Q(),Y(),A()],parent:[P(),[IC.chart,L('Progress','प्रगति')],Y(),A()],teacher:[Q(),[IC.paper,L('Make a test','टेस्ट बनाएँ')],[IC.paper,L('Worksheets','वर्कशीट')],[IC.people,L('E-Class','ई-क्लास')]]})[w]||[P(),Y(),[IC.cube,L('3D museum','3D संग्रहालय')],[IC.book,L('Exams','परीक्षाएँ')]]};
