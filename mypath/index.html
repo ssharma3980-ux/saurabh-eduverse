@@ -46,7 +46,7 @@ const opts=(id,first,L,v)=>{const e=$(id);e.textContent='';[['',first],...L].for
 const fill=()=>{const c=I[P[0]],s=c&&P[1]!==''&&c[P[1]];opts('c',hi?'कक्षा चुनो':'Choose class',Object.keys(I).map(x=>[x,(hi?'कक्षा ':'Class ')+x]),P[0]);opts('s',hi?'विषय चुनो':'Choose subject',c?c.map((x,i)=>[i,hi?SUB[x.s]||x.s:x.s]):[],P[1]);opts('k',hi?'अध्याय चुनो':'Choose chapter',s?s.c.map((x,i)=>[i,x[0]]):[],P[2]);$('enter').disabled=!$('k').value};
 $('c').onchange=e=>{P=[e.target.value,'',''];fill()};$('s').onchange=e=>{P=[P[0],e.target.value,''];fill()};$('k').onchange=e=>{P[2]=e.target.value;fill()};
 $('pick').onsubmit=e=>{e.preventDefault();const s=I[P[0]][P[1]],t=TOPIC_LESSONS[`${P[0]}|${s.s}|${s.c[P[2]][0]}`],a=document.createElement('a');a.href=t?`topic/#${t}`:`learn/#c${P.join('-')}`;document.body.append(a);a.click();a.remove()};
-fetch('learn/data/index.json').then(r=>r.json()).then(d=>{I=d;fill()}).catch(()=>{$('pick').textContent='Chapters did not load. Check the internet and open this page again.'});
+fetch('learn/data/index.json').then(r=>r.json()).then(d=>{I=d;const f=I[P[0]]&&I[P[0]][P[1]];if(f&&z){const n=f.c.findIndex(x=>x[0]===z[1]);if(n>=0)P[2]=String(n);else if(!f.c[P[2]])P[2]=''}fill()}).catch(()=>{$('pick').textContent='Chapters did not load. Check the internet and open this page again.'});
 const draw=()=>{document.documentElement.lang=hi?'hi':'en';N.forEach(n=>n.textContent=hi?n.dataset.hi:n.dataset.en);b.textContent=hi?'English':'हिन्दी';b.lang=hi?'en':'hi';
  if(I)fill()};
 b.onclick=()=>{hi=!hi;try{localStorage.setItem('se_lang',JSON.stringify(hi?'hi':'en'))}catch(e){}draw()};draw();

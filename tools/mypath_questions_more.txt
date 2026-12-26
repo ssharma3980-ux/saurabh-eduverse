@@ -1,0 +1,524 @@
+# extra questions for thin chapters: class-subject-chapter index as written by mypath_build.py, then question|right|wrong|wrong|wrong|why
+@1-0-13
+What do you say when you meet your teacher in the morning?|Good morning|Good night|Goodbye|Sorry|We say "Good morning" before noon.
+Your friend gives you a gift. You say|Thank you|Sorry|Good night|Go away|We thank people for gifts.
+@1-1-10
+माँ की माँ को क्या कहते हैं?|नानी|दादी|बहन|चाची|माँ की माँ नानी होती हैं।
+पिता के पिता को क्या कहते हैं?|दादा|नाना|मामा|भाई|पिता के पिता दादा होते हैं।
+माँ के भाई को क्या कहते हैं?|मामा|चाचा|दादा|फूफा|माँ के भाई मामा होते हैं।
+पिता की बहन को क्या कहते हैं?|बुआ|मौसी|नानी|मामी|पिता की बहन बुआ होती हैं।
+@2-0-13
+Pick the describing word: The big dog ran.|big|dog|ran|the|"Big" tells us about the dog.
+Which word describes sugar?|sweet|run|eat|table|Sugar tastes sweet.
+@2-0-14
+Which word should start with a capital letter: "my dog is brown."|my|dog|is|brown|The first word of a sentence starts with a capital letter.
+Which is a correct sentence?|The cat is sleeping.|cat the sleeping is|Sleeping cat the is.|is cat|A sentence starts with a capital letter and makes sense.
+What comes at the end of a question?|?|.|,|!|A question ends with a question mark.
+@2-0-15
+Ravi is my friend. ___ is kind.|He|She|It|They|We use "he" for a boy.
+Meena and I are sisters. ___ play together.|We|She|He|It|"We" stands for Meena and I.
+This is my book. ___ is new.|It|He|She|They|We use "it" for a thing.
+@2-0-16
+We use an umbrella when it is|raining|dark|dinner time|quiet|An umbrella keeps us dry.
+A place where we borrow books is a|library|kitchen|garden|bank|Libraries lend books.
+@2-1-10
+सही वाक्य चुनो।|राम स्कूल जाता है।|जाता राम है स्कूल।|है स्कूल राम।|स्कूल है जाता राम।|वाक्य में शब्द सही क्रम में होते हैं।
+वाक्य के अंत में कौन-सा चिह्न लगता है?|।|,|-|"|साधारण वाक्य के अंत में पूर्ण विराम लगता है।
+@2-2-12
+How many corners does a triangle have?|3|4|0|5|A triangle has 3 sides and 3 corners.
+Which shape has no corners?|Circle|Square|Triangle|Rectangle|A circle is round.
+@3-0-9
+A person who grows crops is a|farmer|tailor|pilot|nurse|Farmers grow crops.
+The word "huge" means|very big|very small|very old|very fast|Huge means very large.
+@3-0-12
+The cat is sleeping ___ the table, on the floor.|under|into|over|between|It is on the floor below the table, so it is under it.
+We go to school ___ bus.|by|in to|at|of|We travel by bus.
+The ball fell ___ the well.|into|between|among|beside of|"Into" shows movement to the inside.
+My birthday is ___ March.|in|on|at|by|We use "in" with months.
+@3-0-13
+Read: "Tara planted a seed. She watered it every day. Soon a tiny plant came up." What did Tara plant?|A seed|A flower|A stone|A tree|The first sentence says so.
+Read: "Tara planted a seed. She watered it every day. Soon a tiny plant came up." How often did she water it?|Every day|Once a week|Never|Once a month|The second sentence says "every day".
+Read: "It was raining. Amit forgot his umbrella and came home wet." Why was Amit wet?|He had no umbrella in the rain|He swam in a river|He washed clothes|He spilt milk|He forgot his umbrella and it was raining.
+Read: "The old clock stopped. Nobody at home knew the time." Why did nobody know the time?|The clock had stopped|It was night|They were asleep|The clock was new|The clock was not working.
+@3-1-9
+शुद्ध शब्द चुनो।|विद्यालय|विधालय|विद्दालय|वीद्यालय|शुद्ध रूप "विद्यालय" है।
+शुद्ध शब्द चुनो।|आशीर्वाद|आर्शीवाद|आशिर्वाद|आशीरवाद|शुद्ध रूप "आशीर्वाद" है।
+शुद्ध शब्द चुनो।|पुस्तक|पुसतक|पूस्तक|पुस्तख|शुद्ध रूप "पुस्तक" है।
+शुद्ध शब्द चुनो।|त्योहार|तयोहार|त्यौहर|तियोहर|शुद्ध रूप "त्योहार" है।
+@3-1-10
+"आँखों का तारा" का अर्थ है|बहुत प्यारा|चमकीला तारा|आँख का रोग|बहुत दूर|जो बहुत प्यारा हो, उसे आँखों का तारा कहते हैं।
+"नौ दो ग्यारह होना" का अर्थ है|भाग जाना|गिनती करना|सो जाना|लड़ना|इसका अर्थ है भाग जाना।
+"कान भरना" का अर्थ है|चुगली करना|कान साफ़ करना|गाना सुनना|चुप रहना|किसी के विरुद्ध बातें कहना कान भरना है।
+"मुँह में पानी आना" का अर्थ है|खाने को मन ललचाना|प्यास लगना|रोना|कुल्ला करना|अच्छा खाना देखकर मन ललचाता है।
+@3-1-11
+सही वाक्य चुनो।|लड़की गाना गाती है।|लड़की गाना गाता है।|लड़की गाना गाते है।|गाना लड़की गाता।|"लड़की" के साथ "गाती है" आता है।
+कौन-सा वाक्य प्रश्न है?|तुम कहाँ जा रहे हो?|मैं घर जा रहा हूँ।|वाह! कितना सुंदर!|दरवाज़ा बंद करो।|इसमें प्रश्न पूछा गया है।
+"बच्चे खेल रहे हैं।" इस वाक्य में काम कौन कर रहा है?|बच्चे|खेल|रहे|हैं|खेलने का काम बच्चे कर रहे हैं।
+सही शब्द चुनो: हम रोज़ दूध ___ हैं।|पीते|खाते|पहनते|लिखते|दूध पिया जाता है।
+@3-2-13
+A pictograph uses 1 star for 5 books. How many books do 4 stars show?|20|9|4|25|4 × 5 = 20.
+Tally marks are bundled in groups of|5|10|3|2|Four lines and one across make 5.
+In a class 8 like mango, 5 like apple and 3 like banana. Which fruit is liked most?|Mango|Apple|Banana|All the same|8 is the largest number.
+In the same class, 8 like mango, 5 like apple and 3 like banana. How many children is that in all?|16|13|15|8|8 + 5 + 3 = 16.
+@3-3-11
+Which part of a plant is usually under the soil?|Root|Leaf|Flower|Fruit|Roots hold the plant and take in water.
+Which plant has a thick woody stem?|Mango tree|Grass|Mint|Money plant|Trees have a strong woody trunk.
+Which plant needs support to climb?|Pea plant|Neem tree|Coconut tree|Rose bush|Climbers have weak stems.
+The veins on a leaf help to carry|water and food|sound|colour to the sky|stones|Veins are like tiny pipes.
+@3-3-12
+How do bees help plants?|They carry pollen between flowers|They water the plants|They cut the leaves|They dig up roots|Moving pollen helps seeds form.
+Why do birds build nests in trees?|To keep eggs safe|To eat the wood|To make the tree fall|To hide from rain clouds|A nest is a safe place for eggs and chicks.
+Which animal eats only plants?|Goat|Lion|Frog|Owl|Goats eat grass and leaves.
+If all the trees in a place are cut, many birds will|lose their homes|become fish|grow bigger|sleep longer|Birds need trees for nests and food.
+@3-3-14
+Which water is safe to drink?|Boiled or filtered water|Pond water|Rain puddle water|Drain water|Boiling kills germs.
+How can we save water while brushing?|Turn off the tap|Leave the tap open|Use two taps|Brush under a shower|A running tap wastes many litres.
+Storing rainwater for later is called|rainwater harvesting|flooding|melting|evaporation|It saves rain for dry days.
+Where does most river water come from?|Rain and melting snow|Taps|The Moon|Bottles|Rain and snow feed rivers.
+@3-3-21
+Where should you cross a road?|At the zebra crossing|Between parked cars|At a sharp turn|Anywhere, running|Drivers expect people at the crossing.
+A red traffic light means|stop|go|run|turn back|Red means stop.
+Who should use the kitchen fire?|A grown-up|A small child alone|A pet|Nobody ever|Fire can burn, so an adult should handle it.
+Someone you do not know offers a ride. You should|say no and tell an adult you trust|go at once|ask for sweets|tell nobody|Stay safe with people you know.
+@4-0-9
+Choose the correct sentence.|She goes to school.|She go to school.|She going to school.|She gone to school.|"She" takes "goes".
+Which word is a verb?|jump|table|happy|blue|A verb shows action.
+Which sentence is in the past tense?|We played cricket.|We play cricket.|We will play cricket.|We are playing cricket.|"Played" shows past time.
+The plural of "child" is|children|childs|childes|childrens|"Child" has a special plural.
+@4-0-10
+A person who repairs shoes is a|cobbler|barber|mason|butcher|Cobblers mend shoes.
+"Rapid" means|fast|slow|heavy|quiet|Rapid means quick.
+A place where aeroplanes land is an|airport|harbour|station|garage|Planes land at an airport.
+@4-0-13
+Which word names a group of things: "A bunch of keys lay on the table."|bunch|keys|table|lay|"Bunch" is a collective noun.
+Which is a proper noun?|Gujarat|city|river|boy|It names one particular place.
+Which is an abstract noun?|honesty|pencil|lion|teacher|You cannot touch honesty.
+Find the noun: "The baby laughed loudly."|baby|laughed|loudly|the|A noun names a person, place or thing.
+@4-0-15
+I ate ___ apple.|an|a|the a|no word|"Apple" begins with a vowel sound.
+___ Sun rises in the east.|The|A|An|No article|There is only one Sun, so we use "the".
+He is ___ honest man.|an|a|two|some|The h is silent, so it begins with a vowel sound.
+She wants to be ___ engineer.|an|a|many|one the|"Engineer" begins with a vowel sound.
+@4-0-16
+Which sentence is punctuated correctly?|What is your name?|What is your name.|what is your name?|What is your name|A question starts with a capital and ends with a question mark.
+Choose the correct one.|I bought apples, milk and bread.|I bought apples milk, and, bread.|I bought, apples milk and bread.|I bought apples milk and bread,|Commas separate things in a list.
+Where does the apostrophe go? The bag of the boy =|the boy's bag|the boys bag|the boy bag's|the bo'ys bag|'s shows that the bag belongs to the boy.
+Which sentence needs an exclamation mark?|What a lovely day|Where are you|My name is Anu|I live in Delhi|It shows strong feeling.
+@4-0-17
+Read: "Camels store fat in their humps. This helps them live for days without food in the desert." What is stored in the hump?|Fat|Water|Milk|Sand|The first sentence says fat.
+Read: "Camels store fat in their humps. This helps them live for days without food in the desert." Where does this help them?|In the desert|In the sea|In the snow|In a zoo only|The passage names the desert.
+Read: "Nina looked at the dark clouds. She ran back to take her umbrella." What did Nina think would happen?|It would rain|It would be sunny|She would be late for lunch|The clouds would fall|Dark clouds bring rain.
+Read: "Raju shared his lunch with a new boy who had none." What kind of boy is Raju?|Kind|Lazy|Angry|Careless|Sharing is a kind act.
+@4-1-13
+क्रिया शब्द चुनो।|दौड़ना|लड़का|सुंदर|घर|जो काम बताए, वह क्रिया है।
+"मोहन पत्र लिखता है।" इसमें क्रिया है|लिखता है|मोहन|पत्र|कोई नहीं|लिखना एक काम है।
+"चिड़िया उड़ रही है।" इसमें कौन-सा काम हो रहा है?|उड़ना|गाना|बैठना|खाना|वाक्य में उड़ने का काम हो रहा है।
+सही क्रिया चुनो: माली पौधों को पानी ___ है।|देता|खाता|पढ़ता|सोता|माली पौधों को पानी देता है।
+@4-1-15
+"सूर्य + अस्त" मिलकर बनता है|सूर्यास्त|सूर्यस्त|सूर्योस्त|सुर्यास्त|अ + अ = आ होता है।
+"विद्या + आलय" मिलकर बनता है|विद्यालय|विद्यलय|विद्यआलय|विद्यालाय|आ + आ = आ होता है।
+"हिम + आलय" मिलकर बनता है|हिमालय|हिमलय|हिमआलय|हीमालय|अ + आ = आ होता है।
+"पुस्तकालय" का सही विच्छेद है|पुस्तक + आलय|पुस्त + कालय|पुस्तका + लय|पुस्तक + लय|पुस्तक + आलय = पुस्तकालय।
+"सूर्योदय" का सही विच्छेद है|सूर्य + उदय|सूर्यो + दय|सूर + उदय|सूर्य + दय|अ + उ = ओ होता है।
+@4-1-16
+"क्या तुम खेलोगे?" यह कैसा वाक्य है?|प्रश्नवाचक|आज्ञावाचक|विस्मयादिबोधक|निषेधवाचक|इसमें प्रश्न पूछा गया है।
+"मैं झूठ नहीं बोलता।" यह कैसा वाक्य है?|निषेधवाचक|प्रश्नवाचक|आज्ञावाचक|इच्छावाचक|"नहीं" से मना करने का भाव है।
+"वाह! कितना सुंदर फूल है!" यह कैसा वाक्य है?|विस्मयादिबोधक|प्रश्नवाचक|निषेधवाचक|आज्ञावाचक|इसमें आश्चर्य और खुशी है।
+"सीता फल खाती है।" इसमें कर्ता कौन है?|सीता|फल|खाती|है|काम करने वाली सीता है।
+@4-2-11
+How many faces does a cube have?|6|8|12|4|A cube has 6 square faces.
+How many edges does a cuboid have?|12|6|8|10|Four on top, four below and four upright.
+@4-2-14
+A bar graph has a scale of 1 unit = 10 children. A bar 6 units tall shows|60 children|16 children|6 children|10 children|6 × 10 = 60.
+Marks are 7, 9, 5 and 9. Which mark came twice?|9|7|5|None|9 appears two times.
+On Monday 24 books were issued and on Tuesday 37. How many more on Tuesday?|13|61|12|17|37 − 24 = 13.
+Half of a pie chart is shaded for cricket. Out of 40 children, how many chose cricket?|20|10|40|30|Half of 40 is 20.
+@4-3-16
+What shape is the Earth, nearly?|A ball|A flat plate|A cube|A cone|The Earth is almost round, a little flat at the poles.
+What covers most of the Earth's surface?|Water|Forest|Desert|Ice|About 71% is water.
+What causes day and night?|The Earth spins|The Moon hides the Sun|Clouds move|The Sun switches off|The side facing the Sun has day.
+A small model of the Earth is called a|globe|map|chart|compass|A globe shows the Earth's true shape.
+@5-0-10
+A person who writes books is an|author|actor|architect|artist|An author writes books.
+"Ancient" means|very old|brand new|very large|hidden|Ancient means belonging to long ago.
+@5-0-14
+We have been waiting ___ two hours.|for|since|from|by|"For" is used with a length of time.
+She has lived here ___ 2019.|since|for|from the|during|"Since" is used with a starting point.
+Divide the sweets ___ the five children.|among|between|into|beside|"Among" is used for more than two.
+The meeting starts ___ 9 o'clock.|at|on|in|by of|We use "at" with clock time.
+@5-0-15
+I was tired, ___ I finished my work.|but|because|or|so that|"But" joins two opposite ideas.
+He stayed home ___ he was ill.|because|but|or|and yet|It gives the reason.
+Hurry up, ___ you will miss the bus.|or|and|but|because|"Or" shows what will happen otherwise.
+___ it was raining, we went out to play.|Although|Because|So|Or|"Although" shows a surprising contrast.
+@5-0-16
+Change to passive: "The cat ate the fish."|The fish was eaten by the cat.|The fish ate the cat.|The fish is eaten by the cat.|The cat was eaten by the fish.|Past tense uses was + eaten.
+Which sentence is in the passive voice?|The song was sung by Rita.|Rita sang the song.|Rita is singing.|Rita will sing.|The thing acted on comes first.
+Change to active: "The window was broken by Raj."|Raj broke the window.|Raj breaks the window.|The window broke Raj.|Raj was broken by the window.|The doer, Raj, comes first.
+Change to passive: "They grow rice here."|Rice is grown here.|Rice was grown here.|Rice grows them here.|Rice grow here.|Present tense uses is + grown.
+@5-0-17
+She said, "I am happy." In indirect speech:|She said that she was happy.|She said that I am happy.|She said that she is happy yesterday.|She says I was happy.|"I" becomes "she" and "am" becomes "was".
+He said, "I will come tomorrow." In indirect speech:|He said that he would come the next day.|He said that he will come tomorrow.|He said that I would come tomorrow.|He says he comes.|"Will" becomes "would" and "tomorrow" becomes "the next day".
+Which marks are used around the exact words of a speaker?|Quotation marks|Brackets|Commas only|Hyphens|They show direct speech.
+Mother said to me, "Close the door." In indirect speech:|Mother told me to close the door.|Mother said that close the door.|Mother told me close door.|Mother asked did I close the door.|An order becomes "told … to …".
+@5-0-18
+Find the proper noun: "The Ganga is a long river."|Ganga|river|long|is|It names one particular river.
+Which is a collective noun?|team|player|ball|kindness|A team is a group of players.
+The abstract noun from "brave" is|bravery|bravely|braver|braving|Bravery is a quality.
+Which is a material noun?|gold|ring|goldsmith|shop|Gold is a material that things are made of.
+The plural of "knife" is|knives|knifes|knifves|knive|f changes to v before -es.
+@5-0-19
+This pen belongs to me. It is ___.|mine|my|me|I|"Mine" stands alone without a noun.
+She cut ___ while cooking.|herself|himself|hers|she|A reflexive pronoun points back to "she".
+The boy ___ won the race is my cousin.|who|which|whose|whom he|We use "who" for people.
+___ are you calling?|Whom|Whose|Which one's|Mine|"Whom" is the object of "calling".
+@5-0-20
+She bought ___ umbrella.|an|a|some|two|"Umbrella" begins with a vowel sound.
+He studies at ___ university.|a|an|some|few|"University" begins with a "yoo" sound.
+___ Ganga is a holy river.|The|A|An|No article|Names of rivers take "the".
+We reached in ___ hour.|an|a|some|many|The h in "hour" is silent.
+@5-0-21
+Read: "Honeybees dance to tell others where flowers are. A quick dance means the food is near." What does the dance tell?|Where flowers are|The time|The weather|Who is the queen|The first sentence gives this.
+Read: "Honeybees dance to tell others where flowers are. A quick dance means the food is near." If food is near, the dance is|quick|slow|silent|sad|The second sentence says so.
+Read: "Asha saved a little money each week. After a year she bought a bicycle." What does this teach?|Small savings add up|Bicycles are free|Spend at once|Never ride|Little by little she had enough.
+Read: "The lamp flickered. Then the room went dark." The word "flickered" means the light|went on and off unsteadily|became very bright|changed colour for good|fell down|Flickering is unsteady shining.
+@5-1-19
+"परोपकार" का सही विच्छेद है|पर + उपकार|परो + पकार|परा + उपकार|पर + ऊपकार|अ + उ = ओ होता है।
+"महा + ईश" मिलकर बनता है|महेश|महाईश|महीश|महैश|आ + ई = ए होता है।
+"देवालय" का सही विच्छेद है|देव + आलय|देवा + लय|दे + वालय|देव + अलय|अ + आ = आ होता है।
+@5-1-12
+सर्वनाम शब्द चुनो।|वह|किताब|मीठा|दौड़ना|संज्ञा की जगह आने वाला शब्द सर्वनाम है।
+"कोई आया है।" इसमें "कोई" कैसा सर्वनाम है?|अनिश्चयवाचक|प्रश्नवाचक|पुरुषवाचक|निजवाचक|किसी निश्चित व्यक्ति का पता नहीं है।
+"तुम क्या खाओगे?" इसमें प्रश्नवाचक सर्वनाम है|क्या|तुम|खाओगे|कोई नहीं|"क्या" प्रश्न पूछता है।
+"मैं" किस पुरुष का सर्वनाम है?|उत्तम पुरुष|मध्यम पुरुष|अन्य पुरुष|कोई नहीं|बोलने वाला अपने लिए "मैं" कहता है।
+@5-1-13
+विशेषण शब्द चुनो: "काला घोड़ा दौड़ा।"|काला|घोड़ा|दौड़ा|कोई नहीं|"काला" घोड़े की विशेषता बताता है।
+"पाँच आम" में "पाँच" कैसा विशेषण है?|संख्यावाचक|गुणवाचक|परिमाणवाचक|सार्वनामिक|यह संख्या बताता है।
+"दो लीटर दूध" में "दो लीटर" कैसा विशेषण है?|परिमाणवाचक|गुणवाचक|सार्वनामिक|कोई नहीं|यह माप बताता है।
+जिस शब्द की विशेषता बताई जाए, उसे कहते हैं|विशेष्य|विशेषण|क्रिया|सर्वनाम|विशेषण विशेष्य की विशेषता बताता है।
+@5-1-17
+"कवि" का स्त्रीलिंग है|कवयित्री|कविता|कवित्री|कविनी|शुद्ध रूप "कवयित्री" है।
+"शेर" का स्त्रीलिंग है|शेरनी|शेरी|शेरा|शेराइन|शेर का स्त्रीलिंग शेरनी है।
+कौन-सा शब्द पुल्लिंग है?|पहाड़|नदी|कुर्सी|रोटी|हम कहते हैं "ऊँचा पहाड़"।
+"धोबी" का स्त्रीलिंग है|धोबिन|धोबनी|धोबा|धोबिया|धोबी का स्त्रीलिंग धोबिन है।
+@5-1-18
+"कहानी" का बहुवचन है|कहानियाँ|कहानीयाँ|कहानिया|कहानीओं|ई का इ होकर "याँ" जुड़ता है।
+"पुस्तक" का बहुवचन है|पुस्तकें|पुस्तके|पुस्तकाँ|पुस्तकियाँ|"एँ" की मात्रा जुड़ती है।
+"घोड़ा" का बहुवचन है|घोड़े|घोड़ी|घोड़ियाँ|घोड़ो|आ का ए हो जाता है।
+कौन-सा शब्द एकवचन है?|माला|मालाएँ|नदियाँ|बच्चे|"माला" एक के लिए आता है।
+@5-1-20
+वाक्य के दो मुख्य अंग हैं|उद्देश्य और विधेय|संज्ञा और सर्वनाम|लिंग और वचन|वर्ण और शब्द|जिसके बारे में कहा जाए वह उद्देश्य है।
+"मोर नाचता है।" इसमें उद्देश्य है|मोर|नाचता|है|नाचता है|बात मोर के बारे में है।
+"कृपया चुप रहिए।" यह कैसा वाक्य है?|आज्ञावाचक|प्रश्नवाचक|निषेधवाचक|संदेहवाचक|इसमें अनुरोध या आज्ञा है।
+"शायद आज वर्षा हो।" यह कैसा वाक्य है?|संदेहवाचक|आज्ञावाचक|प्रश्नवाचक|निषेधवाचक|"शायद" से संदेह प्रकट होता है।
+@5-2-15
+3 kg 250 g =|3,250 g|325 g|3,025 g|30,250 g|3 kg = 3,000 g, and 3,000 + 250 = 3,250.
+How many 250 mL glasses fill a 2 L jug?|8|4|6|10|2,000 ÷ 250 = 8.
+Which unit suits the weight of a truck?|Tonne|Gram|Litre|Metre|1 tonne = 1,000 kg.
+5 L − 1 L 750 mL =|3 L 250 mL|4 L 250 mL|3 L 750 mL|4 L 750 mL|5,000 − 1,750 = 3,250 mL.
+@5-2-17
+How many lines of symmetry does an equilateral triangle have?|3|1|2|6|One through each corner.
+Which letter has a vertical line of symmetry?|A|F|G|N|The left half of A mirrors the right half.
+A shape looks the same after a half turn. It has|rotational symmetry|no symmetry|only one side|a right angle|Turning it brings it back to the same look.
+How many lines of symmetry does a rectangle that is not a square have?|2|4|1|0|One across the length and one across the breadth.
+@5-2-19
+How many seconds are in 3 minutes?|180|60|30|300|3 × 60 = 180.
+A film runs from 4:45 p.m. to 6:20 p.m. How long is it?|1 h 35 min|2 h 25 min|1 h 25 min|2 h 35 min|4:45 to 5:45 is 1 hour, then 35 minutes more.
+@5-2-22
+A pictograph uses one car for 8 cars. How many cars do 3½ pictures show?|28|24|32|11|3 × 8 = 24 and half of 8 is 4.
+Rain on four days: 12, 0, 8 and 20 mm. What is the total?|40 mm|32 mm|48 mm|20 mm|12 + 0 + 8 + 20 = 40.
+A bar graph is most useful to|compare amounts|write a story|measure angles|weigh things|Bars of different heights are easy to compare.
+@5-3-14
+Which act helps the environment most?|Planting and caring for trees|Burning plastic|Leaving lights on|Throwing waste in a river|Trees clean the air and hold the soil.
+@5-3-16
+What is the national animal of India?|Tiger|Lion|Elephant|Leopard|The Royal Bengal tiger is the national animal.
+Which is the capital of India?|New Delhi|Mumbai|Kolkata|Chennai|New Delhi is the seat of the central government.
+How many spokes does the wheel in our national flag have?|24|12|32|20|The Ashoka Chakra has 24 spokes.
+@6-0-9
+A notice should have a date, a heading and|clear details of what, when and where|a long story|a poem|a drawing only|Readers need the facts quickly.
+@6-1-38
+औपचारिक पत्र किसे लिखा जाता है?|प्रधानाचार्य को|छोटे भाई को|मित्र को|माँ को|कार्यालय या अधिकारी को लिखा पत्र औपचारिक होता है।
+मित्र को पत्र में सही संबोधन है|प्रिय मित्र|महोदय|सेवा में|श्रीमान संपादक जी|मित्र को "प्रिय मित्र" लिखते हैं।
+पत्र में सबसे ऊपर क्या लिखा जाता है?|पता और दिनांक|हस्ताक्षर|धन्यवाद|विषय का अंत|भेजने वाले का पता और दिनांक पहले आते हैं।
+@7-2-12
+The mean of 4, 6, 8 and 10 is|7|6|8|28|28 ÷ 4 = 7.
+The median of 3, 9, 5, 12 and 7 is|7|5|9|36|In order: 3, 5, 7, 9, 12. The middle is 7.
+@7-2-13
+Every point on the perpendicular bisector of a segment is|equally far from both ends|nearer to one end|on a circle of radius 1|outside the plane|This property is used to construct it.
+Which regular polygon cannot tile a plane by itself?|Pentagon|Triangle|Square|Hexagon|Its 108° angles do not divide 360° exactly.
+@7-2-14
+Solve 3x + 4 = 19.|5|7|15|23|3x = 15, so x = 5.
+Five more than twice a number is 17. The number is|6|11|12|7|2x + 5 = 17, so x = 6.
+@7-4-20
+Indian ideas and goods reached Southeast Asia mainly by|sea trade|railways|air travel|canals|Merchants used the monsoon winds.
+The great temple of Angkor Wat stands in|Cambodia|Indonesia|Sri Lanka|Nepal|It was built in the 12th century and first dedicated to Vishnu.
+The land routes that joined China, India and lands to the west are called the|Silk Road|Grand Canal|Salt line|Suez route|Silk was one of the goods carried.
+Pilgrims often travelled with traders because|groups were safer on long journeys|traders were kings|there were no roads|trade was illegal|Travelling together gave safety and help.
+@7-5-6
+At a Kaushal Mela stall, how is profit found?|Income − cost|Cost − income|Income + cost|Cost only|Profit is what is left after the costs are paid.
+@8-2-10
+How many different nets does a cube have?|11|6|1|24|There are exactly 11 nets that fold into a cube.
+At each step of the Sierpinski triangle, every shaded triangle is replaced by|3 smaller shaded triangles|2 triangles|4 shaded triangles|1 square|The middle one of the four is removed.
+@8-5-6
+Before fixing the price of an item for the mela, you should first find its|cost|colour|age|name|A price below the cost gives a loss.
+@9-2-18
+Two lines cross. One angle is 70°. The angle opposite to it is|70°|110°|20°|90°|Vertically opposite angles are equal.
+Two angles of a linear pair are (2x)° and (x + 30)°. Find x.|50|30|60|75|3x + 30 = 180, so x = 50.
+Parallel lines are cut by a transversal. Interior angles on the same side add to|180°|90°|360°|120°|They are supplementary.
+@9-2-19
+Angles of a triangle are in the ratio 2:3:4. The largest is|80°|60°|90°|100°|9 parts = 180°, so 4 parts = 80°.
+In triangle ABC, AB = AC and ∠B = 65°. Then ∠A is|50°|65°|115°|60°|∠C = 65°, so ∠A = 180° − 130° = 50°.
+Which rule does not prove triangles congruent?|AAA|SSS|SAS|ASA|Equal angles alone allow different sizes.
+@9-3-14
+The value of g near the Earth's surface is about|9.8 m/s²|6.67 m/s²|98 m/s²|1.6 m/s²|On the Moon it is about 1.6 m/s².
+If the distance between two masses is doubled, the gravitational force becomes|one fourth|half|double|four times|F is proportional to 1/r².
+@9-4-16
+In which year did the French Revolution begin?|1789|1776|1917|1848|The Bastille fell on 14 July 1789.
+French society was divided into three|Estates|Republics|Councils|Colonies|The Third Estate paid most taxes.
+Who was the leader most linked with the Reign of Terror?|Robespierre|Louis XVI|Napoleon|Rousseau|It lasted from 1793 to 1794.
+@9-4-17
+The Bolsheviks took power in Russia in|1917|1905|1789|1939|This was the October Revolution.
+Who led the Bolshevik Party in 1917?|Lenin|Stalin|Tsar Nicholas II|Kerensky|Lenin led the October Revolution.
+Socialists believed the means of production should be|owned by society|owned by kings|sold abroad|left unused|They saw private property as a cause of inequality.
+Stalin's programme of joining small farms together is called|collectivisation|liberalisation|privatisation|colonisation|Kolkhozes were the collective farms.
+@9-4-18
+Hitler became Chancellor of Germany in|1933|1919|1945|1929|He was appointed in January 1933.
+Which treaty did many Germans see as a humiliation after the First World War?|Treaty of Versailles|Treaty of Paris, 1763|Treaty of Rome|Munich Pact|It took land and demanded payments.
+The genocide of Jews under Nazi rule is called the|Holocaust|Blitzkrieg|Armistice|Renaissance|About six million Jews were murdered.
+Which law of March 1933 let Hitler rule by decree?|Enabling Act|Fire Law of 1929|Rowlatt Act|Marshall Plan|It ended parliamentary democracy in Germany.
+@9-4-19
+About how long is India's mainland coastline together with its islands, by the figure used in NCERT?|7,516 km|3,214 km|15,200 km|2,933 km|15,200 km is the land border and 3,214 km is the north–south length.
+The Tropic of Cancer passes through how many Indian states?|8|5|10|12|Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.
+The Standard Meridian of India is|82°30′ E|68°7′ E|97°25′ E|23°30′ N|It passes near Mirzapur in Uttar Pradesh.
+By area, India's place in the world is|seventh|second|fifth|tenth|India has an area of about 3.28 million sq km.
+The southernmost point of the Indian Union is|Indira Point|Kanyakumari|Rameswaram|Minicoy|It lies in the Nicobar Islands.
+@9-4-20
+Which river flows west into the Arabian Sea?|Narmada|Godavari|Krishna|Mahanadi|The Narmada flows through a rift valley.
+The largest peninsular river is the|Godavari|Kaveri|Tapi|Mahanadi|It is about 1,500 km long.
+The land drained by a river and its tributaries is a|river basin|delta|lagoon|gorge|Also called a drainage basin.
+The Brahmaputra is known in Tibet as the|Tsangpo|Dihang|Jamuna|Padma|It is called Jamuna in Bangladesh.
+@9-4-23
+Who was the chairman of the Drafting Committee of India's Constitution?|Dr B. R. Ambedkar|Jawaharlal Nehru|Rajendra Prasad|Sardar Patel|Rajendra Prasad was President of the Constituent Assembly.
+The Constitution of India came into force on|26 January 1950|26 November 1949|15 August 1947|2 October 1952|It was adopted on 26 November 1949.
+Which country ended apartheid and became a democracy in 1994?|South Africa|Kenya|India|Brazil|Nelson Mandela became its President.
+@9-4-25
+Which of these is a Fundamental Right in India?|Right against exploitation|Right to property|Right to a job of choice|Right to win elections|Right to property is now only a legal right.
+Making a person work without pay by force is called|begar|bail|summon|parole|The Constitution bans it.
+Freedom of speech can be limited to protect|public order|a leader from all criticism|company profits|traffic speed|Limits must be reasonable and set by law.
+A direction by a court to release a person held illegally is|habeas corpus|quo warranto|a census|an ordinance|It means "produce the body".
+@9-4-26
+Land, labour, physical capital and human capital are|factors of production|types of tax|farm crops|markets|All four are needed to produce goods.
+Growing more than one crop on a field in a year is|multiple cropping|shifting cultivation|dairy farming|mono-cropping|It raises output from the same land.
+Tools, machines and buildings are|fixed capital|working capital|labour|raw material|They can be used for many years.
+Which is a non-farm activity in Palampur?|Shopkeeping|Growing wheat|Growing sugarcane|Ploughing|Dairy, transport and small industry are others.
+@9-4-27
+Investment in education and health turns people into|human capital|land|raw material|currency|Skilled, healthy people produce more.
+Which activity is in the primary sector?|Fishing|Banking|Car making|Teaching|The primary sector uses nature directly.
+People willing to work at the going wage but without a job are|unemployed|retired|self-employed|students|This is the meaning of unemployment.
+Being out of work in certain months of the year is|seasonal unemployment|full employment|educated unemployment|migration|It is common in farming.
+@9-4-28
+Food security has three parts: availability, accessibility and|affordability|advertising|exports|storage cost|People must be able to buy enough food.
+Grain kept by the government through FCI is the|buffer stock|cash crop|loan|subsidy|It is used in shortages.
+Shops that sell grain to the poor at lower prices are|ration (fair price) shops|malls|wholesale markets|banks|They are part of the Public Distribution System.
+@10-2-3
+कर्मवाच्ये परिवर्तनं कुरुत — "रामः पाठं पठति।"|रामेण पाठः पठ्यते।|रामः पाठः पठ्यते।|रामेण पाठं पठति।|रामेण पाठाः पठति।|कर्मवाच्ये कर्तरि तृतीया, कर्मणि प्रथमा भवति।
+कर्मवाच्ये कर्तरि का विभक्तिः भवति?|तृतीया|प्रथमा|द्वितीया|षष्ठी|यथा — रामेण पाठः पठ्यते।
+@11-3-0
+If A = {1, 2, 3} and B = {3, 4}, then A ∪ B has how many elements?|4|5|3|1|A ∪ B = {1, 2, 3, 4}.
+A set with 4 elements has how many subsets?|16|8|4|15|2⁴ = 16.
+n(A) = 20, n(B) = 15 and n(A ∩ B) = 5. n(A ∪ B) =|30|35|40|25|20 + 15 − 5 = 30.
+@11-3-1
+If A has 3 elements and B has 2, the number of relations from A to B is|64|32|6|8|2^(3×2) = 64.
+The domain of f(x) = √(x − 3) is|[3, ∞)|(3, ∞)|(−∞, 3]|all real numbers|We need x − 3 ≥ 0.
+If f(x) = x² + 1, then f(−2) =|5|−3|3|4|4 + 1 = 5.
+@11-3-4
+How many whole numbers satisfy x < 5?|5|4|6|infinitely many|They are 0, 1, 2, 3 and 4.
+The solution of 3x − 5 < 7 is|x < 4|x > 4|x < 2/3|x > 12|3x < 12, so x < 4.
+Multiplying both sides of an inequality by a negative number|reverses the sign|keeps the sign|makes it an equation|removes x|For example 2 < 3 but −2 > −3.
+The solution of −2x ≤ 8 is|x ≥ −4|x ≤ −4|x ≥ 4|x ≤ 4|Dividing by −2 reverses the sign.
+@11-3-8
+The slope of the line through (1, 2) and (3, 8) is|3|2|1/3|6|(8 − 2) ÷ (3 − 1) = 3.
+Lines with slopes m₁ and m₂ are perpendicular if|m₁m₂ = −1|m₁ = m₂|m₁ + m₂ = 0|m₁m₂ = 1|Equal slopes mean parallel lines.
+The distance of (0, 0) from 3x + 4y − 10 = 0 is|2|10|5|1|10 ÷ √(9 + 16) = 2.
+@11-3-9
+The centre of (x − 2)² + (y + 3)² = 25 is|(2, −3)|(−2, 3)|(2, 3)|(5, 5)|Compare with (x − h)² + (y − k)² = r².
+The focus of y² = 12x is|(3, 0)|(12, 0)|(0, 3)|(−3, 0)|4a = 12, so a = 3.
+The eccentricity of an ellipse is|between 0 and 1|exactly 1|greater than 1|negative|A parabola has e = 1 and a hyperbola e > 1.
+@11-3-10
+The distance between (1, 2, 3) and (1, 2, 7) is|4|10|2|16|Only z differs, by 4.
+In which octant is (−1, 2, 3)?|II|I|III|V|x is negative while y and z are positive.
+The point (0, 5, 0) lies on the|y-axis|x-axis|z-axis|xy-plane only, not on an axis|x and z are both zero.
+@11-3-11
+lim (x→0) sin x / x =|1|0|∞|−1|This is a standard limit, with x in radians.
+lim (x→2) (x² − 4)/(x − 2) =|4|0|2|undefined|It becomes x + 2, which is 4 at x = 2.
+The derivative of x³ is|3x²|x²|3x|x⁴/4|d/dx(xⁿ) = nxⁿ⁻¹.
+@11-3-12
+The variance is the square of the|standard deviation|mean|range|median|SD = √variance.
+The mean deviation about the mean of 2, 4 and 6 is|4/3|2|0|4|Mean = 4. (2 + 0 + 2) ÷ 3 = 4/3.
+If 5 is added to every observation, the variance|does not change|increases by 5|increases by 25|becomes 5 times|The spread stays the same.
+@11-3-13
+Two coins are tossed. The probability of exactly one head is|1/2|1/4|3/4|1/3|HT and TH out of 4 outcomes.
+If P(A) = 0.6, then P(not A) is|0.4|0.6|1.6|0|P(A) + P(not A) = 1.
+A and B are mutually exclusive with P(A) = 0.3 and P(B) = 0.5. P(A ∪ B) =|0.8|0.15|0.2|0.65|P(A ∩ B) = 0, so we add.
+@11-4-0
+The main purpose of accounting is to|give useful financial information|increase sales|hire workers|print bills|It informs owners, lenders and others.
+Which is recorded in the books?|Goods bought for ₹5,000|A quarrel with a customer|Skill of the manager|Good weather|Only events with money value are recorded.
+Goods worth ₹2,000 taken by the owner for home use are|drawings|purchases|sales|expenses|They reduce the owner's capital.
+Who is an internal user of accounts?|Management|Bank|Tax officer|Supplier|Managers work inside the business.
+@11-4-1
+Treating the business as separate from its owner is the|business entity concept|going concern concept|matching concept|cost concept|So capital is owed by the business to the owner.
+Under the dual aspect concept,|every transaction has two effects|only cash is recorded|profit is always double|two books are kept|Assets = liabilities + capital.
+Recording likely losses but not likely gains follows|prudence (conservatism)|materiality|consistency|full disclosure|Stock at lower of cost or NRV is an example.
+@11-4-2
+Assets ₹80,000 and liabilities ₹30,000. Capital is|₹50,000|₹1,10,000|₹30,000|₹80,000|Capital = assets − liabilities.
+Started business with cash. The entry is|Cash Dr., to Capital|Capital Dr., to Cash|Cash Dr., to Sales|Bank Dr., to Cash|Cash comes in and capital increases.
+An increase in an expense is|debited|credited|ignored|deducted from sales|Expenses and assets increase on the debit side.
+@11-4-4
+A BRS is prepared to explain the difference between the|cash book and pass book balances|trial balance totals|sales and purchases|assets and liabilities|Timing gaps and errors cause the difference.
+A cheque issued but not yet presented makes the pass book balance|higher than the cash book balance|lower than the cash book balance|zero|negative always|The bank has not yet paid it.
+Bank charges appear first in the|pass book|cash book|sales book|journal proper|The firm learns of them from the bank.
+A debit balance in the cash book (bank column) means|money in the bank|an overdraft|a loss|no transactions|In the pass book the same balance is a credit.
+@11-4-5
+A trial balance checks the|arithmetical accuracy of the ledger|honesty of the owner|profit of the year|quality of goods|Total debits should equal total credits.
+Which error does not affect the trial balance?|Error of complete omission|Wrong total of the sales book|Posting to one side only|Wrong balance carried forward|Neither the debit nor the credit was recorded.
+Repairs debited to the machinery account is an error of|principle|omission|commission in totals|compensation|A revenue expense was treated as capital.
+A difference in the trial balance is put temporarily in the|suspense account|capital account|cash account|drawings account|It is closed once the errors are found.
+@11-4-6
+Depreciation is a fall in the value of|fixed assets|cash|debtors|stock only|Causes are wear, time and obsolescence.
+A machine costs ₹1,00,000, scrap ₹10,000, life 9 years. Yearly straight-line depreciation is|₹10,000|₹11,111|₹9,000|₹90,000|(1,00,000 − 10,000) ÷ 9 = 10,000.
+Under the written down value method, yearly depreciation|falls each year|stays the same|rises each year|is zero|It is charged on the reducing balance.
+A provision is made for a|known liability of uncertain amount|sure profit|share issue|cash sale|Provision for doubtful debts is an example.
+@11-5-0
+Which is an economic activity?|A doctor working in a clinic for fees|A mother cooking for her family|A boy playing for fun|A volunteer giving free food|It is done to earn.
+Making cloth from cotton belongs to|secondary industry|primary industry|tertiary industry|trade|Secondary industry processes raw materials.
+Warehousing removes the hindrance of|time|place|risk|knowledge|Goods are stored until they are needed.
+Insurance removes the hindrance of|risk|time|place|exchange|It covers losses.
+@11-5-1
+In a sole proprietorship, the owner's liability is|unlimited|limited to capital|zero|shared with the state|Personal assets may be used to pay debts.
+A company has a life separate from its members. This is|perpetual succession|mutual agency|joint family|unlimited liability|Members may come and go, but the company goes on.
+The person who manages a joint Hindu family business is the|karta|director|partner|promoter|The karta is the head of the family.
+Each cooperative society member usually has|one vote|votes by shares|no vote|ten votes|The rule is one member, one vote.
+@11-5-3
+Overdraft is a facility on a|current account|fixed deposit|recurring deposit|locker|It lets the holder withdraw more than the balance.
+Insurance that covers loss by accidents at sea is|marine insurance|life insurance|fire insurance|health insurance|It covers ship, cargo and freight.
+In fire insurance the insured cannot make a profit from the claim. This is the principle of|indemnity|utmost good faith|contribution only|proximate cause|Only the actual loss is made good.
+RTGS is used for|large bank transfers in real time|parcel delivery|grain storage|share trading|Each transfer is settled one by one.
+@11-5-6
+Equity shareholders are the|owners of the company|creditors|employees|customers|They vote and share in profits.
+Which is a source of short-term finance?|Trade credit|Equity shares|Debentures of 10 years|Retained earnings for a new plant|Suppliers allow time to pay.
+Profit kept back in the business is called|retained earnings|dividend|interest|commercial paper|It is an internal source of finance.
+Preference shareholders get priority over equity holders in|payment of dividend|voting|management|bonus issues|They are also repaid capital earlier.
+@11-6-1
+Data collected first-hand by the investigator is|primary data|secondary data|published data|index data|It is original.
+A survey of every unit is a|census|sample|pilot survey|random draw|It is also called complete enumeration.
+A trial of the questionnaire on a small group is a|pilot survey|census|sampling error|classification|It shows faults in the questions.
+Which body conducts the population census in India?|Registrar General and Census Commissioner|RBI|SEBI|Election Commission|It is under the Ministry of Home Affairs.
+@11-6-4
+The mean of 10, 20 and 30 is|20|30|60|15|60 ÷ 3 = 20.
+Which average is most affected by extreme values?|Mean|Median|Mode|Quartile|Every value enters the mean.
+The mode of 3, 5, 5, 7 and 9 is|5|3|7|29/5|5 occurs most often.
+The best average for finding the most common shoe size is the|mode|mean|median|range|Shops need the size sold most often.
+@11-6-8
+Which body prepared India's Five Year Plans?|Planning Commission|RBI|Supreme Court|SEBI|It was set up in 1950.
+The first Five Year Plan began in|1951|1947|1956|1991|It ran from 1951 to 1956.
+Replacing imports with goods made at home is|import substitution|export promotion|devaluation|privatisation|India used tariffs and quotas for this.
+The Green Revolution began with high-yielding seeds of|wheat|cotton|tea|jute|Wheat and later rice gained most.
+@11-6-9
+India's New Economic Policy was announced in|1991|1980|1969|2001|It followed a foreign exchange crisis.
+Selling a public firm's shares to private owners is|disinvestment|nationalisation|reservation|devaluation|It is one way of privatisation.
+Removing licences and controls on industry is|liberalisation|globalisation only|colonisation|regulation|It gives firms more freedom.
+The WTO was set up in|1995|1948|1991|1971|It replaced GATT.
+@12-3-0
+A relation that is reflexive, symmetric and transitive is|an equivalence relation|a function|one-one|void|All three properties are needed.
+f: R → R, f(x) = x² is|neither one-one nor onto|one-one only|onto only|one-one and onto|f(2) = f(−2), and negative values are not reached.
+@12-3-1
+The principal value of cos⁻¹(−1) is|π|0|−π|π/2|cos π = −1 and π lies in [0, π].
+The principal value of sin⁻¹(1/2) is|π/6|π/3|5π/6|π/4|sin(π/6) = 1/2, and π/6 is in [−π/2, π/2].
+@12-3-2
+If A is 2 × 3 and B is 3 × 4, the order of AB is|2 × 4|3 × 3|4 × 2|2 × 3|The outer numbers give the order.
+A matrix with Aᵀ = −A is|skew-symmetric|symmetric|identity|diagonal|Its diagonal elements are all zero.
+(AB)ᵀ =|BᵀAᵀ|AᵀBᵀ|AB|BA|The order is reversed.
+@12-3-3
+A square matrix A has an inverse if|det A ≠ 0|det A = 0|det A = 1 only|A is symmetric|A⁻¹ = adj A ÷ det A.
+A is 3 × 3 and det A = 4. Then det(2A) =|32|8|12|24|2³ × 4 = 32.
+@12-3-4
+d/dx (sin 3x) =|3 cos 3x|cos 3x|−3 cos 3x|3 sin 3x|Use the chain rule.
+f(x) = |x| at x = 0 is|continuous but not differentiable|differentiable|not continuous|not defined|The left slope is −1 and the right slope is 1.
+@12-3-6
+∫ 2x dx =|x² + C|2x² + C|x + C|2 + C|The derivative of x² is 2x.
+@12-3-7
+The area under y = x from x = 0 to x = 4 is|8|16|4|2|x²/2 from 0 to 4 is 8.
+The area between y = x² and the x-axis from 0 to 3 is|9|27|3|6|x³/3 from 0 to 3 is 9.
+The area enclosed by the circle x² + y² = 9 is|9π|3π|6π|81π|r = 3, so πr² = 9π.
+@12-3-8
+The order of (d²y/dx²)³ + dy/dx = 0 is|2|3|1|6|The highest derivative is the second. Its degree is 3.
+@12-3-9
+î · ĵ =|0|1|k̂|−1|They are perpendicular.
+@12-3-10
+The direction cosines l, m, n satisfy|l² + m² + n² = 1|l + m + n = 1|lmn = 1|l = m = n|They are cosines of the angles with the axes.
+The direction ratios of the line (x − 1)/2 = (y + 3)/4 = z/5 are|2, 4, 5|1, −3, 0|−1, 3, 0|2, −4, 5|They are the denominators.
+Two lines with direction ratios (1, 2, 3) and (2, 4, 6) are|parallel|perpendicular|skew|equal in length|The ratios are proportional.
+@12-3-11
+In an LPP, the function to be maximised or minimised is the|objective function|constraint|feasible region|corner point|It is linear, such as Z = 3x + 2y.
+If the feasible region is bounded, the best value occurs at|a corner point|the centre|any inside point only|the origin always|This is the corner point theorem.
+@12-4-0
+Without a partnership deed, profits are shared|equally|by capital|by age|by work done|This is the rule of the Partnership Act, 1932.
+Without a deed, interest on a partner's loan is|6% a year|12% a year|not allowed|10% a year|The Act gives 6% on loans, not on capital.
+Interest on capital is shown in the|profit and loss appropriation account|trading account|realisation account|cash book only|It is a sharing of profit.
+@12-4-2
+A new partner brings goodwill in cash. It is credited to old partners in the|sacrificing ratio|new ratio|capital ratio|equal ratio always|They give up part of their share.
+A and B share 3:2. C is admitted for 1/5. The new ratio, if nothing else is said, is|12:8:5|3:2:1|3:2:5|9:6:5|A = 3/5 × 4/5 = 12/25, B = 8/25, C = 5/25.
+On admission, an increase in the value of an asset is credited to the|revaluation account|realisation account|new partner's capital|cash account|Its profit goes to the old partners in the old ratio.
+Average profit is ₹40,000. Goodwill at 3 years' purchase is|₹1,20,000|₹40,000|₹13,333|₹43,000|40,000 × 3 = 1,20,000.
+@12-4-5
+The largest amount a company may raise by shares, stated in its memorandum, is|authorised capital|paid-up capital|called-up capital|reserve capital|Issued capital cannot be more than this.
+Shares issued above face value are issued at a|premium|discount|par|loss|The extra goes to securities premium.
+When a share is forfeited, the share capital account is debited with the|called-up amount|paid amount only|premium only|market price|Amounts received go to share forfeiture.
+Applications are for 1,50,000 shares when 1,00,000 are offered. The issue is|over-subscribed|under-subscribed|forfeited|private|Demand is more than the offer.
+@12-4-9
+Quick assets leave out|inventories and prepaid expenses|cash|debtors|bank balance|These cannot be turned into cash quickly.
+Gross profit ₹2,00,000 on revenue of ₹8,00,000. The gross profit ratio is|25%|20%|40%|4%|2 ÷ 8 × 100 = 25%.
+The debt-equity ratio measures|long-term solvency|speed of sales|gross profit|office costs|It compares long-term debt with shareholders' funds.
+Cost of revenue ₹6,00,000 and average inventory ₹1,00,000. Inventory turnover is|6 times|0.17 times|5 times|7 times|6,00,000 ÷ 1,00,000 = 6.
+@12-4-10
+Purchase of machinery for cash is a|cash outflow from investing|cash inflow from operating|cash outflow from financing|non-cash item|Fixed assets belong to investing activities.
+Issue of shares for cash is a|financing inflow|investing inflow|operating inflow|cash outflow|It changes the capital of the company.
+Depreciation is added back to profit because it is a|non-cash expense|cash inflow|tax|financing cost|No money goes out when it is charged.
+An increase in trade receivables is ___ operating profit when finding operating cash flow.|deducted from|added to|ignored in|multiplied by|Sales on credit have not yet brought in cash.
+@12-5-1
+"One head and one plan" is Fayol's principle of|unity of direction|unity of command|scalar chain|order|Unity of command means one boss for each worker.
+Who is called the father of scientific management?|F. W. Taylor|Henri Fayol|Max Weber|Elton Mayo|He studied work on the shop floor.
+@12-5-3
+Planning is deciding in advance|what to do and how to do it|only whom to blame|last year's results|the past|It bridges where we are and where we want to be.
+A plan made for one event or project is a|single-use plan|standing plan|policy|rule|A budget and a programme are examples.
+Planning may not work well when|the environment changes quickly|goals are clear|staff are trained|facts are known|Plans rest on forecasts, which can go wrong.
+"No smoking in the factory" is a|rule|strategy|budget|objective|A rule allows no choice.
+@12-5-10
+The four Ps are product, price, place and|promotion|profit|people's tax|planning|They form the marketing mix.
+Giving a product a name or sign that sets it apart is|branding|grading|packing|pricing|A brand helps buyers recognise it.
+Paid, impersonal communication by a known sponsor is|advertising|personal selling|publicity|labelling|Publicity is not paid for.
+The marketing concept starts with the|needs of the customer|factory's capacity|seller's stock|price of rivals|Satisfying needs brings profit.
+@12-5-11
+Which law protects consumers in India now?|Consumer Protection Act, 2019|Companies Act, 2013|Factories Act, 1948|RTI Act, 2005|It replaced the Act of 1986.
+The mark for quality on farm products is|AGMARK|ISI|Hallmark|FPO|ISI is for industrial goods and Hallmark for gold.
+A buyer's proof of purchase is the|cash memo|label|advertisement|brochure|Keep the bill to make a complaint.
+Being told the ingredients and expiry date is the right to|be informed|be heard|choose|seek redressal|Labels give this information.
+@12-6-1
+As more units are consumed, marginal utility|falls|rises|stays the same|becomes infinite|This is the law of diminishing marginal utility.
+When total utility is greatest, marginal utility is|zero|highest|negative|one|The next unit would add nothing.
+An indifference curve slopes|downward|upward|straight up|along the x-axis|More of one good must mean less of the other.
+Price rises by 10% and demand falls by 20%. The price elasticity (size) is|2|0.5|10|200|20 ÷ 10 = 2, so demand is elastic.
+@12-6-4
+Equilibrium price is where|demand equals supply|demand is more than supply|supply is zero|price is highest|There is no shortage or surplus.
+Demand rises while supply stays the same. The equilibrium price|rises|falls|does not change|becomes zero|Buyers compete for the same quantity.
+A maximum price fixed below equilibrium is a|price ceiling|price floor|subsidy|tax|It can lead to shortages.
+A minimum support price is an example of a|price floor|price ceiling|quota|tariff|It is set above the equilibrium price.
+@12-6-7
+Which bank is the banker to the government in India?|Reserve Bank of India|State Bank of India|NABARD|Punjab National Bank|The central bank keeps the government's accounts.
+If the legal reserve ratio is 20%, the money multiplier is|5|20|0.2|2|1 ÷ 0.2 = 5.
+When the RBI sells government securities, the money supply|falls|rises|doubles|does not change|Buyers' money moves to the RBI.
+@12-6-9
+Fiscal deficit shows the government's need for|borrowing|exports|gold|taxes only|It is spending not covered by receipts other than borrowing.
+Which is a revenue receipt?|Income tax|Sale of a public firm's shares|Borrowing from the public|Recovery of loans|It creates no liability and reduces no asset.
+Revenue deficit = revenue expenditure −|revenue receipts|capital receipts|interest|borrowing|It shows the shortfall in running expenses.
+Fiscal deficit ₹500 crore and interest payments ₹200 crore. Primary deficit is|₹300 crore|₹700 crore|₹200 crore|₹2.5 crore|500 − 200 = 300.
