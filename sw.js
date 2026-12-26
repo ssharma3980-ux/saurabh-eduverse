@@ -33,6 +33,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
     if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))e.respondWith(caches.open(V).then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok||res.type==='opaque')c.put(r,res.clone());return res}))));
     return}
   if(u.pathname.includes('/api/')||u.pathname.endsWith('.php'))return; /* server data (results, counter): never cached */
+  if(/\.(mp4|webm)$/.test(u.pathname))return; /* films: the browser asks for them in pieces, straight from the network */
   if(u.pathname.endsWith('/eclass/config.js'))return; /* E-Class settings: always fresh from the network */
   if(r.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('.html')||u.pathname.endsWith('/games/catalog.js')||u.pathname.includes('/assets/app/')){
     const nav=r.mode==='navigate',go=nav?(e.preloadResponse?e.preloadResponse.then(p=>p||fetch(r)):fetch(r)):fetch(new Request(r,{cache:'no-cache'}));
