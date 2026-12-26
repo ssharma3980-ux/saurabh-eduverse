@@ -115,6 +115,7 @@ if (($_GET['action'] ?? '') === 'clear' && ($_SERVER['HTTP_X_CONFIRM'] ?? '') ==
   $ok = !is_file($file) || @rename($file, $dir . '/quiz-results-cleared-' . gmdate('Ymd-His') . '-' . bin2hex(random_bytes(2)) . '.jsonl');
   if (!$ok) http_response_code(500); echo json_encode(['ok' => $ok]); exit;
 }
+if (($_GET['list'] ?? '') === 'enquiries') $file = $dir . '/school-enquiries.jsonl'; // written by school-enquiry.php; same PIN, limit and alerts
 $rows = [];
 if (file_exists($file)) foreach (file($file, FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES) as $l) { $r = json_decode($l, true); if ($r) $rows[] = $r; }
 echo json_encode(['ok'=>true,'rows'=>$rows], JSON_UNESCAPED_UNICODE);
