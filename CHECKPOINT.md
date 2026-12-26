@@ -13,6 +13,7 @@ Branch `update/opus-advanced-redesign`. Read PROJECT_STATUS.md first, then this.
 **Known small fault:** 20 Chemistry questions for Class 11 carry the class as a number and do not show under Class 11.
 
 **Next, in order**
+0. The owner reads enquiries in the admin page, so the admin PIN is needed for that too. Other social addresses than YouTube are not known; add them to `index.html` and `assets/brand.js` when the owner gives them.
 1. The new admin PIN is still the owner's to set.
 2. Test on a real phone, a smart board, Safari and Firefox.
 3. Bring the server-only games and folders into Git where size allows.

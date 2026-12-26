@@ -36,10 +36,16 @@
 
 Panels cut at two corners like the robot's shell, thin lines of light, and Rajdhani for headings in English and Hindi. Light is the first look for a new visitor; the button in the header changes to dark and the choice is kept. In the dark look the accent is the electric blue of the atom core, on deep navy, with small copper lights; the light look keeps gold. Colours are the variables in `index.html` and `assets/design.css`. Browsers without `corner-shape` show round corners.
 
+## Side menu, page ending and enquiries
+
+- The button at the left of the header opens the side menu. Its groups come from the same lists as the More page, so it never shows a student what does not fit; a guest sees the groups Schools, Teachers, Students and Parents. The page ending uses the same groups.
+- The enquiry form opens from the menu, the page ending, the guest slider and the Contact page, and stands alone at `/enquire/`. It sends to `api/school-enquiry.php`; the admin page lists the enquiries behind the PIN.
+- An exam saved on the device counts only for an exam student, or for a school student who picked JEE, NEET or CA Foundation.
+
 ## Links
 
 `?go=start` shows the choice. `?who=school&c=8`, `?who=school&g=jee`, `?who=exam&g=ssc`, `?who=teacher`, `?who=parent&c=4` and `?who=guest` make it, for example from a school notice.
 
 ## Where
 
-`assets/app/who.js` (choice, homes, menus, More), `assets/app/fits.js` (what fits the choice), `assets/fit.js` (the same for the separate pages), `assets/app/opening.js` (the opening film), the last part of `assets/design.css`, and the early copy in `index.html`. Saved on the device as `se_who`, `se_goal`, `se_cls`, `se_st` (stream: pcm, pcb, com, arts) and `se_sg` (the exam a school student chose), and in the tab as `se_in` (when the visit was last active). Checked by `qa/browser/who.mjs` and `qa/browser/opening.mjs`.
+`assets/app/who.js` (choice, homes, menus, More), `assets/app/fits.js` (what fits the choice), `assets/fit.js` (the same for the separate pages), `assets/app/opening.js` (the opening film), `assets/app/side.js` (side menu, slider, page ending), `assets/enquiry.js` (enquiry form), the last part of `assets/design.css`, and the early copy in `index.html`. Saved on the device as `se_who`, `se_goal`, `se_cls`, `se_st` (stream: pcm, pcb, com, arts) and `se_sg` (the exam a school student chose), and in the tab as `se_in` (when the visit was last active). Checked by `qa/browser/who.mjs` and `qa/browser/opening.mjs`.
