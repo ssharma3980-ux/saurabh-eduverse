@@ -14,13 +14,14 @@
   p.querySelectorAll('[data-q]').forEach(function(e){e.onclick=function(){ask(e.textContent)}});
   p.querySelector('form').onsubmit=function(e){e.preventDefault();var i=p.querySelector('input'),v=i.value.trim();if(v){i.value='';ask(v)}};
   p.querySelector('[data-s]').onclick=function(){var s=p.querySelector('#aua').textContent,u=new SpeechSynthesisUtterance(s);u.lang=/[\u0900-\u097f]/.test(s)?'hi-IN':'en-IN';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}}
+ function clean(t){return t.replace(/\[\[[^\]]*(\]\]|\]?$)|\[$/g,'').replace(/\*\*/g,'').trim()}
  function ask(q){var w=where();if(!w)return;stop();var out=p.querySelector('#aua'),say=p.querySelector('[data-s]'),h=document.querySelector('main h1'),txt='',me=ctl=new AbortController();say.hidden=true;out.textContent=T('Thinking…','सोच रही हूँ…');
   var full=hist.length?q:'I am studying the chapter "'+w.ch+'"'+(h&&h.textContent!==w.ch?', at the part "'+h.textContent+'"':'')+'. '+q;hist.push({role:'user',content:full});hist=hist.slice(-9);
   fetch('../../api/aura.php?op=chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:me.signal,body:JSON.stringify({messages:hist,mode:w.cls<=5?'ten':'teacher',cls:'Class '+w.cls,subject:w.sub,lang:hi()?'hi':'en'})}).then(function(r){
    if(!r.ok||!/event-stream/.test(r.headers.get('content-type')||''))return r.json().then(function(j){throw new Error(j.error||'x')});
    var rd=r.body.getReader(),dec=new TextDecoder(),buf='';
-   return rd.read().then(function f(x){if(x.done)return;buf+=dec.decode(x.value,{stream:true});var a=buf.split('\n\n');buf=a.pop();a.forEach(function(l){if(l.indexOf('data: '))return;var d=JSON.parse(l.slice(6));if(d.error)throw new Error(d.error);if(d.text){txt+=d.text;out.textContent=txt.replace(/\*\*/g,'')}});return rd.read().then(f)})
-  }).then(function(){if(!txt)throw new Error('x');hist.push({role:'assistant',content:txt});say.hidden=!window.speechSynthesis}).catch(function(e){if(me.signal.aborted)return;hist.pop();out.textContent=e.message.length>20?e.message:T('AURA could not answer just now. Check the internet and try again.','AURA अभी जवाब नहीं दे पाई। इंटरनेट देखो और फिर कोशिश करो।')})}
+   return rd.read().then(function f(x){if(x.done)return;buf+=dec.decode(x.value,{stream:true});var a=buf.split('\n\n');buf=a.pop();a.forEach(function(l){if(l.indexOf('data: '))return;var d=JSON.parse(l.slice(6));if(d.error)throw new Error(d.error);if(d.text){txt+=d.text;out.textContent=clean(txt)}});return rd.read().then(f)})
+  }).then(function(){if(!txt)throw new Error('x');hist.push({role:'assistant',content:clean(txt)});say.hidden=!window.speechSynthesis}).catch(function(e){if(me.signal.aborted)return;hist.pop();out.textContent=e.message.length>20?e.message:T('AURA could not answer just now. Check the internet and try again.','AURA अभी जवाब नहीं दे पाई। इंटरनेट देखो और फिर कोशिश करो।')})}
  b.onclick=open;addEventListener('hashchange',sync);
  new MutationObserver(sync).observe(document.querySelector('main'),{childList:true});sync();
 })();
