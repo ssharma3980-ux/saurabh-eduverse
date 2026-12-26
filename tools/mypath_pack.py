@@ -143,3 +143,4 @@ for c in I:
             n[3:]=[(o[j].split('|') if o else '')]+([h] if h else [])
         json.dump(N1,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 print('openings',sum(map(len,op.values())),'Hindi lessons',len(hi))
+exec(open('tools/mypath_simple.py',encoding='utf8').read())
