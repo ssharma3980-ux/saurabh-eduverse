@@ -1,0 +1,482 @@
+@6-2-0
+# Patterns in numbers
+Mathematics looks for patterns: something that follows a rule, so we can say what comes next.
+L: Like a song with a beat: once you catch it, you can clap ahead.
+H: 1, 4, 9, 16 are square numbers: dots arranged in squares.
+T: What comes next: 1, 3, 6, 10, ?
+A: 15. We add 2, 3, 4, then 5.
+R: Find the rule, then predict.
+# Patterns in shapes
+Shapes grow by rules too, and number patterns often hide inside them.
+H: Adding odd numbers makes squares: 1 + 3 + 5 = 9 = 3 × 3.
+T: What is 1 + 3 + 5 + 7?
+A: 16, which is 4 × 4.
+R: A picture can explain a sum.
+@6-2-1
+# Point, line and ray
+A point marks a place. A line segment has two ends. A ray starts at a point and goes on one way. A line goes on both ways.
+H: A torch beam is like a ray; the edge of your book is like a segment.
+R: Segment: two ends. Ray: one end. Line: no end.
+# Angles
+Two rays from the same point make an angle. We measure it in degrees.
+L: Like opening a book: the wider you open, the bigger the angle.
+H: The corner of a page is a right angle, 90°.
+T: Is 120° acute, right or obtuse?
+A: Obtuse, because it is between 90° and 180°.
+R: Acute < 90°, right = 90°, obtuse < 180°, straight = 180°.
+@6-2-2
+# Numbers tell stories
+The same digits make different numbers when their places change. Place gives a digit its value.
+H: In 352 the 3 means 300; in 523 it means 3.
+T: Make the largest number from 4, 9 and 1.
+A: 941: put the biggest digit in the biggest place.
+R: Place value decides size.
+# Playing with numbers
+A palindrome reads the same both ways, like 121. Guessing and checking patterns builds number sense.
+H: Take 47, reverse it to 74, add: 121, a palindrome.
+T: Try the same with 23.
+A: 23 + 32 = 55.
+R: Estimate first, then calculate.
+@6-2-3
+# Collecting and organising
+Data is information we collect. Tally marks and tables put it in order.
+H: Ask classmates their favourite fruit and mark one stroke for each answer.
+R: Five is written as four strokes with one across.
+# Pictograph and bar graph
+A pictograph uses pictures; a key tells what each stands for. A bar graph uses bars of equal width with equal gaps.
+T: If one picture means 5 books, what do 4 pictures mean?
+A: 20 books.
+H: Cricket run charts are bar graphs.
+R: Read the key and the scale first.
+@6-2-4
+# Factors and multiples
+A factor divides a number exactly. A multiple is what you get by multiplying it.
+H: 12 chairs can stand as 3 rows of 4, so 3 and 4 are factors of 12.
+T: Give three multiples of 7.
+A: 7, 14, 21.
+R: Factors are few; multiples never end.
+# Prime numbers
+A prime number has exactly two factors: 1 and itself. A composite number has more.
+L: A prime is a team that cannot be split into equal smaller rows.
+H: 7 sweets cannot be put in equal rows except one row or seven.
+T: Is 1 a prime?
+A: No. It has only one factor.
+R: 2 is the only even prime.
+@6-2-5
+# Perimeter
+Perimeter is the distance all the way round a closed shape.
+L: An ant walking along the border until it is back at the start.
+H: Fencing a garden 8 m by 5 m needs 2 × (8 + 5) = 26 m.
+R: Rectangle: 2 × (length + breadth). Square: 4 × side.
+# Area
+Area is the space inside a shape, counted in squares.
+H: A floor 4 m by 3 m takes 12 tiles of 1 m².
+T: Side of a square is 6 cm. Area?
+A: 36 cm².
+R: Rectangle area = length × breadth.
+@6-2-6
+# What a fraction means
+A fraction is equal parts of a whole. The bottom number says how many equal parts; the top says how many we take.
+H: A roti cut into 4 equal pieces: eating 1 is 1/4.
+T: Which is bigger, 1/3 or 1/5?
+A: 1/3: fewer parts make bigger pieces.
+R: Parts must be equal.
+# Same value, different look
+1/2, 2/4 and 3/6 are equivalent fractions. To add fractions, first make the denominators the same.
+H: 1/4 + 2/4 = 3/4 of a pizza.
+T: 1/2 + 1/4 = ?
+A: 2/4 + 1/4 = 3/4.
+R: Same denominator, then add the tops.
+@6-2-7
+# Drawing with tools
+A compass draws a circle: every point on it is the same distance from the centre. That distance is the radius.
+L: A goat tied to a peg can graze in a circle.
+T: Radius is 4 cm. Diameter?
+A: 8 cm.
+R: Diameter = 2 × radius.
+# Squares and rectangles
+A rectangle has four right angles and equal opposite sides. A square also has all sides equal.
+H: Your notebook page is a rectangle; a carrom board is a square.
+R: Every square is a rectangle.
+@6-2-8
+# Line symmetry
+A figure is symmetric if folding along a line makes both halves match exactly.
+H: A butterfly's wings and a paper heart.
+T: How many lines of symmetry does a square have?
+A: Four.
+R: The fold line is the line of symmetry.
+# Turning symmetry
+Some shapes look the same after a part turn. This is rotational symmetry.
+H: A fan with three blades looks the same three times in one full turn.
+R: Smallest angle for 3 blades: 360° ÷ 3 = 120°.
+@6-2-9
+# Below zero
+Negative numbers are less than zero. On a number line they lie to the left of zero.
+L: A lift going to the basement floors.
+H: −5 °C is colder than −1 °C.
+R: The farther left, the smaller.
+# Adding and subtracting
+Adding a positive number moves right; adding a negative number moves left.
+H: You owe ₹10 and earn ₹15: −10 + 15 = 5.
+T: −3 + (−4) = ?
+A: −7.
+R: Think of the number line.
+@7-2-0
+# Reading big numbers
+In the Indian system we group as thousands, lakhs and crores.
+100 thousand = 1 lakh, and 100 lakh = 1 crore.
+H: 12,34,567 is twelve lakh thirty-four thousand five hundred sixty-seven.
+T: How many lakhs make one crore?
+A: 100.
+R: Commas help us read.
+# Rounding and estimating
+Rounding gives a near, easy number.
+H: A crowd of 48,762 is about 49,000.
+T: Round 3,451 to the nearest hundred.
+A: 3,500.
+R: Look at the next digit: 5 or more rounds up.
+@7-2-1
+# Expressions
+An expression is numbers joined by operations. Multiplication and division are done before addition and subtraction, and brackets come first.
+H: 3 pens at ₹10 and one book at ₹50: 3 × 10 + 50 = 80.
+T: 5 + 2 × 4 = ?
+A: 13, not 28.
+R: Brackets, then × ÷, then + −.
+# Terms and brackets
+Parts joined by + or − are terms. A number outside a bracket multiplies each term inside.
+L: Giving a sweet to everyone in the room, not only the first.
+H: 4 × (10 + 3) = 40 + 12 = 52.
+R: a × (b + c) = a × b + a × c.
+@7-2-2
+# Tenths and hundredths
+A decimal shows parts of a whole in tens. The first place after the point is tenths, the next is hundredths.
+H: ₹2.50 is 2 rupees 50 paise; 1.5 m is 1 m 50 cm.
+T: Which is bigger, 0.5 or 0.45?
+A: 0.5, since it equals 0.50.
+R: Compare place by place.
+# Adding decimals
+Line up the decimal points, then add.
+H: 2.75 kg + 1.5 kg = 4.25 kg.
+R: Write zeros to fill empty places.
+@7-2-3
+# Letters as numbers
+A letter stands for a number that can change or is not yet known.
+L: An empty box waiting for a number.
+H: One pencil costs ₹p, so 5 pencils cost ₹5p.
+T: If p = 4, what is 5p?
+A: 20.
+R: 5p means 5 × p.
+# Simplifying
+Like terms have the same letters and can be added.
+H: 3 apples + 2 apples = 5 apples, so 3a + 2a = 5a.
+T: Simplify 7x − 2x + 4.
+A: 5x + 4.
+R: Never add unlike terms.
+@7-2-4
+# Intersecting and parallel
+Lines that cross are intersecting. Lines in one plane that never meet are parallel.
+H: Railway tracks look parallel; scissors make crossing lines.
+T: Two crossing lines make one angle of 70°. The opposite angle?
+A: 70°. The neighbours are 110°.
+R: Opposite angles are equal; neighbours add to 180°.
+# A line cutting parallels
+A line that crosses two lines is a transversal. With parallel lines, corresponding angles are equal and alternate angles are equal.
+H: A slanting stick across a ladder's rungs.
+R: Same position, same angle.
+@7-2-5
+# Even, odd and patterns
+Even + even is even, odd + odd is even, even + odd is odd.
+L: Odd numbers each have one child without a partner; two such children pair up.
+T: Is 57 + 33 even or odd?
+A: Even (90).
+R: Test a rule with pairs.
+# Number puzzles
+Grids and sequences ask us to reason, not just calculate.
+H: In 1, 1, 2, 3, 5, 8 each number is the sum of the two before.
+T: What comes after 8?
+A: 13.
+R: Look for how one step leads to the next.
+@7-2-6
+# Making a triangle
+Three lengths make a triangle only if any two together are longer than the third.
+L: Two short sticks cannot reach across a long one.
+T: Can 2, 3 and 6 make a triangle?
+A: No: 2 + 3 is less than 6.
+R: Check the two smaller sides.
+# Angles of a triangle
+The three angles of a triangle always add to 180°.
+H: Tear the three corners of a paper triangle and put them together: a straight line.
+T: Two angles are 50° and 60°. Third?
+A: 70°.
+R: Sum of angles = 180°.
+@7-2-7
+# Multiplying fractions
+To multiply, multiply the tops and multiply the bottoms. "Of" means multiply.
+H: Half of a 3/4 cake is 1/2 × 3/4 = 3/8.
+T: 2/3 of 12 = ?
+A: 8.
+R: a/b × c/d = ac/bd.
+# Dividing fractions
+To divide by a fraction, multiply by its reciprocal (turn it upside down).
+H: How many 1/4 litre cups fill 2 litres? 2 ÷ 1/4 = 8.
+R: Keep, change, flip.
+@7-2-8
+# Congruent figures
+Two figures are congruent if one fits exactly on the other: same shape and same size.
+H: Two ₹5 coins of the same kind; pages of one book.
+T: Is a small photo congruent to its big print?
+A: No. Same shape, different size.
+R: Same shape and same size.
+# Congruent triangles
+We need not check everything. Three sides (SSS), two sides and the angle between (SAS), or two angles and a side (ASA) are enough. For right triangles, hypotenuse and one side (RHS).
+H: Bridge frames repeat identical triangles.
+R: Three equal angles alone are not enough.
+@7-2-9
+# Multiplying integers
+Same signs give a positive answer; different signs give a negative answer.
+H: Losing ₹5 a day for 3 days: 3 × (−5) = −15.
+T: (−4) × (−6) = ?
+A: 24.
+R: Same +, different −.
+# Dividing integers
+Division follows the same sign rule.
+H: A debt of ₹20 shared by 4 friends: −20 ÷ 4 = −5.
+T: (−18) ÷ (−3) = ?
+A: 6.
+R: Never divide by zero.
+@7-2-10
+# HCF
+The highest common factor is the biggest number that divides both.
+H: 12 apples and 18 bananas into identical baskets: at most 6 baskets.
+T: HCF of 8 and 20?
+A: 4.
+R: HCF is for splitting into the biggest equal groups.
+# LCM
+The lowest common multiple is the smallest number both can reach.
+H: Bells ring every 4 and 6 minutes; together again after 12 minutes.
+T: LCM of 3 and 5?
+A: 15.
+R: LCM is for meeting again.
+@7-2-11
+# Multiplying decimals
+Multiply as whole numbers, then count the decimal places in both numbers.
+H: 2.5 m of cloth at ₹40 a metre costs ₹100.
+T: 0.3 × 0.2 = ?
+A: 0.06.
+R: Places add up in multiplication.
+# Dividing decimals
+Make the divisor a whole number by multiplying both by 10 or 100.
+H: ₹7.50 shared by 3 is ₹2.50.
+T: 4.8 ÷ 0.6 = ?
+A: 48 ÷ 6 = 8.
+R: Multiply both by the same number.
+@7-2-12
+# Average and middle
+The mean is the total divided by how many. The median is the middle value after arranging in order.
+H: Runs 10, 20, 30: mean = 60 ÷ 3 = 20.
+T: Median of 7, 2, 9?
+A: 7 (order: 2, 7, 9).
+R: One very large value changes the mean more than the median.
+# Seeing data
+Dot plots and double bar graphs help compare.
+H: Compare two classes' test marks with two bars side by side.
+R: A good graph has a title, labels and a fair scale.
+@7-2-13
+# Constructions
+With a ruler and compass we draw exact figures without measuring angles.
+H: The perpendicular bisector cuts a segment into two equal halves at 90°.
+T: Every point on it is equally far from what?
+A: From the two ends of the segment.
+R: Draw arcs from both ends.
+# Tiling
+Tiling covers a flat surface with no gaps and no overlaps.
+H: Floor tiles and a honeycomb.
+T: Why do squares tile well?
+A: Four of them meet with 4 × 90° = 360°.
+R: Angles at a meeting point must total 360°.
+@7-2-14
+# What an equation is
+An equation says two things are equal. Solving finds the unknown number.
+L: A balance: do the same to both pans and it stays level.
+H: x + 5 = 12, so x = 7.
+R: Same step on both sides.
+# Solving in two steps
+Undo adding or subtracting first, then multiplying or dividing.
+H: 3 pens and ₹5 cost ₹35: 3x + 5 = 35, so 3x = 30 and x = 10.
+T: Solve 2y − 4 = 10.
+A: y = 7.
+R: Check by putting the answer back.
+@8-2-0
+# Squares
+A square number is a number multiplied by itself. Its square root goes back.
+H: 25 tiles make a 5 by 5 square.
+T: √81 = ?
+A: 9.
+R: Squares never end in 2, 3, 7 or 8.
+# Cubes
+A cube is a number used three times in multiplication. A cube root goes back.
+H: A cube of side 3 has 3 × 3 × 3 = 27 small cubes.
+T: Cube root of 64?
+A: 4.
+R: n³ = n × n × n.
+@8-2-1
+# Powers
+A power is repeated multiplication. In 2⁵, 2 is the base and 5 the exponent.
+L: Folding paper: the layers double each time.
+T: How many layers after 5 folds?
+A: 2⁵ = 32.
+R: aᵐ × aⁿ = aᵐ⁺ⁿ.
+# Very big and very small
+Standard form writes a number as a number from 1 to 10 times a power of 10.
+H: 1,50,000 = 1.5 × 10⁵.
+T: What is 10⁰?
+A: 1.
+R: a⁰ = 1 when a is not zero; 10⁻² = 1/100.
+@8-2-2
+# Ways of writing numbers
+People have used tally marks, Roman numerals and other systems. Some simply repeat symbols.
+H: Clocks still show XII for twelve.
+T: What is XIV?
+A: 14.
+R: A good system writes big numbers with few symbols.
+# India's gift
+The Indian system uses ten digits, place value and zero as a number. It spread through the Arab world to Europe.
+L: Ten symbols that can write any number, like a few letters writing many words.
+H: In 205, zero holds the tens place.
+R: Place value and zero make calculation easy.
+@8-2-3
+# Quadrilaterals
+A quadrilateral has four sides. Its angles add to 360°.
+L: Cut it along a diagonal: two triangles, 180° + 180°.
+T: Three angles are 90°, 90°, 100°. Fourth?
+A: 80°.
+R: Angle sum = 360°.
+# The family
+A parallelogram has opposite sides parallel. A rectangle has right angles, a rhombus has equal sides, a square has both.
+H: A kite shape has two pairs of equal neighbouring sides.
+T: Do diagonals of a parallelogram cut each other in half?
+A: Yes.
+R: A square is a rectangle and a rhombus.
+@8-2-4
+# Divisibility tests
+We can tell some factors without dividing. For 3 and 9, add the digits.
+H: 729: 7 + 2 + 9 = 18, so it divides by 9.
+T: Does 3 divide 512?
+A: No: 5 + 1 + 2 = 8.
+R: 2, 5 and 10 look at the last digit.
+# Why the tests work
+10 is one more than 9, so each digit leaves itself as remainder on dividing by 9.
+H: For 4, check only the last two digits: 316 works since 16 does.
+R: For 11, compare the sums of alternate digits.
+@8-2-5
+# Distributing
+Each term in one bracket multiplies each term in the other.
+L: Every person in one team shakes hands with every person in the other.
+H: 13 × 12 = (10 + 3) × (10 + 2) = 100 + 20 + 30 + 6 = 156.
+R: (a + b)(c + d) = ac + ad + bc + bd.
+# Useful identities
+(a + b)² = a² + 2ab + b². (a − b)² = a² − 2ab + b². (a + b)(a − b) = a² − b².
+T: Find 99 × 101 quickly.
+A: 100² − 1 = 9999.
+H: 102² = 10000 + 400 + 4 = 10404.
+R: Do not forget the middle term 2ab.
+@8-2-6
+# Ratio
+A ratio compares two amounts of the same kind.
+H: 2 cups of rice to 4 cups of water is 1 : 2.
+T: Simplify 15 : 25.
+A: 3 : 5.
+R: Multiply or divide both parts by the same number.
+# Proportion
+Two equal ratios are in proportion.
+L: Making more tea: every ingredient grows together.
+H: 3 pens cost ₹30, so 7 pens cost ₹70.
+R: If a : b = c : d, then a × d = b × c.
+@8-2-7
+# Percent
+Percent means out of every hundred. It is a fraction with denominator 100.
+H: 18 out of 20 marks is 90%.
+T: 25% of 80 = ?
+A: 20.
+R: x% = x/100.
+# Rise, fall and discount
+Change percent is compared with the original value.
+H: A ₹500 shirt at 20% off costs ₹400.
+T: Price goes from 50 to 60. Percent rise?
+A: 20%.
+R: Divide the change by the original.
+@8-2-8
+# Right triangles
+In a right triangle, the longest side, opposite the right angle, is the hypotenuse.
+The square on it equals the sum of the squares on the other two sides. Baudhāyana stated this long ago in his Śulba-Sūtra.
+L: Two small square fields together have the area of the big one.
+T: Sides 3 and 4. Hypotenuse?
+A: 5.
+R: a² + b² = c².
+# Using it
+It finds a length that is hard to measure.
+H: A 5 m ladder with its foot 3 m from a wall reaches 4 m up.
+R: Works only for right triangles.
+@8-2-9
+# Direct proportion
+When one amount grows and the other grows in the same ratio, they are directly proportional.
+H: Twice the petrol, twice the distance at the same mileage.
+R: y/x stays the same.
+# Inverse proportion
+When one grows as the other shrinks so that their product stays the same, they are inversely proportional.
+L: More hands, less time.
+T: 4 workers take 6 days. 8 workers?
+A: 3 days.
+R: x × y stays the same.
+@8-2-10
+# Patterns that repeat
+A fractal repeats its shape at smaller and smaller sizes.
+H: A fern leaf: each small branch looks like the whole.
+T: In the Sierpinski triangle, how many copies remain after one step?
+A: 3.
+R: One simple rule, repeated, makes rich shapes.
+# Solids
+A net is a flat shape that folds into a solid. Views from top, front and side describe it.
+H: Open a toothpaste box to see its net.
+T: Faces, edges and vertices of a cube?
+A: 6, 12, 8.
+R: Faces − edges + vertices = 2 for such solids.
+@8-2-11
+# The balance point
+The mean is where data balance on a dot plot.
+L: A see-saw: distances on the left equal distances on the right.
+T: Mean of 2, 4, 9?
+A: 5.
+R: Total of distances from the mean on both sides is equal.
+# Median and graphs
+The median is the middle value. A line graph shows change over time.
+H: A line graph of temperature through a day.
+T: Median of 3, 8, 5, 10?
+A: (5 + 8) ÷ 2 = 6.5.
+R: Arrange in order first.
+@8-2-12
+# Think of a number
+Algebra shows why number tricks work.
+H: Think of x, double it, add 6, halve, subtract x: you always get 3.
+T: Why?
+A: (2x + 6) ÷ 2 − x = 3.
+R: A letter covers every number at once.
+# Digit puzzles
+A two-digit number with tens digit a and units b is 10a + b.
+T: Add a number and its reverse. What always divides it?
+A: 11, since the sum is 11(a + b).
+H: 36 + 63 = 99 = 11 × 9.
+R: Write the digits with letters.
+@8-2-13
+# Triangles and parallelograms
+A parallelogram's area is base × height. A triangle with the same base and height is half of it.
+L: Cut a slanted end and move it across: it becomes a rectangle.
+T: Base 10 cm, height 6 cm. Triangle's area?
+A: 30 cm².
+R: Height is measured at right angles to the base.
+# Trapezium and rhombus
+Trapezium: half × (sum of parallel sides) × height. Rhombus: half × product of diagonals.
+H: Many fields can be split into triangles and added.
+T: Diagonals 8 and 6. Rhombus area?
+A: 24 square units.
+R: Break a hard shape into easy ones.
