@@ -12,4 +12,4 @@ with Pool(3) as p:
 P
 for v in "wide film" "tall film-m"; do set -- $v
 ffmpeg -v error -y -framerate 24 -i "$F/g/$1_%03d.png" -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart -an "$O/$2.mp4" &
-ffmpeg -v error -y -framerate 24 -i "$F/g/$1_%03d.png" -c:v libvpx-vp9 -b:v 0 -crf 32 -row-mt 1 -deadline good -cpu-used 2 -pix_fmt yuv420p -an "$O/$2.webm" & done; wait; ls -la "$O"
+ffmpeg -v error -y -framerate 24 -i "$F/g/$1_%03d.png" -c:v libvpx-vp9 -b:v 0 -crf 36 -row-mt 1 -deadline good -cpu-used 2 -pix_fmt yuv420p -an "$O/$2.webm" & done; wait; ls -la "$O"

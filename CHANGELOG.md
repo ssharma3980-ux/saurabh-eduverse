@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet: the robotic school and the next generation look
+## 26 December 2026: the robotic school and the next generation look
 
 The owner asked for a welcome question first and a 3D film opening, then for a realistic, robotic, more advanced theme for a school of the AI era.
 
