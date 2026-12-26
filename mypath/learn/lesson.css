@@ -33,3 +33,9 @@ body[data-scene=film]{overflow:hidden}body[data-scene=film] #cov{position:fixed!
 .les .ideas p.now{animation:rise .45s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.les .ideas p.now{animation:none}}
+
+/* Full chapters: parts, summary, extra card */
+.les .ideas p.c-m{--k:#63b3ff}
+.parts{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;max-width:560px}.parts button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;min-height:58px;padding:8px 16px}.parts span{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid #ffffff55;font-weight:700}.parts .nx{border-color:var(--am)}.parts .nx span{background:var(--am);color:#1a1206;border-color:var(--am)}.parts .dn span{background:#7fdcae;color:#06281a;border-color:#7fdcae}.parts small{margin-left:auto;color:#7fdcae}
+.sum{padding-left:1.1em;margin:18px 0}.sum li{margin:10px 0;font-size:1.1em}
+html body[data-scene] main{padding-bottom:110px}

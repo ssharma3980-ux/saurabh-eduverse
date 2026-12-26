@@ -1,0 +1,221 @@
+; Class 9 Science, chapter 2: Cell: The Building Block of Life. Sources: NCERT Exploration (2026-27) pp. 8-27 and the Oswaal Class 9 solutions; written in our own words. NCERT wins where they differ.
+@part See a cell | lab:size
+mission: Ask to use a school microscope this week. Count the onion cells in one straight line across the circle.
+# The smallest living unit
+Every living thing is made of cells. The cell is the smallest unit that can do all the work of life.
+Bacteria and yeast are one cell each (unicellular). You are made of trillions of cells working together (multicellular).
+L: A cell is to your body what a brick is to a house, except that this brick eats, breathes and makes new bricks.
+H: Cells form tissues, tissues form organs such as the lungs, and organs form a system such as the breathing system.
+T: Bricks build a wall too. Why is a brick not a "unit of life"?
+A: It builds structure, but it does no work of living. A cell is the unit of structure and of function.
+R: The cell is the basic unit of structure and function in all living things.
+?0 What makes a single Amoeba a complete living thing?|One cell does all its life work|Its many cells share the work|It has tissues but no organs|It lives without any cells|Amoeba is unicellular: one cell feeds, breathes, removes waste and reproduces.
+?0 Which order goes from small to large?|Cell, tissue, organ, organ system|Tissue, cell, organ, organ system|Cell, organ, tissue, organ system|Organ, tissue, cell, organ system|Similar cells form a tissue, tissues form an organ, and organs form a system.
+?2 Heat-loving bacteria live in the hot springs of Puga Valley, Ladakh. Why do scientists study them to learn how life began?|The springs may be like the early Earth|The springs are colder than the oceans|These bacteria are the largest cells known|These bacteria have no cell membrane|Hot, changing pools may be like conditions on Earth about 3.5 billion years ago.
+# Seeing the invisible
+Hold two dots 25 cm away. If they are closer than about 0.1 mm, your eye sees only one dot. This is the limit of resolution of the eye.
+Most plant and animal cells are only 0.01 mm to 0.1 mm wide, so we need a microscope. Its two lens sets, the eyepiece and the objective, make the image larger.
+L: From far away, a car's two headlights look like one light. Come closer and you see two.
+H: Zoom into a blurred photo on a phone. It gets bigger but not clearer. That is magnification without resolution.
+T: Which would help you more: a bigger blurred cell or a smaller sharp one?
+A: The sharp one. A good microscope needs resolution (clearness) and contrast, not only magnification.
+M: Robert Hooke saw boxes in cork in 1665 and called them cells. Leeuwenhoek saw living cells in 1674. An electron microscope uses electrons in place of light and shows even finer parts.
+R: Magnification makes it bigger. Resolution makes it clear.
+?0 Two dots are 0.05 mm apart. What will your eye see from 25 cm?|One dot|Two clear dots|No dot at all|Three dots|The gap is smaller than 0.1 mm, the limit of resolution of the eye.
+?1 A photo of a cell is made twice as large but stays just as blurred. What has increased?|Magnification only|Resolution only|Both magnification and resolution|Neither of them|It is larger, so magnification rose. It is no clearer, so resolution did not.
+?1 Robert Hooke's cork "cells" were really|the walls of dead plant cells|living animal cells|bacteria living in cork|the nuclei of plant cells|Cork is dead tissue. He saw the empty boxes left by the cell walls.
+# Measuring a cell
+You can measure a cell without a tiny ruler. Find how wide the circle you see is, then count the cells that fit across it.
+F: Size of one cell = width of the field ÷ number of cells across it
+F: 1 mm = 1000 µm (micrometres)
+L: If 10 equal tiles fit across a 5 m room, each tile is half a metre.
+H: Field 5 mm = 5000 µm, with 25 onion cells across it. One cell = 5000 ÷ 25 = 200 µm.
+T: The eyepiece is 10X and the objective is 40X. How many times larger does the cell look?
+A: Multiply them: 10 × 40 = 400 times.
+R: Change mm to µm first, then divide by the number of cells.
+?1 The field is 4 mm wide and 20 cells fit across it. How long is one cell?|200 µm|80 µm|20 µm|2000 µm|4 mm = 4000 µm, and 4000 ÷ 20 = 200 µm.
+?1 The eyepiece is 10X and the objective is 40X. The total magnification is|400X|50X|30X|4X|Multiply the two powers: 10 × 40 = 400.
+?2 With the same field of view, slide A shows 10 cells across and slide B shows 40. The cells of slide B are|one-fourth as long|four times as long|equally long|twice as long|More cells fit in the same width, so each is smaller: 10 ÷ 40 = one-fourth.
+@part The cell boundary | lab:osmosis
+mission: Put one raisin in plain water and leave one dry. Look after four hours. Which way did the water go?
+# The gatekeeper: cell membrane
+Every cell has a very thin skin called the cell membrane, or plasma membrane. It lets some things pass and stops others, so we call it selectively permeable.
+It has two layers of fat molecules (a lipid bilayer) with proteins set in them. The molecules can move about, so it is fluid. The pieces sit like tiles, so it is a mosaic. This is the fluid-mosaic model.
+L: A school gate: students walk in, strangers are stopped, and some visitors need a guard to let them in. The proteins are the guards.
+H: In your lungs, oxygen and carbon dioxide slip through membranes with every breath.
+T: What would happen if the membrane let everything pass?
+A: Useful things would leak out and harmful things would enter. The cell could not stay alive.
+M: Moving with the concentration difference needs no cell energy (passive transport). Pushing something from low to high concentration uses energy (active transport).
+R: The membrane is selectively permeable: it chooses what passes.
+?0 "Selectively permeable" means the membrane|lets some substances pass and stops others|lets every substance pass freely|stops every substance from passing|lets only solids and salts pass|It controls what goes in and out of the cell.
+?1 Why is the cell membrane called "fluid"?|Its molecules can move sideways|It is made mostly of water|It flows out of the cell|It has no fixed parts such as proteins|The fat and protein molecules move about within the membrane.
+?1 In the membrane, which molecules act like gatekeepers?|Proteins|Starch grains|DNA threads|Cellulose fibres|Proteins set in the lipid bilayer help substances to pass.
+# Osmosis: water on the move
+Things spread from where there is more of them to where there is less. This is diffusion. It needs no membrane.
+Osmosis is a special diffusion: only water moves, through a selectively permeable membrane, from the side with more water (dilute) to the side with less water (concentrated).
+L: Think of water moving to help the thirsty side. The side with more salt or sugar has less water, so water goes there.
+H: Cut potato in plain water swells and gets heavier. In strong salt water it shrinks and gets lighter.
+T: A smell of food fills the house. Is that osmosis?
+A: No. It is diffusion: smell particles spread through air, with no membrane.
+R: Osmosis = water + membrane, from dilute to concentrated.
+?0 In osmosis, what moves through the membrane?|Water|Salt|Sugar|Protein|Osmosis is the movement of water only.
+?1 A potato piece weighs 10 g. After an hour in 20% salt solution it will weigh|less than 10 g|exactly 10 g|more than 10 g|20 g|Water leaves the potato cells by osmosis, so it loses weight.
+?2 Four potato cups stand in water: A empty, B with sugar, C with salt, and D made of boiled potato with sugar. Water collects only in B and C. Why not in D?|Boiling destroyed the living membranes|Boiled potato has no water in it|Sugar does not dissolve in boiled potato|Water moves only towards salt|Osmosis needs a selectively permeable membrane, and boiling damages it.
+?2 Why is empty cup A kept in that potato experiment?|To show water does not collect without sugar or salt|To store extra water for the other cups|To make the potato swell faster|To keep the other cups cool|A is the control: nothing is added, so we can compare the others with it.
+# Three kinds of solution
+Compare the outside solution with the inside of the cell. Hypotonic: weaker outside, so water enters and the cell swells. Isotonic: the same, so no change. Hypertonic: stronger outside, so water leaves and the cell shrinks.
+L: "Hypo" means less and "hyper" means more. A hyper person has more energy; a hypertonic solution has more salt.
+H: Salt and sugar keep pickles and murabba safe. Water leaves the bacteria and fungi, so they cannot grow.
+T: Soaked mung seeds are put in strong salt water. What will you see?
+A: Water leaves them by osmosis, so they shrink and wrinkle.
+M: When a plant cell loses water and its inside pulls away from the wall, it is called plasmolysis. Water going in is endosmosis; water going out is exosmosis.
+R: Hypo swells, iso stays, hyper shrinks.
+?0 A cell neither swells nor shrinks. The solution around it is|isotonic|hypotonic|hypertonic|pure water|The strength is the same inside and outside, so there is no net movement of water.
+?1 Cell X in pure water swells and cell Y in strong salt solution shrinks. The best explanation is that|water entered X and left Y|salt entered Y and pushed it smaller|salt left X and entered Y|the membranes of both cells broke|Water moved through the membrane by osmosis in both cases.
+?2 Why does amla murabba in thick sugar syrup stay good for months?|Water leaves the microbes and they cannot grow|Sugar changes into a medicine|Syrup is hypotonic to the microbes|Sugar lets more water enter the microbes|The syrup is hypertonic, so bacteria and fungi lose water.
+# The cell wall
+Plant cells have a strong outer cover outside the membrane, called the cell wall. It is made mainly of cellulose. Fungi and bacteria have a wall too. Animal cells do not.
+The wall is stiff, but it lets water and dissolved minerals pass. It gives shape and support.
+L: The membrane is a balloon and the wall is a box around it. The balloon can shrink, but the box keeps its shape.
+H: Onion peel cells look like neat bricks because of walls. Cheek cells have no wall, so they look uneven.
+T: Why would a wall be a problem for an animal?
+A: Animals move and bend. Stiff boxes around every cell would not let muscles change shape.
+M: The wall is mainly cellulose in plants, chitin in fungi and peptidoglycan in bacteria.
+R: Membrane: in all cells, and it chooses. Wall: in plants, fungi and bacteria, and it supports.
+?0 Which of these cells has no cell wall?|Human cheek cell|Onion peel cell|Bacterial cell|Mushroom (fungus) cell|Animal cells have only a flexible membrane.
+?1 An onion peel cell is put in strong sugar solution. What changes?|Its inside shrinks away from the wall|Its wall shrinks to half|The whole cell bursts|Nothing at all changes|The stiff wall keeps its shape while the membrane pulls away.
+?2 A plant's cell walls suddenly become as soft as membranes. What happens first?|The plant droops and loses its shape|The plant grows taller|The cells stop taking in water|The leaves turn into roots|Walls give plants stiffness. Cells could also burst if too much water entered.
+@part Inside the cell | lab:cell 3d:cell lab:path
+mission: Make a cell as a city: draw your town and give the post office, power station and library their cell names.
+# Two kinds of cells
+Bacteria have simple cells with no true nucleus. Their DNA lies in a region called the nucleoid. These are prokaryotic cells.
+Plant and animal cells have a true nucleus and organelles covered by membranes. These are eukaryotic cells.
+L: A prokaryotic cell is a one-room house where everything happens together. A eukaryotic cell is a house with a separate kitchen, store and study.
+H: Prokaryotic cells are about 1 to 10 µm wide. Eukaryotic cells are about 10 to 100 µm.
+T: What is good about having separate rooms?
+A: Different jobs can go on at the same time without disturbing each other.
+M: Prokaryotic ribosomes are smaller (70S) than those in eukaryotic cytoplasm (80S). Viruses are not cells at all: they are genetic material in a protein coat.
+R: Pro = no true nucleus. Eu = true nucleus.
+?0 Which cell is prokaryotic?|A bacterium|A leaf cell|A cheek cell|A yeast cell|Bacteria have a nucleoid, not a true nucleus.
+?1 A cell has a wall, cytoplasm and a nucleoid, but no mitochondria. It is most likely from|a bacterium|an onion|a fish|a mushroom|No membrane-bound organelles and a nucleoid mean a prokaryotic cell.
+?1 Which part is found in bacterial, plant and animal cells alike?|Cell membrane|True nucleus|Mitochondrion|Chloroplast|Every cell has a cell membrane.
+# Nucleus: the instructions
+The nucleus controls the cell. It has a double membrane with tiny pores, so messages can go in and out.
+Inside is DNA, which carries instructions from parents to children. A working piece of DNA is a gene. Most of the time DNA and protein lie as loose threads called chromatin. Before the cell divides, the threads pack into chromosomes.
+L: Chromatin is loose wool spread on a table. Chromosomes are the same wool rolled into neat balls, ready to carry.
+H: The dark round spot in the nucleus is the nucleolus. It makes the parts of ribosomes.
+T: A red blood cell loses its nucleus when it matures. What does it gain and what does it lose?
+A: It gains room to carry more oxygen. But it cannot repair itself or divide, so it lives only about 120 days.
+M: Robert Brown discovered the nucleus in 1831. A human body cell has 46 chromosomes, 23 from each parent.
+R: DNA packs into chromosomes. Genes are parts of DNA.
+?0 When can chromosomes be seen as rods?|When the cell is about to divide|When the cell is resting|Only after the cell dies|At all times|Loose chromatin packs tightly into chromosomes before division.
+?1 Which order goes from small to large?|Gene, chromosome, nucleus, cell|Chromosome, gene, nucleus, cell|Gene, nucleus, chromosome, cell|Nucleus, gene, chromosome, cell|A gene is part of DNA, which is in a chromosome, inside the nucleus of a cell.
+?2 In 2010 scientists put laboratory-made DNA into a bacterium whose own DNA was removed. The cell grew and divided by the new instructions. This shows that|DNA controls the work of a cell|a whole cell was made from chemicals|cytoplasm is not needed by cells|bacteria have a true nucleus|Only the DNA was new. The rest of the cell came from a living one.
+# Making and sending proteins
+Ribosomes make proteins. Some float in the cytoplasm and some sit on the endoplasmic reticulum (ER), a network of folded membranes.
+Rough ER has ribosomes and helps to make proteins. Smooth ER has none and makes fats and some hormones. The Golgi apparatus then sorts and packs these into small bags (vesicles) and sends them where they are needed.
+L: Ribosomes are workers, the ER is the factory floor with a conveyor belt, and the Golgi is the post office.
+H: Cells of the pancreas send out a lot of protein, so they have plenty of rough ER.
+T: Trace a protein that must leave the cell. Which places does it pass?
+A: Rough ER, then a vesicle, then the Golgi, then another vesicle, then the cell membrane.
+M: Smooth ER in liver cells also helps to make drugs and poisons harmless.
+R: Ribosome makes, ER moves, Golgi packs and sends.
+?0 Rough ER looks rough because of|ribosomes on its surface|folds called cristae|starch grains inside it|small holes in its wall|Ribosomes are attached to its surface.
+?1 Which path does a protein take out of the cell?|Rough ER → Golgi → cell membrane|Golgi → rough ER → cell membrane|Cell membrane → Golgi → rough ER|Nucleolus → lysosome → cell membrane|It is made on the rough ER, packed by the Golgi and released at the membrane.
+?2 A cell can make proteins, but they pile up and never reach the membrane. Which part has most likely failed?|Golgi apparatus|Ribosome|Vacuole|Cell wall|Ribosomes work, since proteins are made. Packing and sending is the job of the Golgi.
+?1 Which pair is wrongly matched?|Smooth ER: cellulose synthesis|Ribosome: protein synthesis|Lysosome: digestion of waste|Golgi apparatus: packing|Smooth ER makes fats and some hormones, not cellulose.
+# Lysosomes: the clean-up team
+Lysosomes are small bags of enzymes. They break down waste, worn-out parts and germs. The useful pieces go back into the cytoplasm and are used again.
+L: They are the cell's recycling centre: old things go in, useful material comes out.
+H: White blood cells use lysosomes to digest the germs they catch.
+T: Why must these enzymes stay inside a bag?
+A: Loose enzymes could digest the cell itself. That is why lysosomes are also called "suicide bags".
+R: Lysosomes break down waste and recycle it.
+?0 Worn-out parts of a cell are broken down by|lysosomes|ribosomes|chloroplasts|chromosomes|Lysosomes contain digestive enzymes.
+?2 The lysosomes of a cell stop working. After some time the cell will|fill up with waste|make more food|lose its DNA at once|turn into a plant cell|Waste and worn-out parts are no longer broken down, so they collect.
+@part Energy, colour and storage | lab:hunt
+mission: Find one green, one red and one white part of a plant at home. Name the plastid that you expect in each.
+# Mitochondria: energy for work
+Mitochondria break down food and release energy. This is cellular respiration. The energy is stored in a small molecule called ATP, which the cell spends on its work.
+Each has two membranes. The inner one is folded into cristae, which give more surface for the reactions.
+L: ATP is like the money in your pocket. Food is like money in the bank: you must take it out before you can spend it.
+H: Muscle cells work hard, so they have many mitochondria.
+T: Why many small mitochondria and not one giant one?
+A: Many small ones have more total surface, so more energy is released. They can also spread to every corner of the cell.
+R: Mitochondria release energy and store it as ATP.
+?0 The folds of the inner membrane of a mitochondrion are called|cristae|stroma|vesicles|genes|Cristae increase the surface for energy release.
+?1 Which cell would you expect to have the most mitochondria?|A leg muscle cell of a runner|A dead cork cell|A mature red blood cell|A bacterial cell|Working muscles need much energy. The other three have no mitochondria.
+?2 All the mitochondria are removed from an animal cell. What is the main result?|It has too little ATP and soon dies|It makes food from sunlight|It loses its shape because it has no wall|It divides much faster|Most of the cell's ATP comes from mitochondria.
+# Plastids: food and colour
+Plastids are found in plant cells. Chloroplasts are green. Their chlorophyll traps sunlight to make food.
+Chromoplasts have yellow, orange or red colours and make flowers and fruits bright. Leucoplasts have no colour and store starch, oil or protein.
+L: One family with three jobs: a cook (chloroplast), a painter (chromoplast) and a storekeeper (leucoplast).
+H: A tomato is green at first and then turns red as chloroplasts change into chromoplasts.
+T: Roots are underground with no light. Do they have plastids?
+A: Yes. They usually have leucoplasts that store starch. Carrot roots even have orange chromoplasts.
+M: Mitochondria and plastids have their own DNA and ribosomes, like some bacteria. This suggests a shared history long ago.
+R: Chloro = green, chromo = coloured, leuco = colourless.
+?0 The plastids that store starch in a potato are|leucoplasts|chloroplasts|chromoplasts|lysosomes|Leucoplasts are colourless and store food.
+?1 Which pair of organelles both contain DNA?|Mitochondria and nucleus|Chloroplasts and ribosomes|Golgi bodies and ribosomes|Nucleus and lysosomes|DNA is found in the nucleus, mitochondria and plastids.
+?1 How are mitochondria and chloroplasts alike?|Both have two membranes and their own DNA|Both contain chlorophyll|Both are found in animal cells|Both make food from sunlight|Both are double-membraned with their own DNA and ribosomes.
+?2 Bright chromoplasts in flowers and fruits help a plant because they|attract insects and animals|trap more sunlight for food|store starch for winter|keep the plant upright|Insects carry pollen and animals that eat fruit spread the seeds.
+# Vacuole: the water tank
+A grown plant cell usually has one large central vacuole filled with cell sap: water, minerals, sugars and waste.
+The water presses outwards and keeps the cell firm. Animal cells may have small vacuoles for short-term storage.
+L: A filled water balloon is firm. Let some water out and it goes soft.
+H: Forget to water a plant and it droops. Water it, and it often stands up again in a few hours.
+T: Why does old spinach in the kitchen go limp?
+A: Its cells have lost water, so the vacuoles no longer press on the walls.
+R: A full vacuole gives a firm plant. An empty one makes it wilt.
+?0 The liquid inside a plant vacuole is called|cell sap|cytoplasm|stroma|chlorophyll|Cell sap holds water, minerals, sugars and waste.
+?1 A plant was not watered for two days and it wilts. What changed in its cells?|The vacuoles lost water|The nuclei became larger|The walls disappeared|The chloroplasts turned into leucoplasts|With less water there is less pressure on the walls, so cells become soft.
+?1 Which set of parts tells you that a cell is from a plant?|Wall, plastids and large vacuole|Membrane, nucleus and ribosomes|Nucleus, Golgi and small vacuole|Mitochondria, ER and lysosomes|Animal cells have no wall or plastids, and their vacuoles are small.
+@part New cells from old | lab:divide 3d:mitosis
+mission: Look at a photo of you as a baby. Tell someone how one cell became you.
+# Why cells divide
+A cell can grow only up to a limit. A body grows mostly because its cells divide and become more, not because each cell becomes huge.
+Division also repairs cuts and replaces old cells. New cells come only from cells that already exist.
+L: To seat more people, a school adds more classrooms. It does not stretch one classroom.
+H: Skin cells wear off every day and new ones take their place.
+T: Why do scientists look at the tip of an onion root to see dividing cells?
+A: The tip is growing, so many of its cells are dividing at the same time.
+R: Division gives growth, repair and new life.
+?0 A cut on your finger heals because|skin cells divide and fill the gap|old cells become very large|blood turns into skin|cells of the wound never die|New cells made by division replace the damaged ones.
+?1 Cells at an onion root tip look different from each other because they are|at different stages of division|from different plants|bacteria and plant cells together|all dead cells|The tip is always dividing, so we see many stages in one slide.
+# Mitosis: two exact copies
+In mitosis, one cell divides once to make two cells. Before that, it copies its DNA. Each new cell gets a full, identical set of chromosomes.
+Mitosis is used for growth, repair and replacing cells in the body.
+L: Photocopy your notebook, then give one full set to each of two friends.
+H: You began as one fertilised egg. Mitosis made the trillions of cells in you now.
+T: A body cell with 46 chromosomes divides by mitosis. How many will each new cell have?
+A: 46. The number stays the same.
+M: The stages of mitosis are prophase, metaphase, anaphase and telophase. You will study them in higher classes.
+R: Mitosis: 1 cell → 2 cells, same chromosome number.
+?0 Mitosis of one cell gives|2 identical cells|4 identical cells|2 different cells|4 different cells|One division gives two genetically identical daughter cells.
+?1 A cell with 8 chromosomes divides by mitosis. Each new cell has|8 chromosomes|4 chromosomes|16 chromosomes|2 chromosomes|Mitosis keeps the chromosome number the same.
+?2 One cell divides by mitosis again and again. How many cells are there after 5 rounds?|32|10|25|64|The number doubles each round: 2, 4, 8, 16, 32.
+# Meiosis: half the number
+Meiosis makes sex cells (gametes): sperm and egg in animals. In flowers it happens in the anthers and the ovaries. One cell divides twice and gives four cells, each with half the chromosomes.
+When a sperm and an egg join, the full number comes back. Because each gamete is a little different, children are like their parents but not copies.
+L: Two people each bring half of a cricket kit. Together they have the full kit.
+H: Human gametes have 23 chromosomes. 23 + 23 = 46 in the child's first cell.
+T: What if gametes were made by mitosis?
+A: Each would have 46. The child would have 92, and the number would double in every generation.
+R: Meiosis: 1 cell → 4 cells, half the chromosomes.
+?0 Meiosis takes place in|reproductive organs|skin|bones|every part of the body|It makes gametes, only in cells of the reproductive organs.
+?1 A body cell of an animal has 20 chromosomes. Its egg cell has|10|20|40|5|Meiosis halves the number.
+?2 If skin cells divided by meiosis, a cut would not heal well because the new cells would|have half the chromosomes|be exact copies|have twice the chromosomes|have no membrane|Cells with half the instructions cannot work as proper skin cells.
+?1 Brothers and sisters look alike but not the same mainly because of|meiosis, which makes varied gametes|mitosis, which makes copies|osmosis, which moves water|lysosomes, which remove waste|Each gamete carries a different mix, so every child is a new combination.
+# Control, and the cell theory
+Healthy cells divide only when needed. Many animal cells stop when they touch their neighbours. This is contact inhibition. Old or unwanted cells die in a planned way.
+Sometimes this control fails and cells keep dividing. They form a lump called a tumour. A cancerous tumour can spread to other parts.
+Three scientists gave us the cell theory. Schleiden (1838) said plants are made of cells, Schwann (1839) said animals are too, and Virchow (1855) said cells come only from cells.
+L: Good traffic has signals. When the signals fail, vehicles pile up.
+H: Before you were born, cells between your fingers died in a planned way. Without that, your hands would be webbed.
+T: Which line of the cell theory explains how a cut heals?
+A: "All cells arise from pre-existing cells." New skin cells come from living skin cells.
+M: A benign tumour stays in one place. A malignant tumour can enter nearby tissue and spread. Tobacco and harmful radiation raise the risk. Plants can form lumps called galls.
+R: All life is made of cells, the cell is the unit of life, and cells come from cells.
+?0 Who said that new cells come only from existing cells?|Rudolf Virchow|Robert Hooke|Matthias Schleiden|Camillo Golgi|Virchow added this to the cell theory in 1855.
+?1 In a dish, healthy skin cells stop dividing when they touch each other. This is|contact inhibition|osmosis|meiosis|fertilisation|Touching neighbours is a signal to stop.
+?2 In another dish, cells keep dividing and pile over each other. They behave most like|cancer cells|healthy skin cells|red blood cells|gametes|Cancer cells do not stop when they touch their neighbours.

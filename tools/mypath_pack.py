@@ -144,3 +144,4 @@ for c in I:
         json.dump(N1,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 print('openings',sum(map(len,op.values())),'Hindi lessons',len(hi))
 exec(open('tools/mypath_simple.py',encoding='utf8').read())
+exec(open('tools/mypath_chapter.py',encoding='utf8').read())
