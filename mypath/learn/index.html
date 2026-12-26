@@ -155,5 +155,5 @@ function route(){R=null;P=null;if(F)F.end();quiet();scene('');if(window.speechSy
 $('lang').onclick=()=>{L=L?0:1;put('se_lang',L?'hi':'en');if(F)return;if(P){$('lang').textContent=L?'English':'हिन्दी';P.N[4]?lesson(P.c,P.i,P.j,P.N):step()}else if(R&&R.q){$('lang').textContent=L?'English':'हिन्दी';document.documentElement.lang=L?'hi':'en';ask()}else route()};
 addEventListener('hashchange',route);
 fetch('data/index.json').then(r=>r.json()).then(d=>{I=d;route()}).catch(()=>{$('main').innerHTML='<h1>Chapters did not load</h1><p>Check your internet connection and open this page again.</p>'});
-}</script><script src="../help.js"></script><script src="../aura.js?v=bee894c3"></script>
+}</script><script src="../help.js"></script><script src="../aura.js?v=9ec33cdf"></script>
 </body></html>
