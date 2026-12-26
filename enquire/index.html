@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enquire · Saurabh Eduverse</title>
+<meta name="description" content="Ask about Saurabh Eduverse for your school, classroom, coaching centre or child: live quizzes, E-Class, tests and study help.">
+<meta name="theme-color" content="#13245A">
+<link rel="canonical" href="https://saurbheduverse.in/enquire/">
+<link rel="icon" href="/app/icons/icon-192.png">
+<style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#F6F8FD;color:#1B2A4E;font:400 17px/1.65 "Nunito","Segoe UI",system-ui,-apple-system,"Noto Sans","Noto Sans Devanagari",sans-serif}
+.lg-top{background:linear-gradient(160deg,#13245A,#0E1C46 60%,#1B3A86);color:#fff;padding:22px 18px 44px}
+.lg-in{max-width:960px;margin:0 auto}
+.lg-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.lg-bar a.home{color:#F4D58D;text-decoration:none;font-weight:800}
+.lg-sw{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(244,213,141,.35)}
+.lg-sw button{font:800 14px/1 inherit;font-family:inherit;color:#DCE6FA;background:none;border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
+.lg-sw button[aria-pressed=true]{background:linear-gradient(135deg,#E3A72F,#F4D58D);color:#13245A}
+h1{margin:0 0 6px;font:800 clamp(1.9rem,6vw,2.7rem)/1.15 "Quicksand","Nunito",system-ui,sans-serif;letter-spacing:-.01em}
+.lg-top p{margin:0;color:#C9D6F2;max-width:60ch}
+a{color:#1D5FD0}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #E3A72F;outline-offset:2px}
+.hi{display:none}html.hi-on .hi{display:block}html.hi-on .en{display:none}
+html span.en{display:inline}html span.hi{display:none}html.hi-on span.hi{display:inline}html.hi-on span.en{display:none}
+main{max-width:980px;margin:-24px auto 0;padding:0 14px 24px}@media(max-width:700px){body{font-size:16px}}</style>
+<link rel="stylesheet" href="/assets/brand.css?v=3">
+<script>(function(){var h=0;try{h=/[?&]lang=hi\b/.test(location.search)||JSON.parse(localStorage.getItem('se_lang')||'""')==='hi'}catch(e){}if(h)document.documentElement.className+=' hi-on'})();</script>
+<script src="/assets/enquiry.js" defer></script>
+<script src="/assets/brand.js" defer></script>
+</head>
+<body>
+<header class="lg-top"><div class="lg-in">
+<div class="lg-bar"><a class="home" href="/">← Saurabh Eduverse</a><div class="lg-sw" role="group" aria-label="Language / भाषा"><button type="button" data-l="en" aria-pressed="true">English</button><button type="button" data-l="hi" aria-pressed="false" lang="hi">हिन्दी</button></div></div>
+</div></header>
+<main><div data-enquiry><p><a href="/contact.html">Contact Saurabh Eduverse</a></p></div></main>
+<script>(function(){var d=document.documentElement,b=document.querySelectorAll('.lg-sw button');
+function set(hi,save){d.classList.toggle('hi-on',hi);d.lang=hi?'hi':'en';for(var i=0;i<b.length;i++)b[i].setAttribute('aria-pressed',String((b[i].dataset.l==='hi')===hi));document.title=(hi?'पूछताछ':'Enquire')+' · Saurabh Eduverse';if(save){try{localStorage.setItem('se_lang',JSON.stringify(hi?'hi':'en'))}catch(e){}if(window.enquire)enquire.mount()}}
+for(var i=0;i<b.length;i++)b[i].onclick=function(){set(this.dataset.l==='hi',1)};set(d.classList.contains('hi-on'),0)})();</script>
+</body>
+</html>

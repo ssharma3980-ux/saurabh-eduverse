@@ -1,5 +1,16 @@
 # Changelog
 
+## 26 December 2026: grouped side menu, enquiry form and page, new page ending
+
+The owner asked for the pattern of a large education site (grouped menu, enquiry form, grouped page ending) in the Saurabh Eduverse theme. Only the pattern was followed; words, pictures, colours and code are our own.
+
+- A menu button in the header opens a side menu with groups for schools, teachers, students and parents. A student, teacher or parent who has chosen sees only their own groups.
+- "Enquire now" opens a form as a pop-up; `/enquire/` is the same form as its own page, in English and Hindi. It asks for number, name, city, subject, role, institute, and agreement to the terms. Enquiries are kept on the server and shown to the admin behind the PIN.
+- The end of every page has grouped links, how to install the app, phone, email, YouTube, an enquiry button and a round button back to the top.
+- The home page for guests has a slider for schools, teachers, students and parents.
+- The privacy page says what the enquiry form keeps and why.
+- On screens under 351 pixels wide the header no longer runs past the edge. The one-line header now starts at 1600 pixels.
+
 ## 26 December 2026: school classes no longer show UPSC, NDA and other job exams
 
 The owner picked Class 10 and the Exams page listed UPSC and NDA.

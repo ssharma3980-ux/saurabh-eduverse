@@ -13,7 +13,8 @@ JSON in and out. Calls from other websites are refused, apart from the GitHub Pa
 | `/api/norms.php` | GET | Norms for those tests | public |
 | `/api/recalibrate.php` | server task | Rebuild the norms | server only |
 | `/api/io-quiz.php` | POST `{action}` | Start, answer and submit the IndianOil quiz; marked on the server | public, limited |
-| `/api/school-enquiry.php` | POST | School contact form | public, limited |
+| `/api/school-enquiry.php` | POST | School package form; with `from: "site"` the enquiry form of the whole site | public, 5 an hour |
+| `/api/quiz-results.php?list=enquiries` | GET | Read the enquiries | PIN |
 | `/api/chatbot.php?op=` | GET `health`; POST `chat`, `compare`, `image` | AI chatbot | this site; 20, 10 and 5 a minute, 60 pictures a day |
 | `/api/aura.php`, `/api/aura-voice.php` | POST | AURA teacher, text and voice | this site, limited |
 | `/counter.php` | GET, POST | Approximate visitor count | public |

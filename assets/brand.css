@@ -1,21 +1,35 @@
 /* Saurabh Eduverse shared brand layer: one signature strip and one site footer on every content page */
 :root{--se-navy:#13245A;--se-ink:#1B2A4E;--se-dim:#5A6A8A;--se-gold:#E3A72F;--se-gold2:#F4D58D;--se-sky:#2F8FE8;--se-line:#DCE8F8}
 html:before{content:"";position:fixed;left:0;right:0;top:0;height:3px;z-index:2147483000;pointer-events:none;background:linear-gradient(90deg,#13245A,#2F8FE8 40%,#E3A72F 70%,#F4D58D)}
-.se-foot{margin:40px 0 0;padding:34px 18px 26px;background:linear-gradient(180deg,#0E1C46,#0A1433);color:#DCE6FA;font:500 15px/1.5 "Nunito","Inter","Segoe UI",system-ui,sans-serif;text-align:left;clear:both}
-.se-foot *{box-sizing:border-box}
-.se-foot .se-in{max-width:1080px;margin:0 auto}
-.se-foot .se-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-bottom:20px;border-bottom:1px solid rgba(244,213,141,.22)}
-.se-foot .se-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.se-foot .se-brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 2px rgba(227,167,47,.7)}
-.se-foot .se-brand b{display:block;font:800 1.15rem "Quicksand","Nunito",system-ui,sans-serif;letter-spacing:.01em}
-.se-foot .se-brand small{display:block;color:var(--se-gold2);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-.se-foot .se-home{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E3A72F,#F4D58D);color:#13245A;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(227,167,47,.25)}
-.se-foot .se-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;padding:22px 0}
-.se-foot h4{margin:0 0 8px;color:var(--se-gold2);font:800 .72rem "Nunito",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
-.se-foot .se-cols a{display:block;padding:3px 0;color:#DCE6FA;text-decoration:none;font-weight:600;font-size:.92rem}
-.se-foot a:hover,.se-foot a:focus-visible{color:#fff;text-decoration:underline}
-.se-foot .se-bot{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:.82rem;color:#A9B8D8}
-.se-foot .se-bot a{color:#DCE6FA;text-decoration:none}.se-foot .se-bot span a[aria-current]{color:#F4D58D}
-.se-foot .se-bot svg{vertical-align:-3px;margin-right:6px}
-@media(max-width:760px){.se-foot .se-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.se-foot{padding:28px 16px 90px}}
+.se-foot{margin:40px 0 0;padding:0;border:0;background:linear-gradient(180deg,#0E1C46,#0A1433);color:#DCE6FA;font:500 16px/1.5 "Nunito","Inter","Segoe UI",system-ui,sans-serif;text-align:left;clear:both}
+.se-foot *{box-sizing:border-box}.se-foot :is(p,h3,h4){margin:0}.se-foot :is(a,button){font-family:inherit}
+.se-foot .se-in{max-width:1180px;margin:0 auto;padding:36px 20px 34px}
+.se-foot .se-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding-bottom:24px;border-bottom:1px solid rgba(244,213,141,.22)}
+.se-foot .se-brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none}
+.se-foot .se-brand img{width:52px;height:52px;border-radius:13px;box-shadow:0 0 0 2px rgba(227,167,47,.7)}
+.se-foot .se-brand b{display:block;font:700 1.5rem/1.15 "Rajdhani","Quicksand","Nunito",system-ui,sans-serif;color:#fff}
+.se-foot .se-brand small{display:block;color:var(--se-gold2);font-size:.92rem}
+.se-foot .se-home{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:13px 6px;background:linear-gradient(135deg,#E3A72F,#F4D58D);color:#13245A;font-weight:800;text-decoration:none}
+.se-foot .ftwho{color:#DCE6FA}
+.se-foot .se-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px 28px;padding:26px 0 8px}
+.se-foot h4{padding-bottom:6px;color:#F4C55E;font:700 1.3rem/1.2 "Rajdhani","Quicksand","Nunito",system-ui,sans-serif}
+.se-foot .se-cols a{display:flex;align-items:center;min-height:40px;padding:4px 0;color:#EEF4FF;text-decoration:none;font-weight:600;font-size:1rem;line-height:1.3}
+.se-foot .se-cols a[aria-current]{color:var(--se-gold2)}
+.se-foot a:hover{color:#fff;text-decoration:underline}.se-foot .se-home:hover,.se-foot .se-ask:hover{color:#13245A}
+.se-foot :is(a,button):focus-visible{outline:3px solid #F4C55E;outline-offset:3px}
+.se-foot .se-app{padding-top:24px}.se-foot h3{color:#fff;font:700 1.5rem/1.2 "Rajdhani","Quicksand","Nunito",system-ui,sans-serif}
+.se-foot .se-app>div{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.se-foot .se-app button{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 20px 8px 14px;border:1px solid #4C6BB0;border-radius:15px 7px;background:#13265C;color:#fff;text-align:left;cursor:pointer}.se-foot .se-app button:hover{border-color:#F4C55E}
+.se-foot .se-app button svg{color:#7CD0FF}.se-foot .se-app button small{display:block;color:#C9D6F2;font-size:.85rem;line-height:1.2}.se-foot .se-app button b{display:block;font:700 1.2rem/1.15 "Rajdhani","Quicksand","Nunito",system-ui,sans-serif}
+.se-foot .se-how:not(:empty){margin-top:14px;max-width:62ch;padding:12px 16px;border-left:3px solid #F4C55E;background:rgba(255,255,255,.07);color:#fff}
+.se-foot .se-end{display:grid;justify-items:center;gap:14px;padding:26px 20px 34px;background:#1B2C5E;color:#DCE6FA;text-align:center}
+.se-foot .se-end p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 22px}.se-foot .se-end p:first-child{display:block}
+.se-foot .se-end a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;text-decoration:none;font-weight:600}.se-foot .se-end a:hover{text-decoration:underline}
+.se-foot .se-end .se-soc{gap:14px}.se-foot .se-soc a:not(.se-ask),.se-foot .se-up{display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:#fff;color:#13245A}
+.se-foot .se-up{background:#1F6FC4;color:#fff;cursor:pointer}
+.se-foot .se-end .se-ask{min-height:52px;padding:0 26px;border-radius:15px 7px;background:linear-gradient(135deg,#E3A72F,#F4D58D);color:#13245A;font-weight:800;font-size:1.05rem}
+.se-foot .se-note{font-size:.92rem;color:#C9D6F2}
+@supports(corner-shape:bevel){.se-foot :is(.se-home,.se-app button,.se-end .se-ask){corner-shape:bevel round}}
+@media(max-width:760px){.se-foot .se-cols{display:block;columns:2;column-gap:18px}.se-foot .se-cols>div{break-inside:avoid;padding-bottom:22px}.se-foot .se-cols.ftgrid:empty{display:none}.se-foot .se-end{padding-bottom:100px}}
+@media(max-width:440px){.se-foot .se-app button{flex:1 1 46%;padding-right:10px;gap:9px}.se-foot .se-app button b{font-size:1.1rem}}
 @media print{html:before,.se-foot{display:none!important}}

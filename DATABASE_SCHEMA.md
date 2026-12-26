@@ -23,7 +23,7 @@ No migration is needed for this release. Existing files and tables are read as t
 | admin-setup.txt | one-time code to set the PIN, removed after use |
 | quiz-results.jsonl, quiz-results-cleared-*.jsonl | competition results, one per line, and archives |
 | test-results.jsonl, norms.json, item-review.json | personality test results and the norms made from them |
-| school-enquiries.jsonl | messages from the school form |
+| school-enquiries.jsonl | messages from the school form and the enquiry form: number, name, city, subject, role, institute, message, time |
 | io-bank.json, io-tests.json, io-attempts/ | IndianOil quiz questions, tests and open attempts |
 | rate-*.json, mail-count.json | limits |
 
