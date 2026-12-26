@@ -2,7 +2,7 @@
 const SEED35=[
   {
     "id": "s35_11_chem_001",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Some Basic Concepts of Chemistry",
     "diff": "easy",
@@ -21,7 +21,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_002",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Some Basic Concepts of Chemistry",
     "diff": "std",
@@ -40,7 +40,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_003",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Some Basic Concepts of Chemistry",
     "diff": "std",
@@ -59,7 +59,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_004",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Structure of Atom",
     "diff": "std",
@@ -78,7 +78,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_005",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Structure of Atom",
     "diff": "easy",
@@ -97,7 +97,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_006",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Structure of Atom",
     "diff": "std",
@@ -116,7 +116,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_007",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Classification of Elements",
     "diff": "std",
@@ -135,7 +135,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_008",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Classification of Elements",
     "diff": "std",
@@ -154,7 +154,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_009",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Chemical Bonding",
     "diff": "easy",
@@ -173,7 +173,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_010",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Chemical Bonding",
     "diff": "std",
@@ -192,7 +192,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_011",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Chemical Bonding",
     "diff": "std",
@@ -211,7 +211,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_012",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "States of Matter",
     "diff": "std",
@@ -230,7 +230,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_013",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "States of Matter",
     "diff": "easy",
@@ -249,7 +249,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_014",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "States of Matter",
     "diff": "std",
@@ -268,7 +268,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_015",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Thermodynamics",
     "diff": "std",
@@ -287,7 +287,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_016",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Thermodynamics",
     "diff": "std",
@@ -306,7 +306,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_017",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Equilibrium",
     "diff": "easy",
@@ -325,7 +325,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_018",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Equilibrium",
     "diff": "std",
@@ -344,7 +344,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_019",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Redox Reactions",
     "diff": "std",
@@ -363,7 +363,7 @@ const SEED35=[
   },
   {
     "id": "s35_11_chem_020",
-    "cls": 11,
+    "cls": "Class 11",
     "subj": "Chemistry",
     "chap": "Organic Chemistry: Basic Principles",
     "diff": "std",

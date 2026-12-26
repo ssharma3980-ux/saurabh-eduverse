@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(JSON.parse(localStorage.getItem('se_theme'))==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Exam Library: JEE Main, JEE Advanced, NEET UG, CUET UG · Saurabh Eduverse</title>
 <meta name="description" content="Free exam library from Saurabh Eduverse: official syllabus units, papers and answer-key links for JEE Main 2027, JEE Advanced 2027, NEET UG and CUET UG, with practice coverage for every unit.">
@@ -10,7 +11,7 @@
 <meta name="theme-color" content="#0b1a3a">
 <style>
 :root{--bg:#f4f7fd;--card:#fff;--ink:#14203a;--dim:#5b6684;--line:#dde3f0;--acc:#1f57c0;--ok:#147038;--warn:#c27c0e;--no:#46506b}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#121b2e;--ink:#e8eefc;--dim:#9fb0d0;--line:#24314d;--acc:#6aa5ff;--ok:#43d17f;--warn:#f0b24a;--no:#6b7896}}
+[data-theme=dark]{--bg:#0b1220;--card:#121b2e;--ink:#e8eefc;--dim:#9fb0d0;--line:#24314d;--acc:#6aa5ff;--ok:#43d17f;--warn:#f0b24a;--no:#6b7896}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 a{color:var(--acc)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 header{background:linear-gradient(135deg,#0b1a3a,#1d3f8f);color:#fff;padding:18px 16px 22px}
@@ -37,18 +38,18 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .st.rev{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
 .st.orig{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
 .st.pyq{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--ink)}
-.st.none{background:color-mix(in srgb,var(--no) 18%,transparent);color:var(--no)}
+.st.none{background:color-mix(in srgb,var(--no) 18%,transparent);color:var(--no)}[data-theme=dark] .st.none{color:#c3cde2}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--dim);margin:6px 0 12px}
 .small{font-size:13px;color:var(--dim)}
 .sum{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
-.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:12px;padding:9px 14px;text-decoration:none;font-weight:700}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:12px;padding:9px 14px;text-decoration:none;font-weight:700}[data-theme=dark] .btn,[data-theme=dark] .tab[aria-selected=true]{color:#071738}
 .ch{font-size:12px;color:var(--dim)}
 details>summary{cursor:pointer;font-weight:700;margin:4px 0}
 footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;color:var(--dim)}
 @media (max-width:600px){.tbl .ch{display:none}.tbl th:nth-child(4),.tbl td:nth-child(4){display:none}}
 </style>
 <link rel="stylesheet" href="../assets/brand.css?v=2">
-<script src="../assets/brand.js?v=4" defer></script>
+<script src="../assets/brand.js?v=f59d75b9" defer></script>
 <link rel="canonical" href="https://saurbheduverse.in/exam-library/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Saurabh Eduverse">
@@ -63,18 +64,19 @@ footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;colo
 <header><div class="hw">
 <a class="brand" href="../"><img src="../app/icons/logo-icon.jpg" alt="Saurabh Eduverse logo">Saurabh Eduverse</a>
 <h1>Exam Library</h1>
-<p>Every unit of the official syllabus for JEE Main, JEE Advanced, NEET UG and CUET UG, with links to the official papers and answer keys and an honest status for our practice in each unit.</p>
+<p>Every unit of the official syllabus for <span id="libFor">JEE Main, JEE Advanced, NEET UG and CUET UG</span>, with links to the official papers and answer keys and an honest status for our practice in each unit.</p>
 </div></header>
 <main>
-<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Board Decoder (Class 10)</h3><span class="small">Ten years of CBSE board papers and the 2026-27 sample paper, decoded by marks for Science, Maths, Social Science, English and Hindi. A priority signal for preparation, not a prediction.</span></div><a class="btn" href="../board-decoder/">Open</a></div>
-<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Pre-Board Papers 2026-27 (Class 10)</h3><span class="small">5 full 80-mark papers each in Science, Maths and Social Science, with marking schemes.</span></div><a class="btn" href="../preboard/">Open</a></div>
-<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Worksheets and chapter pre-board papers</h3><span class="small">CBSE Class 10 Science and Maths: 20 worksheets and a pre-board paper per chapter, with marking schemes. JEE Main and NEET worksheets are being added unit by unit.</span></div><a class="btn" href="../worksheets/">Open worksheets</a></div>
+<div class="card" data-only="10" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Board Decoder (Class 10)</h3><span class="small">Ten years of CBSE board papers and the 2026-27 sample paper, decoded by marks for Science, Maths, Social Science, English and Hindi. A priority signal for preparation, not a prediction.</span></div><a class="btn" href="../board-decoder/">Open</a></div>
+<div class="card" data-only="10" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Pre-Board Papers 2026-27 (Class 10)</h3><span class="small">5 full 80-mark papers each in Science, Maths and Social Science, with marking schemes.</span></div><a class="btn" href="../preboard/">Open</a></div>
+<div class="card" data-only="10" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Worksheets and chapter pre-board papers</h3><span class="small">CBSE Class 10 Science and Maths: 20 worksheets and a pre-board paper per chapter, with marking schemes. JEE Main and NEET worksheets are being added unit by unit.</span></div><a class="btn" href="../worksheets/">Open worksheets</a></div>
 <nav class="tabs" role="tablist" aria-label="Exams" id="tabs"></nav>
 <div class="legend" aria-label="Status key"><span><span class="st rev">Reviewed</span> checked by a teacher</span><span><span class="st orig">Practice ready</span> original questions with worked answers; teacher review pending</span><span><span class="st pyq">PYQ worksheets</span> previous-year questions, answers as per the source key</span><span><span class="st none">Not started</span> no questions yet</span></div>
 <section id="panel" role="tabpanel" aria-live="polite"></section>
 </main>
 <footer>Facts on this page come from the official websites linked in each section (NTA: jeemain.nta.nic.in, neet.nta.nic.in, cuet.nta.nic.in; IITs: jeeadv.ac.in), checked on 11 December 2026. Dates set by the exam bodies can change, so please confirm on the official site before you rely on them. <a href="../">Back to Saurabh Eduverse</a></footer>
 <script src="../data/exam-library.js?v=25"></script>
+<script src="../assets/fit.js?v=a321a117"></script>
 <script>
 (function(){
 const L=window.EXAM_LIB||{};
@@ -97,7 +99,7 @@ const EX={
  jee:{tab:'JEE Main 2027',html:()=>`<div class="card"><h2>JEE Main 2027 · Paper 1 (B.E./B.Tech.)</h2><p class="small">Conducted by the National Testing Agency (NTA). Syllabus: official JEE (Main) 2027 syllabus.</p>
  <div class="facts"><div class="fact"><b>Session 1</b>20, 21, 22, 23, 24 and 28 January 2027</div><div class="fact"><b>Session 2</b>2 to 7 April 2027</div><div class="fact"><b>Paper</b>75 questions, 300 marks, 3 hours. 25 per subject: 20 MCQs + 5 numerical</div><div class="fact"><b>Marking</b>+4 correct, −1 wrong in both sections</div></div>
  <div class="links"><a href="${JB}10/20261024683680768.pdf" target="_blank" rel="noopener">Syllabus 2027 (PDF) ↗</a><a href="${JB}10/202610241890224107.pdf" target="_blank" rel="noopener">Information Bulletin 2027 (PDF) ↗</a><a href="${JB}04/20260420409057044.pdf" target="_blank" rel="noopener">Final answer keys 2026, Session 2 ↗</a><a href="${NTA_JEE}" target="_blank" rel="noopener">All NTA documents ↗</a></div>
- <p style="margin:12px 0 0"><a class="btn" href="../?go=exams">Practise JEE Main →</a> <a class="btn" href="../?go=physics" style="background:#6a48ee">Physics World →</a></p></div>
+ <p style="margin:12px 0 0"><a class="btn" href="../?go=exams">Practise JEE Main →</a> <a class="btn" href="../?go=physics" style="background:#6a48ee;color:#fff">Physics World →</a></p></div>
  ${table('Physics',L.jee.Physics,'includes Physics World Advanced and Achiever levels')}${table('Chemistry',L.jee.Chemistry,'at least 10 original JEE-level questions per unit; NEET Chemistry covers the same units')}${table('Mathematics',L.jee.Mathematics)}
  <div class="card"><h3>Official question papers (previous years)</h3><p class="small">Links go to NTA. Question papers belong to NTA, so we link to them and write our own questions on the same skills.</p>
  <details open><summary>JEE Main 2026 · Session 2 (April) · 9 shift papers found</summary><div class="links">${JEE_PAPERS.map(p=>`<a href="${JB}04/${p[1]}.pdf" target="_blank" rel="noopener">${p[0]} ↗</a>`).join('')}</div></details>
@@ -121,11 +123,11 @@ const EX={
  ${CUET.map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${c[4]==='set'?'<span class="st orig">Practice ready</span>':c[3]?'<span class="st orig">Related practice</span>':'<span class="st none">Not started</span>'}</td><td class="ch">${c[3]?esc(c[3]):''}</td><td class="n"><a href="${CU}${c[2]}.pdf" target="_blank" rel="noopener">PDF ↗</a></td></tr>`).join('')}
  </tbody></table></div><p class="small">"Practice ready" means CUET-format timed tests (50 questions, +5/−1) are on the Exams page. "Related practice" means our questions cover the same NCERT chapters, but a CUET-format set for that subject is not built yet.</p></div>`}
 };
-const keys=Object.keys(EX);let cur=(location.hash||'').slice(1);if(!EX[cur])cur='jee';
+const OWN=window.SE_FIT&&SE_FIT.lib,keys=Object.keys(EX).filter(k=>!OWN||OWN.includes(k));let cur=(location.hash||'').slice(1);if(!keys.includes(cur))cur=keys[0];
 function show(k){cur=k;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));document.getElementById('panel').innerHTML=EX[k].html();try{history.replaceState(null,'','#'+k)}catch(e){}}
 document.getElementById('tabs').innerHTML=keys.map(k=>`<button class="tab" role="tab" data-k="${k}" aria-selected="false">${EX[k].tab}</button>`).join('');
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.k));
-show(cur);addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(EX[k]&&k!==cur)show(k)});
+show(cur);addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(keys.includes(k)&&k!==cur)show(k)});
 })();
 </script>
 </body>

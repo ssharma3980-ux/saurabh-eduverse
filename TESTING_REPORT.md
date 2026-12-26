@@ -6,8 +6,8 @@ Last run on 26 December 2026 (India time) on this branch, on a local copy (PHP b
 |---|---|---|
 | Server rules | `node --test qa/tests/*.test.mjs` | 26 passed, 0 failed |
 | Main journeys: home, class, chapter practice, results, language, theme | `node qa/browser/flow.mjs` | passed |
-| The question on every visit with the last answer filled in, opening at once by touch, the menu on the home page, five homes, the full menu, every earlier section in view, JEE/NEET/CA under both kinds of student, direct links, no question counts, English, Hindi and Gujarati | `node qa/browser/who.mjs` | passed |
-| The welcome question and the opening film: wave and wait, title on the board, Skip, Escape, slow or missing film, reduced motion, room pictures, a returning visitor, another choice in the menu, dark first and light kept, phone header at 320 to 412 wide in three languages | `node qa/browser/opening.mjs` | 11 passed, 0 failed |
+| The question on every visit with the last answer filled in, opening at once by touch, the menu on the home page, five homes, AURA near the top of each, the stream for Class 11 and 12, only matching subjects and exams for eight kinds of student on nine pages, games, worksheets and exam library that follow the choice, the full menu, every earlier section in view, JEE/NEET/CA under both kinds of student, direct links, no question counts, English, Hindi and Gujarati | `node qa/browser/who.mjs` | passed |
+| The welcome question and the opening film: wave and wait, the logo and welcome on the board clear of Skip, Skip, Escape, slow or missing film, reduced motion, room pictures, a returning visitor, another choice in the menu, light first, on a phone in dark mode too, and dark kept, phone header at 320 to 412 wide in three languages | `node qa/browser/opening.mjs` | 11 passed, 0 failed |
 | Revision, tests, results and library | `node qa/browser/learn.mjs` | passed |
 | Pages open cleanly, 390 and 1366 wide | `node qa/browser/smoke.mjs` | passed |
 | Every page and game (135 routes), 390 wide | same, with paths | passed, apart from the notes below |

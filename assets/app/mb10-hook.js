@@ -30,7 +30,7 @@ function extra(){var s=LQ.set,c=chosen();
  return '<h4 class="lq2h">Chapters</h4><div class="lq2chips">'+chip(!c,'mbCh(0)','All 13 chapters',D.q.length)+D.ch.map(function(nm,i){var n=D.q.filter(function(q){return D.topics[q.t-1].ch===i+1}).length;return chip(c&&c.indexOf(i+1)>=0,'mbCh('+(i+1)+')',(i+1)+'. '+nm,n)}).join('')+'</div>'+
   '<label class="chk" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" '+(s.mbMix?'checked':'')+' onchange="LQ.set.mbMix=this.checked;render()"> Shuffle the questions (otherwise they come in book order, chapter by chapter)</label>'+
   '<p class="dim small" style="margin-top:6px">All questions are 4-option MCQs with the answer and a worked explanation shown after each question. For the 5 graph questions (Topic 07) the graph is described in words, because Live Quiz screens show text only.</p>'}
-var _lv=V.live;V.live=function(){var h=_lv.apply(this,arguments);if(LQ.v!=='setup')return h;var s=LQ.set,on=s.src==='mb10';
+var _lv=V.live;V.live=function(){var h=_lv.apply(this,arguments);if(LQ.v!=='setup')return h;var s=LQ.set,F=window.HOME&&HOME.fits?HOME.fits():null;if(F&&F.c!==10){if(s.src==='mb10'){s.src='school';h=_lv.apply(this,arguments)}return h}var on=s.src==='mb10';
  var card='<button class="lq2src'+(on?' on':'')+'" onclick="lqSet(\'src\',\'mb10\')"><span class="lq2ic">📐</span><div><b>Class 10 Maths Book</b><small>13 chapters</small></div><i class="lq2chk"></i></button>';
  h=h.replace(/(<div class="lq2srcs">[\s\S]*?<\/button>)(<\/div>)/,function(m,a,b){return a+card+b});
  if(!on)return h;
