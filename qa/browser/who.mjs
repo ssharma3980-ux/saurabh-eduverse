@@ -20,7 +20,7 @@ const tests = {
   },
   async 'each choice gets its own home and menu'() {
     const want = { school: /Class 9/, exam: /SSC/, teacher: /classroom/i, parent: /Class 9/, guest: /look around/i }, bars = new Set(), EVERY = { school: 20, exam: 11, teacher: 17, parent: 10, guest: 46 };
-    for (const [r, h] of Object.entries(want)) { const g = await open('/'); await g.selectOption('.wh-form [name=who]', r); if (/school|parent/.test(r)) await g.selectOption('.wh-form [name=c]', '9'); if (r === 'exam') await g.selectOption('.wh-form [name=g]', 'ssc'); await g.click('.wh-form .ds-btn'); await g.waitForFunction(x => document.body.dataset.who === x, r); const s = await state(g); assert.equal(s.view, 'home'); assert.match(s.h1, h); assert.equal(s.menus, 2); assert.equal(s.bar.length, 5); bars.add(s.bar.join()); assert.ok(await g.locator('.wh-door').count() <= (r === 'school' ? 9 : 5)); assert.equal(await g.locator('.wh-all .ds-tiles>*:visible').count(), EVERY[r], 'the home page of ' + r + ' shows what fits'); await g.reload(); await ready(g); assert.match((await state(g)).h1, h, 'remembered'); await g.context().close(); }
+    for (const [r, h] of Object.entries(want)) { const g = await open('/'); await g.selectOption('.wh-form [name=who]', r); if (/school|parent/.test(r)) await g.selectOption('.wh-form [name=c]', '9'); if (r === 'exam') await g.selectOption('.wh-form [name=g]', 'ssc'); await g.click('.wh-form .ds-btn'); await g.waitForFunction(x => document.body.dataset.who === x, r); const s = await state(g); assert.equal(s.view, 'home'); assert.match(s.h1, h); assert.equal(s.menus, 2); assert.equal(s.bar.length, 5); bars.add(s.bar.join()); assert.ok(await g.locator('.wh-door').count() <= (r === 'school' ? 9 : 6)); assert.equal(await g.locator('.wh-all .ds-tiles>*:visible').count(), EVERY[r], 'the home page of ' + r + ' shows what fits'); await g.reload(); await ready(g); assert.match((await state(g)).h1, h, 'remembered'); await g.context().close(); }
     assert.deepEqual([...bars].sort(), ['Home,Exams,Test,Quiz,More', 'Home,Practice,Progress,Games,More', 'Home,Practice,Quiz,Games,More', 'Home,Test,Quiz,Practice,More']);
   },
   async 'every visit starts with the question, the last answer is filled in, and moving about does not ask again'() {
@@ -75,6 +75,12 @@ const tests = {
     await g.evaluate(() => { store.set('who', 'parent'); go('more'); }); await g.click('#app .ds-note .ds-link'); assert.equal((await state(g)).who, 'guest');
     for (const w of [1024, 1100, 1366, 1500, 1920]) { await g.setViewportSize({ width: w, height: 800 }); assert.ok(await g.evaluate(() => { const n = document.querySelector('nav.main'); return n.scrollWidth <= n.clientWidth + 1; }), 'the whole menu fits at ' + w); }
     await g.evaluate(() => go('home')); await g.click('#app .ds-tiles [onclick^="openDaily"]'); await g.waitForFunction(() => view === 'quiz' && quiz.daily, null, { timeout: 15000 });
+  },
+  async 'AURA stands right under the main card on every home page and opens the AI teacher'() {
+    const g = await open('/?who=guest'); for (const lang of ['en', 'hi']) for (const r of ['school', 'exam', 'teacher', 'parent', 'guest']) for (const goal of ['ssc', 'jee', 'upsc', 'psc']) {
+      const a = await g.evaluate(([l, r, goal]) => { store.set('lang', l); store.set('who', r); store.set('cls', 9); store.set('goal', goal); store.set('sg', ''); go('home'); const x = [...document.querySelectorAll('#app .ds-top .wh-aura')], f = x[0]?.closest('.wh-doors').children; return { n: x.length, at: f ? [...f].findIndex(e => e === x[0]) : -1, main: !!f?.[0].classList.contains('wh-main'), t: x[0]?.innerText || '' }; }, [lang, r, goal]);
+      assert.equal(a.n, 1, r + ' ' + goal); assert.equal(a.at, a.main ? 1 : 0, r + ' ' + goal); assert.match(a.t, /AURA/); }
+    await g.route('**/aura/**', x => x.fulfill({ contentType: 'text/html', body: '<title>AURA</title>' })); await g.evaluate(() => go('home')); await g.click('#app .wh-aura'); await g.waitForURL(/\/aura\//);
   },
   async 'every section stays reachable, and every door leads somewhere'() {
     const g = await open('/?who=guest'); await g.evaluate(() => go('all')); assert.ok(await g.locator('.ds-tiles>*').count() >= 46);

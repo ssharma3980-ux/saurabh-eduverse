@@ -106,7 +106,7 @@ const D={
  exams:()=>door("go('exams')",IC.book,L('Exams','परीक्षाएँ'),L('Boards and entrance','बोर्ड और प्रवेश')),
  eduverse:()=>door("go('eduverse')",IC.chart,L('Eduverse Test','एडुवर्स टेस्ट'),L('Mental ability','मानसिक क्षमता')),
  games:()=>door("go('games')",IC.play,L('Play games','गेम खेलें'),L('Learn by playing','खेल-खेल में सीखें')),
- aura:()=>door("go('aura')",IC.people,L('Ask the AI teacher','एआई शिक्षक से पूछें'),L('Ask any doubt','कोई भी सवाल पूछें')),
+ aura:()=>link("go('aura')",'wh-door wh-aura',`${crest(IC.people)}<span><b>AURA</b><small>${L('Your AI teacher. Ask any doubt.','आपकी एआई शिक्षक। कोई भी सवाल पूछें।')}</small></span><i aria-hidden="true">${L('Ask now','अभी पूछें')}</i>`),
  progress:()=>door("go('progress')",IC.chart,L('See progress','प्रगति देखें'),L('Scores and revision','अंक और दोहराई')),
  english:()=>door("go('english')",IC.book,L('English Academy','इंग्लिश अकादमी'),L('Speak and write','बोलें और लिखें')),
  news:()=>door("go('news')",IC.globe,L('Current affairs','करंट अफ़ेयर्स'),L('In simple words','आसान शब्दों में')),
@@ -138,20 +138,20 @@ const pick=()=>{const w=draft||who();return `<section class="wh-start" aria-labe
 const HOMES={
  school(){if(also())return HOMES.exam();const c=mine();if(!c)return V.start();
   return page(bar(),`<section class="ds-top"><h1>${L('Class','कक्षा')} ${c}</h1>${today()}
-  ${doors([main("go('practice')",IC.book,L('Practise a chapter','अध्याय का अभ्यास करें'),L('Every answer explained','हर उत्तर की व्याख्या')),D.test(),D.live(),D.games(),byClass(c),...(c>=9?[D.exams()]:[]),D.eduverse(),D.aura(),D.english()])}</section>`)},
+  ${doors([main("go('practice')",IC.book,L('Practise a chapter','अध्याय का अभ्यास करें'),L('Every answer explained','हर उत्तर की व्याख्या')),D.aura(),D.test(),D.live(),D.games(),byClass(c),...(c>=9?[D.exams()]:[]),D.eduverse(),D.english()])}</section>`)},
  exam(){const g=goal();if(!g)return V.start();
   const x=GOALS[g],e=x.ex.includes(store.get('ex',''))?store.get('ex',''):x.ex[0],btn=(m,cls,t)=>`<button class="ds-btn${cls}" type="button" data-e="${esc(e)}" onclick="whoExam(this,${m})">${t}</button>`;
   return page(bar(),`<section class="ds-top"><h1>${gName(g)}</h1>${today()}
   ${x.ex.length?`<div class="wh-ex"><img src="${room()}" alt="" width="1280" height="720">${x.ex.length>1?menu(L('Choose an exam','परीक्षा चुनें'),'onchange="pickExam(this.value)"',x.ex.map(k=>opt(esc(k),esc(k),k===e)).join(''),1):''}<div class="ds-acts">${EXPAT[e]?btn(1,'',L('Mock test','मॉक टेस्ट')):''}${btn(0,EXPAT[e]?' alt':'',L('Practise','अभ्यास'))}</div></div>`:`<p class="lead">${L('Choose your state.','अपना राज्य चुनें।')}</p><div class="ds-acts" style="margin:0"><button class="ds-btn" type="button" onclick="go('practice')">${L('Choose a state','राज्य चुनें')}</button></div>`}
-  ${doors([...x.more,...(also()?['live','games','eduverse','aura']:[])].map(k=>D[k]()))}</section>`)},
+  ${doors(['aura',...x.more.filter(k=>k!=='aura'),...(also()?['live','games','eduverse']:[])].map(k=>D[k]()))}</section>`)},
  teacher(){return page(bar(),`<section class="ds-top"><h1>${L('For your classroom','आपकी कक्षा के लिए')}</h1>
-  ${doors([main("go('live')",I.teacher,L('Start a live quiz','लाइव क्विज़ शुरू करें'),L('For the smart board','स्मार्ट बोर्ड के लिए')),door("go('test')",IC.paper,L('Make a test','टेस्ट बनाएँ'),L('Choose chapters','अध्याय चुनें')),D.worksheets(),D.preboard(),D.eclass()])}</section>`)},
+  ${doors([main("go('live')",I.teacher,L('Start a live quiz','लाइव क्विज़ शुरू करें'),L('For the smart board','स्मार्ट बोर्ड के लिए')),D.aura(),door("go('test')",IC.paper,L('Make a test','टेस्ट बनाएँ'),L('Choose chapters','अध्याय चुनें')),D.worksheets(),D.preboard(),D.eclass()])}</section>`)},
  parent(){const c=mine();if(!c)return V.start();
   return page(bar(),`<section class="ds-top"><h1>${L(`Class ${c}`,`कक्षा ${c}`)}</h1>${today()}
-  ${doors([main("go('practice')",I.parent,L('Practise with your child','बच्चे के साथ अभ्यास करें'),L('Every answer explained','हर उत्तर की व्याख्या')),D.progress(),byClass(c),D.english(),D.games()])}
+  ${doors([main("go('practice')",I.parent,L('Practise with your child','बच्चे के साथ अभ्यास करें'),L('Every answer explained','हर उत्तर की व्याख्या')),D.aura(),D.progress(),byClass(c),D.english(),D.games()])}
   <p class="ds-note">${L('Open this site on your child’s phone to see their progress.','प्रगति देखने के लिए यह साइट बच्चे के फ़ोन पर खोलें।')}</p></section>`)},
  guest(){return page(bar(),`<section class="ds-top"><h1>${L('Have a look around','एक नज़र डालें')}</h1>
-  ${doors([main('href:world/',IC.cube,L('Walk through a 3D science museum','3D विज्ञान संग्रहालय में घूमें'),L('Models and experiments','मॉडल और प्रयोग')),D.sample(),D.games(),D.lab(),D.aura()])}</section>`)}};
+  ${doors([main('href:world/',IC.cube,L('Walk through a 3D science museum','3D विज्ञान संग्रहालय में घूमें'),L('Models and experiments','मॉडल और प्रयोग')),D.aura(),D.sample(),D.games(),D.lab()])}</section>`)}};
 
 /* ---------- menu: what fits the visitor; the full menu for a guest ---------- */
 const TOP=['home','practice','test','exams','live','games','ncert','aura','english','eduverse','more'],LOW=['home','practice','live','games','more'];

@@ -360,3 +360,7 @@ html:not(:has(#app .wh-start)) body:before{content:"";position:fixed;inset:0;z-i
 [data-theme=dark] .lq2 :is(.lq2src,.lq2lv,.lq2mode).on{border-color:var(--gold);background:#1A2F66;box-shadow:none}[data-theme=dark] .lq2 .lq2chip.on{background:var(--act);color:#fff}
 [data-theme=dark] .lq2 :is(.lq2card,.lq2src,.lq2lv) img,[data-theme=dark] .lq2 .lq2ic{mix-blend-mode:normal;border-radius:14px;background:#EAF1FD;box-shadow:none}
 [data-theme=dark]:before{background:linear-gradient(90deg,#0A2F7A,#45BDFF 45%,#BDE9FF 52%,#45BDFF 60%,#0A2F7A)!important}
+/* AURA, the AI teacher: a wide card under the main one on every home page */
+:root .wh-door.wh-aura{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;min-height:0;padding:16px clamp(16px,2vw,28px);border-color:var(--act);background:var(--act) linear-gradient(100deg,rgba(6,18,48,.42),rgba(6,18,48,0) 70%)}
+.wh-aura>span:nth-child(2){flex:1;min-width:0}:root .wh-aura b{color:#fff;font-size:clamp(1.6rem,2.4vw,2.1rem)}:root .wh-aura small{color:#EAF2FF}
+.wh-aura i{flex:none;padding:10px 16px;border-radius:10px;background:#fff;color:#13245A;font:800 .95rem/1.2 var(--b)}
