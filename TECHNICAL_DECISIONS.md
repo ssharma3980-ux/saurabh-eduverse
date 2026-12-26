@@ -11,4 +11,5 @@
 9. **Questions are never edited silently.** The faulty draft bank is held back, not corrected. Review labels stay.
 10. **No payments, no new accounts with outside services, no new AI features without a real service behind them.**
 11. **A first choice instead of one page for everyone.** It is stored on the device and only changes what is shown, so addresses, search and logins work as before. Someone who follows a direct link is not stopped by it.
-12. **The 3D opening is an extra, never a gate.** The home page is rendered under the film, the 3D files load after the page, and any fault, slow file, weak device or reduced motion leads straight to the page.
+12. **The opening is a film, and an extra, never a gate.** The first version drew the school live in the browser and did not look real enough. The film is rendered once in Blender, so it looks the same on a phone and a smart board and needs no 3D there. The home page is rendered under it, the film loads after the page, and any fault, slow file or reduced motion leads straight to the page.
+13. **Dark is the first look.** It matches the film and suits the owner's wish for a more advanced theme. The light look stays, is remembered, and is better in a sunlit classroom.

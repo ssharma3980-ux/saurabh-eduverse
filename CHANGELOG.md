@@ -1,13 +1,14 @@
 # Changelog
 
-## Not released yet: a 3D school opening
+## Not released yet: the robotic school and the next generation look
 
-The owner asked for a welcome question first, and for the site to open by the choice like a 3D film in a school.
+The owner asked for a welcome question first and a 3D film opening, then for a realistic, robotic, more advanced theme for a school of the AI era.
 
-- The first screen says "Welcome to Saurabh Eduverse" and asks who the visitor is, in front of a 3D school at sunset.
-- The answer walks the visitor through the gate, the garden and the hall into a room for a school student, exam student, teacher, parent or guest; the home page then opens. It can be skipped.
-- Devices that cannot run it well, and visitors who asked for less motion, get a picture and the page at once.
-- The home page sections of MyPath, school, exams and teachers show after the question, not under it.
+- The first screen says "Welcome to Saurabh Eduverse" and asks who the visitor is, while a robot guide waves in a library of the future.
+- The answer starts a film: past the robot, through a gate of light into the classroom, where the board becomes the visitor's home page. It can be skipped.
+- Each home page has its own room as its main picture: classroom, exam room, teacher's room, parents' corner and library.
+- New look on every page of the main app: deep navy panels with cut corners, lines of light, a new heading type. Dark is now the first look; the light look stays one tap away and is remembered.
+- Visitors who asked for less motion or data saving get a picture and the page at once.
 - On phones the language box no longer covers the name.
 
 ## 26 December 2026: everything back in view

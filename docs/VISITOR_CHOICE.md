@@ -14,7 +14,7 @@
 
 ## Rules
 
-1. A first visit starts with "Welcome to Saurabh Eduverse" and the question "Who are you?", in front of a 3D school, and nothing else. It shows one drop-down menu with the five choices, a second one for the class or exam when it is needed, and the button "Enter the school". All of it fits on one phone screen.
+1. A first visit starts with "Welcome to Saurabh Eduverse" and the question "Who are you?", in front of the robot guide and the school, and nothing else. It shows one drop-down menu with the five choices, a second one for the class or exam when it is needed, and the button "Enter the school". All of it fits on one phone screen.
 2. The choice is remembered on the device and can be changed from the drop-down menus at the top of the home and More pages, the footer and the account menu.
 3. A home page opens with one main step and a few more, then "More for you": the tiles listed for that visitor in `SEE` in `who.js`. Some appear only for certain classes. A guest gets the full list of sections, classes, mocks, exams and official papers.
 4. The menu, the phone bar, More and the footer follow the same choice. Each filtered page has one link to see the whole site as a guest.
@@ -23,12 +23,16 @@
 7. The choice only tidies what is shown; a shared link to any page still opens. It is **not** a login and protects nothing; teacher and admin rules are unchanged.
 8. The choice screen is in English, Hindi and Gujarati. The home pages are in English and Hindi, like the rest of the app.
 
-## The 3D opening
+## The opening film
 
-- After the answer, a film of about seven seconds walks through the school gate, the garden, the doors and the hall into a room for that visitor: classroom, exam hall, teacher's room, parents' room or museum. The board shows the page that opens. The home page is ready underneath from the start.
+- A robot guide waves in a library of the future while the question is asked. The answer starts a walk of about five seconds: past the robot, through the ring gate and a corridor of light, into the classroom, where the board fills the screen and shows the name of the page that opens. The home page is ready underneath from the start.
 - Skip, Escape and Back end it. It plays only when a choice is made, so a returning visitor goes straight home.
-- A picture of the school shows first; the 3D files (about 180 KB compressed) load after the page. They are not loaded with reduced motion, data saving, a 2G network, less than 2 GB of memory, fewer than four processor cores or no WebGL 2. There the page simply opens. If the 3D files are late, a zooming picture shows for at most 2.5 seconds.
-- The school is drawn by our own code (`assets/app/school-3d.js`), with no outside models or pictures. `qa/browser/school-stills.mjs` makes the pictures in `school/`; convert them to WebP afterwards.
+- The picture that shows first is the film's first frame. The film loads after the page, in a wide and a tall version, and not with reduced motion, data saving or a 2G network. There the page simply opens. If the film is late, the visitor waits at most 2.5 seconds.
+- The robot, the school and the rooms are our own 3D scene: `tools/film/school.py` (Blender) draws the frames and `tools/film/make.sh` turns them into the files in `school/`. No outside models, pictures or AI video.
+
+## The look
+
+Panels cut at two corners like the robot's shell, thin lines of light, and Rajdhani for headings in English and Hindi. Dark is the first look for a new visitor; the button in the header changes to light and the choice is kept. Colours are the variables in `index.html` and `assets/design.css`. Browsers without `corner-shape` show round corners.
 
 ## Links
 
@@ -36,4 +40,4 @@
 
 ## Where
 
-`assets/app/who.js` (choice, homes, menus, More), `assets/app/opening.js` and `assets/app/school-3d.js` (the opening), the last part of `assets/design.css`, and the early copy in `index.html`. Saved as `se_who`, `se_goal`, `se_cls` and `se_sg` (the exam a school student chose). Checked by `qa/browser/who.mjs` and `qa/browser/opening.mjs`.
+`assets/app/who.js` (choice, homes, menus, More), `assets/app/opening.js` (the opening film), the last part of `assets/design.css`, and the early copy in `index.html`. Saved as `se_who`, `se_goal`, `se_cls` and `se_sg` (the exam a school student chose). Checked by `qa/browser/who.mjs` and `qa/browser/opening.mjs`.
