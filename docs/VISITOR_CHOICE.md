@@ -18,7 +18,7 @@
 2. The answer opens the site that fits. By touch or mouse the last answer opens it at once; with the keyboard, where the arrow keys move through the answers, the button does. A returning visitor finds the last answer filled in and only presses the button.
    - A visit lasts as long as the tab, or until an hour away. Moving between pages, Back and a reload do not ask again. A direct link (`?go=`, `?who=`) counts as in.
    - The drop-down menus at the top of the home and More pages open another visitor's site at once, with the film. If the class or exam is not known yet, the question asks for it first and the earlier choice stays until it is answered. The footer and the account menu also lead to the question.
-3. A home page opens with one main step and a few more, then "More for you": the tiles listed for that visitor in `SEE` in `who.js`. Some appear only for certain classes. A guest gets the full list of sections, classes, mocks, exams and official papers.
+3. A home page opens with one main step, a wide card for AURA, the AI teacher, and a few more doors, then "More for you": the tiles listed for that visitor in `SEE` in `who.js`. Some appear only for certain classes. A guest gets the full list of sections, classes, mocks, exams and official papers.
 4. The menu, the phone bar, More and the footer follow the same choice. Each filtered page has one link to see the whole site as a guest.
 5. A direct link still opens for someone who has not chosen, with the full menu. Search engines read the same pages as before.
 6. No page, menu or picker says how many questions the site holds. Numbers stay only where they help the visitor: the length of their own quiz, the pattern of an official paper, their own score, progress and badges.
@@ -34,7 +34,7 @@
 
 ## The look
 
-Panels cut at two corners like the robot's shell, thin lines of light, and Rajdhani for headings in English and Hindi. Dark is the first look for a new visitor; the button in the header changes to light and the choice is kept. In the dark look the accent is the electric blue of the atom core, on deep navy, with small copper lights; the light look keeps gold. Colours are the variables in `index.html` and `assets/design.css`. Browsers without `corner-shape` show round corners.
+Panels cut at two corners like the robot's shell, thin lines of light, and Rajdhani for headings in English and Hindi. Light is the first look for a new visitor; the button in the header changes to dark and the choice is kept. In the dark look the accent is the electric blue of the atom core, on deep navy, with small copper lights; the light look keeps gold. Colours are the variables in `index.html` and `assets/design.css`. Browsers without `corner-shape` show round corners.
 
 ## Links
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 26 December 2026: light is the default theme
+
+- The site opens in the light look for every visitor. The button in the header changes to dark, and that choice is kept.
+- Worksheets, pre-board papers, the exam library and Board Decoder followed the phone's own dark mode. They now follow the site's button. English Academy is always light, because its dark colours covered only small parts of the page.
+- The start picture and film, the Game Zone, single games, MyPath and AURA keep their own dark scenes.
+- AURA, the AI teacher, has a wide card near the top of every home page.
+- In the dark look, buttons and small labels on those four sections are easier to read.
+
 ## 26 December 2026: the starting page opens the site by choice, on every visit
 
 The owner's phone had remembered an old choice, so the site skipped the question and opened the parents' page.
