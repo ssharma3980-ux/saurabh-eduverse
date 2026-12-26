@@ -31,3 +31,22 @@ for c in I:
         json.dump(out,open(f'{O}c{c}-{i}.n.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 json.dump(I,open(O+'index.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 print('chapters',cnt,'topics',tp,'still empty',len(none),none[:12])
+# questions written for chapters the bank had none for (tools/mypath_questions_own.txt), added once; the right answer comes first in that file
+import random
+own_q={};k=None
+for l in open('tools/mypath_questions_own.txt',encoding='utf8'):
+    l=l.strip()
+    if not l or l[0]=='#':continue
+    if l[0]=='@':k=l[1:];own_q[k]=[];continue
+    p=l.split('|');assert len(p)==6 and len(set(p[1:5]))==4,l
+    own_q[k].append(p)
+add=0
+for k,L in own_q.items():
+    c,i,j=k.split('-');i=int(i);j=int(j);x=I[c][i]['c'][j];f=f'{O}c{c}-{i}.json';B=json.load(open(f,encoding='utf8'))
+    if B[j]:assert str(B[j][0][0]).startswith('own-'),(k,x[0])
+    Q=[]
+    for m,p in enumerate(L):
+        o=p[1:5];random.Random(k+str(m)).shuffle(o);Q.append([f'own-{k}-{m}',[0,0,1,1,2][m],p[0],o,o.index(p[1]),p[5]])
+    B[j]=Q;x[1]=len(Q);add+=len(Q);json.dump(B,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+json.dump(I,open(O+'index.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+print('own questions',add,'in',len(own_q),'chapters; none left:',sum(not x[1] for c in I for s in I[c] for x in s['c']))

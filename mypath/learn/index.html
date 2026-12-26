@@ -48,6 +48,8 @@ $('crumb').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href'
 const crumb=a=>$('crumb').innerHTML=a.map(x=>`<a href="${x[0]}">← ${x[1]}</a>`).join('');
 const nb={},notes=(c,s)=>nb[c+s]?Promise.resolve(nb[c+s]):fetch(`data/c${c}-${s}.n.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>nb[c+s]=d);
 const nt=s=>esc(s).replace(/&#60;(\/?su[bp])&#62;/g,'<$1>');
+// a literature lesson without its own questions: the questions on the book, and language practice
+const lang=(c,i,j)=>{const C=I[c][i].c,lit=C.findIndex(x=>x[1]&&/^(Literature|पाठ) ?\(/.test(x[0])),gr=C.map((x,k)=>k).filter(k=>C[k][1]>=20&&k!==lit&&/gramm|vocab|व्याकरण|शब्द/i.test(C[k][0]));return [...(lit>=0?[[lit,'Questions on the book','पुस्तक के प्रश्न']]:[]),...(gr.length?[[gr[j%gr.length],'Language practice','भाषा अभ्यास']]:[])]};
 // the picture that opens a chapter
 const cov=(c,i,j)=>{const s=I[c][i].s,h=I[c][i].c[j][0];if(s==='Science'){return /electric|light|force|sound|motion|magnet|work|energy|gravit|mirror|lens|pressure|heat|temperature|measure|star|sky|moon|earth|time/i.test(h)?'physics':/life|cell|tissue|reproduc|hered|control|environment|health|food|nutrit|plant|animal|living|organism|microb|adolesc|respir|body|divers|ecosystem|creature/i.test(h)?'bio':'chem'}
  return {Mathematics:'maths',Physics:'physics',Chemistry:'chem',Biology:'bio',EVS:'evs',English:'lang',Hindi:'lang',Sanskrit:'lang','Social Science':'sst',Accountancy:'money','Business Studies':'money',Economics:'money','Information Technology':'code'}[s]||'evs'};
@@ -79,7 +81,7 @@ function chapter(c,i,j){const s=I[c][i],x=s.c[j],me=id(c,i,j),r=S.ch[me]||{log:[
  const ln=x[5]!==0,both=ln&&x[1];scene(cov(c,i,j));
  view(`<h1>${esc(x[0])}</h1>${st||r.learnt?`<p class="am"><strong>${st?t(...ST[st]):t('Lesson read','पाठ पढ़ा')}</strong></p>`:''}
  <div class="row acts">${ln?`<button class="${st>1||r.learnt?'':'go '}huge" id="learn">${r.learnt?t('Learn again','फिर सीखो'):t('Start learning','सीखना शुरू करो')}</button>`:''}${x[1]?`<button class="${!ln||st>1||r.learnt?'go ':''}huge" id="start">${t('Practise','अभ्यास करो')}</button>`:''}${ln?`<button class="huge" id="watch">${t('Watch','देखो')}</button>`:''}</div>
- ${x[1]?'':`<p class="soft">${t('Practice questions for this chapter are being written.','इस अध्याय के प्रश्न लिखे जा रहे हैं।')}</p>`}
+ ${x[1]?'':`<div class="row acts">${lang(c,i,j).map(([k,a,b])=>`<a href="#c${c}-${i}-${k}">${t(a,b)}</a>`).join('')}</div>`}
  <div class="row alt">${tl?`<a href="../topic/#${tl}">${t('3D lesson','3D पाठ')}</a>`:''}${deep?`<a href="../class-7-circuits/">${t('Circuit lesson','परिपथ का पाठ')}</a>`:''}${x[2].map(g=>`<a href="../../games/${g[1]}/">${t('Play: ','खेलो: ')}${esc(g[0])}</a>`).join('')}${x[3]?`<a href="../../ncert/${x[3]}">${t('NCERT answers','NCERT उत्तर')}</a>`:''}<a href="../../chatbot/">${t('Ask AI Tutor','AI ट्यूटर से पूछो')}</a></div>`);
  const fail=b=>()=>b.textContent=t('Could not load. Check the internet and tap again.','नहीं खुला। इंटरनेट देखकर फिर दबाओ।');
  if($('learn'))$('learn').onclick=e=>notes(c,i).then(n=>lesson(c,i,j,n[j])).catch(fail(e.target));
