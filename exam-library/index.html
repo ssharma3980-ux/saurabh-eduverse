@@ -49,7 +49,7 @@ footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;colo
 @media (max-width:600px){.tbl .ch{display:none}.tbl th:nth-child(4),.tbl td:nth-child(4){display:none}}
 </style>
 <link rel="stylesheet" href="../assets/brand.css?v=2">
-<script src="../assets/brand.js?v=4" defer></script>
+<script src="../assets/brand.js?v=f59d75b9" defer></script>
 <link rel="canonical" href="https://saurbheduverse.in/exam-library/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Saurabh Eduverse">
@@ -64,18 +64,19 @@ footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;colo
 <header><div class="hw">
 <a class="brand" href="../"><img src="../app/icons/logo-icon.jpg" alt="Saurabh Eduverse logo">Saurabh Eduverse</a>
 <h1>Exam Library</h1>
-<p>Every unit of the official syllabus for JEE Main, JEE Advanced, NEET UG and CUET UG, with links to the official papers and answer keys and an honest status for our practice in each unit.</p>
+<p>Every unit of the official syllabus for <span id="libFor">JEE Main, JEE Advanced, NEET UG and CUET UG</span>, with links to the official papers and answer keys and an honest status for our practice in each unit.</p>
 </div></header>
 <main>
-<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Board Decoder (Class 10)</h3><span class="small">Ten years of CBSE board papers and the 2026-27 sample paper, decoded by marks for Science, Maths, Social Science, English and Hindi. A priority signal for preparation, not a prediction.</span></div><a class="btn" href="../board-decoder/">Open</a></div>
-<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Pre-Board Papers 2026-27 (Class 10)</h3><span class="small">5 full 80-mark papers each in Science, Maths and Social Science, with marking schemes.</span></div><a class="btn" href="../preboard/">Open</a></div>
-<div class="card" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Worksheets and chapter pre-board papers</h3><span class="small">CBSE Class 10 Science and Maths: 20 worksheets and a pre-board paper per chapter, with marking schemes. JEE Main and NEET worksheets are being added unit by unit.</span></div><a class="btn" href="../worksheets/">Open worksheets</a></div>
+<div class="card" data-only="10" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Board Decoder (Class 10)</h3><span class="small">Ten years of CBSE board papers and the 2026-27 sample paper, decoded by marks for Science, Maths, Social Science, English and Hindi. A priority signal for preparation, not a prediction.</span></div><a class="btn" href="../board-decoder/">Open</a></div>
+<div class="card" data-only="10" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Pre-Board Papers 2026-27 (Class 10)</h3><span class="small">5 full 80-mark papers each in Science, Maths and Social Science, with marking schemes.</span></div><a class="btn" href="../preboard/">Open</a></div>
+<div class="card" data-only="10" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">Worksheets and chapter pre-board papers</h3><span class="small">CBSE Class 10 Science and Maths: 20 worksheets and a pre-board paper per chapter, with marking schemes. JEE Main and NEET worksheets are being added unit by unit.</span></div><a class="btn" href="../worksheets/">Open worksheets</a></div>
 <nav class="tabs" role="tablist" aria-label="Exams" id="tabs"></nav>
 <div class="legend" aria-label="Status key"><span><span class="st rev">Reviewed</span> checked by a teacher</span><span><span class="st orig">Practice ready</span> original questions with worked answers; teacher review pending</span><span><span class="st pyq">PYQ worksheets</span> previous-year questions, answers as per the source key</span><span><span class="st none">Not started</span> no questions yet</span></div>
 <section id="panel" role="tabpanel" aria-live="polite"></section>
 </main>
 <footer>Facts on this page come from the official websites linked in each section (NTA: jeemain.nta.nic.in, neet.nta.nic.in, cuet.nta.nic.in; IITs: jeeadv.ac.in), checked on 11 December 2026. Dates set by the exam bodies can change, so please confirm on the official site before you rely on them. <a href="../">Back to Saurabh Eduverse</a></footer>
 <script src="../data/exam-library.js?v=25"></script>
+<script src="../assets/fit.js?v=a321a117"></script>
 <script>
 (function(){
 const L=window.EXAM_LIB||{};
@@ -122,11 +123,11 @@ const EX={
  ${CUET.map(c=>`<tr><td>${c[0]}</td><td>${esc(c[1])}</td><td>${c[4]==='set'?'<span class="st orig">Practice ready</span>':c[3]?'<span class="st orig">Related practice</span>':'<span class="st none">Not started</span>'}</td><td class="ch">${c[3]?esc(c[3]):''}</td><td class="n"><a href="${CU}${c[2]}.pdf" target="_blank" rel="noopener">PDF ↗</a></td></tr>`).join('')}
  </tbody></table></div><p class="small">"Practice ready" means CUET-format timed tests (50 questions, +5/−1) are on the Exams page. "Related practice" means our questions cover the same NCERT chapters, but a CUET-format set for that subject is not built yet.</p></div>`}
 };
-const keys=Object.keys(EX);let cur=(location.hash||'').slice(1);if(!EX[cur])cur='jee';
+const OWN=window.SE_FIT&&SE_FIT.lib,keys=Object.keys(EX).filter(k=>!OWN||OWN.includes(k));let cur=(location.hash||'').slice(1);if(!keys.includes(cur))cur=keys[0];
 function show(k){cur=k;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));document.getElementById('panel').innerHTML=EX[k].html();try{history.replaceState(null,'','#'+k)}catch(e){}}
 document.getElementById('tabs').innerHTML=keys.map(k=>`<button class="tab" role="tab" data-k="${k}" aria-selected="false">${EX[k].tab}</button>`).join('');
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.k));
-show(cur);addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(EX[k]&&k!==cur)show(k)});
+show(cur);addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(keys.includes(k)&&k!==cur)show(k)});
 })();
 </script>
 </body>

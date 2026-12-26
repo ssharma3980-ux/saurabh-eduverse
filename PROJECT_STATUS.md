@@ -13,6 +13,7 @@ The live site runs from the `hostinger` branch. Start with [CHECKPOINT.md](CHECK
 | Simpler site | Done | A first choice of five visitor types decides the home page, menu, Practice and More; drop-down menus, short words, no question counts | Feedback from real students, parents and teachers |
 | Robotic school theme and opening film | Published on 26 December with the owner's yes | Welcome question with a robot guide, a skippable film through an atom core, electric blue dark look, a room picture on each home page, new look in dark and light | Try it on a real phone and smart board |
 | Light look by default, AURA on every home page | Tested, waits for the owner's yes | Every page opens light; dark stays on the header button. AURA, the AI teacher, has a wide card near the top of all five home pages |
+| Pages that match the class, stream or exam; new film ending | Tested, waits for the owner's yes | Stream choice for Class 11 and 12, every list filtered by the choice, logo and welcome at the end of the film | Chapter questions for Class 11 and 12 History, Geography and Political Science; more for Commerce |
 | Classes 1 to 12 | Working | Class page, subject page and chapter page with practice and progress | More questions for Classes 1 to 5 |
 | Practice and tests | Working | "What to revise next", retry wrong answers, chapter results, saved test progress | Teacher review of draft questions |
 | STEM | Working | Space Mission rebuilt in 3D; 3D library served from this site | Other labs unchanged |

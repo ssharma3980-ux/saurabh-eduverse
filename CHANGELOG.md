@@ -1,5 +1,17 @@
 # Changelog
 
+## 26 December 2026: pages that match the class, stream or exam
+
+The owner chose JEE and still saw other exams, Class 10 tools and biology.
+
+- Class 11 and 12 ask for the stream: Science, Commerce or History (Arts). Science then asks for PCM (JEE) or PCB (NEET).
+- Home, Exams, Practice, Test, Live quiz, Library, full-length tests, More and the footers show only what fits that class, stream or exam. A JEE student sees Physics, Chemistry, Mathematics and JEE papers; a NEET student sees Biology in place of Mathematics.
+- The Game Zone, worksheets, exam library and the two senior quiz games follow the same choice, with a link to show everything.
+- A guest still sees every section. A shared link to any page still opens.
+- The opening film ends on the board with the logo in a glowing ring, "Welcome to Saurabh Eduverse", the visitor's choice and what waits inside.
+- Fixed on the way: CA Foundation, NSO and Navodaya practice listed another exam's syllabus; NEET Botany and Zoology practice reached only a few of the biology questions; 20 Class 11 Chemistry questions had a broken class label (`data/bank15.js`, label only).
+- Known gap: the site has no chapter questions yet for Class 11 and 12 History, Geography and Political Science, and only a few for Class 12 Commerce. Those pages lead to full-length CUET tests.
+
 ## 26 December 2026: light is the default theme
 
 - The site opens in the light look for every visitor. The button in the header changes to dark, and that choice is kept.

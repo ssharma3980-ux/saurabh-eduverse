@@ -59,7 +59,7 @@ footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;colo
 @media print{header,footer,.bar,.tabs,.noprint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.paper{border:0;padding:0;font-size:12.5pt}.ans{background:#fff!important;border-left:2px solid #555}}
 </style>
 <link rel="stylesheet" href="../assets/brand.css?v=2">
-<script src="../assets/brand.js?v=4" defer></script>
+<script src="../assets/brand.js?v=f59d75b9" defer></script>
 <link rel="canonical" href="https://saurbheduverse.in/worksheets/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Saurabh Eduverse">
@@ -83,6 +83,7 @@ footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;colo
 <footer>All questions are original practice material written for Saurabh Eduverse, with worked answers that were checked by computation where they involve numbers. Teacher review is in progress, so please report any slip. <a href="../exam-library/">Exam Library</a> · <a href="../">Back to Saurabh Eduverse</a></footer>
 <script src="data/cbse10-index.js?v=3"></script>
 <script src="data/exam-index.js?v=1"></script>
+<script src="../assets/fit.js?v=a321a117"></script>
 <script>
 (function(){
 const V=document.getElementById('view'),TB=document.getElementById('tabs');
@@ -91,7 +92,8 @@ const IDX=window.WS_CBSE10||{chapters:[]};
 const SRC='';
 let cache={},state={ans:false};
 function loadData(key){return new Promise((ok,no)=>{if(window.WS_DATA&&window.WS_DATA[key])return ok(window.WS_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v=81'+(window.WS_EXAM&&WS_EXAM.updated||1);s.onload=()=>ok((window.WS_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
-function tabs(cur){const T=[['cbse10','CBSE Class 10'],['jee','JEE Main'],['neet','NEET UG']];TB.innerHTML=T.map(([k,t])=>`<a class="tab" href="#${k}" ${k===cur?'aria-current="page"':''}>${t}</a>`).join('')}
+const OWN=window.SE_FIT&&SE_FIT.ws;
+function tabs(cur){const T=[['cbse10','CBSE Class 10'],['jee','JEE Main'],['neet','NEET UG']].filter(t=>!OWN||OWN.includes(t[0]));TB.hidden=T.length<2;TB.innerHTML=T.map(([k,t])=>`<a class="tab" href="#${k}" ${k===cur?'aria-current="page"':''}>${t}</a>`).join('')}
 function home(){tabs('cbse10');const by={Science:[],Mathematics:[]};IDX.chapters.forEach(c=>(by[c.subject]=by[c.subject]||[]).push(c));
  const nq=IDX.chapters.reduce((a,c)=>a+c.nq,0);
  V.innerHTML=`<div class="card" style="border:2px solid var(--acc)"><h2>New: full pre-board papers for Board Exam 2027</h2><p class="small">5 full-syllabus 80-mark papers each in Science, Mathematics and Social Science, in the 2026-27 board pattern, with complete marking schemes.</p><a class="btn" href="../preboard/">Open the pre-board papers</a></div><div class="card"><h2>CBSE Class 10 board: chapter worksheets and pre-board papers</h2>
@@ -158,6 +160,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));const p=h.sp
  if((p[0]==='jee'||p[0]==='neet')&&p[1]&&/^w\d+$/.test(p[2]||'')&&(EX[p[0]]||[]).some(u=>u.key===p[1]))return exPaper(p[0],p[1],+p[2].slice(1));
  if(p[0]==='jee'||p[0]==='neet')return exHome(p[0]);
  if(p[0]==='cbse10'&&p[1]&&p[2]&&/^(pre|w([1-9]|1\d|20))$/.test(p[2])&&IDX.chapters.some(c=>c.slug===p[1]))return paper('cbse10-'+p[1],p[1],p[2]);
+ if(OWN&&OWN[0]!=='cbse10')return exHome(OWN[0]);
  home()}
 addEventListener('hashchange',route);route();
 })();

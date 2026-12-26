@@ -72,7 +72,9 @@ function revise(z){const rev={...revAll()},have=new Set(db.qs().map(q=>q.id));le
  z.toRev=n;store.set('rev',rev)}
 /* the first time, build the list from the attempts already on this device */
 if(!store.get('rev',null)){const rev={};db.attempts().slice().reverse().forEach(a=>(a.r||[]).forEach(r=>{if(!r.skip&&r.id&&!/^(ts_|pw_|var_)/.test(r.id))note(rev,r.id,r.ok,a.at)}));store.set('rev',rev)}
-const due=()=>{const now=Date.now();return Object.entries(revAll()).filter(([,e])=>e[1]<=now).sort((a,b)=>a[1][1]-b[1][1]).map(x=>x[0])};
+/* only what suits the visitor's class or exam now; the rest waits (fits.js) */
+const suits=q=>!HOME.suits||HOME.suits(q);
+const due=()=>{const now=Date.now(),of={};if(HOME.suits)db.attempts().forEach(a=>(a.r||[]).forEach(r=>{if(r.id)of[r.id]=r}));return Object.entries(revAll()).filter(([id,e])=>e[1]<=now&&suits(of[id])).sort((a,b)=>a[1][1]-b[1][1]).map(x=>x[0])};
 const busy=async(el,fn)=>{if(el)el.setAttribute('aria-busy','true');try{await loadBanks();return fn()}finally{if(el&&el.isConnected)el.removeAttribute('aria-busy')}};
 window.revStart=el=>busy(el,()=>{const by=new Map(db.qs().map(q=>[q.id,q])),ids=due(),rev={...revAll()},gone=ids.filter(i=>!by.has(i));
  if(gone.length){gone.forEach(i=>delete rev[i]);store.set('rev',rev)}
@@ -80,7 +82,7 @@ window.revStart=el=>busy(el,()=>{const by=new Map(db.qs().map(q=>[q.id,q])),ids=
  startQuiz(items,L('Revision','दोहराई'))});
 
 /* ---------- cards for the home, practice and progress pages ---------- */
-function runCards(){return runs().filter(started).map(r=>{const n=Object.keys(r.ans).length,late=r.end&&Date.now()>=r.end,min=r.end?Math.ceil((r.end-Date.now())/6e4):0;
+function runCards(){return runs().filter(r=>started(r)&&suits(r.items[0]&&(r.items[0].q&&r.items[0].q.cls?r.items[0].q:r.items[0]))).map(r=>{const n=Object.keys(r.ans).length,late=r.end&&Date.now()>=r.end,min=r.end?Math.ceil((r.end-Date.now())/6e4):0;
  return `<div class="ds-row"><div><b>${esc(r.label)}</b><small>${late?L('Time is over. Open it to see your result.','समय समाप्त। परिणाम देखने के लिए खोलें।'):L(`${n} of ${r.items.length} answered`,`${r.items.length} में से ${n} के उत्तर दिए`)+(r.end?L(`, ${min} min left`,`, ${min} मिनट बाकी`):'')}</small></div><div class="ds-acts"><button class="ds-btn sm" type="button" onclick="runOpen(${+r.start})">${late?L('See result','परिणाम देखें'):L('Continue','जारी रखें')}</button><button class="ds-link" type="button" onclick="runDrop(${+r.start})" aria-label="${L('Remove','हटाएँ')}: ${esc(r.label)}">${L('Remove','हटाएँ')}</button></div></div>`}).join('')}
 function revCard(){const n=due().length;return n?`<div class="ds-row"><div><b>${L(`${plural(n,'question')} to revise today`,`आज दोहराने के लिए ${n} प्रश्न`)}</b><small>${L('You got these wrong before. A second look now helps you remember them.','ये पहले गलत हुए थे। अभी दोबारा देखने से याद रहेंगे।')}</small></div><div class="ds-acts"><button class="ds-btn sm" type="button" onclick="revStart(this)">${L('Revise now','अभी दोहराएँ')}</button></div></div>`:''}
 const today=()=>{const h=runCards()+revCard();return h?`<section class="ds-today" aria-label="${L('Pick up where you left off','जहाँ छोड़ा था वहीं से')}"><div class="ds-list">${h}</div></section>`:''};
