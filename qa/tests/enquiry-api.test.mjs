@@ -27,5 +27,6 @@ test('only the admin PIN opens the list', async () => {
   writeFileSync(join(S.data, 'admin.pin'), createHash('sha256').update('good-pin-77').digest('hex'));
   for (const p of ['', 'wrong']) { const j = await (await get(p)).json(); assert.equal(j.ok, false); assert.equal(j.rows, undefined); }
   const j = await (await get('good-pin-77')).json(); assert.equal(j.ok, true); assert.equal(j.rows.length, 5); assert.equal(j.rows[0].name, 'Test Teacher');
-  assert.notEqual((await fetch(S.base + '/school-enquiries.jsonl')).status, 200);
+  // Newer PHP test servers answer a missing file with the home page, so look at what comes back, not at the status
+  for (const u of ['/school-enquiries.jsonl', '/api/school-enquiries.jsonl', '/data/school-enquiries.jsonl']) assert.doesNotMatch(await (await fetch(S.base + u)).text(), /Test Teacher|9876543210/, u);
 });
