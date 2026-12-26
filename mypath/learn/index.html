@@ -82,7 +82,7 @@ function chapter(c,i,j){const s=I[c][i],x=s.c[j],me=id(c,i,j),r=S.ch[me]||{log:[
  view(`<h1>${esc(x[0])}</h1>${st||r.learnt?`<p class="am"><strong>${st?t(...ST[st]):t('Lesson read','पाठ पढ़ा')}</strong></p>`:''}
  <div class="row acts">${ln?`<button class="${st>1||r.learnt?'':'go '}huge" id="learn">${r.learnt?t('Learn again','फिर सीखो'):t('Start learning','सीखना शुरू करो')}</button>`:''}${x[1]?`<button class="${!ln||st>1||r.learnt?'go ':''}huge" id="start">${t('Practise','अभ्यास करो')}</button>`:''}${ln?`<button class="huge" id="watch">${t('Watch','देखो')}</button>`:''}</div>
  ${x[1]>4||!/^(English|Hindi)$/.test(I[c][i].s)?'':`<div class="row acts">${lang(c,i,j).map(([k,a,b])=>`<a href="#c${c}-${i}-${k}">${t(a,b)}</a>`).join('')}</div>`}
- <div class="row alt">${tl?`<a href="../topic/#${tl}">${t('3D lesson','3D पाठ')}</a>`:''}${deep?`<a href="../class-7-circuits/">${t('Circuit lesson','परिपथ का पाठ')}</a>`:''}${x[2].map(g=>`<a href="../../games/${g[1]}/">${t('Play: ','खेलो: ')}${esc(g[0])}</a>`).join('')}${x[3]?`<a href="../../ncert/${x[3]}">${t('NCERT answers','NCERT उत्तर')}</a>`:''}<a href="../../chatbot/">${t('Ask AI Tutor','AI ट्यूटर से पूछो')}</a>${x[1]?`<button id="prt">${t('Print worksheet','वर्कशीट छापो')}</button>`:''}</div>`);
+ <div class="row alt">${tl?`<a href="../topic/#${tl}">${t('3D lesson','3D पाठ')}</a>`:''}${deep?`<a href="../class-7-circuits/">${t('Circuit lesson','परिपथ का पाठ')}</a>`:''}${x[2].map(g=>`<a href="../../games/${g[1]}/">${t('Play: ','खेलो: ')}${esc(g[0])}</a>`).join('')}${x[3]?`<a href="../../ncert/${x[3]}">${t('NCERT answers','NCERT उत्तर')}</a>`:''}${x[1]?`<button id="prt">${t('Print worksheet','वर्कशीट छापो')}</button>`:''}</div>`);
  if($('prt'))$('prt').onclick=e=>Promise.all([notes(c,i),load(c,i)]).then(([n,b])=>sheet(c,i,j,n[j],b[j])).catch(fail(e.target));
  const fail=b=>()=>b.textContent=t('Could not load. Check the internet and tap again.','नहीं खुला। इंटरनेट देखकर फिर दबाओ।');
  if($('learn'))$('learn').onclick=e=>notes(c,i).then(n=>lesson(c,i,j,n[j])).catch(fail(e.target));
@@ -155,4 +155,5 @@ function route(){R=null;P=null;if(F)F.end();quiet();scene('');if(window.speechSy
 $('lang').onclick=()=>{L=L?0:1;put('se_lang',L?'hi':'en');if(F)return;if(P){$('lang').textContent=L?'English':'हिन्दी';P.N[4]?lesson(P.c,P.i,P.j,P.N):step()}else if(R&&R.q){$('lang').textContent=L?'English':'हिन्दी';document.documentElement.lang=L?'hi':'en';ask()}else route()};
 addEventListener('hashchange',route);
 fetch('data/index.json').then(r=>r.json()).then(d=>{I=d;route()}).catch(()=>{$('main').innerHTML='<h1>Chapters did not load</h1><p>Check your internet connection and open this page again.</p>'});
-}</script><script src="../help.js"></script></body></html>
+}</script><script src="../help.js"></script><script src="../aura.js?v=bee894c3"></script>
+</body></html>
