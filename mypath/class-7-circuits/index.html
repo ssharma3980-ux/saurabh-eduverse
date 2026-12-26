@@ -3,10 +3,10 @@
 <title>Electric Circuits, Class 7 Science · Eduverse MyPath</title>
 <meta name="description" content="Learn electric circuits by exploring, choosing your own method, practising with hints and correcting mistakes. Class 7 Science, in English and Hindi.">
 <link rel="icon" href="../../app/icons/icon-96.png"><link rel="apple-touch-icon" href="../../app/icons/icon-180.png">
-<meta name="theme-color" content="#0a1a2c"><link rel="canonical" href="https://saurbheduverse.in/mypath/class-7-circuits/">
+<meta name="theme-color" content="#07080a"><link rel="canonical" href="https://saurbheduverse.in/mypath/class-7-circuits/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Saurabh Eduverse"><meta property="og:title" content="Electric Circuits, Class 7 Science · Eduverse MyPath"><meta property="og:description" content="Learn electric circuits by exploring, choosing your own method, practising with hints and correcting mistakes. Class 7 Science, in English and Hindi."><meta property="og:url" content="https://saurbheduverse.in/mypath/class-7-circuits/"><meta property="og:image" content="https://saurbheduverse.in/media/share.jpg">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=Orbitron:wght@700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;700&family=Anek+Devanagari:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#07121f;--panel:#0e2136;--line:#25476a;--ink:#eaf6ff;--soft:#a9c4da;--cy:#35e0f2;--am:#ffbe3d}
 *{box-sizing:border-box;min-width:0}
@@ -19,7 +19,8 @@ button.go{background:var(--cy);border-color:var(--cy);color:#04202a;font-weight:
 button[aria-pressed=true]{border-color:var(--am);background:#33290f}
 .soft{color:var(--soft)}.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="../theme.css">
+</head><body data-help="lesson">
 <style>
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:#0a1a2c}
 .brand{font-size:17px;color:var(--ink);text-decoration:none;padding:10px 0}.lang{display:flex;gap:6px}.lang button{padding:6px 12px}
@@ -166,6 +167,7 @@ const V=[
   if(k!=='dir')for(const x in APPLY)add('a-'+x,APPLY[x].t);
   const n=e.filter(x=>x[2]).length,good=n>1&&e[e.length-1][2];
   return{k,e,good,s:!e.length?['Not assessed','जाँचा नहीं गया']:good?['Demonstrated','करके दिखाया']:e.length<2?['Insufficient evidence','पर्याप्त प्रमाण नहीं']:['Developing','विकसित हो रहा है']}});
+ S.out=out.map(x=>[SKILL[x.k],x.s]);S.on=S.on||Date.now();
  const g=[...out.filter(x=>!x.good).map(x=>[`Practise again: ${SKILL[x.k][0].replace(/^./,c=>c.toLowerCase())}`,`फिर अभ्यास: ${SKILL[x.k][1]}`]),['Explain a closed circuit to someone at home','घर में किसी को बंद परिपथ समझाना'],['Draw a torch circuit from memory','याद से टॉर्च का परिपथ बनाना']].slice(0,3);
  return `<div>${h1(['What you can show today','आज तुम क्या दिखा सकते हो'])}<p>${T(['Each result comes from your work below. To show an idea consistently, try it again on another day.','हर परिणाम नीचे दिए तुम्हारे काम पर आधारित है। लगातार दिखाने के लिए किसी और दिन फिर करो।'])}</p>
  ${out.map(x=>`<section class="ev"><h2>${T(SKILL[x.k])}</h2><strong>${T(x.s)}</strong><ul>${x.e.map(y=>`<li>${T(y[0])}: ${T(y[1])}</li>`).join('')}</ul></section>`).join('')}
@@ -192,4 +194,4 @@ function seen(){if(S.step!==1)return;const r=S.rig,c=conducts(r.mat),back=r.led&
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b||b.disabled)return;const{a,v}=b.dataset;const top=A[a](v);draw(top);
  if(!top){const n=document.querySelector(`button[data-a="${a}"][data-v="${v}"]`);if(n&&!n.disabled)n.focus({preventScroll:true})}});
 draw();
-}</script></body></html>
+}</script><script src="../help.js"></script></body></html>
