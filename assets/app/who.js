@@ -115,7 +115,8 @@ const SEE={
  teacher:()=>'test live eclass worksheets preboard tests ncert library english physics biology lab world games aura news articles',
  parent:()=>['mypath practice tests progress english aura',on(6,9,'ncert'),on(1,8,'bmaths bsci'),on(10,10,'decoder preboard'),on(11,12,'tseries examlib '+(/^pc/.test(stream())?'physics':'')+(stream()==='pcb'?' biology':'')),'games lab articles'].join(' ')};
 const GR=()=>[[L('Learn','सीखें'),'mypath ncert aura library english physics biology bmaths bsci news articles'],[L('Practise and test','अभ्यास और टेस्ट'),'practice test exams tseries decoder preboard examlib upsc upscp shapes maths10 tests progress achieve'],[L('Quizzes and games','क्विज़ और गेम'),'live daily eduverse games lab space world aptitude'],[L('For your classroom','आपकी कक्षा के लिए'),'eclass worksheets']];
-const only=()=>{const s=new Set(SEE[who()]().split(' ').filter(Boolean)),c=HOME.kit.cat();return HOME.folds(GR().map(([n,i])=>[n,i.split(' ').filter(k=>s.has(k)&&c[k]).map(k=>c[k]).join('')]).filter(g=>g[1]))};
+const own=()=>{const s=new Set(SEE[who()]().split(' ').filter(Boolean)),c=HOME.kit.cat();return GR().map(([n,i])=>[n,i.split(' ').filter(k=>s.has(k)&&c[k])]).filter(g=>g[1].length)};HOME.menu=own; /* the side menu (side.js) lists the same */
+const only=()=>{const c=HOME.kit.cat();return HOME.folds(own().map(([n,k])=>[n,k.map(x=>c[x]).join('')]))};
 const full=()=>!SEE[who()];
 const asGuest=()=>`<p class="ds-note">${L('This page shows what suits you.','यह पेज वही दिखाता है जो आपके लिए है।')} <button class="ds-link" type="button" onclick="chooseWho('guest')">${L('See the whole site as a guest','अतिथि बनकर पूरी साइट देखें')}</button></p>`;
 const page=(top,rest='')=>`<div class="ds wh">${top}${rest}<section class="wh-all"><h2>${full()?L('Everything on Saurabh Eduverse','सौरभ एडुवर्स पर सब कुछ'):L('More for you','आपके लिए और')}</h2>${full()?HOME.every()+homeFounder():only()+asGuest()+'</section>'}${pwaCard()}</div>`;
