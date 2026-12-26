@@ -18,3 +18,18 @@ body[data-scene=film]{overflow:hidden}body[data-scene=film] #cov{position:fixed!
 #reel{position:fixed;inset:auto 0 0;z-index:21;padding:0 max(6vw,20px) max(5vh,24px);display:flex;flex-direction:column;align-items:center;gap:22px}#reel .row{margin:0}#rc{margin:0;max-width:26em;text-align:center;text-wrap:balance;font-size:clamp(21px,2.6vw,38px);line-height:1.32;font-weight:600;text-shadow:0 2px 20px #000;min-height:4em;display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap}#rc>*{margin:0 .05em}#rc.t{font-size:clamp(32px,5vw,72px);line-height:1.08}#rc.h{color:var(--am)}#rc.in{animation:rise .8s both}
 @media(min-width:901px){body[data-scene=chapter] #cov,body[data-scene=lesson] #cov{height:100vh!important;position:fixed!important}#cov i{background-position:50% 50%}body[data-scene=chapter] #cov i,body[data-scene=lesson] #cov i{right:26%}body[data-scene=chapter] #cov::after,body[data-scene=lesson] #cov::after{background:linear-gradient(90deg,#07080a00 38%,#07080ae6 60%,#07080a 72%)}html body[data-scene=chapter] main,html body[data-scene=lesson] main{width:min(560px,43vw);margin:0 5vw 0 auto;padding:max(12vh,40px) 0 80px}}
 @media(prefers-reduced-motion:reduce){#cov i{animation:none!important}}
+.les .open{font-size:clamp(25px,3vw,40px);line-height:1.3;font-weight:600;text-wrap:balance;margin:6px 0 30px;color:#fff;animation:rise .9s both}
+#prt{font:inherit}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .15em;font-size:.88em}.frac>span+span{border-top:1.5px solid}
+/* worksheet */
+#sheet{display:none}
+@media print{@page{margin:14mm}html,html body,html body[data-scene]{background:#fff!important;color:#000!important}body>*:not(#sheet){display:none!important}#sheet{display:block;font-size:10.5pt;line-height:1.35;color:#000}#sheet .wm{position:fixed;inset:0;width:100%;height:100%;z-index:0}#sheet .wm text{font:700 82px 'Anek Latin',sans-serif;fill:none!important;stroke:#8a8a8a;stroke-width:1.3;stroke-dasharray:.1 3.4;stroke-linecap:round}#sheet section{position:relative;z-index:1}#sheet section+section{break-before:page}#sheet header{display:flex;justify-content:space-between;border-bottom:1.5pt solid #000;padding:0 0 4pt!important;max-width:none!important;margin:0!important}html body #sheet h1{font-size:18pt;color:#000;margin:10pt 0 6pt}html body #sheet h2{font-size:12.5pt;color:#000;margin:12pt 0 4pt}#sheet ul,#sheet ol{margin:0;padding-inline-start:18pt}#sheet li{margin:0 0 5pt;break-inside:avoid;color:#000}#sheet ul li{margin-bottom:2pt}#sheet .who{margin:4pt 0 8pt;color:#000}#sheet .op{display:grid;grid-template-columns:1fr 1fr;gap:1pt 14pt;margin:2pt 0 0;color:#000;max-width:none}#sheet footer{margin-top:10pt;text-align:center;color:#555;font-size:9.5pt}}
+
+/* Fuller lessons: each kind of line has its own card. */
+.les .ideas p.like{--k:#f0b84c;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);border-left:6px solid var(--k);border-radius:16px;padding:14px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 20%,#0d1117),#0d1117 75%);color:#fff;box-shadow:0 8px 28px color-mix(in srgb,var(--k) 22%,transparent)}
+.les .ideas p.like b{display:block;margin-bottom:4px;color:var(--k);font-size:.82em;letter-spacing:.02em}
+.les .ideas p.c-e{--k:#4fd1a5}.les .ideas p.c-t{--k:#b794f6}.les .ideas p.c-a{--k:#68d391}
+.les .ideas p.tip{border-radius:16px;box-shadow:0 0 0 1px #f0b84c88,0 8px 30px #f0b84c33}
+.les .ideas p.now{animation:rise .45s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.les .ideas p.now{animation:none}}

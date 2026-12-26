@@ -1,0 +1,538 @@
+@6-3-0
+# What science is
+Science is finding out how things work by looking carefully and asking questions.
+L: Like a detective: notice a clue, make a guess, check it.
+H: A wet cloth dries faster in the sun. Why? That question is where science starts.
+T: What could you change to test why a cloth dries?
+A: Dry one cloth in sun and one in shade, keeping everything else the same.
+R: Observe, ask, guess, test, conclude.
+# Testing fairly
+A guess that can be tested is called a hypothesis. To test it, change only one thing at a time.
+L: In a race everyone starts from the same line, or the result means nothing.
+H: To see if sugar dissolves faster in hot water, use the same amount of sugar and water in both glasses.
+R: One change at a time makes a test fair.
+@6-3-1
+# Grouping plants
+Living things are very different. We put them into groups by what they have in common.
+Plants with soft green stems are herbs. Bushy ones with hard stems near the ground are shrubs. Tall ones with one thick trunk are trees. Weak ones that need support are climbers.
+L: Like arranging books by subject so that you can find them.
+H: Tomato is a herb, rose is a shrub, mango is a tree, money plant is a climber.
+T: Which group is neem?
+A: A tree: it is tall with a thick woody trunk.
+R: Herb, shrub, tree, climber.
+# Leaves, roots and seeds
+Leaf veins may form a net or run side by side. Net veins usually go with one main root (taproot); parallel veins with a bunch of thin roots (fibrous roots).
+H: Look at a mango leaf (net) and a grass blade (parallel).
+T: A plant has parallel veins. What roots will it likely have?
+A: Fibrous roots.
+R: Gram has two seed leaves (dicot); maize has one (monocot).
+# Homes and adaptations
+The place where a living thing naturally lives is its habitat. Features that help it live there are adaptations.
+L: Like wearing a sweater in winter and cotton in summer.
+H: A camel has long legs and wide feet for hot sand. A fish has gills and a streamlined body for water.
+R: Protect habitats and we protect living things.
+@6-3-2
+# What food does for us
+Food has nutrients. Carbohydrates and fats give energy. Proteins help the body grow and repair. Vitamins and minerals protect us.
+L: Carbohydrates are fuel, proteins are bricks, vitamins are guards.
+H: Rice and roti give carbohydrates; dal and milk give proteins; fruits and vegetables give vitamins.
+T: Which nutrient does a growing child need for muscles?
+A: Protein.
+R: A balanced diet has all nutrients, fibre and water.
+# When something is missing
+If one nutrient is missing for a long time, a deficiency disease can happen.
+Lack of vitamin C causes scurvy (bleeding gums), of vitamin D causes rickets (soft bones), of iron causes anaemia (tiredness), of iodine causes goitre (swollen neck).
+H: Amla and lemon give vitamin C. Morning sunlight helps the body make vitamin D.
+R: Variety on the plate keeps deficiency away.
+@6-3-3
+# Poles of a magnet
+Every magnet has two ends where its pull is strongest: the north pole and the south pole.
+Like poles push apart. Unlike poles pull together.
+L: Two friends who are too alike step apart; opposites join hands.
+H: Bring two fridge magnets close and turn one around: it pulls, then pushes.
+T: Can you get only a north pole by breaking a magnet?
+A: No. Each piece again has both poles.
+R: Like repel, unlike attract.
+# What magnets attract
+Magnets attract iron, nickel and cobalt. They do not attract wood, plastic or paper.
+H: A magnet picks up steel pins but not a plastic button.
+R: Objects a magnet pulls are called magnetic materials.
+# Finding direction
+A freely hanging magnet always comes to rest pointing north and south. A compass uses this.
+H: Sailors used compasses to find their way at sea.
+T: Why keep magnets away from phones and cards?
+A: A strong magnet can disturb or damage them.
+R: A compass needle is a small magnet.
+@6-3-4
+# Measuring needs a standard
+To measure means to compare with a fixed amount called a unit. The standard unit of length is the metre.
+L: If everyone uses their own hand-span, one table gets many lengths.
+H: Your mother's hand-span and yours give different answers for the same table; a scale gives one.
+R: 1 m = 100 cm, 1 cm = 10 mm, 1 km = 1000 m.
+# Using a scale correctly
+Put the scale along the object and keep your eye straight above the mark you read. For a curved line, lay a thread along it, then measure the thread.
+T: A pencil starts at the 2 cm mark and ends at 9 cm. How long is it?
+A: 9 − 2 = 7 cm.
+R: Eye straight above, and subtract the starting mark.
+# Kinds of motion
+An object is moving when its position changes compared with a fixed point, called the reference point.
+Moving in a straight line is linear motion, in a circle is circular motion, and to and fro is oscillatory motion.
+H: A car on a straight road (linear), a fan blade tip (circular), a swing (oscillatory).
+R: No change of position, no motion.
+@6-3-5
+# Objects and materials
+The stuff an object is made of is its material. One object can use many materials, and one material can make many objects.
+H: A chair may be wood, plastic or steel. Wood also makes doors and pencils.
+T: Why are cooking pans not made of paper?
+A: Paper burns and cannot hold heat safely.
+R: We choose a material for its properties.
+# Properties of materials
+Materials can be shiny (lustrous) or dull, hard or soft. Through transparent ones we see clearly, through translucent ones dimly, through opaque ones not at all.
+Some dissolve in water (soluble) and some do not (insoluble).
+H: Window glass is transparent, butter paper translucent, a wall opaque. Sugar dissolves; sand does not.
+R: Grouping by property makes things easy to study.
+# Mass and volume
+Everything that takes up space and has mass is matter. Mass is how much stuff there is; volume is how much space it takes.
+L: A bag of cotton and a bag of stones may be the same size but weigh very differently.
+R: Mass in kilograms, volume in litres or cubic metres.
+@6-3-6
+# Hot, cold and temperature
+Temperature tells how hot or cold something is. Our hands can be fooled, so we use a thermometer.
+L: After holding ice, normal water feels warm; after hot water, the same water feels cool.
+H: A doctor checks fever with a thermometer, not by touch alone.
+R: Temperature is measured in degrees Celsius (°C) or kelvin (K).
+# Thermometers
+A clinical thermometer measures body temperature, normally about 37 °C. A laboratory thermometer measures a wider range, often −10 °C to 110 °C.
+Read it with your eye level with the reading, and keep the bulb inside the thing being measured, not touching the container.
+T: Why not use a clinical thermometer in boiling water?
+A: Its range is small and it could break.
+R: Water freezes at 0 °C and boils at 100 °C.
+@6-3-7
+# Three states of water
+Water is found as ice (solid), water (liquid) and vapour (gas). Heating or cooling changes one into another.
+H: Ice melts in your glass; a boiling kettle gives steam; a freezer makes ice.
+R: Melting, freezing, evaporation, condensation.
+# Evaporation and condensation
+Liquid changing slowly into vapour is evaporation. It is faster with more heat, more area and more wind. Vapour cooling back into drops is condensation.
+L: Spread clothes dry faster than folded ones.
+H: Drops form outside a cold glass because vapour in the air cools on it.
+T: Why is water in a clay pot cool?
+A: Water seeps out and evaporates, taking heat away.
+R: Evaporation cools.
+# The water cycle
+The Sun heats water, vapour rises, cools into clouds and falls as rain, then flows back to rivers and seas or soaks underground.
+L: A big circle that never stops.
+R: Save water: fresh water is limited.
+@6-3-8
+# Why we separate
+We separate to remove what is harmful or useless, or to get something useful. The method depends on how the parts differ.
+H: Picking stones from rice is handpicking. Sieving flour removes bran. Winnowing lets wind blow away light husk from grain.
+T: Which method removes husk from wheat?
+A: Winnowing.
+R: Find the difference, then choose the method.
+# Solids in liquids
+If the solid settles, let it rest (sedimentation) and pour off the liquid (decantation). If it floats or stays fine, pass it through a filter (filtration).
+H: Tea leaves stop in the strainer while tea passes through.
+R: A filter holds the solid and lets the liquid pass.
+# Getting back dissolved solids
+A dissolved solid cannot be filtered. Evaporate the water and the solid is left.
+H: Salt is got from sea water by letting it dry in shallow pans.
+T: Can filtration separate salt from water?
+A: No, dissolved salt passes through the filter.
+R: Magnets separate iron; churning separates butter.
+@6-3-9
+# Living or not
+Living things grow, move, take food, breathe, remove waste, respond and produce young ones. They have a life span.
+L: A toy car moves but never grows or eats, so it is not living.
+H: A mimosa leaf closes when touched: it responds.
+T: Is a seed living?
+A: Yes. It can stay at rest and grow when conditions are right.
+R: All the signs together make something living.
+# A seed grows
+A seed needs water, air and a suitable warmth to sprout. This is germination. The root comes out first, then the shoot.
+H: Keep gram seeds on wet cotton and watch for a few days.
+R: Seedling, plant, flower, fruit, seed again.
+# Life cycles
+Animals too pass through stages. A mosquito goes egg, larva, pupa, adult. A frog goes egg, tadpole, froglet, frog.
+L: Like chapters of one story.
+H: Mosquito larvae live in still water, so empty old tyres and coolers.
+R: No still water, fewer mosquitoes.
+@6-3-10
+# Air and water
+Nature gives us all we need. Air has nitrogen, oxygen, carbon dioxide and other gases. Moving air is wind. Water covers much of Earth, but only a little is fresh.
+H: Harvesting rainwater from a roof saves it for dry months.
+R: Air and water are precious, not endless.
+# Forests, soil and rocks
+Forests give wood, medicines and homes to animals. Soil forms very slowly from broken rocks and dead matter. Rocks give minerals.
+L: Soil is like savings: quick to lose, very slow to earn.
+T: Why do trees protect soil?
+A: Their roots hold it so rain and wind cannot carry it away.
+R: Plant and protect.
+# Fuels that run out
+Coal, petroleum and natural gas formed over millions of years. They are non-renewable. Sunlight and wind are renewable.
+H: A solar panel uses sunlight, which comes again every day.
+R: Reduce, reuse, recycle.
+@6-3-11
+# Stars and constellations
+Stars are huge balls of hot gas that give their own light. The Sun is our nearest star. Patterns we see in stars are constellations.
+L: Like joining dots to make a picture.
+H: Saptarishi (part of Ursa Major) helps find the Pole Star.
+R: Stars make light; planets only reflect it.
+# Our solar system
+Eight planets go round the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. The Moon goes round the Earth.
+T: Which planet is largest, and which is nearest the Sun?
+A: Jupiter is largest; Mercury is nearest.
+R: Many stars with the Sun form the Milky Way galaxy.
+@7-3-0
+# Science keeps growing
+Scientists ask, test and improve ideas. When new evidence comes, an idea can change.
+L: Like a map that gets better as more places are explored.
+H: While cooking, you notice a puri puffs up and ask why. That is a science question.
+T: Why write down what you observe?
+A: So that you and others can check it again.
+R: Curiosity plus testing is science.
+@7-3-1
+# Acids, bases and neutral
+Acids taste sour. Bases feel soapy and taste bitter. Neutral substances are neither. Never taste or touch unknown chemicals.
+H: Lemon and curd are acidic; soap and baking soda are basic; pure water is neutral.
+R: We use indicators, not the tongue, to test.
+# Indicators
+An indicator changes colour to show an acid or a base. Acids turn blue litmus red. Bases turn red litmus blue.
+L: Like a traffic light that tells you which is which.
+H: A turmeric stain on cloth turns red when soap touches it, because soap is basic.
+T: A liquid turns blue litmus red. What is it?
+A: An acid.
+R: Blue to red means acid; red to blue means base.
+# Neutralisation
+When an acid and a base mix in the right amounts they cancel each other, giving salt and water, with some heat.
+H: An ant bite has acid, so baking soda paste gives relief. Very acidic soil is treated with lime.
+R: Acid + base → salt + water + heat.
+@7-3-2
+# A simple circuit
+A cell gives electrical energy. Wires carry current to a bulb and back to the cell. A switch opens or closes the path.
+L: Like a running track: if it is broken, you cannot go round.
+H: A torch has cells, a bulb and a switch in one closed path.
+T: A bulb is fused. Why does it not glow even with the switch on?
+A: The filament is broken, so the path is incomplete.
+R: Current flows only in a closed circuit.
+# Cells and symbols
+A cell has a positive (+) and a negative (−) end. Two or more cells joined together make a battery. Circuits are drawn with symbols.
+H: In a TV remote the cells sit + to −.
+R: An LED glows only when connected the correct way round.
+# Conductors and insulators
+Materials that let current pass are conductors. Those that do not are insulators.
+H: A copper wire is covered in plastic so that it is safe to hold.
+T: Why not touch switches with wet hands?
+A: Water on skin can carry current and give a shock.
+R: Never experiment with mains electricity.
+@7-3-3
+# What metals are like
+Metals are usually shiny and hard. They can be beaten into sheets (malleable), drawn into wires (ductile) and ring when struck (sonorous). They conduct heat and electricity.
+H: Aluminium foil, copper wire, a brass bell.
+R: Mercury is a liquid metal; sodium is so soft a knife can cut it.
+# What non-metals are like
+Non-metals are usually dull and brittle and do not conduct well. Graphite is an exception: it conducts electricity.
+T: Charcoal breaks into pieces when hit. Metal or non-metal?
+A: Non-metal: it is brittle.
+R: We breathe oxygen, a non-metal.
+# Rusting
+Iron left with both air and water slowly turns into reddish-brown rust, which weakens it.
+L: Like a slow disease eating the iron.
+H: Gates are painted so air and water cannot reach the iron.
+T: Name two ways to stop rusting.
+A: Paint or oil it, or coat it with zinc (galvanising).
+R: No air or no water, no rust.
+@7-3-4
+# Physical change
+Only shape, size or state changes. No new substance is made, and often it can be undone.
+H: Ice melting, paper tearing, sugar dissolving.
+L: Folding your shirt: it is still the same shirt.
+R: Same substance, new look.
+# Chemical change
+A new substance forms. It usually cannot be undone easily.
+Signs: gas bubbles, a new colour, heat or light, or a new smell.
+H: Milk turning into curd, iron rusting, paper burning.
+T: Is cooking rice physical or chemical?
+A: Chemical: its nature changes and you cannot get raw rice back.
+R: New substance means chemical change.
+# Slow changes in nature
+Rocks break into small pieces by heat, water and roots (weathering). Moving water and wind carry the pieces away (erosion).
+H: River stones become round and smooth over many years.
+R: Some changes are too slow to see in a day.
+@7-3-5
+# Growing up
+Adolescence is the stage between childhood and adulthood. Height increases quickly, the voice may change and pimples may appear.
+L: Like a sapling shooting up in one season.
+R: These changes are normal and happen at different ages for different people.
+# Care of body and mind
+Eat a balanced diet with iron and protein, exercise, sleep well and bathe daily.
+Feelings can change quickly. Talking to parents or a trusted teacher helps.
+H: Jaggery and green leafy vegetables give iron.
+T: A friend grew taller than you. Is something wrong?
+A: No. Everyone grows at their own pace.
+R: Say no to tobacco, alcohol and drugs, and ask for help when unsure.
+@7-3-6
+# Conduction
+Heat moves from the hotter part of a solid to the colder part. Particles stay in place and pass heat on.
+L: Children in a line passing a bucket: the bucket moves, the children do not.
+H: A steel spoon in hot dal gets hot at the handle.
+T: Why do pans have plastic or wooden handles?
+A: They are poor conductors, so hands stay safe.
+R: Conduction: heat moves, particles stay.
+# Convection
+In liquids and gases, warm parts rise and cooler parts sink. The particles themselves carry the heat round.
+H: By day, warm air over land rises and cool air comes from the sea: the sea breeze. At night it reverses.
+R: Convection: the particles move.
+# Radiation
+Radiation carries heat without needing any material in between.
+H: The Sun's heat reaches us through empty space. You feel warm near a fire without touching it.
+T: Why wear light colours in summer?
+A: They absorb less of the Sun's heat.
+R: Heat always flows from hot to cold.
+@7-3-7
+# Measuring time
+Things that repeat evenly help measure time. Long ago people used sundials and water clocks.
+A pendulum swings to and fro; the time for one full swing is its time period.
+H: A wall clock with a swinging pendulum.
+T: 20 swings take 30 seconds. What is the time period?
+A: 30 ÷ 20 = 1.5 seconds.
+R: The SI unit of time is the second.
+# Speed
+Speed tells how far something goes in one unit of time.
+Speed = distance ÷ time.
+H: A bus covers 100 km in 2 hours, so its speed is 50 km/h.
+T: You cycle 300 m in 100 s. Your speed?
+A: 3 m/s.
+R: More distance in the same time means faster.
+# Even and uneven motion
+Equal distances in equal times is uniform motion. Otherwise it is non-uniform.
+H: A clock hand is uniform; a bus in traffic is non-uniform.
+R: Most motion around us is non-uniform.
+@7-3-8
+# Digestion
+Digestion breaks big food into small parts the body can absorb. Food goes mouth, food pipe, stomach, small intestine, large intestine.
+L: Like breaking a big rock into sand so that it passes through a sieve.
+H: Chew roti for long and it tastes sweet: saliva is changing starch into sugar.
+T: Where is most food absorbed?
+A: In the small intestine.
+R: Chew well; digestion starts in the mouth.
+# Breathing
+We breathe in air with oxygen and breathe out air with more carbon dioxide. In the lungs oxygen passes into the blood.
+In the cells, oxygen helps release energy from food. This is respiration.
+H: Running makes you breathe faster because your body needs more energy.
+R: Fish use gills; earthworms breathe through moist skin.
+@7-3-9
+# Making food: photosynthesis
+Green leaves make food from carbon dioxide and water using sunlight. Oxygen is given out.
+L: The leaf is the plant's kitchen and sunlight is the stove.
+H: A plant kept in the dark for many days turns pale and weak.
+T: What is the green substance that traps light?
+A: Chlorophyll.
+R: Carbon dioxide + water → glucose + oxygen, in light with chlorophyll.
+# Transport and breathing
+Tiny openings in leaves, called stomata, let gases in and out. Xylem carries water up; phloem carries food to all parts.
+H: Put a white flower in coloured water: the colour climbs up the stem into the petals.
+R: Plants respire day and night.
+@7-3-10
+# Light travels straight
+Light moves in straight lines. Some objects make light (luminous); others we see only because light bounces off them.
+H: You cannot see through a bent pipe, but you can through a straight one.
+R: The Sun is luminous; the Moon is not.
+# Shadows
+An opaque object blocks light and makes a shadow on the other side. A shadow needs a light source, an object and a surface.
+T: Your shadow is long in the morning. Why?
+A: The Sun is low, so light falls at a slant.
+H: A pinhole camera shows an upside-down image for the same reason: straight lines.
+R: No light, no shadow.
+# Reflection
+Light bouncing off a surface is reflection. A plane mirror gives an upright image of the same size, with left and right swapped.
+H: AMBULANCE is written reversed so drivers read it correctly in their mirror.
+R: A periscope and a kaleidoscope use mirrors.
+@7-3-11
+# Day, night and the year
+Earth spins on its axis once in about a day, giving day and night. It goes round the Sun once in about 365¼ days.
+L: A spinning top that also walks in a circle.
+H: The Sun seems to rise in the east because Earth spins from west to east.
+R: Rotation gives day; revolution gives the year.
+# Seasons
+Earth's axis is tilted. So through the year each half gets more direct sunlight at some times and less at others.
+T: Are seasons caused by distance from the Sun?
+A: No, mainly by the tilt.
+R: Direct rays and long days make summer.
+# Eclipses
+When the Moon comes between Sun and Earth, we have a solar eclipse. When Earth comes between Sun and Moon, a lunar eclipse.
+H: Never look at the Sun directly, even during an eclipse; use proper solar glasses.
+R: An eclipse is just a shadow.
+@8-3-0
+# Investigating like a scientist
+Start with a question, predict, plan a fair test, measure, and draw a conclusion. Change one thing and keep the rest the same.
+L: Like adjusting one ingredient at a time to perfect a recipe.
+H: What makes a puri puff? Try changing only the oil temperature.
+T: What is the thing you change called?
+A: The independent variable.
+R: A result you can repeat is a result you can trust.
+@8-3-1
+# Cells
+The cell is the basic unit of life. It has a membrane, cytoplasm and usually a nucleus. Plant cells also have a cell wall and chloroplasts.
+L: Like bricks that build a house.
+H: A thin onion peel under a microscope shows rows of cells.
+T: Which part controls the cell?
+A: The nucleus.
+R: Bacteria are single cells without a true nucleus.
+# Microbes
+Tiny living things seen with a microscope are microbes: bacteria, fungi, protozoa and some algae. Viruses multiply only inside living cells.
+H: Lactobacillus turns milk into curd; yeast makes dough rise.
+T: Why does bread get mould in the rains?
+A: Warmth and moisture help fungi grow.
+R: Some microbes help, some cause disease.
+@8-3-2
+# What health means
+Health is being well in body, mind and with others, not only free from disease.
+H: Play, sleep, good food and friends all count.
+R: Symptoms are signs that something is wrong; see a doctor.
+# Diseases and defence
+Communicable diseases spread from person to person, like flu. Non-communicable ones do not, like diabetes.
+Our immune system fights germs. A vaccine trains it in advance.
+L: A vaccine is like a fire drill before a real fire.
+T: Do antibiotics cure a cold?
+A: No. A cold is caused by a virus; antibiotics act on bacteria.
+R: Wash hands, drink clean water, take medicine only on a doctor's advice.
+@8-3-3
+# Magnetic effect
+Current in a wire makes a magnetic field around it. A coil wound on an iron core becomes a strong electromagnet, which works only while current flows.
+H: An electric bell and a crane that lifts scrap iron.
+T: How can you make it stronger?
+A: More turns of wire, more current, or an iron core.
+R: Switch off, and the magnetism goes.
+# Heating effect
+A wire with resistance gets hot when current passes through it.
+H: A room heater, an electric iron, a geyser. A fuse melts and breaks the circuit if current is too high.
+R: A fuse protects the house.
+# Cells that make current
+A cell turns chemical energy into electrical energy, using two different metals or rods and a liquid or paste that conducts.
+H: A lemon with a copper and a zinc strip can light a small LED when several are joined.
+R: Do not throw used batteries in ordinary waste.
+@8-3-4
+# What a force does
+A force is a push or a pull between two objects. It can start, stop, speed up, slow down, turn or reshape.
+H: Kicking a ball, squeezing dough.
+R: Force is measured in newtons (N).
+# Contact and non-contact
+Muscular force and friction need touch. Magnetic, electrostatic and gravitational forces act from a distance.
+L: A remote-control effect without any string.
+T: Why does a rolling ball stop?
+A: Friction between ball and ground acts against its motion.
+R: Friction opposes motion.
+# Weight and floating
+Weight is the pull of Earth on an object. A liquid pushes up on anything in it: this is buoyant force.
+H: A bucket feels lighter while it is still under water.
+R: If the upward push can equal the weight, the object floats.
+@8-3-5
+# Pressure
+Pressure is force on each unit of area. The same force on a smaller area gives more pressure.
+Pressure = force ÷ area (unit: pascal).
+H: A sharp knife cuts easily; broad bag straps hurt less.
+T: Why does a camel not sink in sand?
+A: Its wide feet spread its weight.
+R: Small area, big pressure.
+# Pressure in water and air
+Liquids push in all directions, more at greater depth. Air around us also presses on everything.
+H: Water jets farthest from the lowest hole of a bottle. A straw works because outside air pushes the drink up.
+R: Dam walls are thicker at the bottom.
+# Winds and storms
+Air moves from high pressure to low pressure; this moving air is wind. Very warm, moist air rising fast can build storms and cyclones.
+H: During a storm stay indoors, away from trees and poles, and follow official warnings.
+R: Lightning can strike tall objects: never shelter under a tree.
+@8-3-6
+# Everything is made of particles
+Matter is made of very tiny particles with spaces between them. They keep moving and attract each other.
+H: A crystal of potassium permanganate colours a whole beaker.
+T: Why does the smell of food reach another room?
+A: Its particles move and spread through air.
+R: Heating makes particles move faster.
+# Solid, liquid, gas
+In solids particles are tightly held, so shape is fixed. In liquids they can slide, so liquids flow. In gases they are far apart and fill any space.
+L: Students seated in rows, walking in a corridor, running on a field.
+H: Gas in a syringe can be squeezed; water hardly can.
+R: Melting and boiling happen as particles break free of attraction.
+@8-3-7
+# Elements
+An element is made of only one kind of atom and cannot be broken into simpler substances by chemical means.
+H: Iron, copper, gold, oxygen.
+L: Elements are like the letters of an alphabet.
+R: Atoms of an element are its smallest units.
+# Compounds
+A compound is two or more elements chemically joined in a fixed ratio. It behaves differently from its elements.
+H: Water is hydrogen and oxygen; common salt is sodium and chlorine.
+T: Is water like hydrogen, which burns?
+A: No. Water puts out fire.
+R: Letters joined into a word with its own meaning.
+# Mixtures
+In a mixture substances are only mixed, in any ratio, and keep their own properties. They can be separated by physical methods.
+H: Air, lemon water, a plate of poha.
+R: Uniform mixtures are homogeneous; uneven ones heterogeneous.
+@8-3-8
+# Solute, solvent, solution
+When something dissolves evenly we get a solution. What dissolves is the solute; what it dissolves in is the solvent.
+H: In sugar water, sugar is the solute and water the solvent. Air is a solution of gases.
+R: Solute + solvent = solution.
+# How much can dissolve
+A saturated solution cannot dissolve any more of the solute at that temperature. Most solids dissolve more in hot water; gases dissolve less.
+L: A full bus cannot take one more passenger.
+T: Why does a cold drink lose fizz faster when warm?
+A: Gas dissolves less in warm liquid.
+R: Concentration = amount of solute in a given amount of solution.
+# Density
+Density is mass in each unit of volume.
+Density = mass ÷ volume.
+H: Oil floats on water because it is less dense; an iron nail sinks.
+R: Water is about 1 g/cm³.
+@8-3-9
+# Curved mirrors
+A concave mirror curves inward and can gather light to a point. A convex mirror bulges out and shows a small, wide view.
+L: The inside and outside of a shiny spoon.
+H: Dentists use concave mirrors; vehicle side mirrors are convex.
+R: Angle of incidence = angle of reflection.
+# Lenses
+A convex lens is thicker in the middle and brings light together. A concave lens is thinner in the middle and spreads it out.
+H: A magnifying glass is a convex lens.
+T: Why not focus sunlight on paper or skin?
+A: It concentrates heat and can burn.
+R: Convex converges, concave diverges.
+@8-3-10
+# Phases of the Moon
+The Moon shines by reflected sunlight. As it goes round Earth we see different amounts of its lit half.
+L: A half-lit ball looks different as you walk around it.
+H: From new moon to full moon it grows (waxing), then shrinks (waning).
+T: Is the Earth's shadow causing the phases?
+A: No. The shadow causes lunar eclipses only.
+R: One cycle takes about 29½ days.
+# Calendars
+A day comes from Earth's spin, a month from the Moon's cycle, a year from Earth's trip round the Sun.
+Twelve lunar months give about 354 days, so lunisolar calendars add an extra month at times.
+H: This is why some festival dates shift each year.
+R: Satellites, natural or artificial, move round a planet.
+@8-3-11
+# Habitat to ecosystem
+All members of one kind in an area form a population. All populations together form a community. The community with air, water and soil is an ecosystem.
+H: A pond has fish, frogs, plants, mud and water.
+R: Living and non-living parts depend on each other.
+# Food chains and webs
+Green plants are producers. Animals are consumers. Fungi and bacteria are decomposers that return nutrients to soil.
+L: A web: pull one thread and others shake.
+H: Grass → grasshopper → frog → snake → hawk.
+T: What happens if frogs disappear?
+A: Grasshoppers increase and snakes get less food.
+R: Every living thing has a job.
+@8-3-12
+# Why life is possible here
+Earth is at a distance from the Sun where water can stay liquid. It has air to breathe and gravity to hold that air.
+L: Not too hot, not too cold: just right.
+H: The ozone layer blocks harmful ultraviolet rays; Earth's magnetic field shields us from particles from the Sun.
+R: Water, air, suitable warmth.
+# Keeping Earth liveable
+Some greenhouse gases keep Earth warm, but too much of them heats it more and changes the climate.
+H: Plant trees, save electricity, walk or cycle short distances.
+T: Why is a closed car hot in the sun?
+A: It traps heat, somewhat as greenhouse gases do.
+R: Life continues by reproduction, and needs a healthy planet.
