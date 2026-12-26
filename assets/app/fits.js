@@ -25,7 +25,7 @@ HOME.fits=()=>{const w=HOME.who?HOME.who():'';if(!/^(school|exam|parent)$/.test(
  const g=w==='parent'?'':HOME.goal();if(g){const x=HOME.goals[g];return make(0,{g,cat:x.cat,ex:OWN[g]?x.ex:x.cat==='State PSC'?STATES.flatMap(s=>s.exams):XCAT[x.cat].exams,...OWN[g]})}
  const c=mine();if(!c||w==='exam')return null;
  if(c<11)return make(c,{ex:YOUNG.filter(y=>c>=y[1]&&c<=y[2]).map(y=>y[0])});
- const st=HOME.stream();return st?make(c,{...ST[st],st}):null};
+ const st=HOME.stream();return make(c,st?{...ST[st],st}:{ex:['JEE Main','JEE Advanced','NEET UG','CUET UG','CA Foundation','CLAT UG'],ts:/^(jee|neet|ca|cuet)/})};
 /* JEE, NEET, CA and science students: no general knowledge or English cards in the live quiz */
 HOME.plain=()=>{const F=HOME.fits();return !!F&&(/^(jee|neet|ca)$/.test(F.g)||/^pc/.test(F.st))};
 /* a saved question or quiz of another class or exam waits until that choice comes back */
@@ -42,7 +42,7 @@ const _p=V.practice;V.practice=function(){const F=HOME.fits();if(!F)return _p.ap
  if(pf.subj&&pf.mode!=='exam'&&!F.sub(pf.subj))pf={...pf,subj:'',sec:'',chap:''};
  const d=document.createElement('template');d.innerHTML=_p.apply(this,arguments);const $=s=>d.content.querySelector(s),cut=id=>{const e=$('#'+id);if(e)e.closest('div').remove()};
  const m=$('.pv-modes');if(m){const card=(on,act,a,b)=>`<button type="button" class="pv-mode${on?' on':''}" onclick="${esc(act)}" aria-pressed="${on}"><span><b>${a}</b> <span class="s">${b}</span></span></button>`;
-  if((F.c?1:0)+few.length>1)m.innerHTML=(F.c?card(pf.mode!=='exam',"setPf('mode','school')",L('Class','कक्षा')+' '+F.c,L(...ST[F.st].n)):'')+few.map(e=>card(pf.mode==='exam'&&pf.exam===e,`fitExam('${e}')`,...(SAY[e]||[e,'']))).join('');else m.remove()}
+  if((F.c?1:0)+few.length>1)m.innerHTML=(F.c?card(pf.mode!=='exam',"setPf('mode','school')",L('Class','कक्षा')+' '+F.c,L(...(ST[F.st]||{n:['All streams','सभी स्ट्रीम']}).n)):'')+few.map(e=>card(pf.mode==='exam'&&pf.exam===e,`fitExam('${e}')`,...(SAY[e]||[e,'']))).join('');else m.remove()}
  if(pf.mode==='exam'){if(F.g!=='psc')cut('dd_cat');if(few.length)cut('dd_exam');const x=$('#dd_exam');if(x)[...x.options].forEach(o=>{if(o.value&&!F.exam(o.value))o.remove()});if(F.g==='psc'){const k=$('#dd_cat');if(k)[...k.options].forEach(o=>{if(o.value!=='State PSC')o.remove()})}}
  else{cut('dd_cls');cut('dd_stream');const s=$('#dd_subj');if(s)[...s.options].forEach(o=>{if(o.value&&!F.sub(o.value)||F.c>10&&/coming soon/.test(o.text))o.remove()});
   if(F.st==='arts'){const t=$('.ds-top');if(t)t.insertAdjacentHTML('beforeend',`<p class="ds-note">${L('Chapter practice is ready for Economics. For History, Political Science, Geography and more, take a full-length test.','अध्याय का अभ्यास अभी अर्थशास्त्र के लिए तैयार है। इतिहास, राजनीति विज्ञान, भूगोल और अन्य विषयों के लिए पूरा टेस्ट दें।')} <button class="ds-link" type="button" onclick="go('tseries')">${L('Open full-length tests','पूरे टेस्ट खोलें')}</button></p>`)}}
