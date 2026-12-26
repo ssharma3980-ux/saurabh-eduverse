@@ -169,8 +169,8 @@ const sIco=s=>(SUBJ[s]||['📘','#2F8FE8']);
 const SEC={Biology:'#16A34A',Chemistry:'#E0A106',Physics:'#14B8A6'};
 
 /* ============ THEME / BRAND ============ */
-function applyTheme(){const d=store.get('theme','dark')==='dark';document.documentElement.dataset.theme=d?'dark':'light';themeBtn.textContent=d?'☀️':'🌙'}
-function toggleTheme(){store.set('theme',store.get('theme','dark')==='dark'?'light':'dark');applyTheme()}
+function applyTheme(){const d=store.get('theme','light')==='dark';document.documentElement.dataset.theme=d?'dark':'light';themeBtn.textContent=d?'☀️':'🌙'}
+function toggleTheme(){store.set('theme',store.get('theme','light')==='dark'?'light':'dark');applyTheme()}
 function applyBrand(){const b=db.brand();document.documentElement.style.setProperty('--pri',b.pri);brandName.textContent=b.name;brandTag.textContent=b.tag;ftTag.textContent=b.tag;ftName.textContent=b.name;document.title=b.name;
  logoMark.innerHTML=`<img src="${b.logo||LOGO_ICON}" alt="${esc(b.name)} logo">`}
 
@@ -383,7 +383,7 @@ const secOf=q=>q.sec||SEC10[q.chap]||'';
 pf={mode:'school',cls:'',stream:'',subj:'',chap:'',sec:'',cat:'',state:'',exam:'',diff:'',qt:'',num:10,time:0,...(typeof pf==='object'?pf:{})};
 pool=function(){return db.qs().filter(q=>{
  if(pf.mode==='exam'){if(!pf.exam||q.cls!==pf.exam)return false}else{if(pf.cls&&q.cls!==pf.cls)return false}
- return(!pf.subj||q.subj===pf.subj)&&(!pf.sec||secOf(q)===pf.sec)&&(!pf.chap||q.chap===pf.chap)&&(!pf.diff||q.diff===pf.diff)&&qtOk(q)})};
+ return(!pf.subj||q.subj===pf.subj||pf.mode==='exam'&&bioSubj(q.subj)===pf.subj)&&(!pf.sec||secOf(q)===pf.sec)&&(!pf.chap||q.chap===pf.chap)&&(!pf.diff||q.diff===pf.diff)&&qtOk(q)})};
 const QT={board:q=>/Assertion|Case-based|Source-based|Competency|Board-pattern|Exam-pattern/.test(q.type||''),ar:q=>q.type==='Assertion–Reason',case:q=>/Case-based|Source-based/.test(q.type||'')};
 const qtOk=q=>!pf.qt||!QT[pf.qt]||QT[pf.qt](q);
 function setPf(k,v){pf[k]=v;const reset={mode:['cls','stream','subj','sec','chap','cat','state','exam'],cls:['stream','subj','sec','chap'],stream:['subj','sec','chap'],subj:['sec','chap'],sec:['chap'],cat:['state','exam','subj','chap'],state:['exam','subj','chap'],exam:['subj','chap']}[k]||[];reset.forEach(x=>pf[x]='');render()}
@@ -488,9 +488,9 @@ function sylKey(e){const s=e.toLowerCase();if(STATES.some(x=>x.exams.includes(e)
  if(/gd constable|delhi police|rpf constable|rpf si/.test(s))return'sscGD';if(/ssc je/.test(s))return'sscJE';if(/stenographer/.test(s))return'sscSteno';if(/^ssc|selection post|jht/.test(s))return'ssc';
  if(/ntpc|ministerial/.test(s))return'rrbNTPC';if(/group d|paramedical/.test(s))return'rrbD';if(/alp|technician/.test(s))return'rrbALP';if(/rrb je/.test(s))return'rrbJE';
  if(/civil services|indian forest|ies\/iss|geo-scientist|epfo|combined medical|engineering services/.test(s))return'upscPre';
- if(/nda/.test(s))return'nda';if(/cds/.test(s))return'cds';if(/afcat/.test(s))return'afcat';if(/capf/.test(s))return'capf';if(/agniveer|inet|coast guard|territorial/.test(s))return'agniveer';
- if(/rbi grade b|nabard/.test(s))return'rbiB';if(/ po|so$|aao|ado|niacl|lic/.test(' '+s))return'bankPO';if(/clerk|assistant|office assistant/.test(s))return'bankClerk';
- if(/ctet paper 1/.test(s))return'ctet1';if(/ctet paper 2/.test(s))return'ctet2';if(/ugc net|csir net/.test(s))return'ugcnet';if(/kvs|nvs|dsssb/.test(s))return'kvs';if(/tet\b|\btat\b|reet|\btre\b/.test(s))return'tet';
+ if(/\bnda\b/.test(s))return'nda';if(/cds/.test(s))return'cds';if(/afcat/.test(s))return'afcat';if(/capf/.test(s))return'capf';if(/agniveer|inet|coast guard|territorial/.test(s))return'agniveer';
+ if(/rbi grade b|nabard/.test(s))return'rbiB';if(/ po| so$|aao|ado|niacl|lic/.test(' '+s))return'bankPO';if(/clerk|assistant|office assistant/.test(s))return'bankClerk';
+ if(/ctet paper 1/.test(s))return'ctet1';if(/ctet paper 2/.test(s))return'ctet2';if(/ugc net|csir net/.test(s))return'ugcnet';if(/kvs|\bnvs|dsssb/.test(s))return'kvs';if(/tet\b|\btat\b|reet|\btre\b/.test(s))return'tet';
  if(/^cat$/.test(s))return'cat';if(/xat|cmat|^mat$|snap|nmat|mba cet/.test(s))return'mba';if(/clat|ailet|law/.test(s))return'clat';
  if(/jee|bitsat|viteee|mht cet|gujcet|kcet|wbjee|comedk/.test(s))return'jeeMain';if(/neet|ini-cet|aiims/.test(s))return'neet';if(/cuet/.test(s))return'cuetUG';if(/gate|jam/.test(s))return'gate';if(/nest|iiser/.test(s))return'sciEntrance';
  if(/ca foundation|cseet|cma/.test(s))return'ca';if(/nid|nift|uceed|ceed|nata/.test(s))return'design';if(/jnvst|nmms/.test(s))return'jnvst';if(/aissee/.test(s))return'aissee';if(/ioqm|nse|nso|imo/.test(s))return'olympiad';
@@ -498,9 +498,13 @@ function sylKey(e){const s=e.toLowerCase();if(STATES.some(x=>x.exams.includes(e)
  if(STATES.some(x=>x.exams.includes(e)))return'statePSC';return null}
 const sylFor=e=>SYL[sylKey(e)]||null;
 
-/* practice (exam mode): section + topic dropdowns from the syllabus */
+/* an exam with a large question bank (NEET, JEE, CA Foundation) lists the subjects and chapters of its own questions, so every choice finds some; the others list the syllabus */
+const bioSubj=s=>/^Biology/.test(s)?'Biology':s;
+function bankTopics(e){const m={};let n=0;db.qs().forEach(q=>{if(q.cls===e){n++;const t=m[bioSubj(q.subj)]=m[bioSubj(q.subj)]||{};t[q.chap]=(t[q.chap]||0)+1}});
+ return n<150?null:Object.fromEntries(Object.entries(m).map(([k,t])=>[k,Object.keys(t).filter(c=>c&&t[c]>4).sort((a,b)=>a.localeCompare(b))]))}
+/* practice (exam mode): section + topic dropdowns */
 const _prac=V.practice;
-V.practice=()=>{let h=_prac();if(pf.mode!=='exam'||!pf.exam)return h;const s=sylFor(pf.exam);if(!s)return h;
+V.practice=()=>{let h=_prac();if(pf.mode!=='exam'||!pf.exam)return h;const s=bankTopics(pf.exam)||sylFor(pf.exam);if(!s)return h;
  const secs=Object.keys(s);const tops=pf.subj&&s[pf.subj]?s[pf.subj]:[];
  const sel=`<div class="row" style="margin-top:4px"><div>${dd('subj','Section / subject',secs,'All sections')}</div>
   <div>${pf.subj?dd('chap','Topic',tops,'All topics'):'<label>Topic</label><select disabled aria-label="Topic"><option>Select a section first</option></select>'}</div></div>
@@ -1933,8 +1937,9 @@ if(typeof llMark==='function'){const _m=llMark;llMark=function(ok,q){_m(ok,q);gA
   if(ev.lllesson||ev.llpass)gAward(ev.lllesson?50:200,ev)}}
 
 /* ---------- 2. daily quiz + deeper analysis ---------- */
-function dailyItems(){const u=db.user();const goal=(u&&(u.cls||u.goal))||'';let p=db.qs().filter(q=>q.type!=='Picture');
- if(goal){const f=p.filter(q=>q.cls===goal);if(f.length>=5)p=f}
+function dailyItems(){const u=db.user();let goal=(u&&(u.cls||u.goal))||'';let p=db.qs().filter(q=>q.type!=='Picture');
+ /* the visitor's own class or exam comes first (fits.js) */
+ const F=window.HOME&&HOME.fits?HOME.fits():null;if(F){const f=p.filter(F.q);if(f.length>=10){p=f;goal=F.g||F.c+F.st}}else if(goal){const f=p.filter(q=>q.cls===goal);if(f.length>=5)p=f}
  const r=gRng(gHash('daily'+gDay()+goal));const a=p.slice().sort((x,y)=>x.id<y.id?-1:1);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,10)}
 function startDaily(){const it=dailyItems();if(!it.length){alert(t('noQ'));return}const d=new Date();startQuiz(it,'🗓️ Daily Quiz · '+d.toLocaleDateString('en-IN',{day:'numeric',month:'short'}),{keep:true,mins:0});quiz.daily=true}
 /* time spent on each question */
@@ -1979,7 +1984,7 @@ const LQAV=['🦁','🐯','🐼','🦊','🐸','🐵','🦄','🐙','🐧','🦉
 const LQTEAMS=[['Team Neem','🌳'],['Team Mango','🥭'],['Team Lotus','🪷'],['Team Peacock','🦚']];
 let _ac=null;function lqBeep(f,ms,type){if(store.get('lqMute',false))return;try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();const o=_ac.createOscillator(),g=_ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.08,_ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,_ac.currentTime+ms/1000);o.connect(g).connect(_ac.destination);o.start();o.stop(_ac.currentTime+ms/1000)}catch(e){}}
 function lqChime(ok){ok?[523,659,784].forEach((f,i)=>setTimeout(()=>lqBeep(f,180),i*110)):lqBeep(196,300,'triangle')}
-function lqSrc(){if(LQ.set.src==='gk'){const sel=LQ.set.gk&&LQ.set.gk.length?LQ.set.gk:GK.map(t=>t.id);const lvI={easy:0,std:1,adv:2}[LQ.set.lv];return {cls:[],sub:[],pool:[].concat(...GK.filter(t=>sel.includes(t.id)).map(t=>t.q.filter(r=>lvI===undefined||r[0]===lvI)))}}const all=db.qs().filter(q=>q.type!=='Picture'&&q.o&&q.o.length===4);const cls=uniq(all.map(q=>q.cls));const s=LQ.set;const sub=uniq(all.filter(q=>!s.cls||q.cls===s.cls).map(q=>q.subj));
+function lqSrc(){if(LQ.set.src==='gk'){const sel=LQ.set.gk&&LQ.set.gk.length?LQ.set.gk:GK.map(t=>t.id);const lvI={easy:0,std:1,adv:2}[LQ.set.lv];return {cls:[],sub:[],pool:[].concat(...GK.filter(t=>sel.includes(t.id)).map(t=>t.q.filter(r=>lvI===undefined||r[0]===lvI)))}}const F=window.HOME&&HOME.fits?HOME.fits():null;const all=db.qs().filter(q=>q.type!=='Picture'&&q.o&&q.o.length===4&&(!F||F.q(q)));const cls=uniq(all.map(q=>q.cls));const s=LQ.set;if(F&&s.cls&&!cls.includes(s.cls)){s.cls='';s.subj=''}const sub=uniq(all.filter(q=>!s.cls||q.cls===s.cls).map(q=>q.subj));
  const pool=all.filter(q=>(!s.cls||q.cls===s.cls)&&(!s.subj||q.subj===s.subj)&&(!s.lv||(q.diff||'std')===s.lv));return {cls,sub,pool}}
 const LQLV=[['','🎯','Mixed','Easy → hard'],['easy','🟢','Basic','Easy questions'],['std','🔵','Standard','Normal level'],['adv','🟣','High level','Hard questions']];
 function lqGkLevel(ids,l,n){const out=[];GK.filter(t=>ids.includes(t.id)).forEach(t=>t.q.forEach((r,i)=>{if(r[0]===l)out.push([t,i])}));return shuffle(out).slice(0,n).map(([t,i])=>gkItem(t,i))}

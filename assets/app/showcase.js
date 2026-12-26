@@ -36,7 +36,8 @@ const S={
  <h3>${L('Teaching exams','शिक्षक परीक्षाएँ')}</h3><div class="sc-l">${Object.keys(TX).map(k=>`<button type="button" onclick="openTx('${k}')"><b>${L(...TX[k].n)}</b><span>${L(...TX[k].d)}</span></button>`).join('')}</div>
  <h3>${L('Strengthen your subject','अपना विषय मज़बूत करें')}</h3>${subj()}</section>`};
 const SHOW={guest:['mypath','school','exam','teacher'],school:['mypath'],parent:['mypath'],exam:['exam'],teacher:['teacher']};
-const list=()=>(SHOW[HOME.who()]||[]).map(k=>S[k]()).join('');
+/* an exam student who has named the exam has no use for the other exams */
+const list=()=>(HOME.who()==='exam'&&HOME.goal()?[]:SHOW[HOME.who()]||[]).map(k=>S[k]()).join('');
 const _h=V.home;V.home=function(){const h=_h.apply(this,arguments);if(h.includes('wh-start'))return h;const i=h.indexOf('<section class="wh-all">'),j=i<0?h.lastIndexOf('</div>'):i;return h.slice(0,j)+list()+h.slice(j)};
 document.head.insertAdjacentHTML('beforeend',`<style>
 .sc-mp{display:grid;align-items:center;min-height:clamp(300px,34vw,440px);border-radius:var(--r3);color:#fff;background:linear-gradient(90deg,#020409 18%,#02040999 52%,#02040900 78%),#020409 url(mypath/cine/earth.webp) 100% 50%/auto 118% no-repeat;padding:clamp(24px,4vw,64px)}

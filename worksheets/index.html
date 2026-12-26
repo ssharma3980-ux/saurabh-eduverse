@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(JSON.parse(localStorage.getItem('se_theme'))==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Worksheets and Chapter Pre-Board Papers: CBSE Class 10, JEE Main, NEET · Saurabh Eduverse</title>
 <meta name="description" content="Free printable worksheets and chapter-wise pre-board papers with marking schemes: CBSE Class 10 Science and Mathematics (2026-27 pattern), with JEE Main and NEET UG worksheets. By Saurabh Eduverse.">
@@ -10,7 +11,7 @@
 <meta name="theme-color" content="#0b1a3a">
 <style>
 :root{--bg:#f4f7fd;--card:#fff;--ink:#14203a;--dim:#5b6684;--line:#dde3f0;--acc:#1f57c0;--ok:#147038;--warn:#c27c0e;--ans:#eef7f1;--ansl:#147038}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#121b2e;--ink:#e8eefc;--dim:#9fb0d0;--line:#24314d;--acc:#6aa5ff;--ok:#43d17f;--warn:#f0b24a;--ans:#10261b;--ansl:#43d17f}}
+[data-theme=dark]{--bg:#0b1220;--card:#121b2e;--ink:#e8eefc;--dim:#9fb0d0;--line:#24314d;--acc:#6aa5ff;--ok:#43d17f;--warn:#f0b24a;--ans:#10261b;--ansl:#43d17f}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
 a{color:var(--acc)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 header{background:linear-gradient(135deg,#0b1a3a,#1d3f8f);color:#fff;padding:18px 16px 22px}
@@ -27,7 +28,7 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .small{font-size:13px;color:var(--dim)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .ch .sec{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
-.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:9px 14px;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:9px 14px;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}[data-theme=dark] .btn,[data-theme=dark] .tab[aria-current]{color:#071738}
 .btn.ghost{background:transparent;color:var(--acc);border:2px solid var(--acc)}
 .wsn{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
 .wsn a{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;padding:6px 0;text-decoration:none;font-weight:700;font-size:14px;background:var(--bg)}
@@ -49,7 +50,7 @@ label.tg{display:flex;gap:6px;align-items:center;font-weight:700;cursor:pointer}
 .or{text-align:center;font-weight:700;margin:6px 0}
 .part{margin-top:6px}
 .ans{display:none;background:var(--ans);color:inherit;border-left:4px solid var(--ansl);padding:8px 10px;margin-top:6px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:14.5px;white-space:pre-wrap;border-radius:6px}
-@media (prefers-color-scheme:dark){.paper .ans{background:#eef7f1;color:#0f2a1a}}
+[data-theme=dark] .paper .ans{background:#eef7f1;color:#0f2a1a}
 .show .ans{display:block}
 .src{font-size:13px;color:var(--dim);margin-top:14px}
 .note{border-left:4px solid var(--warn);padding:8px 12px;background:color-mix(in srgb,var(--warn) 10%,transparent);border-radius:8px;margin:10px 0}
@@ -58,7 +59,7 @@ footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;colo
 @media print{header,footer,.bar,.tabs,.noprint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.paper{border:0;padding:0;font-size:12.5pt}.ans{background:#fff!important;border-left:2px solid #555}}
 </style>
 <link rel="stylesheet" href="../assets/brand.css?v=2">
-<script src="../assets/brand.js?v=4" defer></script>
+<script src="../assets/brand.js?v=f59d75b9" defer></script>
 <link rel="canonical" href="https://saurbheduverse.in/worksheets/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Saurabh Eduverse">
@@ -82,6 +83,7 @@ footer{max-width:1000px;margin:0 auto;padding:10px 16px 40px;font-size:13px;colo
 <footer>All questions are original practice material written for Saurabh Eduverse, with worked answers that were checked by computation where they involve numbers. Teacher review is in progress, so please report any slip. <a href="../exam-library/">Exam Library</a> · <a href="../">Back to Saurabh Eduverse</a></footer>
 <script src="data/cbse10-index.js?v=3"></script>
 <script src="data/exam-index.js?v=1"></script>
+<script src="../assets/fit.js?v=a321a117"></script>
 <script>
 (function(){
 const V=document.getElementById('view'),TB=document.getElementById('tabs');
@@ -90,7 +92,8 @@ const IDX=window.WS_CBSE10||{chapters:[]};
 const SRC='';
 let cache={},state={ans:false};
 function loadData(key){return new Promise((ok,no)=>{if(window.WS_DATA&&window.WS_DATA[key])return ok(window.WS_DATA[key]);const s=document.createElement('script');s.src='data/'+key+'.js?v=81'+(window.WS_EXAM&&WS_EXAM.updated||1);s.onload=()=>ok((window.WS_DATA||{})[key]);s.onerror=no;document.head.appendChild(s)})}
-function tabs(cur){const T=[['cbse10','CBSE Class 10'],['jee','JEE Main'],['neet','NEET UG']];TB.innerHTML=T.map(([k,t])=>`<a class="tab" href="#${k}" ${k===cur?'aria-current="page"':''}>${t}</a>`).join('')}
+const OWN=window.SE_FIT&&SE_FIT.ws;
+function tabs(cur){const T=[['cbse10','CBSE Class 10'],['jee','JEE Main'],['neet','NEET UG']].filter(t=>!OWN||OWN.includes(t[0]));TB.hidden=T.length<2;TB.innerHTML=T.map(([k,t])=>`<a class="tab" href="#${k}" ${k===cur?'aria-current="page"':''}>${t}</a>`).join('')}
 function home(){tabs('cbse10');const by={Science:[],Mathematics:[]};IDX.chapters.forEach(c=>(by[c.subject]=by[c.subject]||[]).push(c));
  const nq=IDX.chapters.reduce((a,c)=>a+c.nq,0);
  V.innerHTML=`<div class="card" style="border:2px solid var(--acc)"><h2>New: full pre-board papers for Board Exam 2027</h2><p class="small">5 full-syllabus 80-mark papers each in Science, Mathematics and Social Science, in the 2026-27 board pattern, with complete marking schemes.</p><a class="btn" href="../preboard/">Open the pre-board papers</a></div><div class="card"><h2>CBSE Class 10 board: chapter worksheets and pre-board papers</h2>
@@ -157,6 +160,7 @@ function route(){const h=decodeURIComponent(location.hash.slice(1));const p=h.sp
  if((p[0]==='jee'||p[0]==='neet')&&p[1]&&/^w\d+$/.test(p[2]||'')&&(EX[p[0]]||[]).some(u=>u.key===p[1]))return exPaper(p[0],p[1],+p[2].slice(1));
  if(p[0]==='jee'||p[0]==='neet')return exHome(p[0]);
  if(p[0]==='cbse10'&&p[1]&&p[2]&&/^(pre|w([1-9]|1\d|20))$/.test(p[2])&&IDX.chapters.some(c=>c.slug===p[1]))return paper('cbse10-'+p[1],p[1],p[2]);
+ if(OWN&&OWN[0]!=='cbse10')return exHome(OWN[0]);
  home()}
 addEventListener('hashchange',route);route();
 })();
