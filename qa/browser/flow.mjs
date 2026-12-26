@@ -5,7 +5,7 @@ import { chromium } from 'playwright';
 const BASE=process.env.BASE||'http://127.0.0.1:8099';
 const b=await chromium.launch({executablePath:process.env.CHROME||undefined,args:['--no-sandbox']});
 const errors=[];
-async function open(path,w=390,h=844){const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'});await c.addInitScript(()=>{if(!localStorage.se_who)localStorage.se_who='"teacher"'});const g=await c.newPage();g.on('pageerror',e=>errors.push(path+': '+e.message));
+async function open(path,w=390,h=844){const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'});await c.addInitScript(()=>{sessionStorage.se_in=Date.now();if(!localStorage.se_who)localStorage.se_who='"teacher"'});const g=await c.newPage();g.on('pageerror',e=>errors.push(path+': '+e.message));
  await g.goto(BASE+path,{waitUntil:'load'});await g.waitForFunction(()=>window.HOME&&document.querySelector('#app .ds,#app h1,#app h2'));return g}
 const at=g=>g.evaluate(()=>({view,url:location.search,title:document.title}));
 const tests={

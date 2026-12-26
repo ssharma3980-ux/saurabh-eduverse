@@ -14,8 +14,10 @@
 
 ## Rules
 
-1. A first visit starts with "Welcome to Saurabh Eduverse" and the question "Who are you?", in front of the robot guide and the school, and nothing else. It shows one drop-down menu with the five choices, a second one for the class or exam when it is needed, and the button "Enter the school". All of it fits on one phone screen.
-2. The choice is remembered on the device and can be changed from the drop-down menus at the top of the home and More pages, the footer and the account menu.
+1. Every visit to the front page starts with "Welcome to Saurabh Eduverse" and the question "Who are you?", in front of the robot guide and the school, and nothing else. It shows one drop-down menu with the five choices, a second one for the class or exam when it is needed, and the button "Enter the school". All of it fits on one phone screen.
+2. The answer opens the site that fits. By touch or mouse the last answer opens it at once; with the keyboard, where the arrow keys move through the answers, the button does. A returning visitor finds the last answer filled in and only presses the button.
+   - A visit lasts as long as the tab, or until an hour away. Moving between pages, Back and a reload do not ask again. A direct link (`?go=`, `?who=`) counts as in.
+   - The drop-down menus at the top of the home and More pages open another visitor's site at once, with the film. If the class or exam is not known yet, the question asks for it first and the earlier choice stays until it is answered. The footer and the account menu also lead to the question.
 3. A home page opens with one main step and a few more, then "More for you": the tiles listed for that visitor in `SEE` in `who.js`. Some appear only for certain classes. A guest gets the full list of sections, classes, mocks, exams and official papers.
 4. The menu, the phone bar, More and the footer follow the same choice. Each filtered page has one link to see the whole site as a guest.
 5. A direct link still opens for someone who has not chosen, with the full menu. Search engines read the same pages as before.
@@ -26,7 +28,7 @@
 ## The opening film
 
 - A robot guide waves in a library of the future while the question is asked. The answer starts a walk of about five seconds: past the robot, through the glowing atom core that floats in the gate, along a corridor of light, into the classroom, where the board fills the screen and shows the name of the page that opens. The home page is ready underneath from the start.
-- Skip, Escape and Back end it. It plays only when a choice is made, so a returning visitor goes straight home.
+- Skip, Escape and Back end it. It plays when the question is answered and when another visitor is chosen in the menu on the home page, there with a quicker wave.
 - The picture that shows first is the film's first frame. The film loads after the page, in a wide and a tall version, and not with reduced motion, data saving or a 2G network. There the page simply opens. If the film is late, the visitor waits at most 2.5 seconds.
 - The robot, the school and the rooms are our own 3D scene: `tools/film/school.py` (Blender) draws the frames and `tools/film/make.sh` turns them into the files in `school/`. No outside models, pictures or AI video.
 
@@ -40,4 +42,4 @@ Panels cut at two corners like the robot's shell, thin lines of light, and Rajdh
 
 ## Where
 
-`assets/app/who.js` (choice, homes, menus, More), `assets/app/opening.js` (the opening film), the last part of `assets/design.css`, and the early copy in `index.html`. Saved as `se_who`, `se_goal`, `se_cls` and `se_sg` (the exam a school student chose). Checked by `qa/browser/who.mjs` and `qa/browser/opening.mjs`.
+`assets/app/who.js` (choice, homes, menus, More), `assets/app/opening.js` (the opening film), the last part of `assets/design.css`, and the early copy in `index.html`. Saved on the device as `se_who`, `se_goal`, `se_cls` and `se_sg` (the exam a school student chose), and in the tab as `se_in` (when the visit was last active). Checked by `qa/browser/who.mjs` and `qa/browser/opening.mjs`.

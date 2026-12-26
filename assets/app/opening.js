@@ -1,5 +1,5 @@
 /* Saurabh Eduverse: the opening film. A robot guide waves in front of a school of the future while the first question is asked. The answer
-   starts the walk: past the robot, through the ring gate and a corridor of light, into the classroom, where the board becomes the visitor's home page.
+   starts the walk (and so does another choice in the menu on the home page): past the robot, through the ring gate and a corridor of light, into the classroom, where the board becomes the visitor's home page.
    The home page is ready underneath the whole time. The picture in /school shows at once and is the film's first frame. The film loads after it, and not
    with reduced motion, data saving or a very slow network: there the page simply opens. Skip, Escape and Back end it. Loads after who.js.
    The film is ours, made in Blender by tools/film/. */
@@ -23,7 +23,8 @@ function ready(){if(stage||!can())return;const m=matchMedia('(max-aspect-ratio:1
  document.body.prepend(stage)}
 function end(){const f=film;if(!f)return;film=null;clearTimeout(f.t);removeEventListener('keydown',f.key);removeEventListener('popstate',end);f.rest.forEach(e=>e.inert=false);document.documentElement.classList.remove('s3d-film');
  const app=document.getElementById('app');app.tabIndex=-1;app.focus({preventScroll:true});if(stage)stage.classList.add('out');setTimeout(()=>{if(!film){drop();if(asks())soon()}},750)}
-HOME.film=(who,open)=>{if(film)return;if(!can()||!stage)return open();
+HOME.film=(who,open)=>{if(film)return;if(!can())return open();if(stage&&stage.classList.contains('out'))drop();
+ if(!stage){ready();vid.playbackRate=vid.defaultPlaybackRate=1.6} /* from the menu on the home page: the wave is quicker */
  film={rest:[...document.querySelectorAll('body>header,body>.wrap,body>footer,body>.bnav')],key:e=>{if(e.key==='Escape')end()},t:0,on:false};const f=film;
  stage.classList.add('film');stage.insertAdjacentHTML('beforeend',`<p aria-hidden="true"></p><button type="button">${G('Skip','छोड़ें','છોડો')}</button>`);const b=stage.lastChild;b.onclick=end;
  open();document.documentElement.classList.add('s3d-film');f.rest.forEach(e=>e.inert=true);b.focus({preventScroll:true});addEventListener('keydown',f.key);addEventListener('popstate',end);

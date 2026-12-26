@@ -1,7 +1,8 @@
 /* Saurabh Eduverse: the first choice, and a site that fits it.
-   A new visitor is welcomed and says who they are once: school student, competitive exam student, teacher, parent or guest. opening.js then plays the opening film.
+   Every visit to the front page starts with the welcome question: school student, competitive exam student, teacher, parent or guest. The last answer is
+   filled in for a returning visitor. The answer opens the site that fits: opening.js plays the opening film into it. A visit lasts as long as the tab, or an hour away.
    The home page, the menu and the More page then show only what fits. A guest sees everything, and anyone can switch to Guest.
-   Saved on the device: se_who (school, exam, teacher, parent, guest), se_goal (exam goal), se_cls (class), se_sg (exam a school student prepares for).
+   Saved on the device: se_who (school, exam, teacher, parent, guest), se_goal (exam goal), se_cls (class), se_sg (exam a school student prepares for). In the tab: se_in (the visit has started).
    Links: ?go=start shows the choice; ?who=teacher, ?who=school&c=8 or ?who=exam&g=ssc makes it.
    This tidies what is shown. It is not a login and protects nothing. Specification: docs/VISITOR_CHOICE.md. */
 (function(){
@@ -38,13 +39,26 @@ const gName=g=>GOALS[g].n[uxHi()?1:0];
 /* ---------- choosing ---------- */
 const fit=()=>{const w=who();if(w==='exam'||also()){const g=GOALS[goal()];if(g)pf={...pf,mode:'exam',cat:g.cat,state:'',exam:g.ex[0]||'',subj:'',chap:''}}
  else if(w)pf={...pf,mode:'school',exam:'',cat:'',subj:'',chap:'',cls:mine()?'Class '+mine():pf.cls}};
-window.chooseWho=r=>{store.set('who',r);fit();go('home');scrollTo(0,0);return false};
+/* a visit: the front page asks until the visitor is in. A direct link, or a page opened from the menu, counts as in */
+const VISIT=36e5;let inside=false;
+const stay=()=>{if(inside)try{sessionStorage.setItem('se_in',Date.now())}catch(e){}};
+const enter=()=>{inside=true;stay()};
+try{inside=Date.now()-(+sessionStorage.getItem('se_in')||0)<VISIT}catch(e){}
+addEventListener('pagehide',stay);
+window.chooseWho=r=>{store.set('who',r);draft='';enter();fit();go('home');scrollTo(0,0);return false};
+/* another visitor from the menu on the home page: the film opens that visitor's site; a missing class or exam is asked first */
+window.switchWho=r=>{const sg=BOTH.includes(store.get('sg',''));if(r==='exam'&&!Object.hasOwn(GOALS,store.get('goal',''))&&sg)store.set('goal',store.get('sg',''));
+ if((asksClass(r)&&!mine()&&!(r==='school'&&sg))||(r==='exam'&&!Object.hasOwn(GOALS,store.get('goal','')))){draft=r;go('start');scrollTo(0,0);return}
+ const open=()=>chooseWho(r);HOME.film?HOME.film(r,open):open()};
 window.chooseGoal=g=>{if(!Object.hasOwn(GOALS,g))return go('exams');store.set('goal',g);fit();go('home');scrollTo(0,0)};
 window.pickClass=c=>{store.set('cls',+c);store.set('sg','');pf={...pf,cls:+c?'Class '+c:'',subj:'',chap:''};render();scrollTo(0,0)};
 window.pickSchool=v=>{if(!BOTH.includes(v))return pickClass(v);store.set('sg',v);fit();render();scrollTo(0,0)};
-/* the choice screen: the second menu follows the first */
-let draft='';
-window.whoPick=v=>{draft=Object.hasOwn(ROLES,v)?v:'';const f=document.querySelector('.wh-form');if(f){f.elements.who.value=draft;f.querySelector('.wh-2').innerHTML=second(draft)}};
+/* the choice screen: the second menu follows the first. By touch or mouse the last answer opens the site at once; with the keyboard,
+   where the arrow keys move through the answers, the button does */
+let draft='',tap=false;
+addEventListener('pointerdown',()=>{tap=true},true);addEventListener('keydown',()=>{tap=false},true);
+window.lastPick=f=>{if(tap&&f)f.requestSubmit()};
+window.whoPick=v=>{draft=Object.hasOwn(ROLES,v)?v:'';const f=document.querySelector('.wh-form');if(f){f.elements.who.value=draft;f.querySelector('.wh-2').innerHTML=second(draft);if(draft&&!second(draft))lastPick(f)}};
 window.startWith=f=>{const d=new FormData(f),w=d.get('who'),b=BOTH.includes(d.get('c'))?d.get('c'):'',c=+d.get('c')||0,g=d.get('g');if(!Object.hasOwn(ROLES,w||''))return false;
  if((asksClass(w)&&!c&&!b)||(w==='exam'&&!g)){whoPick(w);const n=document.querySelector('.wh-2 select');if(n)n.focus();return false}
  draft='';if(c)store.set('cls',c);if(w==='school')store.set('sg',b);if(g&&Object.hasOwn(GOALS,g))store.set('goal',g);const open=()=>{chooseWho(w);if(g==='other')go('exams')};if(HOME.film)HOME.film(w,open);else open();return false};
@@ -69,8 +83,8 @@ const classes=c=>Array.from({length:12},(_,i)=>opt(i+1,klass()+' '+(i+1),c===i+1
 const both=g=>BOTH.map(k=>opt(k,gName(k),k===g)).join('');
 const goals=g=>Object.keys(GOALS).map(k=>opt(k,gName(k),k===g)).join('')+opt('other',G('Another exam','दूसरी परीक्षा','બીજી પરીક્ષા'));
 const blank=on=>`<option value=""${on?' selected':''} disabled>${G('Choose','चुनें','પસંદ કરો')}</option>`;
-const second=w=>asksClass(w)?w==='school'?menu(G('Class or exam','कक्षा या परीक्षा','ધોરણ અથવા પરીક્ષા'),'name="c" required',blank(!mine()&&!also())+classes(also()?0:mine())+both(also()),1):menu(G('My child is in','मेरा बच्चा है','મારું બાળક છે'),'name="c" required',blank(!mine())+classes(mine()),1):w==='exam'?menu(G('Exam','परीक्षा','પરીક્ષા'),'name="g" required',blank(!goal())+goals(goal()),1):'';
-const bar=()=>{const w=who(),c=mine();return `<div class="wh-bar">${crest(I[w])}${menu(L('I am a','मैं हूँ'),'onchange="chooseWho(this.value)"',kinds(w,SHORT))}${w==='school'&&(c||also())?menu(L('Class or exam','कक्षा या परीक्षा'),'onchange="pickSchool(this.value)"',(c?'':blank(0))+classes(also()?0:c)+both(also())):asksClass(w)&&c?menu(klass(),'onchange="pickClass(this.value)"',classes(c)):w==='exam'&&goal()?menu(L('Exam','परीक्षा'),'onchange="chooseGoal(this.value)"',goals(goal())):w==='teacher'?menu(L('Open a class','कक्षा खोलें'),'onchange="openClass(this.value)"',`<option value="" selected disabled>${klass()}</option>`+classes(0)):''}</div>`};
+const second=w=>asksClass(w)?w==='school'?menu(G('Class or exam','कक्षा या परीक्षा','ધોરણ અથવા પરીક્ષા'),'name="c" required onchange="lastPick(this.form)"',blank(!mine()&&!also())+classes(also()?0:mine())+both(also()),1):menu(G('My child is in','मेरा बच्चा है','મારું બાળક છે'),'name="c" required onchange="lastPick(this.form)"',blank(!mine())+classes(mine()),1):w==='exam'?menu(G('Exam','परीक्षा','પરીક્ષા'),'name="g" required onchange="lastPick(this.form)"',blank(!goal())+goals(goal()),1):'';
+const bar=()=>{const w=who(),c=mine();return `<div class="wh-bar">${crest(I[w])}${menu(L('I am a','मैं हूँ'),'onchange="switchWho(this.value)"',kinds(w,SHORT))}${w==='school'&&(c||also())?menu(L('Class or exam','कक्षा या परीक्षा'),'onchange="pickSchool(this.value)"',(c?'':blank(0))+classes(also()?0:c)+both(also())):asksClass(w)&&c?menu(klass(),'onchange="pickClass(this.value)"',classes(c)):w==='exam'&&goal()?menu(L('Exam','परीक्षा'),'onchange="chooseGoal(this.value)"',goals(goal())):w==='teacher'?menu(L('Open a class','कक्षा खोलें'),'onchange="openClass(this.value)"',`<option value="" selected disabled>${klass()}</option>`+classes(0)):''}</div>`};
 const today=()=>window.LEARN?LEARN.today():'';
 /* what each visitor sees: names from the list in home.js. A guest has no list and sees everything */
 const c0=()=>mine()||0,on=(a,b,k)=>c0()>=a&&c0()<=b?k:'';
@@ -148,17 +162,17 @@ const icoN=i=>i.replace('<svg ','<svg width="24" height="24" ');
 UXN.games=UXN.games||icoN(IC.play);UXN.progress=UXN.progress||icoN(IC.chart);UXN.exams=UXN.exams||icoN(IC.paper);UXN.test=UXN.test||icoN(IC.paper);
 Object.assign(T.en,{games:'Games',ncert:'NCERT'});Object.assign(T.hi,{games:'गेम',ncert:'NCERT'});if(T.gu)Object.assign(T.gu,{games:'ગેમ',ncert:'NCERT'});
 function dress(){NAV.splice(0,NAV.length,...(TOPS[who()]||(()=>TOP))().map(k=>[k,UXN[k]||'']));HOME.bar.splice(0,HOME.bar.length,...(LOWS[who()]||(()=>LOW))());document.body.dataset.who=who()}
-const _r=render;render=function(){dress();return _r.apply(this,arguments)};
+const _r=render;render=function(){if(who()&&!/^(home|start|login)$/.test(view))enter();stay();dress();return _r.apply(this,arguments)};
 
 /* ---------- More: every section for a guest, what fits for the others ---------- */
 V.all=()=>full()?all():V.more();HOME.title.all=()=>L('Every section','सभी भाग');HOME.title.start=()=>L('Choose how you use the site','साइट का उपयोग चुनें');
 V.more=()=>`<div class="ds">${who()?bar():''}<section><h1>${t('more')}</h1>${full()?HOME.every():only()+asGuest()+'</section>'}
  <section class="wh-end">${who()?'':`<button class="ds-link" type="button" onclick="go('start')">${L('Choose how you use the site','साइट का उपयोग चुनें')}</button>`}<a class="ds-link" href="about.html">${L('About Saurabh Sir','सौरभ सर के बारे में')}</a><a class="ds-link" href="contact.html">${L('Contact','संपर्क')}</a></section></div>`;
 V.start=()=>`<div class="ds">${pick()}</div>`;
-HOME.hero=pick;V.home=()=>HOMES[who()]?HOMES[who()]():V.start();
-HOME.who=who;
+HOME.hero=pick;V.home=()=>inside&&HOMES[who()]?HOMES[who()]():V.start();
+HOME.who=who;HOME.asks=()=>!inside||!who();
 
 /* ---------- links: ?who=parent, ?who=school&c=8 ---------- */
-try{const p=new URLSearchParams(location.search),w=p.get('who');if(Object.hasOwn(ROLES,w||'')){store.set('who',w);const c=+p.get('c');if(c>=1&&c<=12)store.set('cls',c);const g=p.get('g');if(w==='school')store.set('sg',BOTH.includes(g)?g:'');else if(Object.hasOwn(GOALS,g||''))store.set('goal',g);history.replaceState({v:'home'},'',location.pathname)}}catch(e){}
+try{const p=new URLSearchParams(location.search),w=p.get('who');if(p.has('go')||location.hash)enter();if(Object.hasOwn(ROLES,w||'')){store.set('who',w);enter();const c=+p.get('c');if(c>=1&&c<=12)store.set('cls',c);const g=p.get('g');if(w==='school')store.set('sg',BOTH.includes(g)?g:'');else if(Object.hasOwn(GOALS,g||''))store.set('goal',g);history.replaceState({v:'home'},'',location.pathname)}}catch(e){}
 fit();HOME.boot();
 })();
