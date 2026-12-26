@@ -1,5 +1,26 @@
 # Changelog
 
+## 26 December 2026: the starting page opens the site by choice, on every visit
+
+The owner's phone had remembered an old choice, so the site skipped the question and opened the parents' page.
+
+- Every visit to the front page starts with the welcome question. The last answer is already filled in, so a returning visitor presses one button.
+- On a phone or with a mouse, the last answer opens the matching site at once, with the opening film.
+- Another choice in the menu on the home page opens that visitor's site with the film. A missing class or exam is asked first.
+- Moving between pages, Back, a reload and direct links do not ask again. After an hour away the question comes back.
+
+## 26 December 2026: the robotic school and the next generation look
+
+The owner asked for a welcome question first and a 3D film opening, then for a realistic, robotic, more advanced theme for a school of the AI era.
+
+- The first screen says "Welcome to Saurabh Eduverse" and asks who the visitor is, while a robot guide waves in a library of the future.
+- The answer starts a film: past the robot, through a gate of light into the classroom, where the board becomes the visitor's home page. It can be skipped.
+- A glowing atom core floats in the school gate, and the whole dark look takes its electric blue. The core is an original design: a nucleus with three electron orbits.
+- Each home page has its own room as its main picture: classroom, exam room, teacher's room, parents' corner and library.
+- New look on every page of the main app: deep navy panels with cut corners, lines of light, a new heading type. Dark is now the first look; the light look stays one tap away and is remembered.
+- Visitors who asked for less motion or data saving get a picture and the page at once.
+- On phones the language box no longer covers the name.
+
 ## 26 December 2026: everything back in view
 
 The owner asked that everything that was there before stays, with only the theme changed.
