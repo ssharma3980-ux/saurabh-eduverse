@@ -45,13 +45,33 @@ def read(f):
 B={f'{c}-{i}':json.load(open(f'{O}c{c}-{i}.json',encoding='utf8')) for c in I for i in range(len(I[c]))}
 nm=lambda s:re.sub(r'\W+',' ',re.sub('<[^>]*>','',s).lower()).strip()
 add={'own':0,'exam':0};short=[]
-for f,tag in(('tools/mypath_questions_own.txt','own'),('tools/mypath_questions_more.txt','more')):
+for f,tag in(('tools/mypath_questions_own.txt','own'),('tools/mypath_questions_more.txt','more'),('tools/mypath_questions_lessons.txt','les')):
     for k,L in read(f).items():
         c,i,j=k.split('-');Q=B[f'{c}-{i}'][int(j)];have={nm(q[2]) for q in Q}
         if tag=='own':assert not Q,k
         for m,p in enumerate(L):
             if nm(p[0]) in have and c not in '3':print('  repeated',k,p[0][:60]);continue
             o=p[1:5];random.Random(k+str(m)).shuffle(o);Q.append([f'{tag}-{k}-{m}',0 if m<len(L)*.4 else 2 if m==4 else 1,p[0],o,o.index(p[1]),p[5]]);add['own']+=1
+# Classes 6 to 9: material from the site's own NCERT answer pages (tools/mypath_pages.py)
+G=json.load(open('tools/mypath_pages.json',encoding='utf8'));add['pages']=0
+for c in('6','7','8','9'):
+    for i,s in enumerate(I[c]):
+        f=f'{O}c{c}-{i}.n.json';N1=json.load(open(f,encoding='utf8'));hi=s['s']=='Hindi'
+        for j,x in enumerate(s['c']):
+            g=G.get(f"{c}|{s['s']}|{x[0]}")
+            if not g:continue
+            Q=B[f'{c}-{i}'][j];have={nm(q[2]) for q in Q}
+            for n,q in enumerate(g['v'][:10]+g['q']):
+                v=n<len(g['v'][:10])
+                if nm(q[0]) in have:continue
+                Q.append([f'pg-{c}-{i}-{j}-{n}',0 if v and n<5 else 1,q[0],q[1],q[2],q[3]]);add['pages']+=1
+            if g['k'] and s['s'] in('English','Hindi'):
+                K=[f'{a}: {b}' for a,b in g['k']];U=g['u'];T=[[('शब्द जानो' if hi else 'Words to know'),K[:5],[],'']]
+                for n,h in enumerate((('पाठ को समझो','और गहराई से') if hi else ('Understand the lesson','Look a little deeper'))):
+                    if len(U[n*5:n*5+5])>1:T.append([h,U[n*5:n*5+5],[],''])
+                N1[j][0]=T
+            elif len(g['k'])>3 and len(N1[j][0])<5:N1[j][0].insert(0,['Words to know',[f'{a}: {b}' for a,b in g['k'][:6]],[],''])
+        json.dump(N1,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 # Class 11 and 12 Science and Maths: the site's own original JEE Main and NEET questions (already in Practice), shortest and most direct first
 EX={'11|Physics|Units':'Measurement, Units & Errors','11|Physics|Motion in a Straight':'Motion in a Straight Line','11|Physics|Motion in a Plane':'Vectors & Motion in a Plane','11|Physics|Laws of Motion':'Force & Laws of Motion','11|Physics|Work':'Work, Energy & Power','11|Physics|System':'Centre of Mass & Rotation','11|Physics|Gravitation':'Gravitation','11|Physics|Mechanical Properties of S':'Mechanical Properties of Solids','11|Physics|Mechanical Properties of F':'Pressure, Fluids & Buoyancy','11|Physics|Thermal':'Heat, Temperature & Heat Transfer','11|Physics|Thermodynamics':'Thermodynamics','11|Physics|Kinetic':'Kinetic Theory of Gases','11|Physics|Oscillations':'Oscillations (SHM)','11|Physics|Waves':'Sound & Waves',
 '12|Physics|Electric Charges':'Electric Charges & Fields','12|Physics|Electrostatic':'Electric Potential & Capacitance','12|Physics|Current':'Electricity & Current','12|Physics|Moving':'Magnetism & Magnetic Effects of Current','12|Physics|Magnetism and':'Magnetism & Magnetic Effects of Current','12|Physics|Electromagnetic I':'Electromagnetic Induction','12|Physics|Alternating':'Alternating Current','12|Physics|Electromagnetic W':'Electromagnetic Waves','12|Physics|Ray':'Refraction, Lenses & Optical Instruments','12|Physics|Wave':'Wave Optics','12|Physics|Dual':'Dual Nature of Radiation & Matter','12|Physics|Atoms':'Atoms','12|Physics|Nuclei':'Nuclei & Radioactivity','12|Physics|Semi':'Semiconductor Electronics',
