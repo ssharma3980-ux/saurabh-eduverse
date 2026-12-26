@@ -43,6 +43,15 @@ def read(f):
         R[k].append(p)
     return R
 B={f'{c}-{i}':json.load(open(f'{O}c{c}-{i}.json',encoding='utf8')) for c in I for i in range(len(I[c]))}
+def tidy(s): # the site's boxes become plain text here
+    if not isinstance(s,str) or 'class="vq"' in s:return s
+    s=re.sub(r'<div class="casebox">([\s\S]*?)</div>',r'\1<br><br>',s);s=re.sub(r'<span class="math">([\s\S]*?)</span>',r'\1',s)
+    return re.sub(r'(<br>){3,}','<br><br>',s)
+LOST={'s25_10_eng92','neetexp_0005','neetexp_1721'} # they speak of an earlier question
+B={k:[[q for q in ch if q[0] not in LOST] for ch in v] for k,v in B.items()}
+for v in B.values():
+    for ch in v:
+        for q in ch:q[2]=tidy(q[2]);q[3]=[tidy(o) for o in q[3]];q[5]=tidy(q[5])
 nm=lambda s:re.sub(r'\W+',' ',re.sub('<[^>]*>','',s).lower()).strip()
 add={'own':0,'exam':0};short=[]
 for f,tag in(('tools/mypath_questions_own.txt','own'),('tools/mypath_questions_more.txt','more'),('tools/mypath_questions_lessons.txt','les')):
@@ -86,7 +95,7 @@ for c in('11','12'):
         for j,x in enumerate(s['c']):
             key=next((k for k in EX if f"{c}|{s['s']}|{x[0]}".startswith(k)),'');ch=EX.get(key,x[0]);inc,exc=KEY.get(key,(None,None));Q=B[f'{c}-{i}'][j];have=[nm(q[2]) for q in Q];P=[]
             for q in E:
-                if q['cls'] not in(('JEE Main',) if s['s']=='Mathematics' else ('NEET UG',)) or q['subj']!=s['s'] or q['chap']!=ch:continue
+                if q['id'] in LOST or q['cls'] not in(('JEE Main',) if s['s']=='Mathematics' else ('NEET UG',)) or q['subj']!=s['s'] or q['chap']!=ch:continue
                 T=re.sub(r'(<br>)?<small>.*?</small>','',q['q']).strip();al=T+' '.join(map(str,q['o']))
                 if len(T)>190 or '<' in re.sub(r'</?(sub|sup|i|b)>','',T) or re.search(r'Statement|Assertion|Match|figure|graph shown|diagram|List',T) or not q['ex'] or len(set(map(str,q['o'])))<4 or not(isinstance(q['a'],int) and 0<=q['a']<4):continue
                 if inc and not re.search(inc,al,re.I) or exc and re.search(exc,al,re.I):continue
@@ -116,3 +125,21 @@ for c in I:
         short+=[(k,x[0],x[1]) for x in s['c'] if x[1]<5]
 json.dump(I,open(O+'index.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
 print('added',add,'| chapters',sum(len(s['c']) for c in I for s in I[c]),'questions',sum(x[1] for c in I for s in I[c] for x in s['c']),'| under 5:',len(short));print(short)
+# ---- last step, on the finished chapter list: real-life openings and Hindi lessons
+def blocks(f):
+    R={};k=None
+    for l in open(f,encoding='utf8'):
+        l=l.strip()
+        if l and l[0]=='@':k=l[1:];R[k]=[]
+        elif l and l[0]!='#':R[k].append(l)
+    return R
+op=blocks('tools/mypath_openers.txt');hi=blocks('tools/mypath_hindi_science.txt')
+for c in I:
+    for i,s in enumerate(I[c]):
+        k=f'{c}-{i}';o=op.get(k);f=f'{O}c{k}.n.json';N1=json.load(open(f,encoding='utf8'))
+        if o:assert len(o)==len(N1),k
+        for j,n in enumerate(N1):
+            h=[[a.strip(),b.strip().split('|'),[],''] for a,b in(l.split(':',1) for l in hi.get(f'{k}-{j}',[]))]
+            n[3:]=[(o[j].split('|') if o else '')]+([h] if h else [])
+        json.dump(N1,open(f,'w',encoding='utf8'),ensure_ascii=False,separators=(',',':'))
+print('openings',sum(map(len,op.values())),'Hindi lessons',len(hi))
