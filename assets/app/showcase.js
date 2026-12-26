@@ -36,7 +36,7 @@ const S={
  <h3>${L('Teaching exams','शिक्षक परीक्षाएँ')}</h3><div class="sc-l">${Object.keys(TX).map(k=>`<button type="button" onclick="openTx('${k}')"><b>${L(...TX[k].n)}</b><span>${L(...TX[k].d)}</span></button>`).join('')}</div>
  <h3>${L('Strengthen your subject','अपना विषय मज़बूत करें')}</h3>${subj()}</section>`};
 const list=()=>{const w=HOME.who(),o=['school','exam','teacher'];if(o.includes(w))o.unshift(...o.splice(o.indexOf(w),1));return (w==='teacher'?S.teacher()+S.mypath()+o.slice(1).map(k=>S[k]()).join(''):S.mypath()+o.map(k=>S[k]()).join(''))};
-const _h=V.home;V.home=function(){const h=_h.apply(this,arguments),i=h.indexOf('<section class="wh-all">'),j=i<0?h.lastIndexOf('</div>'):i;return h.slice(0,j)+list()+h.slice(j)};
+const _h=V.home;V.home=function(){const h=_h.apply(this,arguments);if(h.includes('class="wh-start"'))return h;/* the first question stands alone */const i=h.indexOf('<section class="wh-all">'),j=i<0?h.lastIndexOf('</div>'):i;return h.slice(0,j)+list()+h.slice(j)};
 document.head.insertAdjacentHTML('beforeend',`<style>
 .sc-mp{display:grid;align-items:center;min-height:clamp(300px,34vw,440px);border-radius:var(--r3);color:#fff;background:linear-gradient(90deg,#020409 18%,#02040999 52%,#02040900 78%),#020409 url(mypath/cine/earth.webp) 100% 50%/auto 118% no-repeat;padding:clamp(24px,4vw,64px)}
 .ds .sc-mp h2{font:700 clamp(2.3rem,4.600vw,3.900rem)/1.05 var(--serif);color:#fff;margin:0}.ds .sc-mp p{max-width:32em;font-size:1.12rem;line-height:1.55;color:#e6e8ee;margin:14px 0 24px}.sc-mp .ds-btn{width:auto;flex:none;background:#fff;color:#0a0f1f;padding-inline:30px}.sc-mp .ds-btn:hover{background:#ffd79a}

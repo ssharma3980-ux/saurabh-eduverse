@@ -13,7 +13,7 @@ Branch `update/opus-advanced-redesign`. Read PROJECT_STATUS.md first, then this.
 **Known small fault:** 20 Chemistry questions for Class 11 carry the class as a number and do not show under Class 11.
 
 **Next, in order**
-1. The owner reviews the pull request, then the release steps in DEPLOYMENT_GUIDE.md with a new admin PIN.
+1. The owner's yes to publish the 3D school opening, then the release steps in DEPLOYMENT_GUIDE.md. The new admin PIN is still his to set.
 2. Test on a real phone, a smart board, Safari and Firefox.
 3. Bring the server-only games and folders into Git where size allows.
 4. Teacher review of the questions marked as drafts; correct or drop the Class 6 Maths draft bank.

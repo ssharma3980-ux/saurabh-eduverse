@@ -11,3 +11,4 @@
 9. **Questions are never edited silently.** The faulty draft bank is held back, not corrected. Review labels stay.
 10. **No payments, no new accounts with outside services, no new AI features without a real service behind them.**
 11. **A first choice instead of one page for everyone.** It is stored on the device and only changes what is shown, so addresses, search and logins work as before. Someone who follows a direct link is not stopped by it.
+12. **The 3D opening is an extra, never a gate.** The home page is rendered under the film, the 3D files load after the page, and any fault, slow file, weak device or reduced motion leads straight to the page.

@@ -1,5 +1,15 @@
 # Changelog
 
+## Not released yet: a 3D school opening
+
+The owner asked for a welcome question first, and for the site to open by the choice like a 3D film in a school.
+
+- The first screen says "Welcome to Saurabh Eduverse" and asks who the visitor is, in front of a 3D school at sunset.
+- The answer walks the visitor through the gate, the garden and the hall into a room for a school student, exam student, teacher, parent or guest; the home page then opens. It can be skipped.
+- Devices that cannot run it well, and visitors who asked for less motion, get a picture and the page at once.
+- The home page sections of MyPath, school, exams and teachers show after the question, not under it.
+- On phones the language box no longer covers the name.
+
 ## 26 December 2026: everything back in view
 
 The owner asked that everything that was there before stays, with only the theme changed.

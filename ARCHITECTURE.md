@@ -18,7 +18,7 @@ Private folders are beside the public web folder, never inside it.
 
 - Files load in the order given in `index.html`. They share plain global functions:
   `V.<view>()` returns the HTML of a view, `go(view)` opens it, `render()` draws, `store` is localStorage (`se_` prefix), `db` reads questions and attempts, `esc()` must wrap any text from people or files.
-- `core.js` holds the engine. `home.js` holds the menu, class and Practice pages. `who.js` holds the first choice, the five home pages, their menus and More; it loads after `home.js` and uses its `HOME.kit`. `learn.js` holds revision, progress, results and tests. `pages.js` holds news, library, exams, competitions and NIOS. `home-worlds.js` holds Physics and Biology World, Kaushal and Religion.
+- `core.js` holds the engine. `home.js` holds the menu, class and Practice pages. `who.js` holds the first choice, the five home pages, their menus and More; it loads after `home.js` and uses its `HOME.kit`. `opening.js` plays the 3D school after the first choice and loads `school-3d.js` (three.js) only when needed. `learn.js` holds revision, progress, results and tests. `pages.js` holds news, library, exams, competitions and NIOS. `home-worlds.js` holds Physics and Biology World, Kaushal and Religion.
 - `assets/design.css` is the design layer (`.ds-…`). Colours are variables in `index.html` and `design.css`, with a dark set under `[data-theme=dark]`.
 - Languages: English is the default; `uxHi()` is true for Hindi. Every new text needs both.
 
