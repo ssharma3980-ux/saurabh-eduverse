@@ -26,8 +26,8 @@ def holo(n,c,p,a=.12):
     f=N('ShaderNodeLayerWeight'); f.inputs[0].default_value=.35; r=N('ShaderNodeMath'); r.operation='MULTIPLY_ADD'; r.inputs[1].default_value=1-a; r.inputs[2].default_value=a; t.links.new(f.outputs['Facing'],r.inputs[0])
     tr=N('ShaderNodeBsdfTransparent'); mx=N('ShaderNodeMixShader'); o=N('ShaderNodeOutputMaterial'); t.links.new(r.outputs[0],mx.inputs[0]); t.links.new(tr.outputs[0],mx.inputs[1]); t.links.new(e.outputs[0],mx.inputs[2]); t.links.new(mx.outputs[0],o.inputs[0]); return m
 M=dict(shell=mat('shell',(.80,.82,.86),.2,0,1),navy=mat('navy',NAVY,.25,.2,1),gold=mat('gold',GOLD,.22,1),joint=mat('joint',(.03,.034,.045),.38,.85),
- wall=mat('wall',(.42,.46,.56),.45),dark=mat('dark',(.02,.032,.08),.35,.1,.4),wood=mat('wood',(.16,.075,.03),.42,0,.25),glass=mat('glass',(.02,.05,.13),.06,0,1,Alpha=.35),
- warm=glow('warm',(1.,.52,.18),4.5),line=glow('line',(1.,.46,.09),2.2),cool=glow('cool',(.38,.66,1.),2.6),ice=glow('ice',(.10,.46,1.),2.4),top=glow('top',(.72,.86,1.),6),holo=holo('holo',(.10,.46,1.),1.8),holo2=holo('holo2',(1.,.50,.11),2.4),desk=mat('desk',(.74,.77,.84),.3,0,.6))
+ wall=mat('wall',(.07,.10,.19),.34,.3,.4),dark=mat('dark',(.02,.032,.08),.35,.1,.4),wood=mat('wood',(.16,.075,.03),.42,0,.25),glass=mat('glass',(.02,.05,.13),.06,0,1,Alpha=.35),
+ warm=glow('warm',(.0,.18,1.),.5),line=glow('line',(.0,.30,1.),1.4),cool=glow('cool',(.02,.42,1.),1.9),ice=glow('ice',(.02,.42,1.),2.2),top=glow('top',(.05,.30,1.),1.),steel=mat('steel',(.05,.075,.14),.28,.6,.5),core=glow('core',(.06,.62,1.),4.6),nucA=mat('nucA',(.0,.16,.9),.18,0,1,(.0,.30,1.),1.5),nucB=mat('nucB',(.45,.75,1.),.18,0,1,(.10,.60,1.),1.3),amber=glow('amber',(1.,.42,.08),3.2),holo=holo('holo',(.10,.46,1.),1.8),holo2=holo('holo2',(.30,.80,1.),4),halo=holo('halo',(.02,.42,1.),1.,.02),desk=mat('desk',(.74,.77,.84),.3,0,.6))
 def floor():
     m=mat('floor',(.010,.020,.065),.09,0,.6); t=m.node_tree; n=t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1.7; n.inputs['Detail'].default_value=5
     r=t.nodes.new('ShaderNodeMapRange'); r.inputs[3].default_value=.05; r.inputs[4].default_value=.2; c=t.nodes.new('ShaderNodeTexCoord'); t.links.new(c.outputs['Object'],n.inputs[0]); t.links.new(n.outputs[0],r.inputs[0]); t.links.new(r.outputs[0],t.nodes['Principled BSDF'].inputs['Roughness']); return m
@@ -117,7 +117,7 @@ def robot(at=(0,0,0),turn=0):
     ch=B['chest']=empty('chest',hip,(0,0,.20))
     def torso(x,y,z): k=1+.33*(z+.02)/.24; return x*k,y*(1+.16*(z+.02)/.24)-.012*(z/.24),z
     sup((.205,.145,.235),3.1,'shell',ch,(0,0,.20),k=34,shape=torso)
-    sup((.150,.05,.105),3.2,'navy',ch,(0,-.128,.255),(-.09,0,0)); tor(.062,.007,'gold',ch,(0,-.182,.262),(pi/2-.09,0,0))
+    sup((.150,.05,.105),3.2,'navy',ch,(0,-.128,.255),(-.09,0,0))
     for s in (-1,1):  # an open book, lit, on the chest
         obj('bk',[(0,0,-.022),(s*.038,-.006,-.013),(s*.038,-.006,.027),(0,0,.018)],[[0,1,2,3] if s>0 else [3,2,1,0]],'line',ch,(0,-.187,.260),(-.09,0,0),False)
     lathe([(.222,-.004),(.226,0),(.222,.004)],'gold',ch,(0,0,.085)).scale=(.97,.67,1)
@@ -150,6 +150,31 @@ def curl(B,s,a):
 def atom(par,at,R,m='holo'):
     E=empty('atom',par,at); sup((R*.2,)*3,2,'holo2',E,k=12)
     for i in range(3): r=empty('o',E,(0,0,0),(pi/2.6,0,i*pi/3)); tor(R,R*.014,'ice',r); a=i*2.1+.6; sup((R*.06,)*3,2,'cool',r,(R*math.sin(a),R*math.cos(a),0),k=8)
+    return E
+def core(at,R,film=False,turn=.25):
+    """the Eduverse atom core: a nucleus of light, three tilted orbits and their electrons. In the film it opens and lets the camera through."""
+    E=empty('core',None,at,(0,0,turn)); rn=random.Random(5); P=[]; N=22; X=empty('nuc',E)
+    for i in range(N):
+        z=1-2*(i+.5)/N; a=i*2.4; k=math.sqrt(1-z*z); d=Vector((k*math.cos(a),k*math.sin(a),z)); P.append((sup((R*.105,)*3,2,'nucA' if i%2 else 'nucB',X,d*R*.175,k=12),d))
+    sup((R*.13,)*3,2,'core',X,k=12); H=[sup((R*.34,)*3,2,'halo',E,k=28)]; O=[]
+    for i in range(3):
+        o=empty('orb',E,(0,0,0),(pi/2-.18,i*pi/3+pi/6,0)); e=empty('o',o,(0,0,0)); e.scale=(1,.40,1); tor(R,R*.020,'ice',e,seg=128); tor(R*1.035,R*.007,'gold',e,seg=128)
+        q=[]
+        for j in range(2): b=sup((R*.062,)*3,2,'core' if j else 'amber',o,k=12); q.append((b,i*2.1+.7+j*pi))
+        O.append((e,q))
+    l=bpy.data.lights.new('core','POINT'); l.energy=520*R*R; l.color=(.10,.48,1.); l.shadow_soft_size=R*.35; L=bpy.data.objects.new('core',l); COL.objects.link(L); L.location=at; L.visible_camera=False; L.visible_glossy=False
+    for e,q in O:
+        for b,a in q:
+            for f in (range(0,168,3) if film else (0,)): t=a+f*.055; b.location=(R*math.cos(t),.40*R*math.sin(t),0); key(b,'location',f)
+    if film:
+        for b,d in P:
+            u=Vector((d.x,d.y*.3,d.z)); u=u.normalized() if u.length>.2 else Vector((.8,0,.6)); b.location=d*R*.175; key(b,'location',0); key(b,'location',58); b.location=u*R*1.75; key(b,'location',90); z=tuple(b.scale); key(b,'scale',58); b.scale=[q*.4 for q in z]; key(b,'scale',84)
+        for o in (X.children[-1],H[0]): o.scale=(1,)*3; key(o,'scale',58); o.scale=(.001,)*3; key(o,'scale',72)
+        for f,k in ((58,1),(90,2.6)): E.scale=(k,)*3; key(E,'scale',f)
+        if at[2]>3:
+            for f in (0,44): key(E,'location',f)
+            E.location=(0,at[1],2.1); key(E,'location',80)
+        for f in (0,20,40,58): X.rotation_euler=(0,0,f*.03); key(X,'rotation_euler',f)
     return E
 def planet(at,R,rings=True,m='holo'):
     E=empty('pl',None,at,(.35,.2,0)); sup((R,)*3,2,m,E,k=24)
@@ -245,7 +270,7 @@ def corridor():
     for s in (-1,1): box((.05,YC-YP+1,.02),'line',None,(s*1.25,(YP+YC)/2,.008))
     n=9
     for i in range(n):
-        y=YP+.7+i*(YC-YP-.6)/n; E=empty('arch',None,(0,y,1.9),(pi/2,0,0)); ring(2.5,.42,.5,'shell',E,seg=80); ring(2.27,.05,.30,'cool' if i%2 else 'line',E,seg=80)
+        y=YP+.7+i*(YC-YP-.6)/n; E=empty('arch',None,(0,y,1.9),(pi/2,0,0)); ring(2.5,.42,.5,'steel',E,seg=80); ring(2.27,.05,.30,'cool' if i%2 else 'line',E,seg=80)
     lathe([(2.72,-1),(2.72,YC-YP+1)],'wall',None,(0,YC+.5,1.9),(pi/2,0,0),seg=64)
 def room(role):
     c=(0,(YC+YB)/2+1.); W=8.2
@@ -277,14 +302,14 @@ def seat(at,turn):
     lathe([(1e-5,.05),(.3,.05),(.32,0)],'gold',E)
 def sky():
     m=bpy.data.materials.new('sky'); m.use_nodes=True; t=m.node_tree; t.nodes.clear(); N=t.nodes.new; c=N('ShaderNodeTexCoord'); s=N('ShaderNodeSeparateXYZ'); t.links.new(c.outputs['Object'],s.inputs[0]); r=N('ShaderNodeMapRange'); r.inputs[1].default_value=-2.6; r.inputs[2].default_value=2.6; t.links.new(s.outputs[2],r.inputs[0])
-    v=N('ShaderNodeValToRGB'); e=v.color_ramp.elements; e[0].color=(1.,.45,.16,1); e[1].color=(.02,.07,.30,1); q=e.new(.35); q.color=(.42,.34,.55,1); t.links.new(r.outputs[0],v.inputs[0]); g=N('ShaderNodeEmission'); g.inputs[1].default_value=1.7; t.links.new(v.outputs[0],g.inputs[0]); o=N('ShaderNodeOutputMaterial'); t.links.new(g.outputs[0],o.inputs[0]); return m
+    v=N('ShaderNodeValToRGB'); e=v.color_ramp.elements; e[0].color=(.02,.30,.85,1); e[1].color=(.004,.012,.06,1); q=e.new(.35); q.color=(.012,.09,.36,1); t.links.new(r.outputs[0],v.inputs[0]); g=N('ShaderNodeEmission'); g.inputs[1].default_value=1.7; t.links.new(v.outputs[0],g.inputs[0]); o=N('ShaderNodeOutputMaterial'); t.links.new(g.outputs[0],o.inputs[0]); return m
 def boardmat():
     m=mat('board',(.006,.018,.06),.5,Specular_IOR_Level=.12); t=m.node_tree; N=t.nodes.new; b=t.nodes['Principled BSDF']; c=N('ShaderNodeTexCoord'); g=N('ShaderNodeTexGradient'); g.gradient_type='SPHERICAL'; mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(.20,1,.36); t.links.new(c.outputs['Object'],mp.inputs[0]); t.links.new(mp.outputs[0],g.inputs[0])
     v=N('ShaderNodeValToRGB'); e=v.color_ramp.elements; e[0].color=(.004,.014,.07,1); e[1].color=(.016,.066,.25,1); t.links.new(g.outputs[1],v.inputs[0]); t.links.new(v.outputs[0],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=1.15; return m
 M['sky']=sky(); M['board']=boardmat()
 
 # ---------- cameras and time ----------
-W=S.world=bpy.data.worlds.new('w'); W.use_nodes=True; W.node_tree.nodes['Background'].inputs[0].default_value=(.02,.045,.14,1); W.node_tree.nodes['Background'].inputs[1].default_value=.55
+W=S.world=bpy.data.worlds.new('w'); W.use_nodes=True; W.node_tree.nodes['Background'].inputs[0].default_value=(.010,.035,.14,1); W.node_tree.nodes['Background'].inputs[1].default_value=.55
 cd=bpy.data.cameras.new('c'); cam=bpy.data.objects.new('c',cd); COL.objects.link(cam); S.camera=cam; cd.sensor_fit='HORIZONTAL'
 def look(p,t,lens,f=None,sx=0,sy=0):
     cam.location=p; cam.rotation_mode='QUATERNION'; cam.rotation_quaternion=(Vector(t)-Vector(p)).to_track_quat('-Z','Y'); cd.lens=lens; cd.shift_x=sx; cd.shift_y=sy
@@ -294,16 +319,16 @@ def look(p,t,lens,f=None,sx=0,sy=0):
 def out(w,h,n):
     r=S.render; r.engine='CYCLES'; r.resolution_x=w; r.resolution_y=h; r.resolution_percentage=100; c=S.cycles; c.device='CPU'; c.samples=n; c.use_adaptive_sampling=True; c.adaptive_threshold=.05; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'
     c.max_bounces=5; c.diffuse_bounces=2; c.glossy_bounces=4; c.transparent_max_bounces=10; c.transmission_bounces=2; c.caustics_reflective=c.caustics_refractive=False; c.sample_clamp_indirect=4; c.blur_glossy=.6; c.use_light_tree=True
-    r.use_persistent_data=True; r.threads_mode='AUTO'; r.image_settings.file_format='PNG'; r.image_settings.color_depth='8'; r.image_settings.compression=30; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.35
+    r.use_persistent_data=True; r.threads_mode='AUTO'; r.image_settings.file_format='PNG'; r.image_settings.color_depth='8'; r.image_settings.compression=30; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - High Contrast'; S.view_settings.exposure=.45
 def wave(B,film):
     """hello with the right hand, then an open palm toward the gate"""
     pose(B,hsL=(0,0,-pi/2),shR=(-.35,-.16,0),elR=(-1.15,0,-.35),haR=(0,0,0)); curl(B,1,.30); curl(B,-1,.10)
     if not film: pose(B,shL=(-.35,1.05,0),elL=(0,1.75,0),haL=(0,.05,0),head=(.02,0,.0))
 if MODE=='film':
     tall=A[2]=='tall'; f0,f1,st=map(int,A[3:6]); w=int(A[6]) if len(A)>6 else (540 if tall else 960); n=int(A[7]) if len(A)>7 else 32
-    spin=atrium(); corridor(); room('film'); B=robot((0 if tall else 1.12,.2,0),0 if tall else -.16); wave(B,1); at=atom(B['ha+1'],(0,-.03,-.35),.115); pl=planet((-3.3,5.2,4.0),.62); nt=net((3.7,4.6,3.9),.62)
-    light('d',(-3.2,-4.2,4.6),(1.2,0,1.3),(1.5,1.5),330,(1.,.90,.78)); light('d',(4.2,1.8,3.4),(1.3,0,1.4),(1.2,1.2),420,(.30,.58,1.)); light('d',(-1.2,2.6,3.6),(1.2,0,1.5),(1.,1.),190,(1.,.62,.28))
-    for y in (YC+3,YC+7.5): light('r',(0,y,5.7),(0,y+.2,0),(7,1.4),170,(.8,.9,1.))
+    spin=atrium(); corridor(); room('film'); core((-.12,6.6,2.5),1.6,True) if not tall else core((0,6.6,3.4),1.15,True); B=robot((0 if tall else 1.12,.2,0),0 if tall else -.16); wave(B,1); at=atom(B['ha+1'],(0,-.03,-.35),.115); pl=planet((-3.3,5.2,4.0),.62); nt=net((3.7,4.6,3.9),.62)
+    light('d',(-3.2,-4.2,4.6),(1.2,0,1.3),(1.5,1.5),150,(.72,.86,1.)); light('d',(4.2,1.8,3.4),(1.3,0,1.4),(1.2,1.2),420,(.10,.42,1.)); light('d',(-1.2,2.6,3.6),(1.2,0,1.5),(1.,1.),420,(.10,.55,1.))
+    for y in (YC+3,YC+7.5): light('r',(0,y,5.7),(0,y+.2,0),(7,1.4),170,(.35,.62,1.))
     # the robot
     R=B['sh-1']; E=B['el-1']; Q=B['ha-1']; h=B['head']; ch=B['chest']
     for f,a,b,d in ((0,(-.35,1.0,0),(0,1.7,0),0),(8,(-.35,1.08,0),(0,2.0,0),.25),(15,(-.35,1.05,0),(0,1.45,0),-.25),(22,(-.35,1.08,0),(0,2.0,0),.25),(29,(-.35,1.05,0),(0,1.62,0),0),(40,(-.35,1.05,0),(0,1.62,0),0),(56,(.45,.95,0),(-.35,.25,0),0),(76,(.5,1.0,0),(-.3,.2,0),0)):
@@ -315,7 +340,7 @@ if MODE=='film':
     for f,x in ((0,1),(4,1),(6,.1),(8,1),(46,1),(48,.1),(50,1)): v.default_value=x; v.keyframe_insert('default_value',frame=f)
     for o,k in((at,.05),(spin,.02),(pl,.012),(nt,.015)):
         o.rotation_euler=(0,0,0); key(o,'rotation_euler',0); o.rotation_euler=(0,0,k*166); key(o,'rotation_euler',166)
-    if tall: path=[(0,(0,-3.6,1.45),(0,2,1.45),66,0,-.42),(42,(0,-3.6,1.45),(0,2,1.45),66,0,-.42),(64,(-.62,-1.3,1.6),(-.1,9,1.95),40,0,-.08),(84,(-.35,4.5,1.9),(0,14,2.2),36,0,0),(105,(0,12.5,2.0),(0,24,2.05),32,0,0),(127,(0,23.,1.95),(0,36,2.4),36,0,0),(149,(0,29.5,2.45),(0,36,2.75),44,0,0),(166,(0,32.6,2.75),(0,36,2.75),54,0,0)]
+    if tall: path=[(0,(0,-3.6,1.45),(0,2,1.45),66,0,-.26),(42,(0,-3.6,1.45),(0,2,1.45),66,0,-.26),(64,(-.62,-1.3,1.6),(-.1,9,1.95),40,0,-.08),(84,(-.35,4.5,1.9),(0,14,2.2),36,0,0),(105,(0,12.5,2.0),(0,24,2.05),32,0,0),(127,(0,23.,1.95),(0,36,2.4),36,0,0),(149,(0,29.5,2.45),(0,36,2.75),44,0,0),(166,(0,32.6,2.75),(0,36,2.75),54,0,0)]
     else: path=[(0,(.10,-3.3,1.45),(.10,2,1.50),34,.0,0),(42,(.10,-3.3,1.45),(.10,2,1.50),34,0,0),(64,(-.35,-1.1,1.6),(0,9,1.95),28,0,0),(84,(-.2,4.5,1.9),(0,14,2.2),24,0,0),(105,(0,12.5,2.0),(0,24,2.05),20,0,0),(127,(0,22.6,1.95),(0,36,2.4),21,0,0),(149,(0,28.6,2.5),(0,36,2.75),25,0,0),(166,(0,30.1,2.75),(0,36,2.75),26,0,0)]
     for p in path: look(p[1],p[2],p[3],p[0],p[4],p[5])
     out(w,round(w*(16/9 if tall else 9/16)/2)*2,n); S.render.use_motion_blur=True; S.render.motion_blur_shutter=.45; S.render.fps=24
@@ -326,18 +351,19 @@ if MODE=='film':
 
 elif MODE=='room':
     role=A[2]; w=int(A[4]) if len(A)>4 else 1280; n=int(A[5]) if len(A)>5 else 48; hall=role in('guest','parent'); atrium() if hall else None; corridor(); room('school'); G=0 if hall else YB
-    for y in (YC+3,YC+7.5): light('r',(0,y,5.7),(0,y+.2,0),(7,1.4),210,(.8,.9,1.))
+    for y in (YC+3,YC+7.5): light('r',(0,y,5.7),(0,y+.2,0),(7,1.4),130,(.35,.62,1.))
     # where the robot stands, which way it turns, and where the camera is
     P,T,C,V,Z=dict(school=((-.45,YB-4.75,0),.36,(1.15,YB-8.3,1.6),(.0,YB,2.0),27),exam=((.45,YB-4.75,0),-.36,(-1.15,YB-8.3,1.6),(-.0,YB,2.0),27),teacher=((-.75,YB-3.35,0),-2.55,(-2.9,YB-.95,1.75),(1.1,YC+1.2,1.45),24),
       parent=((1.0,.9,0),-.5,(-1.7,-3.6,1.5),(.35,6.,1.8),29),guest=((-.95,.4,0),.42,(1.5,-3.9,1.55),(-.35,8.,2.15),28))[role]
     B=robot(P,T); wave(B,0); p=Vector(P); c=Vector(C); d=(c-p).normalized(); q=Vector((-d.y,d.x,0)); q=q if q.dot(Vector((V[0]-P[0],V[1]-P[1],0)))>0 else -q
-    for at,sz,pw,cl in ((p+d*2.6-q*1.6+Vector((0,0,2.4)),1.3,230,(1.,.90,.78)),(p-d*1.5+q*1.3+Vector((0,0,2.)),1.,260,(.30,.58,1.)),(p-d*1.3-q*1.3+Vector((0,0,2.2)),.9,120,(1.,.62,.28))): light('d',at,(p.x,p.y,1.3),(sz,sz),pw,cl).visible_glossy=False
+    for at,sz,pw,cl in ((p+d*2.6-q*1.6+Vector((0,0,2.4)),1.3,130,(.72,.86,1.)),(p-d*1.5+q*1.3+Vector((0,0,2.)),1.,300,(.10,.42,1.)),(p-d*1.3-q*1.3+Vector((0,0,2.2)),.9,220,(.10,.55,1.))): light('d',at,(p.x,p.y,1.3),(sz,sz),pw,cl).visible_glossy=False
     atom(B['ha+1'],(0,-.03,-.35),.115); F=lambda x,y,z:(x,YB+y,z)
-    if role=='school': atom(None,F(.95,-2.4,2.75),.62); planet(F(-3.0,-1.7,3.3),.55); pane(1.4,.95,F(2.1,-1.6,2.6),(0,0,.2),'tri')
+    if role=='school': core(F(.45,-2.4,2.8),.72); planet(F(-3.0,-1.7,3.3),.55); pane(1.4,.95,F(2.65,-1.6,2.6),(0,0,.2),'tri')
     if role=='exam': pane(1.6,1.05,F(-.95,-2.2,2.7),(0,0,-.2),'bars'); pane(1.05,1.05,F(2.6,-1.4,3.1),(0,0,-.2),'ring'); pane(1.1,.9,F(-2.35,-1.5,2.7),(0,0,-.3),'text')
     if role=='teacher': pane(1.9,1.15,F(.95,-3.6,2.45),(0,0,2.75),'wave'); net(F(2.7,-4.6,2.7),.5)
+    if role=='parent': core((0,6.6,2.5),1.35)
     if role=='parent': seat((-1.1,3.3,0),-.2); seat((.15,4.1,0),-.1); pane(1.3,.9,(-2.75,5.2,2.3),(0,0,-.05),'bars'); planet((4.7,5.4,3.5),.6)
     if role=='guest':
         for x,y in((.15,3.4),(3.1,4.3)): lathe([(1e-5,.62),(.62,.62),(.66,.58),(.60,.0)],'shell',None,(x,y,0)); tor(.6,.012,'line',None,(x,y,.625))
-        planet((.15,3.4,1.72),.62); dna((3.1,4.3,.80),1.9,.32); net((-3.6,5.6,3.5),.7)
+        core((.15,3.4,1.80),.95); dna((3.1,4.3,.80),1.9,.32); net((-3.6,5.6,3.5),.7)
     look(C,V,Z); out(w,round(w*9/32)*2,n); S.render.filepath=OUT; bpy.ops.render.render(write_still=True)

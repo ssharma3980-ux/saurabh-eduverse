@@ -25,14 +25,14 @@
 
 ## The opening film
 
-- A robot guide waves in a library of the future while the question is asked. The answer starts a walk of about five seconds: past the robot, through the ring gate and a corridor of light, into the classroom, where the board fills the screen and shows the name of the page that opens. The home page is ready underneath from the start.
+- A robot guide waves in a library of the future while the question is asked. The answer starts a walk of about five seconds: past the robot, through the glowing atom core that floats in the gate, along a corridor of light, into the classroom, where the board fills the screen and shows the name of the page that opens. The home page is ready underneath from the start.
 - Skip, Escape and Back end it. It plays only when a choice is made, so a returning visitor goes straight home.
 - The picture that shows first is the film's first frame. The film loads after the page, in a wide and a tall version, and not with reduced motion, data saving or a 2G network. There the page simply opens. If the film is late, the visitor waits at most 2.5 seconds.
 - The robot, the school and the rooms are our own 3D scene: `tools/film/school.py` (Blender) draws the frames and `tools/film/make.sh` turns them into the files in `school/`. No outside models, pictures or AI video.
 
 ## The look
 
-Panels cut at two corners like the robot's shell, thin lines of light, and Rajdhani for headings in English and Hindi. Dark is the first look for a new visitor; the button in the header changes to light and the choice is kept. Colours are the variables in `index.html` and `assets/design.css`. Browsers without `corner-shape` show round corners.
+Panels cut at two corners like the robot's shell, thin lines of light, and Rajdhani for headings in English and Hindi. Dark is the first look for a new visitor; the button in the header changes to light and the choice is kept. In the dark look the accent is the electric blue of the atom core, on deep navy, with small copper lights; the light look keeps gold. Colours are the variables in `index.html` and `assets/design.css`. Browsers without `corner-shape` show round corners.
 
 ## Links
 

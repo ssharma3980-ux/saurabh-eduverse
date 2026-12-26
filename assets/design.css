@@ -2,7 +2,7 @@
    Colours and type come from the tokens below. New pages should use these tokens and the .ds- pieces, not new colours.
    Written 2026-12-25. Loaded after the older styles in index.html. */
 :root{--navy:#13245A;--gold:#E3A72F;--gold-soft:#FFF5DC;--act:#1F6FC4;--act-h:#185A9F;--head:"Rajdhani","Quicksand",system-ui,sans-serif;--r1:10px;--r2:16px;--r3:24px;--gap:clamp(40px,5vw,72px)}
-[data-theme=dark]{--navy:#EEF4FF;--gold-soft:#2E2613;--act:#2468C4;--act-h:#1C57A8;--ice:#9CCBFF}
+[data-theme=dark]{--navy:#EEF4FF;--gold:#45BDFF;--gold-soft:#0A2A4A;--act:#1366D6;--act-h:#1057B8;--ice:#7CD0FF;--lit:0 0 0 1px rgba(69,189,255,.55),0 0 26px rgba(30,150,255,.38)}
 /* 4K boards that report their full width: enlarge the reading pages. Game and live quiz pages size themselves. */
 @media(min-width:2200px){header,footer,body:not([data-view=games]):not([data-view=live]):not([data-view=compete]) #app{zoom:1.35}}
 @media(min-width:2200px){:root header{padding-inline:calc(72px/1.35)}}
@@ -45,7 +45,7 @@ nav.main button.on{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 va
 [data-theme=dark] .ds-link{color:#8FC4FF}
 .ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border:1.5px solid transparent;border-radius:var(--r1);background:var(--act);color:#fff;font:800 1.02rem var(--b);text-decoration:none;cursor:pointer}
 .ds-btn:hover{background:var(--act-h)}.ds-btn.alt{background:var(--sf);color:var(--ink);border-color:var(--line)}.ds-btn.alt:hover{border-color:var(--act)}
-.ds-btn.gold{background:var(--gold);color:#13245A}.ds-btn.gold:hover{background:#F0BC52}
+.ds-btn.gold{background:var(--gold);color:#071738}.ds-btn.gold:hover{background:#F0BC52}[data-theme=dark] .ds-btn.gold:hover{background:#7CD0FF}
 .ds-btn.sm{min-height:44px;padding:0 16px;font-size:.95rem}.ds-btn[aria-busy=true]{opacity:.7;cursor:progress}
 .ds button:active,.ds a.ds-t:active,.ds-btn:active{transform:translateY(1px)}
 :is(header,.bnav,.ds) :is(a,button,select,summary):focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -259,23 +259,23 @@ nav.main button.on{background:none;color:var(--ink);box-shadow:inset 0 -3px 0 va
 .wh-ic svg{width:28px;height:28px}[data-theme=dark] .wh-ic{background:#1C3170}
 /* the welcome: a 3D school fills the screen (assets/app/opening.js), the question stands in front of it */
 .wh-start{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 118px);color:#fff}
-html:is(:has(#app .wh-start),.se-early:not(.se-ready)){background:#070e22}html:is(:has(#app .wh-start),.se-early:not(.se-ready)) body{background:none}
+html:is(:has(#app .wh-start),.se-early:not(.se-ready)){background:#030a1c}html:is(:has(#app .wh-start),.se-early:not(.se-ready)) body{background:none}
 .wh-start picture{position:fixed;inset:0;z-index:-2;background:#1b2440}
 .wh-start picture img{display:block;width:100%;height:100%;object-fit:cover}
-.wh-start:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(7,14,34,.55),rgba(7,14,34,0) 17%,rgba(7,14,34,0) 30%,rgba(7,14,34,.62) 43%,rgba(7,14,34,.88) 56%,#070e22 80%)}
-.ds .wh-start h1{color:#fff;font-size:clamp(2.4rem,5.4vw,5rem);line-height:.98;text-shadow:0 2px 18px rgba(7,14,34,.6)}
+.wh-start:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(3,10,28,.55),rgba(3,10,28,0) 17%,rgba(3,10,28,0) 30%,rgba(3,10,28,.62) 43%,rgba(3,10,28,.88) 56%,#030a1c 80%)}
+.ds .wh-start h1{color:#fff;font-size:clamp(2.4rem,5.4vw,5rem);line-height:.98;text-shadow:0 2px 18px rgba(3,10,28,.6)}
 .wh-ask{max-width:520px}.wh-start .wh-sel.wide>span{color:#fff;font-size:1.08rem}.wh-start .ds-by{color:#dfe7fb}.wh-start .ds-by *{color:inherit}
-.ds .wh-start .ds-link{color:#ffe0a0}.wh-start .wh-sel select{border-color:transparent}
+.ds .wh-start .ds-link{color:#9fdcff}.wh-start .wh-sel select{border-color:transparent}
 #s3d{position:fixed;inset:0;z-index:-1;overflow:hidden}#s3d video{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}#s3d.on video{opacity:1}
-#s3d.film{z-index:2147483100;background:#070e22 url(../school/start.webp) 50%/cover}#s3d.out{opacity:0;transition:opacity .7s;pointer-events:none}
+#s3d.film{z-index:2147483100;background:#030a1c url(../school/start.webp) 50%/cover}#s3d.out{opacity:0;transition:opacity .7s;pointer-events:none}
 @media(max-aspect-ratio:1/1){#s3d.film{background-image:url(../school/start-m.webp)}}
 #s3d:before,#s3d:after{content:"";position:absolute;left:0;right:0;height:9vh;background:#040814;z-index:1;transition:transform .6s cubic-bezier(.2,.7,.2,1)}#s3d:before{top:0;transform:translateY(-101%)}#s3d:after{bottom:0;transform:translateY(101%)}#s3d.film:before,#s3d.film:after{transform:none}
 #s3d p{position:absolute;inset:0;z-index:1;display:grid;place-items:center;margin:0;padding:12vh 8vw;color:#fff;font:700 clamp(2.6rem,8vw,7rem)/1 var(--head);text-align:center;opacity:0;transform:scale(.86);transition:opacity .5s,transform 1.1s cubic-bezier(.2,.7,.2,1)}#s3d p.in{opacity:1;transform:none}
-#s3d button{position:absolute;right:max(16px,3vw);bottom:calc(9vh + 16px);z-index:2;min-width:88px;min-height:48px;padding:0 22px;border:1.5px solid rgba(255,255,255,.7);border-radius:var(--r1);background:rgba(7,14,34,.78);color:#fff;font:800 1.02rem var(--b);cursor:pointer}#s3d button:hover{background:#13245A}#s3d button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#s3d button{position:absolute;right:max(16px,3vw);bottom:calc(9vh + 16px);z-index:2;min-width:88px;min-height:48px;padding:0 22px;border:1.5px solid rgba(255,255,255,.7);border-radius:var(--r1);background:rgba(3,10,28,.78);color:#fff;font:800 1.02rem var(--b);cursor:pointer}#s3d button:hover{background:#13245A}#s3d button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 html.s3d-film{overflow:hidden}#app:focus{outline:none}
 :is(body:has(#app .wh-start),html.se-early:not(.se-ready) body) header{background:none!important;border-color:transparent;box-shadow:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-:is(body:has(#app .wh-start),html.se-early:not(.se-ready) body) .top .brand{color:#fff;text-shadow:0 1px 10px rgba(7,14,34,.8)}
-@media(min-width:900px){.wh-start{justify-content:center;min-height:calc(100vh - 150px)}.wh-start:before{background:linear-gradient(90deg,rgba(7,14,34,.9),rgba(7,14,34,.74) 30%,rgba(7,14,34,0) 62%),linear-gradient(rgba(7,14,34,.5),rgba(7,14,34,0) 16%)}.wh-ask{width:min(40vw,560px);max-width:none}.wh-form{max-width:460px}}
+:is(body:has(#app .wh-start),html.se-early:not(.se-ready) body) .top .brand{color:#fff;text-shadow:0 1px 10px rgba(3,10,28,.8)}
+@media(min-width:900px){.wh-start{justify-content:center;min-height:calc(100vh - 150px)}.wh-start:before{background:linear-gradient(90deg,rgba(3,10,28,.9),rgba(3,10,28,.7) 28%,rgba(3,10,28,0) 46%),linear-gradient(rgba(3,10,28,.5),rgba(3,10,28,0) 16%)}.wh-ask{width:min(40vw,560px);max-width:none}.wh-form{max-width:460px}}
 /* drop-down menus */
 .wh-sel{position:relative;display:block;flex:1 1 0;min-width:0}
 .wh-sel.wide>span{display:block;margin-bottom:6px;color:var(--ink);font-weight:800}
@@ -328,9 +328,11 @@ body:is([data-who=school],[data-who=exam],[data-who=teacher],[data-who=parent]) 
    One idea from the school in the film: panels cut at two corners like the robot's shell, joined by thin lines of light.
    Dark is the first look for a new visitor; the light look uses the same shapes. */
 .brand{font-family:var(--head)!important}.top .brand{font-size:1.45rem!important;letter-spacing:.005em}
-html:not(:has(#app .wh-start)) body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900' fill='none' stroke='%2374a7e8'%3E%3Cg stroke-opacity='.16'%3E%3Ccircle cx='900' cy='0' r='300'/%3E%3Ccircle cx='900' cy='0' r='420'/%3E%3Ccircle cx='900' cy='0' r='560'/%3E%3Ccircle cx='900' cy='0' r='720'/%3E%3Ccircle cx='900' cy='0' r='880'/%3E%3C/g%3E%3Cpath d='M482 38A420 420 0 0 0 640 330' stroke='%23e3a72f' stroke-opacity='.55' stroke-width='2'/%3E%3C/svg%3E") 100% 0/min(900px,120vw) no-repeat}
+html:not(:has(#app .wh-start)) body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 900' fill='none' stroke='%233fb0ff'%3E%3Cdefs%3E%3CradialGradient id='n'%3E%3Cstop stop-color='%234fc3ff' stop-opacity='.42'/%3E%3Cstop offset='.25' stop-color='%231f86ff' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%230a3cff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='640' cy='230' r='420' fill='url(%23n)' stroke='none'/%3E%3Cg transform='rotate(0 640 230)'%3E%3Cellipse cx='640' cy='230' rx='430' ry='150' stroke-opacity='.30' stroke-width='2'/%3E%3Cellipse cx='640' cy='230' rx='430' ry='150' stroke-opacity='.07' stroke-width='14'/%3E%3Ccircle cx='268' cy='305' r='7' fill='%2398e0ff' stroke='none'/%3E%3C/g%3E%3Cg transform='rotate(60 640 230)'%3E%3Cellipse cx='640' cy='230' rx='430' ry='150' stroke-opacity='.30' stroke-width='2'/%3E%3Cellipse cx='640' cy='230' rx='430' ry='150' stroke-opacity='.07' stroke-width='14'/%3E%3Ccircle cx='430' cy='360' r='7' fill='%23ffb067' stroke='none'/%3E%3C/g%3E%3Cg transform='rotate(120 640 230)'%3E%3Cellipse cx='640' cy='230' rx='430' ry='150' stroke-opacity='.30' stroke-width='2'/%3E%3Cellipse cx='640' cy='230' rx='430' ry='150' stroke-opacity='.07' stroke-width='14'/%3E%3Ccircle cx='900' cy='349' r='7' fill='%2398e0ff' stroke='none'/%3E%3C/g%3E%3C/svg%3E") calc(100% + 12vw) -60px/min(900px,130vw) no-repeat}[data-theme=light] body:before{opacity:.45}
 [data-theme=dark] :is(.wh-door:not(.wh-main),.ds-t,.sc-c,.sc-cls button,.ds-card,.pv-left){background-image:linear-gradient(180deg,rgba(156,203,255,.09),rgba(156,203,255,0) 62%)}
 [data-theme=dark] :is(.wh-ic,.ds-ic){color:var(--ice)}
+/* what you can press lights up in the core's blue */
+[data-theme=dark] :is(.ds-btn:not(.alt),#userBtn>.btn){box-shadow:0 0 22px rgba(30,140,255,.34)}[data-theme=dark] :is(.wh-door,.sc-c,.sc-cls button,.ds-t):hover{border-color:var(--gold);box-shadow:var(--lit)}[data-theme=dark] :is(.wh-ic){box-shadow:0 0 18px rgba(30,140,255,.42)}[data-theme=dark] .wh-ask h1{text-shadow:0 0 34px rgba(40,150,255,.55),0 2px 18px rgba(3,10,28,.7)}[data-theme=dark] nav.main button.on{box-shadow:inset 0 -3px 0 var(--gold),0 10px 18px -12px var(--gold)}
 :is(.wh-door,.sc-c,.sc-cls button):hover{border-color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}
 @supports(corner-shape:bevel){
 :is(.wh-door,.ds-t,.sc-c,.sc-mp,.sc-cls button,.ds-btn,.wh-ex,.ds-card,.pv-left,.ds-chips button,.ds-chips a,#userBtn>.btn,#s3d button){corner-shape:bevel round}
@@ -339,16 +341,16 @@ html:not(:has(#app .wh-start)) body:before{content:"";position:fixed;inset:0;z-i
 :is(.wh-door.wh-main,.sc-mp,.wh-ex){border-radius:clamp(26px,3.4vw,46px) 14px}
 }
 /* the room of each home page fills its main door */
-.wh-main,.wh-ex{position:relative;isolation:isolate;overflow:hidden;border:0;background:#0b1636;color:#fff}
+.wh-main,.wh-ex{position:relative;isolation:isolate;overflow:hidden;border:0;background:#061230;color:#fff}
 .wh-door.wh-main{align-items:flex-end;min-height:clamp(300px,27vw,440px);padding:clamp(20px,3vw,44px);background-image:none}
 .wh-main:hover{box-shadow:inset 0 -4px 0 var(--gold)}
 .wh-main img,.wh-ex>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 60%}@media(min-width:601px){.wh-main img,.wh-ex>img{left:auto;width:74%}}
-.wh-main:before,.wh-ex:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b1636 26%,rgba(11,22,54,.72) 42%,rgba(11,22,54,0) 66%)}
+.wh-main:before,.wh-ex:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#061230 26%,rgba(6,18,48,.72) 42%,rgba(6,18,48,0) 66%)}
 .wh-main:after{content:"";position:absolute;left:clamp(20px,3vw,44px);bottom:0;width:clamp(120px,22vw,300px);height:4px;background:linear-gradient(90deg,var(--gold),rgba(227,167,47,0))}
 .wh-main small{color:#DCE6FA!important}
 .wh-ex{max-width:none;min-height:clamp(300px,27vw,440px);align-content:end;padding:clamp(20px,3vw,44px)}.wh-ex>*:not(img){max-width:520px;width:100%}.wh-ex .wh-sel.wide>span{color:#fff}
-@media(max-width:600px){.wh-door.wh-main,.wh-ex{min-height:min(92vw,400px)}.wh-main:before,.wh-ex:before{background:linear-gradient(0deg,#0b1636 24%,rgba(11,22,54,.4) 46%,rgba(11,22,54,0) 66%)}.wh-main img,.wh-ex>img{height:78%;bottom:auto;object-position:86% 50%}}
-[data-theme=dark] .se-foot,[data-theme=dark] body>footer{background:#050A1A}
+@media(max-width:600px){.wh-door.wh-main,.wh-ex{min-height:min(92vw,400px)}.wh-main:before,.wh-ex:before{background:linear-gradient(0deg,#061230 24%,rgba(6,18,48,.4) 46%,rgba(6,18,48,0) 66%)}.wh-main img,.wh-ex>img{height:78%;bottom:auto;object-position:86% 50%}}
+[data-theme=dark] .se-foot,[data-theme=dark] body>footer{background:#02060F}
 /* live quiz set-up in the dark look: the same panels as the rest of the app; its pictures keep their pale ground */
 [data-theme=dark] .lq2{--nv:#EAF1FF;color:var(--ink)}
 [data-theme=dark] .lq2 :is(.lq2card,.lq2how,.lq2panel,.lq2src,.lq2lv,.lq2mode,.lq2chip,.lq2drop,.lq2msg,.lq2prev,.lq2back){background:var(--sf) linear-gradient(180deg,rgba(156,203,255,.09),rgba(156,203,255,0) 62%);border-color:var(--line);box-shadow:none;color:var(--ink)}
@@ -357,3 +359,4 @@ html:not(:has(#app .wh-start)) body:before{content:"";position:fixed;inset:0;z-i
 [data-theme=dark] .lq2 .lq2sel{background-color:var(--bg)!important;color:var(--ink)!important;border-color:var(--line)!important}
 [data-theme=dark] .lq2 :is(.lq2src,.lq2lv,.lq2mode).on{border-color:var(--gold);background:#1A2F66;box-shadow:none}[data-theme=dark] .lq2 .lq2chip.on{background:var(--act);color:#fff}
 [data-theme=dark] .lq2 :is(.lq2card,.lq2src,.lq2lv) img,[data-theme=dark] .lq2 .lq2ic{mix-blend-mode:normal;border-radius:14px;background:#EAF1FD;box-shadow:none}
+[data-theme=dark]:before{background:linear-gradient(90deg,#0A2F7A,#45BDFF 45%,#BDE9FF 52%,#45BDFF 60%,#0A2F7A)!important}

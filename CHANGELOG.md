@@ -6,6 +6,7 @@ The owner asked for a welcome question first and a 3D film opening, then for a r
 
 - The first screen says "Welcome to Saurabh Eduverse" and asks who the visitor is, while a robot guide waves in a library of the future.
 - The answer starts a film: past the robot, through a gate of light into the classroom, where the board becomes the visitor's home page. It can be skipped.
+- A glowing atom core floats in the school gate, and the whole dark look takes its electric blue. The core is an original design: a nucleus with three electron orbits.
 - Each home page has its own room as its main picture: classroom, exam room, teacher's room, parents' corner and library.
 - New look on every page of the main app: deep navy panels with cut corners, lines of light, a new heading type. Dark is now the first look; the light look stays one tap away and is remembered.
 - Visitors who asked for less motion or data saving get a picture and the page at once.
