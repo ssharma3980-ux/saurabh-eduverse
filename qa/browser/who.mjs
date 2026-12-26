@@ -6,7 +6,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8099';
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
 const errors = [], ready = g => g.waitForFunction(() => window.HOME && HOME.who && !window.__seHold && document.querySelector('#app>*'));
 async function open(path, w = 390, h = 844, lang = 'en') {
-  const c = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block' }); if (lang !== 'en') await c.addInitScript(l => { localStorage.se_lang = JSON.stringify(l); }, lang);
+  const c = await b.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', reducedMotion: 'reduce' }); if (lang !== 'en') await c.addInitScript(l => { localStorage.se_lang = JSON.stringify(l); }, lang);
   const g = await c.newPage(); g.on('pageerror', e => errors.push(path + ': ' + e.message)); await g.goto(BASE + path, { waitUntil: 'load' }); await ready(g); return g;
 }
 const state = g => g.evaluate(() => ({ view, who: store.get('who', ''), h1: document.querySelector('#app h1')?.innerText, bar: [...document.querySelectorAll('#bnav button')].map(x => x.innerText.trim()), menus: ['nav.main', '.bnav'].filter(s => { const e = document.querySelector(s); return e && getComputedStyle(e).display !== 'none'; }).length, url: location.search }));
@@ -14,7 +14,7 @@ const state = g => g.evaluate(() => ({ view, who: store.get('who', ''), h1: docu
 const COUNT = /\b\d[\d,]*\+?\s*(?:Qs?\b|MCQs?\b|questions?\b|प्रश्न)/g;
 const tests = {
   async 'a first visit asks who you are and shows nothing else to choose from'() {
-    const g = await open('/'), s = await state(g); assert.equal(s.menus, 0); assert.equal(await g.locator('.wh-form select[name=who] option:not([disabled])').count(), 5); assert.match(s.h1, /How will you use/);
+    const g = await open('/'), s = await state(g); assert.equal(s.menus, 0); assert.equal(await g.locator('.wh-form select[name=who] option:not([disabled])').count(), 5); assert.match(s.h1, /^Welcome to\s+Saurabh Eduverse$/);
     await g.selectOption('.wh-form [name=who]', 'school'); const box = await g.locator('.wh-form').boundingBox(); assert.ok(box.y + box.height <= 740, 'the menus and the button fit on one phone screen');
     await g.click('.wh-form .ds-btn'); assert.equal((await state(g)).who, '', 'the class is needed');
   },

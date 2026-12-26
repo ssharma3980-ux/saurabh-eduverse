@@ -9,7 +9,7 @@ window.lqCsv=function(){const r=window._lqRows||[];const k=['quiz','name','cls',
    Exams etc. still loads everything at once (go() calls loadBanks). Undo: restore line 53 from perf/backup-2026-12-22/app-extras.js. */
 (function(){var B=window.BANKS||[],P={};
  function one(u){return P[u]||(P[u]=new Promise(function(r){var s=document.createElement('script');s.src=u;s.onload=s.onerror=r;document.head.appendChild(s)}))}
- function done(){window._qsc=null;window.banksReady=true;try{mergeSeeds()}catch(e){}try{if(typeof view!=="undefined"&&view!=="home")render();else if(typeof homeRefresh==="function")homeRefresh()}catch(e){}}
+ function done(){window._qsc=null;window.banksReady=true;try{mergeSeeds()}catch(e){}try{if(typeof view!=="undefined"&&view!=="home"&&view!=="start")render();else if(typeof homeRefresh==="function")homeRefresh()}catch(e){}}
  window.loadBanks=function(){return window._bp||(window._bp=Promise.all(B.map(one)).then(done))};
  var idle=window.requestIdleCallback||function(f){return setTimeout(f,300)};
  /* wait until the visitor stops scrolling/touching, so loading never stutters the scroll */

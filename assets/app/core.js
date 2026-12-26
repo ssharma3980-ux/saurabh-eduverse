@@ -169,8 +169,8 @@ const sIco=s=>(SUBJ[s]||['📘','#2F8FE8']);
 const SEC={Biology:'#16A34A',Chemistry:'#E0A106',Physics:'#14B8A6'};
 
 /* ============ THEME / BRAND ============ */
-function applyTheme(){const d=store.get('theme','light')==='dark';document.documentElement.dataset.theme=d?'dark':'light';themeBtn.textContent=d?'☀️':'🌙'}
-function toggleTheme(){store.set('theme',store.get('theme','light')==='dark'?'light':'dark');applyTheme()}
+function applyTheme(){const d=store.get('theme','dark')==='dark';document.documentElement.dataset.theme=d?'dark':'light';themeBtn.textContent=d?'☀️':'🌙'}
+function toggleTheme(){store.set('theme',store.get('theme','dark')==='dark'?'light':'dark');applyTheme()}
 function applyBrand(){const b=db.brand();document.documentElement.style.setProperty('--pri',b.pri);brandName.textContent=b.name;brandTag.textContent=b.tag;ftTag.textContent=b.tag;ftName.textContent=b.name;document.title=b.name;
  logoMark.innerHTML=`<img src="${b.logo||LOGO_ICON}" alt="${esc(b.name)} logo">`}
 

@@ -1,5 +1,5 @@
 /* Saurabh Eduverse: the first choice, and a site that fits it.
-   A new visitor says who they are once: school student, competitive exam student, teacher, parent or guest.
+   A new visitor is welcomed and says who they are once: school student, competitive exam student, teacher, parent or guest. opening.js then plays the opening film.
    The home page, the menu and the More page then show only what fits. A guest sees everything, and anyone can switch to Guest.
    Saved on the device: se_who (school, exam, teacher, parent, guest), se_goal (exam goal), se_cls (class), se_sg (exam a school student prepares for).
    Links: ?go=start shows the choice; ?who=teacher, ?who=school&c=8 or ?who=exam&g=ssc makes it.
@@ -47,7 +47,7 @@ let draft='';
 window.whoPick=v=>{draft=Object.hasOwn(ROLES,v)?v:'';const f=document.querySelector('.wh-form');if(f){f.elements.who.value=draft;f.querySelector('.wh-2').innerHTML=second(draft)}};
 window.startWith=f=>{const d=new FormData(f),w=d.get('who'),b=BOTH.includes(d.get('c'))?d.get('c'):'',c=+d.get('c')||0,g=d.get('g');if(!Object.hasOwn(ROLES,w||''))return false;
  if((asksClass(w)&&!c&&!b)||(w==='exam'&&!g)){whoPick(w);const n=document.querySelector('.wh-2 select');if(n)n.focus();return false}
- draft='';if(c)store.set('cls',c);if(w==='school')store.set('sg',b);if(g&&Object.hasOwn(GOALS,g))store.set('goal',g);chooseWho(w);if(g==='other')go('exams');return false};
+ draft='';if(c)store.set('cls',c);if(w==='school')store.set('sg',b);if(g&&Object.hasOwn(GOALS,g))store.set('goal',g);const open=()=>{chooseWho(w);if(g==='other')go('exams')};if(HOME.film)HOME.film(w,open);else open();return false};
 window.pickExam=e=>{store.set('ex',e);pf={...pf,exam:e,subj:'',chap:''};render()};
 window.openSub=el=>openClass(el.dataset.c,el.dataset.s);
 window.whoExam=async(el,mock)=>{el.setAttribute('aria-busy','true');try{await loadBanks();mock?exMock(el):exGo(el)}finally{el.removeAttribute('aria-busy')}};
@@ -56,7 +56,8 @@ window.whoExam=async(el,mock)=>{el.setAttribute('aria-busy','true');try{await lo
 const crest=i=>`<span class="wh-ic" aria-hidden="true">${i}</span>`;
 const link=(act,cls,inner)=>/^href:/.test(act)?`<a class="${cls}" href="${act.slice(5)}">${inner}</a>`:`<button class="${cls}" type="button" onclick="${act}">${inner}</button>`;
 const door=(act,i,n,d)=>link(act,'wh-door',`${crest(i)}<span><b>${n}</b><small>${d}</small></span>`);
-const main=(act,i,n,d,pic='home/hero-lab-m.webp')=>link(act,'wh-door wh-main',`<img src="${pic}" alt="" width="640" height="372" onerror="this.onerror=null;this.src='home/hero-lab-m.webp'">${crest(i)}<span><b>${n}</b><small>${d}</small></span>`);
+const room=()=>`school/${who()||'guest'}.webp`;
+const main=(act,i,n,d)=>link(act,'wh-door wh-main',`<img src="${room()}" alt="" width="1280" height="720" fetchpriority="high" onerror="this.onerror=null;this.src='home/hero-lab-m.webp'">${crest(i)}<span><b>${n}</b><small>${d}</small></span>`);
 /* drop-down menus */
 const asksClass=w=>w==='school'||w==='parent';
 const opt=(v,n,on)=>`<option value="${v}"${on?' selected':''}>${n}</option>`;
@@ -113,10 +114,9 @@ const D={
 const byClass=c=>c<=5?D.maths():c<=9?D.ncert():c===10?D.decoder():D.physics();
 
 /* ---------- the choice ---------- */
-const pick=()=>{const w=draft||who();return `<section class="wh-start" aria-labelledby="whoT"><picture><source media="(max-width:899px)" srcset="home/hero-lab-m.webp"><img src="home/hero-lab.webp" alt="${L('A globe, an open book, a microscope and a flask on a study desk','पढ़ाई की मेज़ पर ग्लोब, खुली किताब, माइक्रोस्कोप और फ़्लास्क')}" width="918" height="534" fetchpriority="high"></picture><div>
- <h1 id="whoT">${G('How will you use Saurabh Eduverse?','आप सौरभ एडुवर्स का उपयोग कैसे करेंगे?','તમે સૌરભ એડુવર્સનો ઉપયોગ કેવી રીતે કરશો?')}</h1>
- <p class="lead">${G('You will see only what suits you.','आपको वही दिखेगा जो आपके काम का है।','તમને ફક્ત તમારા કામનું દેખાશે.')}</p>
- <form class="wh-form" action="./" method="get" aria-labelledby="whoT" onsubmit="return startWith(this)">${menu(G('I am a','मैं हूँ','હું છું'),'name="who" required onchange="whoPick(this.value)"',blank(!w)+kinds(w),1)}<div class="wh-2">${second(w)}</div><button class="ds-btn" type="submit">${G('Start','शुरू करें','શરૂ કરો')}</button></form>
+const pick=()=>{const w=draft||who();return `<section class="wh-start" aria-labelledby="whoT"><picture><source media="(max-aspect-ratio:1/1)" srcset="school/start-m.webp"><img src="school/start.webp" alt="" width="1600" height="900" fetchpriority="high"></picture><div class="wh-ask">
+ <h1 id="whoT">${G('Welcome to Saurabh Eduverse','सौरभ एडुवर्स में आपका स्वागत है','સૌરભ એડુવર્સમાં આપનું સ્વાગત છે')}</h1>
+ <form class="wh-form" action="./" method="get" aria-labelledby="whoT" onsubmit="return startWith(this)">${menu(G('Who are you?','आप कौन हैं?','તમે કોણ છો?'),'name="who" required onchange="whoPick(this.value)"',blank(!w)+kinds(w),1)}<div class="wh-2">${second(w)}</div><button class="ds-btn gold" type="submit">${G('Enter the school','स्कूल में प्रवेश करें','શાળામાં પ્રવેશ કરો')}</button></form>
  <p class="ds-by"><span>${G('Free for Classes 1 to 12 and exams. <b>By Saurabh Sir</b>, PGT Physics.','कक्षा 1 से 12 और परीक्षाओं के लिए मुफ़्त। <b>सौरभ सर</b>, पीजीटी फ़िज़िक्स।','ધોરણ 1 થી 12 અને પરીક્ષાઓ માટે મફત. <b>સૌરભ સર</b>, PGT ફિઝિક્સ.')}</span></p>
  <button class="ds-link" type="button" onclick="chooseWho('guest')">${G('Just looking? Enter as a guest','बस देखना है? अतिथि बनकर आएँ','ફક્ત જોવું છે? મહેમાન તરીકે આવો')}</button></div></section>`};
 
@@ -128,7 +128,7 @@ const HOMES={
  exam(){const g=goal();if(!g)return V.start();
   const x=GOALS[g],e=x.ex.includes(store.get('ex',''))?store.get('ex',''):x.ex[0],btn=(m,cls,t)=>`<button class="ds-btn${cls}" type="button" data-e="${esc(e)}" onclick="whoExam(this,${m})">${t}</button>`;
   return page(bar(),`<section class="ds-top"><h1>${gName(g)}</h1>${today()}
-  ${x.ex.length?`<div class="wh-ex">${x.ex.length>1?menu(L('Choose an exam','परीक्षा चुनें'),'onchange="pickExam(this.value)"',x.ex.map(k=>opt(esc(k),esc(k),k===e)).join(''),1):''}<div class="ds-acts">${EXPAT[e]?btn(1,'',L('Mock test','मॉक टेस्ट')):''}${btn(0,EXPAT[e]?' alt':'',L('Practise','अभ्यास'))}</div></div>`:`<p class="lead">${L('Choose your state.','अपना राज्य चुनें।')}</p><div class="ds-acts" style="margin:0"><button class="ds-btn" type="button" onclick="go('practice')">${L('Choose a state','राज्य चुनें')}</button></div>`}
+  ${x.ex.length?`<div class="wh-ex"><img src="${room()}" alt="" width="1280" height="720">${x.ex.length>1?menu(L('Choose an exam','परीक्षा चुनें'),'onchange="pickExam(this.value)"',x.ex.map(k=>opt(esc(k),esc(k),k===e)).join(''),1):''}<div class="ds-acts">${EXPAT[e]?btn(1,'',L('Mock test','मॉक टेस्ट')):''}${btn(0,EXPAT[e]?' alt':'',L('Practise','अभ्यास'))}</div></div>`:`<p class="lead">${L('Choose your state.','अपना राज्य चुनें।')}</p><div class="ds-acts" style="margin:0"><button class="ds-btn" type="button" onclick="go('practice')">${L('Choose a state','राज्य चुनें')}</button></div>`}
   ${doors([...x.more,...(also()?['live','games','eduverse','aura']:[])].map(k=>D[k]()))}</section>`)},
  teacher(){return page(bar(),`<section class="ds-top"><h1>${L('For your classroom','आपकी कक्षा के लिए')}</h1>
   ${doors([main("go('live')",I.teacher,L('Start a live quiz','लाइव क्विज़ शुरू करें'),L('For the smart board','स्मार्ट बोर्ड के लिए')),door("go('test')",IC.paper,L('Make a test','टेस्ट बनाएँ'),L('Choose chapters','अध्याय चुनें')),D.worksheets(),D.preboard(),D.eclass()])}</section>`)},
@@ -137,7 +137,7 @@ const HOMES={
   ${doors([main("go('practice')",I.parent,L('Practise with your child','बच्चे के साथ अभ्यास करें'),L('Every answer explained','हर उत्तर की व्याख्या')),D.progress(),byClass(c),D.english(),D.games()])}
   <p class="ds-note">${L('Open this site on your child’s phone to see their progress.','प्रगति देखने के लिए यह साइट बच्चे के फ़ोन पर खोलें।')}</p></section>`)},
  guest(){return page(bar(),`<section class="ds-top"><h1>${L('Have a look around','एक नज़र डालें')}</h1>
-  ${doors([main('href:world/',IC.cube,L('Walk through a 3D science museum','3D विज्ञान संग्रहालय में घूमें'),L('Models and experiments','मॉडल और प्रयोग'),'world/card-m.webp'),D.sample(),D.games(),D.lab(),D.aura()])}</section>`)}};
+  ${doors([main('href:world/',IC.cube,L('Walk through a 3D science museum','3D विज्ञान संग्रहालय में घूमें'),L('Models and experiments','मॉडल और प्रयोग')),D.sample(),D.games(),D.lab(),D.aura()])}</section>`)}};
 
 /* ---------- menu: what fits the visitor; the full menu for a guest ---------- */
 const TOP=['home','practice','test','exams','live','games','ncert','aura','english','eduverse','more'],LOW=['home','practice','live','games','more'];

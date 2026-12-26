@@ -6,10 +6,10 @@ import { chromium } from 'playwright'; import { readFileSync, writeFileSync } fr
 const BASE = process.env.BASE || 'http://127.0.0.1:8099', F = new URL('../../index.html', import.meta.url), check = process.argv.includes('--check');
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] }); let parts;
 try {
-  const g = await b.newPage({ viewport: { width: 1366, height: 768 } }); await g.goto(BASE + '/'); await g.waitForFunction(() => window.HOME && document.querySelector('#nav button') && !window.__seHold);
+  const g = await b.newPage({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' }); await g.goto(BASE + '/'); await g.waitForFunction(() => window.HOME && document.querySelector('#nav button') && !window.__seHold);
   parts = await g.evaluate(() => { const h = s => document.querySelector(s).innerHTML; return { logo: h('#logoMark'), tag: h('#brandTag'), lang: h('#langSel'), user: h('#userBtn'), nav: h('#nav'), bnav: h('#bnav'), hero: `<div class="ds">${HOME.hero()}</div>` }; });
   // A tap made before the app has loaded must still be carried out
-  const p = await b.newPage({ viewport: { width: 390, height: 844 } }); await p.route('**/core.js*', async r => { await new Promise(x => setTimeout(x, 1200)); r.continue(); });
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }); await p.route('**/core.js*', async r => { await new Promise(x => setTimeout(x, 1200)); r.continue(); });
   p.goto(BASE + '/').catch(() => {}); await p.waitForSelector('.se-early .wh-form'); await p.selectOption('.wh-form [name=who]', 'teacher'); await p.click('.wh-form .ds-btn'); await p.waitForFunction(() => document.body.dataset.who === 'teacher' && document.body.dataset.view === 'home', null, { timeout: 9000 });
 } finally { await b.close(); }
 const old = readFileSync(F, 'utf8'); let out = old;
